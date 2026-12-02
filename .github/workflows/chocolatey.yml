@@ -254,6 +254,10 @@ jobs:
           $expectedVersion = (Get-Content packages/ts/cli/package.json -Raw | ConvertFrom-Json).version
           $packageIds = $env:CHOCOLATEY_PACKAGE_IDS -split ' '
           $hasLegacyFixture = Test-Path .tmp/chocolatey/legacy
+          $testPackages = $packageIds
+          if ($hasLegacyFixture -and $packageIds -contains 'qubrics') {
+            $testPackages += 'sendmux'
+          }
 
           try {
             if ($env:USE_LOCAL_CHOCOLATEY_ASSET -eq 'true') {
@@ -288,14 +292,27 @@ jobs:
               }
             }
 
-            for ($packageIndex = 0; $packageIndex -lt $packageIds.Count; $packageIndex++) {
-              $package = $packageIds[$packageIndex]
+            for ($packageIndex = 0; $packageIndex -lt $testPackages.Count; $packageIndex++) {
+              $package = $testPackages[$packageIndex]
+              $lastInstalledIndex = $packageIndex
               if ($package -eq 'sendmux' -and $hasLegacyFixture) {
                 $legacySource = Resolve-Path .tmp/chocolatey/legacy
                 choco install sendmux --source "$legacySource" --version 1.7.2 -y --no-progress
                 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                $coexistence = $packageIndex -ge $packageIds.Count
+                if ($coexistence) {
+                  choco install qubrics --source "$source" -y --no-progress
+                  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                }
                 choco upgrade sendmux --source "$source" -y --no-progress
                 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                if ($coexistence) {
+                  foreach ($legacyPackage in @('sendmux', 'sendmux.portable')) {
+                    choco uninstall $legacyPackage -y --no-progress
+                    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                  }
+                  $lastInstalledIndex = 0
+                }
               } else {
                 choco install $package --source "$source" -y --no-progress
                 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -310,7 +327,7 @@ jobs:
               if ($legacyVersion.Count -lt 2 -or $legacyVersion[0] -ne 'sendmux is deprecated. Use qubrics instead.' -or $legacyVersion[1] -ne $primaryVersion) {
                 throw ("sendmux must print its deprecation before the same version as qubrics. Actual: " + ($legacyVersion | ConvertTo-Json -Compress) + "; primary: " + ($primaryVersion | ConvertTo-Json -Compress))
               }
-              for ($installedIndex = $packageIndex; $installedIndex -ge 0; $installedIndex--) {
+              for ($installedIndex = $lastInstalledIndex; $installedIndex -ge 0; $installedIndex--) {
                 choco uninstall $packageIds[$installedIndex] -y --no-progress
                 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
               }

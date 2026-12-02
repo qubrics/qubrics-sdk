@@ -23,6 +23,6 @@
 
 ## Upload and send
 
-- For Mailbox sends, pass the `filename`, exact `size_bytes` and `presign_upload_url=true` to `qubrics_mailbox_upload_attachment`. PUT the file with the returned headers outside model context. Read `data.blob_id` from the upload response and include `blob_id`, `filename` and `content_type` in the attachment for `qubrics_mailbox_send_message`.
+- For Mailbox sends, pass the `filename`, exact `size_bytes` and `presign_upload_url=true` to `qubrics_mailbox_upload_attachment`. PUT the file with the returned headers outside model context. Read `data.blob_id` from the PUT response and include `blob_id`, `filename` and `content_type` in the attachment for `qubrics_mailbox_send_message`.
 - For Sending API sends, pass the `filename` and exact `size_bytes` to `qubrics_sending_create_attachment_upload`. PUT the file with the returned headers outside model context. Pass `{"attachment_id": "att_..."}` in `qubrics_sending_send_email`'s `attachments` array, replacing `att_...` with the returned ID.
 - Reserve inline base64 for small agent-authored files. The CLI's `--attach` flag and SDK file helpers upload the file and send the attachment reference for you. See the [attachment workflow](../packages/python/mcp/README.md#attachment-workflow-for-agents).
