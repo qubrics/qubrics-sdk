@@ -1,13 +1,11 @@
-# Email Inbox API + Sending by Qubrics
+# Qubrics MCP and A2A
 
 [![PyPI version](https://img.shields.io/pypi/v/qubrics-mcp)](https://pypi.org/project/qubrics-mcp/)
 [![Python versions](https://img.shields.io/pypi/pyversions/qubrics-mcp)](https://pypi.org/project/qubrics-mcp/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/qubrics-mcp)](https://pypi.org/project/qubrics-mcp/)
 [![Licence](https://img.shields.io/pypi/l/qubrics-mcp)](https://github.com/qubrics/qubrics-sdk/blob/main/LICENSE)
 
-Email inbox API, inbound mail, and outbound sending MCP and A2A servers for AI agents, with inbound email, clean JSON parsing, webhooks, and multi-provider routing through Qubrics.
-
-This package is the Qubrics MCP. Keep it separate from any documentation-search MCP used by docs tooling.
+Connect a Model Context Protocol (MCP) or Agent2Agent (A2A) client to Qubrics to read a mailbox, send email and manage your team's email setup.
 
 <!-- mcp-name: io.github.qubrics/qubrics-mcp -->
 

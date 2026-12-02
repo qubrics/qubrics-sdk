@@ -19,8 +19,6 @@ Shared runtime helpers for the Qubrics Python SDK packages.
 
 ## Installation
 
-These commands target the Qubrics release of `qubrics-core`. Until it is published, install `sendmux-core` with its existing import names.
-
 ```sh
 pip install qubrics-core
 ```

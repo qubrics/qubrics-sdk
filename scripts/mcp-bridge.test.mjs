@@ -10,24 +10,28 @@ import test from "node:test";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packageRoot = resolve(process.env.SENDMUX_MCP_TEST_PACKAGE ?? join(root, "packages/ts/mcp"));
+const compatRoot = resolve(process.env.SENDMUX_MCP_TEST_COMPAT_PACKAGE ?? join(root, "packages/ts/mcp-compat"));
 const artifacts = join(root, ".claude/artifacts/install-surface");
 mkdirSync(artifacts, { recursive: true });
 
-async function fixture(t, { unavailable = false } = {}) {
-  const manifestPath = join(packageRoot, "package.json");
+async function fixture(t, { unavailable = false, command = "qubrics-mcp" } = {}) {
+  const commandRoot = command === "qubrics-mcp" ? packageRoot : compatRoot;
+  const manifestPath = join(commandRoot, "package.json");
   assert.ok(existsSync(manifestPath), "npm MCP bridge package is missing");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  const remotePackage = createRequire(realpathSync(manifestPath)).resolve("mcp-remote/package.json");
+  assert.ok(manifest.bin[command], `npm MCP bridge does not expose the ${command} command`);
+  const bridge = command === "qubrics-mcp" ? realpathSync(manifestPath) : createRequire(realpathSync(manifestPath)).resolve("@qubrics/mcp/package.json");
+  const remotePackage = createRequire(bridge).resolve("mcp-remote/package.json");
   const directory = mkdtempSync(join(artifacts, "npm-bridge-test-"));
   const certificate = join(directory, "cert.pem");
   const key = join(directory, "key.pem");
   const pids = join(directory, "pids");
-  const cert = spawnSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", "/CN=mcp.sendmux.ai", "-addext", "subjectAltName=DNS:mcp.sendmux.ai", "-keyout", key, "-out", certificate], { encoding: "utf8" });
+  const cert = spawnSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", "/CN=mcp.qubrics.com", "-addext", "subjectAltName=DNS:mcp.qubrics.com", "-keyout", key, "-out", certificate], { encoding: "utf8" });
   assert.equal(cert.status, 0, cert.stderr);
   const requests = [];
   const tools = [{ name: "remote_contract_probe", description: "Fixture operation", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } }];
   const server = createServer({ key: readFileSync(key), cert: readFileSync(certificate) }, async (request, response) => {
-    assert.equal(request.headers.host, "mcp.sendmux.ai");
+    assert.equal(request.headers.host, "mcp.qubrics.com");
     if (request.url.includes("/.well-known/")) {
       response.writeHead(404).end();
       return;
@@ -57,7 +61,7 @@ async function fixture(t, { unavailable = false } = {}) {
   await new Promise((resolve, reject) => { server.once("listening", resolve); server.once("error", reject); });
   const port = server.address().port;
   if (unavailable) await new Promise((resolve) => server.close(resolve));
-  const child = spawn(process.execPath, [join(packageRoot, manifest.bin["sendmux-mcp"])], {
+  const child = spawn(process.execPath, [join(commandRoot, manifest.bin[command])], {
     cwd: directory,
     stdio: ["pipe", "pipe", "pipe"],
     env: {
@@ -124,6 +128,15 @@ test("CLI forwards the remote tool catalogue, results and cancellation over veri
   client.send(cancellation);
   await client.waitFor(() => client.requests.some((item) => item.method === cancellation.method));
   assert.deepEqual(client.requests.find((item) => item.method === cancellation.method), cancellation);
+  client.child.stdin.end();
+  assert.deepEqual(await client.ended, { code: 0, signal: null });
+});
+
+test("sendmux-mcp still starts a Qubrics MCP session", { timeout: 20_000 }, async (t) => {
+  const client = await fixture(t, { command: "sendmux-mcp" });
+  await initialize(client);
+  const listed = await client.request({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
+  assert.deepEqual(listed.result, { tools: client.tools });
   client.child.stdin.end();
   assert.deepEqual(await client.ended, { code: 0, signal: null });
 });

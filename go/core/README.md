@@ -6,8 +6,6 @@ Shared runtime helpers used by the Qubrics Go surface packages.
 
 ## Install
 
-These commands target unpublished v4 source. Use published `sendmux.ai/go/v3@v3.0.0`.
-
 ```sh
 go get qubrics.com/go/v4@v4.0.0
 ```

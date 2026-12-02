@@ -21,7 +21,9 @@ func TestClientsDefaultToQubricsOrigins(t *testing.T) {
 		call   func(*http.Client) error
 	}{
 		{"sending", "https://smtp.qubrics.com", func(httpClient *http.Client) error {
-			client, err := sending.NewWithAccessToken("fixture-token", sending.WithHTTPClient(httpClient))
+			var legacy sending.SendmuxOption = sending.WithHTTPClient(httpClient) //nolint:staticcheck // Exercise the deprecated alias.
+			options := []sending.QubricsOption{legacy}
+			client, err := sending.NewWithAccessToken("fixture-token", options...)
 			if err != nil {
 				return err
 			}
@@ -29,7 +31,9 @@ func TestClientsDefaultToQubricsOrigins(t *testing.T) {
 			return err
 		}},
 		{"mailbox", "https://app.qubrics.com", func(httpClient *http.Client) error {
-			client, err := mailbox.NewWithAccessToken("fixture-token", mailbox.WithHTTPClient(httpClient))
+			var legacy mailbox.SendmuxOption = mailbox.WithHTTPClient(httpClient) //nolint:staticcheck // Exercise the deprecated alias.
+			options := []mailbox.QubricsOption{legacy}
+			client, err := mailbox.NewWithAccessToken("fixture-token", options...)
 			if err != nil {
 				return err
 			}
@@ -37,7 +41,9 @@ func TestClientsDefaultToQubricsOrigins(t *testing.T) {
 			return err
 		}},
 		{"management", "https://app.qubrics.com", func(httpClient *http.Client) error {
-			client, err := management.NewWithAccessToken("fixture-token", management.WithHTTPClient(httpClient))
+			var legacy management.SendmuxOption = management.WithHTTPClient(httpClient) //nolint:staticcheck // Exercise the deprecated alias.
+			options := []management.QubricsOption{legacy}
+			client, err := management.NewWithAccessToken("fixture-token", options...)
 			if err != nil {
 				return err
 			}

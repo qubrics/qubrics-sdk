@@ -66,25 +66,25 @@ const candidates = [
     shell: windowsPowerShell,
     scripts: () => [stepScript(chocolatey, "Pack Chocolatey packages")],
     earlyFailure: 1,
-    finalFailure: 2,
-    commandCount: 2,
+    finalFailure: 3,
+    commandCount: 3,
   },
   {
     name: "chocolatey-install-test",
     shell: windowsPowerShell,
     scripts: () => [stepScript(chocolatey, "Test Chocolatey packages")],
     earlyFailure: 1,
-    finalFailure: 9,
+    finalFailure: 15,
     serverCleanup: true,
-    commandCount: 9,
+    commandCount: 15,
   },
   {
     name: "chocolatey-push",
     shell: windowsPowerShell,
     scripts: () => [publisherScript],
     earlyFailure: 1,
-    finalFailure: 2,
-    commandCount: 2,
+    finalFailure: 3,
+    commandCount: 3,
     failureStatus: 7,
   },
 ];
@@ -561,12 +561,12 @@ export function finish(command, args) {
   }) + "\\n");
   if (!serverReady) return 86;
   if (index === Number(process.env.SENDMUX_NATIVE_FAIL_AT)) return 7;
-  if (command === "choco" && args[0] === "install" && ["sendmux", "sendmux.portable"].includes(args[1])) {
+  if (command === "choco" && args[0] === "install" && ["qubrics", "sendmux", "sendmux.portable"].includes(args[1])) {
     for (const name of ["qubrics", "sendmux"]) {
       renameSync(join(process.env.SENDMUX_NATIVE_BIN, name + ".cmd.fixture"), join(process.env.SENDMUX_NATIVE_BIN, name + ".cmd"));
     }
   }
-  if (command === "choco" && args[0] === "uninstall" && args[1] === "sendmux.portable") {
+  if (command === "choco" && args[0] === "uninstall" && args[1] === "qubrics") {
     for (const name of ["qubrics", "sendmux"]) {
       renameSync(join(process.env.SENDMUX_NATIVE_BIN, name + ".cmd"), join(process.env.SENDMUX_NATIVE_BIN, name + ".cmd.fixture"));
     }
@@ -606,6 +606,7 @@ function inspectChocolateyConfig(command) {
   const version = "1.2.3";
   const packages = join(directory, ".tmp/chocolatey/pkg");
   mkdirSync(packages, { recursive: true });
+  writeFileSync(join(packages, `qubrics.${version}.nupkg`), "fixture");
   writeFileSync(join(packages, `sendmux.portable.${version}.nupkg`), "fixture");
   writeFileSync(join(packages, `sendmux.${version}.nupkg`), "fixture");
   const assetDirectory = join(directory, "packages/ts/cli/dist");
@@ -630,6 +631,7 @@ function inspectChocolateyConfig(command) {
       PATH: `${bin}${delimiter}${process.env.PATH}`,
       SENDMUX_CHOCOLATEY_VERSION: version,
       SENDMUX_CHOCOLATEY_DOWNLOAD_URL: `http://127.0.0.1:8765/sendmux-v${version}-win32-x64.zip`,
+      CHOCOLATEY_PACKAGE_IDS: "qubrics sendmux.portable sendmux",
       SENDMUX_NATIVE_COMMANDS: commands,
       SENDMUX_NATIVE_BIN: bin,
       SENDMUX_NATIVE_FAIL_AT: String(failAt),
@@ -658,7 +660,7 @@ function assertPublisherTransaction(row, fixture) {
   assert(row.staging_path_absent, "Chocolatey publisher must remove its exact owned staging path");
   for (const command of row.commands) {
     assert.equal(command.command, "choco", "Chocolatey publisher must invoke only Chocolatey children");
-    assert.equal(command.args[0], "push", "Chocolatey publisher must invoke only its two package pushes");
+    assert.equal(command.args[0], "push", "Chocolatey publisher must invoke only its package pushes");
     assert.equal(command.credential_environment_present, false, "Chocolatey publisher must clear the credential from child environments");
     assert.equal(command.config_has_push_source, true, "Chocolatey publisher child must observe the exact-source encrypted config entry");
     assert.equal(command.config_contains_fixture_plaintext, false, "Chocolatey config must not contain the fixture credential plaintext");

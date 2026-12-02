@@ -6,8 +6,6 @@ Go client for reading and managing granted mailbox data.
 
 ## Install
 
-These commands target unpublished v4 source. Use published `sendmux.ai/go/v3@v3.0.0`.
-
 ```sh
 go get qubrics.com/go/v4@v4.0.0
 ```
@@ -21,6 +19,8 @@ import "qubrics.com/go/v4/mailbox"
 ## Authentication
 
 Use a mailbox-scoped `smx_mbx_` key or a scoped `smx_agent_` token. `mailbox.New` validates the prefix before creating the client.
+
+In this checkout, client constructors accept `mailbox.QubricsOption` and `mailbox.SendmuxOption` remains a deprecated alias. Version 4.0.0 exports `mailbox.SendmuxOption`.
 
 ### OAuth access tokens
 

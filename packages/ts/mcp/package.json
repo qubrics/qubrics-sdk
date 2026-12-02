@@ -1,12 +1,12 @@
 {
-  "name": "sendmux-mcp",
+  "name": "@qubrics/mcp",
   "version": "1.0.2",
-  "description": "Connect stdio MCP clients to Qubrics' hosted email tools with OAuth.",
+  "description": "Marketing APIs for AI. Connect a stdio MCP client to Qubrics email tools.",
   "license": "MIT",
   "type": "module",
   "mcpName": "io.github.qubrics/qubrics-mcp",
   "bin": {
-    "sendmux-mcp": "./bin/sendmux-mcp.js"
+    "qubrics-mcp": "./bin/qubrics-mcp.js"
   },
   "files": [
     "bin"
@@ -15,7 +15,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node --check bin/sendmux-mcp.js",
+    "build": "node --check bin/qubrics-mcp.js",
     "test": "node --test ../../../scripts/mcp-bridge.test.mjs"
   },
   "dependencies": {

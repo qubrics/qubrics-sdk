@@ -3,12 +3,13 @@
 import assert from "node:assert/strict";
 
 const mod = await import("../packages/ts/ai-sdk/dist/index.js");
-const { sendmux } = mod;
+const { qubrics, sendmux } = mod;
 
 assert.equal(typeof sendmux, "function", "sendmux is a function export");
 assert.equal(mod.default, sendmux, "default export is sendmux");
+assert.equal(qubrics, sendmux, "sendmux aliases the Qubrics tool factory");
 
-const tools = sendmux({
+const tools = qubrics({
   apiKey: "smx_mbx_test",
   defaultFrom: "agent@yourdomain.dev",
 });

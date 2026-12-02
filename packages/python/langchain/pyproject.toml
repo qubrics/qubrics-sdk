@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "langchain-qubrics"
 version = "1.0.0"
-description = "LangChain toolkit for the Qubrics email API for AI agents."
+description = "LangChain tools for sending email, reading a Qubrics agent mailbox and replying from its address."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 keywords = [
-  "sendmux",
+  "qubrics",
   "email",
   "email-api",
   "ai-agents",

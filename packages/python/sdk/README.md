@@ -26,8 +26,6 @@ For OAuth, use a REST access token with the scopes and mailbox access required b
 
 ## Installation
 
-These commands target the Qubrics release of `qubrics-sdk`. Until it is published, install `sendmux-sdk` with its existing import names.
-
 ```sh
 pip install qubrics-sdk
 ```

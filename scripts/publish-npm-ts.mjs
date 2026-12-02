@@ -11,6 +11,7 @@ const defaultPackages = [
   "packages/ts/ai-sdk",
   "packages/ts/cli",
   "packages/ts/mcp",
+  "packages/ts/mcp-compat",
 ];
 
 const dryRun = process.env.NPM_PUBLISH_DRY_RUN === "true";
@@ -24,9 +25,17 @@ for (const packageDir of packages) {
   const manifest = readJson(resolve(packageDir, "package.json"));
   assertPublishable(manifest, packageDir);
 
-  if (!dryRun && isPublished(manifest.name, manifest.version)) {
+  if (!dryRun && publishedVersions(manifest.name, manifest.version) === manifest.version) {
     console.log(`${manifest.name}@${manifest.version} already published; skipping`);
     continue;
+  }
+
+  if (!dryRun && packageDir === "packages/ts/mcp-compat") {
+    const bridge = readJson(resolve("packages/ts/mcp/package.json"));
+    const dependency = `^${bridge.version}`;
+    if (!publishedVersions(bridge.name, dependency)?.length) {
+      throw new Error(`Publish ${bridge.name}@${dependency} before ${manifest.name}@${manifest.version}`);
+    }
   }
 
   const before = new Set(listTarballs());
@@ -63,7 +72,7 @@ function selectPackages() {
     throw new Error(`Unknown npm package directories: ${unknown.join(", ")}`);
   }
 
-  return requested;
+  return defaultPackages.filter((packageDir) => requested.includes(packageDir));
 }
 
 function assertPublishable(manifest, packageDir) {
@@ -80,7 +89,7 @@ function assertPublishable(manifest, packageDir) {
   }
 }
 
-function isPublished(name, version) {
+function publishedVersions(name, version) {
   let result;
   try {
     result = execFileSync("npm", ["view", `${name}@${version}`, "version", "--json"], {
@@ -89,13 +98,13 @@ function isPublished(name, version) {
     });
   } catch (error) {
     if (error.status === 1 && String(error.stderr).includes("E404")) {
-      return false;
+      return undefined;
     }
 
     throw error;
   }
 
-  return JSON.parse(result) === version;
+  return JSON.parse(result);
 }
 
 function listTarballs() {

@@ -321,12 +321,12 @@ async function releaseFixture(t, options = {}) {
       if (options.tagExists) return send({ object: { type: "commit", sha } });
       response.statusCode = 404; return send({ message: "Not Found" });
     }
-    if (url.pathname === "/@sendmux/cli/1.2.3") return send({ name: "@sendmux/cli", version: "1.2.3", dist: {
-      tarball: "https://registry.npmjs.org/@sendmux/cli/-/cli-1.2.3.tgz", integrity: `sha512-${Buffer.alloc(64, 1).toString("base64")}`,
+    if (url.pathname === "/@qubrics/cli/1.2.3") return send({ name: "@qubrics/cli", version: "1.2.3", dist: {
+      tarball: "https://registry.npmjs.org/@qubrics/cli/-/cli-1.2.3.tgz", integrity: `sha512-${Buffer.alloc(64, 1).toString("base64")}`,
     } });
-    if (url.pathname.startsWith("/-/npm/v1/attestations/")) {
+    if (url.pathname === "/-/npm/v1/attestations/@qubrics%2fcli@1.2.3") {
       const producerRepository = options.producerRepository ?? `https://github.com/${repository}`;
-      const payload = { predicateType: "https://slsa.dev/provenance/v1", subject: [{ name: "pkg:npm/%40sendmux/cli@1.2.3", digest: { sha512: "01".repeat(64) } }],
+      const payload = { predicateType: "https://slsa.dev/provenance/v1", subject: [{ name: options.snapSubject ?? "pkg:npm/%40qubrics/cli@1.2.3", digest: { sha512: "01".repeat(64) } }],
         predicate: { buildDefinition: { externalParameters: { workflow: { repository: producerRepository, path: ".github/workflows/release-please.yml" } },
           resolvedDependencies: [{ uri: `git+${options.producerSource ?? producerRepository}@refs/heads/main`, digest: { gitCommit: options.wrongProducer ? other : sha } }] } } };
       return send({ attestations: [{ predicateType: payload.predicateType, bundle: { dsseEnvelope: { payload: Buffer.from(JSON.stringify(payload)).toString("base64") } } }] });
@@ -377,7 +377,7 @@ async function releaseFixture(t, options = {}) {
   const preload = join(local.directory, "release-transport.mjs");
   writeFileSync(preload, `const transport = globalThis.fetch; globalThis.fetch = (input, options) => {
     const url = new URL(input);
-    if (!['api.github.com', 'app.sendmux.ai', 'smtp.sendmux.ai', 'registry.npmjs.org', 'example.invalid'].includes(url.hostname)) throw new Error('Unexpected host');
+    if (!['api.github.com', 'app.qubrics.com', 'smtp.qubrics.com', 'app.sendmux.ai', 'smtp.sendmux.ai', 'registry.npmjs.org', 'example.invalid'].includes(url.hostname)) throw new Error('Unexpected host');
     const headers = new Headers(options?.headers);
     headers.set('x-sendmux-fixture-original-url', url.href);
     return transport('http://127.0.0.1:${server.address().port}' + url.pathname + url.search, {...options, headers});
@@ -391,7 +391,7 @@ async function releaseFixture(t, options = {}) {
   });
   const run = () => runCommand(["preflight", "--repo", local.repo, "--sha", sha, "--receipt", join(local.directory, "receipt.json")]);
   mkdirSync(join(local.repo, "snap"));
-  writeFileSync(join(local.repo, "snap/snapcraft.yaml"), `version: "1.2.3"\nparts:\n  sendmux:\n    source: https://registry.npmjs.org/@sendmux/cli/-/cli-1.2.3.tgz\n    source-checksum: sha512/${"01".repeat(64)}\n`);
+  writeFileSync(join(local.repo, "snap/snapcraft.yaml"), `version: "1.2.3"\nparts:\n  qubrics:\n    source: https://registry.npmjs.org/@qubrics/cli/-/cli-1.2.3.tgz\n    source-checksum: sha512/${"01".repeat(64)}\n`);
   return { run, runCommand, runBoundary, queries, sha, directory: local.directory, repo: local.repo };
 }
 
@@ -529,6 +529,7 @@ test("Snap rejects a matching version and checksum from a different producer com
 });
 
 for (const [identity, options] of [
+  ["legacy npm subject", { snapSubject: "pkg:npm/%40sendmux/cli@1.2.3" }],
   ["unrecognised repository", { producerRepository: "https://github.com/untrusted/sdk" }],
   ["mixed repository identities", { producerRepository: "https://github.com/Sendmux/sendmux-sdk", producerSource: "https://github.com/qubrics/qubrics-sdk" }],
 ]) test(`Snap rejects provenance with ${identity}`, async (t) => {

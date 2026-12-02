@@ -30,11 +30,16 @@ type sendmuxClientConfig struct {
 	retryOptions core.RetryOptions
 }
 
+// QubricsOption configures a Qubrics Sending API client.
+type QubricsOption func(*sendmuxClientConfig)
+
 // SendmuxOption configures a Qubrics Sending API client.
-type SendmuxOption func(*sendmuxClientConfig)
+//
+// Deprecated: Use QubricsOption.
+type SendmuxOption = QubricsOption
 
 // WithBaseURL overrides the default Qubrics API base URL.
-func WithBaseURL(baseURL string) SendmuxOption {
+func WithBaseURL(baseURL string) QubricsOption {
 	return func(config *sendmuxClientConfig) {
 		if baseURL != "" {
 			config.baseURL = baseURL
@@ -43,7 +48,7 @@ func WithBaseURL(baseURL string) SendmuxOption {
 }
 
 // WithHTTPClient sets the base HTTP client wrapped by the retry transport.
-func WithHTTPClient(client *http.Client) SendmuxOption {
+func WithHTTPClient(client *http.Client) QubricsOption {
 	return func(config *sendmuxClientConfig) {
 		if client != nil {
 			config.httpClient = client
@@ -52,14 +57,14 @@ func WithHTTPClient(client *http.Client) SendmuxOption {
 }
 
 // WithRetryOptions sets retry and rate-limit backoff behaviour.
-func WithRetryOptions(options core.RetryOptions) SendmuxOption {
+func WithRetryOptions(options core.RetryOptions) QubricsOption {
 	return func(config *sendmuxClientConfig) {
 		config.retryOptions = options
 	}
 }
 
 // New returns a Qubrics Sending API client authenticated with an API key.
-func New(apiKey string, opts ...SendmuxOption) (*Client, error) {
+func New(apiKey string, opts ...QubricsOption) (*Client, error) {
 	if apiKey == "" {
 		apiKey = environmentValue("API_KEY", "")
 	}
@@ -70,7 +75,7 @@ func New(apiKey string, opts ...SendmuxOption) (*Client, error) {
 }
 
 // NewWithAccessToken returns a client authenticated with an OAuth access token.
-func NewWithAccessToken(token string, opts ...SendmuxOption) (*Client, error) {
+func NewWithAccessToken(token string, opts ...QubricsOption) (*Client, error) {
 	if token == "" {
 		token = environmentValue("ACCESS_TOKEN", "")
 	}
@@ -82,7 +87,7 @@ func NewWithAccessToken(token string, opts ...SendmuxOption) (*Client, error) {
 
 // NewWithTokenProvider resolves an OAuth access token for each API request.
 // The provider must be safe for concurrent calls.
-func NewWithTokenProvider(provider func(context.Context) (string, error), opts ...SendmuxOption) (*Client, error) {
+func NewWithTokenProvider(provider func(context.Context) (string, error), opts ...QubricsOption) (*Client, error) {
 	if provider == nil {
 		return nil, errors.New("qubrics: token provider is required")
 	}

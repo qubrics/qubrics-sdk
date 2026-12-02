@@ -6,8 +6,6 @@ Package `sdk` anchors the Qubrics Go module. It does not re-export the surface c
 
 ## Install
 
-These commands target unpublished v4 source. Use published `sendmux.ai/go/v3@v3.0.0`.
-
 ```sh
 go get qubrics.com/go/v4@v4.0.0
 ```

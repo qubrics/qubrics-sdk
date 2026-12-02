@@ -9,7 +9,9 @@ import {
 import { createSendingClient, sendingSendEmail } from "@qubrics/sending";
 
 /**
- * Configuration for {@link sendmux}.
+ * Configuration for {@link qubrics}.
+ *
+ * @deprecated Use QubricsToolsConfig.
  */
 export interface SendmuxToolsConfig {
   /**
@@ -26,6 +28,8 @@ export interface SendmuxToolsConfig {
   defaultFrom?: string;
 }
 
+export type QubricsToolsConfig = SendmuxToolsConfig;
+
 const htmlFromText = (text: string): string =>
   `<p>${text
     .replace(/&/g, "&amp;")
@@ -41,16 +45,16 @@ const htmlFromText = (text: string): string =>
  * ```ts
  * import { generateText } from "ai";
  * import { openai } from "@ai-sdk/openai";
- * import { sendmux } from "@qubrics/ai-sdk";
+ * import { qubrics } from "@qubrics/ai-sdk";
  *
  * const { text } = await generateText({
  *   model: openai("gpt-4o"),
- *   tools: sendmux({ apiKey: process.env.QUBRICS_API_KEY! }),
+ *   tools: qubrics({ apiKey: process.env.QUBRICS_API_KEY! }),
  *   prompt: "Reply to the latest invoice thread.",
  * });
  * ```
  */
-export function sendmux(config: SendmuxToolsConfig): ToolSet {
+export function qubrics(config: QubricsToolsConfig): ToolSet {
   const auth = { apiKey: config.apiKey, accessToken: config.accessToken };
   const sendingClient = createSendingClient(auth);
   const mailboxClient = createMailboxClient(auth);
@@ -85,7 +89,7 @@ export function sendmux(config: SendmuxToolsConfig): ToolSet {
         const sender = from ?? config.defaultFrom;
         if (sender === undefined) {
           throw new Error(
-            "No sender address: pass `from` in the tool call, or set `defaultFrom` on sendmux().",
+            "No sender address: pass `from` in the tool call, or set `defaultFrom` on qubrics().",
           );
         }
         const res = await sendingSendEmail({
@@ -161,4 +165,7 @@ export function sendmux(config: SendmuxToolsConfig): ToolSet {
   };
 }
 
-export default sendmux;
+/** @deprecated Use qubrics. */
+export const sendmux = qubrics;
+
+export default qubrics;

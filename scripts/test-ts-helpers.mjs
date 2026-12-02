@@ -16,6 +16,7 @@ const sendingAttachmentLimit = JSON.parse(await readFile(
 const sendingAttachmentByteLimit = 18 * 1024 * 1024;
 
 const {
+  QubricsApiError,
   SendmuxApiError,
   assertApiKeyKind,
   conditionalHeaders,
@@ -581,6 +582,9 @@ const apiError = mapApiError(
   new Response("rate limited", { status: 429 }),
 );
 assert.ok(apiError instanceof SendmuxApiError);
+assert.equal(SendmuxApiError, QubricsApiError, "SendmuxApiError aliases QubricsApiError");
+assert.ok(apiError instanceof QubricsApiError);
+assert.equal(apiError.name, "QubricsApiError");
 assert.equal(apiError.code, "rate_limited");
 assert.equal(apiError.requestId, "req_123");
 assert.equal(apiError.status, 429);

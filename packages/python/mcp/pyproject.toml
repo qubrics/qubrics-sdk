@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "qubrics-mcp"
 version = "3.0.1"
-description = "Email inbox API and outbound sending tools for AI Agents."
+description = "MCP and A2A servers for Qubrics, with agent mailboxes, email sending and account management."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

@@ -1,8 +1,6 @@
 # langchain-qubrics
 
-[LangChain](https://docs.langchain.com) toolkit for [Qubrics](https://qubrics.com), the email API for AI agents.
-
-Gives an agent its own mailbox: it can send email, read what arrives, and reply from its own address.
+Give your [LangChain](https://docs.langchain.com) agent a [Qubrics](https://qubrics.com) mailbox. The toolkit lets it send email, read what arrives and reply from its own address.
 
 ## Requirements
 
@@ -10,8 +8,6 @@ Gives an agent its own mailbox: it can send email, read what arrives, and reply 
 - `langchain-core` v1
 
 ## Installation
-
-These commands target the Qubrics release of `langchain-qubrics`. Until it is published, install `langchain-sendmux` with its existing import names.
 
 ```sh
 pip install langchain-qubrics

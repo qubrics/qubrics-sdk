@@ -187,16 +187,22 @@ jobs:
             export SENDMUX_CHOCOLATEY_DOWNLOAD_URL="$local_url"
           fi
           node scripts/prepare-chocolatey-packages.mjs
+          package_ids="qubrics sendmux.portable sendmux"
+          if [ "$USE_LOCAL_CHOCOLATEY_ASSET" != "true" ] && [ ! -f .tmp/chocolatey/qubrics/qubrics.nuspec ]; then
+            # An older immutable CLI producer still packages its two original IDs.
+            package_ids="sendmux.portable sendmux"
+          fi
+          echo "CHOCOLATEY_PACKAGE_IDS=$package_ids" >> "$GITHUB_ENV"
 
       - name: Pack Chocolatey packages
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path .tmp/chocolatey/pkg | Out-Null
-          choco pack .tmp/chocolatey/sendmux.portable/sendmux.portable.nuspec --output-directory .tmp/chocolatey/pkg
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          choco pack .tmp/chocolatey/sendmux/sendmux.nuspec --output-directory .tmp/chocolatey/pkg
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($package in ($env:CHOCOLATEY_PACKAGE_IDS -split ' ')) {
+            choco pack ".tmp/chocolatey/$package/$package.nuspec" --output-directory .tmp/chocolatey/pkg
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Prepare pinned skill acceptance source
         if: ${{ github.event_name == 'release' || inputs.push == true }}
@@ -232,6 +238,13 @@ jobs:
           fi
           gh release upload "$tag" "${assets[@]}" --clobber
 
+      - name: Download legacy Chocolatey upgrade fixtures
+        if: ${{ env.USE_LOCAL_CHOCOLATEY_ASSET == 'true' }}
+        shell: bash
+        run: |
+          gh release download ts-cli-v1.7.2 --repo qubrics/qubrics-sdk --dir .tmp/chocolatey/legacy \
+            --pattern sendmux.1.7.2.nupkg --pattern sendmux.portable.1.7.2.nupkg
+
       - name: Test Chocolatey packages
         shell: powershell
         run: |
@@ -239,6 +252,12 @@ jobs:
           $source = Resolve-Path .tmp/chocolatey/pkg
           $server = $null
           $expectedVersion = (Get-Content packages/ts/cli/package.json -Raw | ConvertFrom-Json).version
+          $packageIds = $env:CHOCOLATEY_PACKAGE_IDS -split ' '
+          $hasLegacyFixture = Test-Path .tmp/chocolatey/legacy
+          $testPackages = $packageIds
+          if ($hasLegacyFixture -and $packageIds -contains 'qubrics') {
+            $testPackages += 'sendmux'
+          }
 
           try {
             if ($env:USE_LOCAL_CHOCOLATEY_ASSET -eq 'true') {
@@ -273,45 +292,49 @@ jobs:
               }
             }
 
-            choco install sendmux.portable --source "$source" -y --no-progress
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            $primaryVersion = qubrics --version
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            if ($primaryVersion -notmatch ('^@qubrics/cli/' + [Regex]::Escape($expectedVersion) + '\s')) {
-              throw "qubrics --version did not report the packaged version $expectedVersion."
-            }
-            $legacyVersion = @(& $env:ComSpec /d /s /c 'sendmux --version 2>&1')
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            if ($legacyVersion.Count -lt 2 -or $legacyVersion[0] -ne 'sendmux is deprecated. Use qubrics instead.' -or $legacyVersion[1] -ne $primaryVersion) {
-              throw ("sendmux must print its deprecation before the same version as qubrics. Actual: " + ($legacyVersion | ConvertTo-Json -Compress) + "; primary: " + ($primaryVersion | ConvertTo-Json -Compress))
-            }
-            choco uninstall sendmux.portable -y --no-progress
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            foreach ($command in @('qubrics', 'sendmux')) {
-              if (Get-Command $command -ErrorAction SilentlyContinue) {
-                throw "$command shim remained after uninstalling sendmux.portable."
+            for ($packageIndex = 0; $packageIndex -lt $testPackages.Count; $packageIndex++) {
+              $package = $testPackages[$packageIndex]
+              $lastInstalledIndex = $packageIndex
+              if ($package -eq 'sendmux' -and $hasLegacyFixture) {
+                $legacySource = Resolve-Path .tmp/chocolatey/legacy
+                choco install sendmux --source "$legacySource" --version 1.7.2 -y --no-progress
+                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                $coexistence = $packageIndex -ge $packageIds.Count
+                if ($coexistence) {
+                  choco install qubrics --source "$source" -y --no-progress
+                  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                }
+                choco upgrade sendmux --source "$source" -y --no-progress
+                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                if ($coexistence) {
+                  foreach ($legacyPackage in @('sendmux', 'sendmux.portable')) {
+                    choco uninstall $legacyPackage -y --no-progress
+                    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                  }
+                  $lastInstalledIndex = 0
+                }
+              } else {
+                choco install $package --source "$source" -y --no-progress
+                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
               }
-            }
-
-            choco install sendmux --source "$source" -y --no-progress
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            $primaryVersion = qubrics --version
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            if ($primaryVersion -notmatch ('^@qubrics/cli/' + [Regex]::Escape($expectedVersion) + '\s')) {
-              throw "qubrics --version did not report the packaged version $expectedVersion."
-            }
-            $legacyVersion = @(& $env:ComSpec /d /s /c 'sendmux --version 2>&1')
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            if ($legacyVersion.Count -lt 2 -or $legacyVersion[0] -ne 'sendmux is deprecated. Use qubrics instead.' -or $legacyVersion[1] -ne $primaryVersion) {
-              throw ("sendmux must print its deprecation before the same version as qubrics. Actual: " + ($legacyVersion | ConvertTo-Json -Compress) + "; primary: " + ($primaryVersion | ConvertTo-Json -Compress))
-            }
-            choco uninstall sendmux -y --no-progress
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            choco uninstall sendmux.portable -y --no-progress
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            foreach ($command in @('qubrics', 'sendmux')) {
-              if (Get-Command $command -ErrorAction SilentlyContinue) {
-                throw "$command shim remained after uninstalling sendmux.portable."
+              $primaryVersion = qubrics --version
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              if ($primaryVersion -notmatch ('^@qubrics/cli/' + [Regex]::Escape($expectedVersion) + '\s')) {
+                throw "qubrics --version did not report the packaged version $expectedVersion for $package."
+              }
+              $legacyVersion = @(& $env:ComSpec /d /s /c 'sendmux --version 2>&1')
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              if ($legacyVersion.Count -lt 2 -or $legacyVersion[0] -ne 'sendmux is deprecated. Use qubrics instead.' -or $legacyVersion[1] -ne $primaryVersion) {
+                throw ("sendmux must print its deprecation before the same version as qubrics. Actual: " + ($legacyVersion | ConvertTo-Json -Compress) + "; primary: " + ($primaryVersion | ConvertTo-Json -Compress))
+              }
+              for ($installedIndex = $lastInstalledIndex; $installedIndex -ge 0; $installedIndex--) {
+                choco uninstall $packageIds[$installedIndex] -y --no-progress
+                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              }
+              foreach ($command in @('qubrics', 'sendmux')) {
+                if (Get-Command $command -ErrorAction SilentlyContinue) {
+                  throw "$command shim remained after uninstalling $package and its dependencies."
+                }
               }
             }
           } finally {
@@ -323,7 +346,7 @@ jobs:
       - name: Upload workflow artefacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: sendmux-chocolatey
+          name: qubrics-chocolatey
           path: |
             packages/ts/cli/dist/sendmux-v*-win32-x64.zip
             packages/ts/cli/dist/sendmux-v*-win32-x64.zip.sha256
@@ -459,10 +482,9 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($version)) {
             $version = (Get-Content packages/ts/cli/package.json | ConvertFrom-Json).version
           }
-          $packages = @(
-            ".tmp/chocolatey/pkg/sendmux.portable.$version.nupkg",
-            ".tmp/chocolatey/pkg/sendmux.$version.nupkg"
-          )
+          $packages = foreach ($package in ($env:CHOCOLATEY_PACKAGE_IDS -split ' ')) {
+            ".tmp/chocolatey/pkg/$package.$version.nupkg"
+          }
           foreach ($package in $packages) {
             if (-not (Test-Path $package)) {
               throw "Expected Chocolatey package was not created: $package"

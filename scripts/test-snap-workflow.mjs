@@ -25,7 +25,11 @@ assert.match(
   /snapcraft-args: --build-for=\$\{\{ matrix\.arch \}\}/,
   "Snap workflow must pass the selected matrix architecture to Snapcraft.",
 );
-assert.match(workflow, /path: snap/, "Snapcraft action must build from the snap project directory.");
+assert.match(
+  stepBlock("Build snap").text,
+  /^          path: \.$/m,
+  "Snapcraft must use the repository root to find the project and icon under snap/.",
+);
 assert.match(
   workflow,
   /SNAPCRAFT_STORE_CREDENTIALS: \$\{\{ secrets\.SNAPCRAFT_STORE_CREDENTIALS \}\}/,
@@ -34,16 +38,26 @@ assert.match(
 assert.match(workflow, /release: edge/, "Snap workflow must publish only to edge.");
 assert.doesNotMatch(workflow, /release: stable/, "Stable Snap promotion must remain manual.");
 
+for (const step of [
+  "Require Snap Store credentials",
+  "Prepare pinned skill acceptance source",
+  "Guard producer before Snap publication",
+  "Publish snap to edge",
+]) {
+  const { text } = stepBlock(step);
+  assert.match(
+    text,
+    /github\.event_name == 'workflow_dispatch'\s*&&\s*inputs\.publish_edge == true/,
+    `${step} must run only after a manual dispatch with explicit edge publication enabled.`,
+  );
+  assert.doesNotMatch(text, /github\.event_name == 'push'/, `${step} must stay inactive on main pushes.`);
+}
+
 const publishStep = stepBlock("Publish snap to edge");
 assert.match(
   publishStep.text,
   /github\.ref == 'refs\/heads\/main'/,
   "Snap publishing must be limited to the main branch.",
-);
-assert.match(
-  publishStep.text,
-  /github\.event_name == 'push' \|\| inputs\.publish_edge == true/,
-  "Snap publishing must happen on main pushes or explicit manual publish runs.",
 );
 assert.match(
   publishStep.text,

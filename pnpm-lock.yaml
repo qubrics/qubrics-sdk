@@ -122,6 +122,12 @@ importers:
         specifier: 0.14.3
         version: 0.14.3
 
+  packages/ts/mcp-compat:
+    dependencies:
+      '@qubrics/mcp':
+        specifier: workspace:^
+        version: link:../mcp
+
   packages/ts/sdk:
     dependencies:
       '@qubrics/core':

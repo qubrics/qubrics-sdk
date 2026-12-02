@@ -18,7 +18,7 @@ test("actual npm ownership step retries transport failures within its publicatio
   const step = job?.split("      - name: Wait for npm MCP ownership marker\n")[1]?.split(/^      - /m)[0];
   const source = step?.match(/          node --input-type=module <<'JS'\n([\s\S]+?)\n          JS/)?.[1]?.replace(/^          /gm, "");
   assert.equal(typeof source, "string", "npm publication must retain an executable ownership wait");
-  const metadata = { name: "sendmux-mcp", version, mcpName: name };
+  const metadata = { name: "@qubrics/mcp", version, mcpName: name };
   const scenarios = [
     ["connection reset", [new Error("connection reset"), 200], 2, 1, null],
     ["timeout", [new Error("timeout"), 200], 2, 1, null],
@@ -36,9 +36,10 @@ test("actual npm ownership step retries transport failures within its publicatio
     const finished = Symbol("process exit");
     try {
       await runInNewContext(`(async () => { ${source} })()`, {
-        process: { env: { MCP_NPM_PACKAGE_VERSION: version, MCP_SERVER_NAME: name }, exit: (code) => { exit = code; throw finished; } },
-        fetch: async () => {
+        process: { env: { MCP_NPM_PACKAGE_NAME: metadata.name, MCP_NPM_PACKAGE_VERSION: version, MCP_SERVER_NAME: name }, exit: (code) => { exit = code; throw finished; } },
+        fetch: async (url) => {
           const response = responses[Math.min(attempts++, responses.length - 1)];
+          assert.equal(url, `https://registry.npmjs.org/%40qubrics%2Fmcp/${version}`);
           if (response instanceof Error) throw response;
           const status = response === "wrong-identity" ? 200 : response;
           return { ok: status === 200, status, json: async () => response === "wrong-identity" ? { ...metadata, name: "wrong" } : metadata };

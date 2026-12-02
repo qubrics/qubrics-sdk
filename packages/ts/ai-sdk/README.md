@@ -1,8 +1,6 @@
 # @qubrics/ai-sdk
 
-[Vercel AI SDK](https://ai-sdk.dev) tools for [Qubrics](https://qubrics.com), the email API for AI agents.
-
-Gives an agent its own mailbox: it can send email, read what arrives, and reply from its own address.
+Give your [Vercel AI SDK](https://ai-sdk.dev) agent a [Qubrics](https://qubrics.com) mailbox. It can send email, read what arrives and reply from its own address.
 
 ## Requirements
 
@@ -29,6 +27,8 @@ checks enabled rather than forcing an unsupported combination.
 npm install @qubrics/ai-sdk ai zod
 ```
 
+The examples use the `qubrics` named export added in this source checkout. With the published 1.0.0 package, use `import qubrics from "@qubrics/ai-sdk"`. The default export works in both versions. The `sendmux` named export remains available as a deprecated alias in source.
+
 ## Getting an API key
 
 For API-key authentication, use a key that can both send and receive. Two ways to get one:
@@ -45,9 +45,9 @@ Read the key from the environment. Never hard-code it.
 Set `accessToken` to a bare REST OAuth token or a synchronous or asynchronous provider instead of `apiKey`:
 
 ```ts
-import { sendmux } from "@qubrics/ai-sdk";
+import { qubrics } from "@qubrics/ai-sdk";
 
-const tools = sendmux({
+const tools = qubrics({
   accessToken: () => process.env.QUBRICS_ACCESS_TOKEN!,
   defaultFrom: "agent@yourdomain.dev",
 });
@@ -61,11 +61,11 @@ The provider runs before every tool request. Your application owns protected tok
 import { openai } from "@ai-sdk/openai";
 import { generateText } from "ai";
 
-import { sendmux } from "@qubrics/ai-sdk";
+import { qubrics } from "@qubrics/ai-sdk";
 
 const { text } = await generateText({
   model: openai("gpt-4o"),
-  tools: sendmux({
+  tools: qubrics({
     apiKey: process.env.QUBRICS_API_KEY!,
     defaultFrom: "agent@yourdomain.dev",
   }),
@@ -75,7 +75,7 @@ const { text } = await generateText({
 
 ## Tools
 
-`sendmux(config)` returns a Vercel AI SDK `ToolSet` with three tools.
+`qubrics(config)` returns a Vercel AI SDK `ToolSet` with three tools.
 
 ### `send_email`
 
@@ -116,7 +116,7 @@ Sends from the agent's own mailbox address, rather than through a sending provid
 Supply exactly one of `apiKey` or `accessToken`.
 
 ```ts
-sendmux({ apiKey, defaultFrom });
+qubrics({ apiKey, defaultFrom });
 ```
 
 | Option | Required | Purpose |

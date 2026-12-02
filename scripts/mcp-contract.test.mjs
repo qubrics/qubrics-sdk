@@ -40,7 +40,8 @@ for (const [name, [mutate, expectedError]] of Object.entries(changes)) {
 }
 
 test("registry matches the actual package contract", () => {
-  verifyRegistryVersion(join(repository, "packages/python/mcp"));
+  const registry = verifyRegistryVersion(join(repository, "packages/python/mcp"));
+  assert.equal(registry.packages.find((entry) => entry.registryType === "npm").identifier, "@qubrics/mcp");
 });
 
 function withRegistry(edit, check) {
