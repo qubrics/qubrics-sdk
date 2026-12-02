@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.0.2](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.0.1...python-mcp-v3.0.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* **sdk:** align README positioning and Python MCP metadata ([468f77d](https://github.com/qubrics/qubrics-sdk/commit/468f77d7b28e9444a7ce59b2d307480559c05b31))
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+* **sdk:** remove retired calendar bindings and filters ([3d646e8](https://github.com/qubrics/qubrics-sdk/commit/3d646e88198cc6166c36d0f165dd68d8a84c536b))
+* **sdk:** remove retired calendar bindings and filters ([27a8145](https://github.com/qubrics/qubrics-sdk/commit/27a8145e83afc82a8528cf48977fab0463eb3ca2))
+
 ## 3.0.0
 
 - Exclude calendar tools, paths and schemas from the distribution.
