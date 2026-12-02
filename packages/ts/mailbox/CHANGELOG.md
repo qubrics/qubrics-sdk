@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.0.1](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.0.0...ts-mailbox-v3.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+* **sdk:** remove calendar bindings from generated clients ([128169a](https://github.com/qubrics/qubrics-sdk/commit/128169a811c51f71d9c8440b2386b6c5029ee2af))
+* **sdk:** withhold remaining calendar bindings at generation ([27c2cd1](https://github.com/qubrics/qubrics-sdk/commit/27c2cd1be5fcdcc5376be7a06223a0eca1e8a4ae))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.0.1
+
 ## [3.0.0](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v2.0.2...ts-mailbox-v3.0.0) (2026-11-07)
 
 
