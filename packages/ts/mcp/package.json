@@ -1,6 +1,6 @@
 {
   "name": "@qubrics/mcp",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Marketing APIs for AI. Connect a stdio MCP client to Qubrics email tools.",
   "license": "MIT",
   "type": "module",
