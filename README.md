@@ -10,11 +10,15 @@
 
 **Marketing APIs that help AI find you customers.**
 
-Qubrics is building a gateway to bring **Marketing APIs for AI** under one API key and one prepaid wallet. Hosted covers Qubrics services, Connectors uses your team's own accounts, and Gateway will route requests to partner providers.
+Qubrics is building a gateway to bring **Marketing APIs for AI** together. The three parts of the gateway are designed to share one API key, one prepaid wallet and the same SDKs, CLI and Model Context Protocol (MCP) tools.
 
-Email is live. Give your agent a hosted mailbox or use your team's Gmail, Outlook or SMTP accounts to send. Data and enrichment (next) will add email finding and validation through Gateway.
+- **Gateway** will route requests to partner APIs at the partner's list price, starting with enrichment and validation (next).
+- **Hosted** covers services Qubrics runs, starting with agent mailboxes (live).
+- **Connectors** lets teams connect their own accounts once and share access, starting with sending through Gmail, Outlook and SMTP (live).
 
-Use the SDKs, CLI and Model Context Protocol (MCP) tools below to send email, read a mailbox or manage your team's email setup.
+Email is live today; more categories ship on the roadmap.
+
+Use the packages below to send email, read a mailbox or manage your team's email setup.
 
 - Product documentation: [qubrics.com/docs](https://qubrics.com/docs)
 - Management API reference: [qubrics.com/docs/api/introduction](https://qubrics.com/docs/api/introduction)
