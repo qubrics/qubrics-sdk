@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.1](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.0...ts-ai-sdk-v1.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/mailbox bumped to 3.0.1
+    * @qubrics/sending bumped to 2.0.1
+
 ## [1.0.0](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v0.5.2...ts-ai-sdk-v1.0.0) (2026-11-09)
 
 
