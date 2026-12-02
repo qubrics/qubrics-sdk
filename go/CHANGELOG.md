@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/go/v4.0.0...go/v4.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+* **sdk:** remove retired calendar bindings and filters ([3d646e8](https://github.com/qubrics/qubrics-sdk/commit/3d646e88198cc6166c36d0f165dd68d8a84c536b))
+* **sdk:** remove retired calendar bindings and filters ([27a8145](https://github.com/qubrics/qubrics-sdk/commit/27a8145e83afc82a8528cf48977fab0463eb3ca2))
+
 ## [4.0.0](https://github.com/qubrics/qubrics-sdk/compare/go/v3.0.0...go/v4.0.0) (2026-11-22)
 
 
