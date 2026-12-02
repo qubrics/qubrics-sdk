@@ -8,11 +8,13 @@
 [![npm downloads](https://img.shields.io/npm/dm/@qubrics/sdk?label=npm%20downloads)](https://www.npmjs.com/package/@qubrics/sdk)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Official SDK, CLI, and MCP workspace for Qubrics.
+**Marketing APIs that help AI find you customers.**
 
-The seven `@qubrics/*` npm packages and PyPI packages `qubrics-core`, `qubrics-sending`, `qubrics-mailbox`, `qubrics-management`, `qubrics-mcp`, `qubrics-sdk` and `langchain-qubrics` are published. RubyGems has `qubrics-core` and `qubrics-sending` 2.0.0, plus `qubrics-mailbox`, `qubrics-management` and `qubrics-sdk` 3.0.0. Existing `@sendmux/*` releases remain available. Other Python and Ruby packages use the published names in the Packages table.
+Qubrics is building a gateway to bring **Marketing APIs for AI** under one API key and one prepaid wallet. Hosted covers Qubrics services, Connectors uses your team's own accounts, and Gateway will route requests to partner providers.
 
-Go module `qubrics.com/go/v4` 4.0.0 is published. `sendmux.ai/go/v3@v3.0.0` remains available.
+Email is live. Give your agent a hosted mailbox or use your team's Gmail, Outlook or SMTP accounts to send. Data and enrichment (next) will add email finding and validation through Gateway.
+
+Use the SDKs, CLI and Model Context Protocol (MCP) tools below to send email, read a mailbox or manage your team's email setup.
 
 - Product documentation: [qubrics.com/docs](https://qubrics.com/docs)
 - Management API reference: [qubrics.com/docs/api/introduction](https://qubrics.com/docs/api/introduction)
@@ -30,9 +32,9 @@ Go module `qubrics.com/go/v4` 4.0.0 is published. `sendmux.ai/go/v3@v3.0.0` rema
 | npm | `@qubrics/management` | Management API | `smx_root_*` | `npm install @qubrics/management` | [`packages/ts/management`](packages/ts/management) |
 | npm | `@qubrics/sdk` | TypeScript umbrella package | surface-specific | `npm install @qubrics/sdk` | [`packages/ts/sdk`](packages/ts/sdk) |
 | npm | `@qubrics/cli` | `qubrics` CLI | command/profile-specific | `npm install -g @qubrics/cli` | [`packages/ts/cli`](packages/ts/cli) |
-| npm | `sendmux-mcp` | stdio bridge to hosted MCP | OAuth | `npx -y sendmux-mcp` | [`packages/ts/mcp`](packages/ts/mcp) |
-| npm | `@qubrics/ai-sdk` | Vercel AI SDK tools (agent inbox + sending) | send + receive `smx_mbx_*` or `smx_agent_*` | `npm install @qubrics/ai-sdk` | [`packages/ts/ai-sdk`](packages/ts/ai-sdk) |
-| Homebrew | `sendmux` | `sendmux` CLI | command/profile-specific | `brew install qubrics/tap/sendmux` | [`qubrics/homebrew-tap`](https://github.com/qubrics/homebrew-tap) |
+| npm | `@qubrics/ai-sdk` | Vercel AI SDK tools (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `npm install @qubrics/ai-sdk ai zod` | [`packages/ts/ai-sdk`](packages/ts/ai-sdk) |
+| npm | `sendmux-mcp` | Published stdio bridge to hosted MCP | OAuth | `npx -y sendmux-mcp` | [`packages/ts/mcp-compat`](packages/ts/mcp-compat) |
+| Homebrew | `qubrics` | `qubrics` CLI | command/profile-specific | `brew install qubrics/tap/qubrics` | [`qubrics/homebrew-tap`](https://github.com/qubrics/homebrew-tap) |
 | PyPI | `qubrics-core` | Shared Python helpers | n/a | `pip install qubrics-core` | [`packages/python/core`](packages/python/core) |
 | PyPI | `qubrics-sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `pip install qubrics-sending` | [`packages/python/sending`](packages/python/sending) |
 | PyPI | `qubrics-mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `pip install qubrics-mailbox` | [`packages/python/mailbox`](packages/python/mailbox) |
@@ -45,14 +47,12 @@ Go module `qubrics.com/go/v4` 4.0.0 is published. `sendmux.ai/go/v3@v3.0.0` rema
 | Go | `qubrics.com/go/v4/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `go get qubrics.com/go/v4@v4.0.0` | [`go/mailbox`](go/mailbox) |
 | Go | `qubrics.com/go/v4/management` | Management API | `smx_root_*` | `go get qubrics.com/go/v4@v4.0.0` | [`go/management`](go/management) |
 | Go | `qubrics.com/go/v4/sdk` | Module anchor | n/a | `go get qubrics.com/go/v4@v4.0.0` | [`go/sdk`](go/sdk) |
-| crates.io | `sendmux` 0.5.1 | Published Rust umbrella crate | surface-specific | `cargo add sendmux@0.5.1` | [Published crate](https://crates.io/crates/sendmux/0.5.1) |
 | crates.io | `qubrics` 1.0.0 | Rust umbrella crate | surface-specific | `cargo add qubrics@=1.0.0` | [`rust`](rust) |
-| Source only | `sendmux` 1.0.0 | Rust API re-export | surface-specific | Not published | [`release-pointers/cratesio/sendmux`](release-pointers/cratesio/sendmux) |
-| Packagist | `sendmux/core` | Shared PHP helpers | n/a | `composer require sendmux/core:^2.1` | [`packages/php/core`](packages/php/core) |
-| Packagist | `sendmux/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `composer require sendmux/sending:^2.1` | [`packages/php/sending`](packages/php/sending) |
-| Packagist | `sendmux/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `composer require sendmux/mailbox:^2.1` | [`packages/php/mailbox`](packages/php/mailbox) |
-| Packagist | `sendmux/management` | Management API | `smx_root_*` | `composer require sendmux/management:^2.1` | [`packages/php/management`](packages/php/management) |
-| Packagist | `sendmux/sdk` | PHP umbrella package | surface-specific | `composer require sendmux/sdk:^2.1` | [`packages/php/sdk`](packages/php/sdk) |
+| Packagist | `qubrics/core` | Shared PHP helpers | n/a | `composer require qubrics/core:^3.0` | [`packages/php/core`](packages/php/core) |
+| Packagist | `qubrics/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `composer require qubrics/sending:^3.0` | [`packages/php/sending`](packages/php/sending) |
+| Packagist | `qubrics/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `composer require qubrics/mailbox:^3.0` | [`packages/php/mailbox`](packages/php/mailbox) |
+| Packagist | `qubrics/management` | Management API | `smx_root_*` | `composer require qubrics/management:^3.0` | [`packages/php/management`](packages/php/management) |
+| Packagist | `qubrics/sdk` | PHP umbrella package | surface-specific | `composer require qubrics/sdk:^3.0` | [`packages/php/sdk`](packages/php/sdk) |
 | RubyGems | `qubrics-core` | Shared Ruby helpers | n/a | `gem install qubrics-core` | [`packages/ruby/core`](packages/ruby/core) |
 | RubyGems | `qubrics-sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `gem install qubrics-sending` | [`packages/ruby/sending`](packages/ruby/sending) |
 | RubyGems | `qubrics-mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `gem install qubrics-mailbox` | [`packages/ruby/mailbox`](packages/ruby/mailbox) |
@@ -63,30 +63,30 @@ Go module `qubrics.com/go/v4` 4.0.0 is published. `sendmux.ai/go/v3@v3.0.0` rema
 
 ### Python packages
 
-Python packages share the `qubrics` namespace. PyPI has `qubrics-core` and `qubrics-sending` 2.0.0, plus `qubrics-mailbox`, `qubrics-management` and `qubrics-mcp` 3.0.0. PyPI also has `qubrics-sdk` 4.0.0 and `langchain-qubrics` 1.0.0. The metadata-only `sendmux-sdk` 4.0.0 and `langchain-sendmux` 1.0.0 packages are public.
+The published Python packages share the `qubrics` namespace.
 
-| Distribution | Published package and version | Python import |
-| --- | --- | --- |
-| `sendmux-core` | `qubrics-core` 2.0.0 | `qubrics.core` |
-| `sendmux-sending` | `qubrics-sending` 2.0.0 | `qubrics.sending` |
-| `sendmux-mailbox` | `qubrics-mailbox` 3.0.0 | `qubrics.mailbox` |
-| `sendmux-management` | `qubrics-management` 3.0.0 | `qubrics.management` |
-| `sendmux-sdk` | `qubrics-sdk` 4.0.0 | `qubrics.sdk` |
-| `sendmux-mcp` | `qubrics-mcp` 3.0.0 | `qubrics.mcp` |
-| `langchain-sendmux` | `langchain-qubrics` 1.0.0 | `qubrics.langchain` |
+| Distribution | Python import |
+| --- | --- |
+| `qubrics-core` | `qubrics.core` |
+| `qubrics-sending` | `qubrics.sending` |
+| `qubrics-mailbox` | `qubrics.mailbox` |
+| `qubrics-management` | `qubrics.management` |
+| `qubrics-sdk` | `qubrics.sdk` |
+| `qubrics-mcp` | `qubrics.mcp` |
+| `langchain-qubrics` | `qubrics.langchain` |
 
-For example, the Sending client is `from qubrics.sending import create_sending_client`. The LangChain class is `qubrics.langchain.QubricsToolkit`. All seven distributions share the namespace without installing a separate package named `qubrics`.
+Import the Sending client factory with `from qubrics.sending import create_sending_client`. The LangChain class is `qubrics.langchain.QubricsToolkit`.
 
 ### Published packages
 
-Install only the package for the surface you need.
+Install the Sending client for your language.
 
 ```sh
 npm install @qubrics/sending
 pip install qubrics-sending
 go get qubrics.com/go/v4@v4.0.0
 cargo add qubrics@=1.0.0
-composer require sendmux/sending:^2.1
+composer require qubrics/sending:^3.0
 gem install qubrics-sending
 ```
 
@@ -99,25 +99,35 @@ TypeScript, Python, Go, PHP, Ruby, and Rust surface clients accept a bare REST O
 | Client | Access-token configuration |
 | --- | --- |
 | TypeScript | `accessToken: token` or `accessToken: () => token`; async providers are supported. |
-| Vercel AI SDK | `sendmux({ accessToken: token })` or an async token provider; grant `mailbox.read` and `email.send` for one mailbox. |
+| Vercel AI SDK | Pass `accessToken: token` or an async token provider to the default export of `@qubrics/ai-sdk`. Grant `mailbox.read` and `email.send` for one mailbox. |
 | Python | `access_token=token` or a callable. |
-| LangChain | `SendmuxToolkit(access_token=token)` or a callable; grant `mailbox.read` and `email.send` for one mailbox. |
+| LangChain | `QubricsToolkit(access_token=token)` or a callable. Grant `mailbox.read` and `email.send` for one mailbox. |
 | Go | `NewWithAccessToken(token)` or `NewWithTokenProvider(provider)`; providers receive the request context. |
-| PHP | `ClientFactory::createMetaApiWithAccessToken($token)` or a callable; each API factory has a `WithAccessToken` variant. |
+| PHP | Use a `WithAccessToken` factory with a token or callable. For Sending, use `ClientFactory::createEmailsApiWithAccessToken($token)`. |
 | Ruby | `access_token: token` or a callable. |
 | Rust | `new_with_access_token(token)` or `new_with_token_provider(provider)`; providers return a future. |
 
-Choose one credential source. Your application owns secure storage and refresh coordination. Request `resource=https://qubrics.com/api`; each API still checks its required scopes and granted surface. The CLI manages browser login and token refresh with `qubrics auth:login`; use `qubrics auth:logout` to revoke its connection.
+Choose one credential source. Your application owns secure storage and refresh coordination. Request `resource=https://qubrics.com/api`. Each API still checks its required scopes and granted surface. Run `qubrics auth:login my-profile` for browser login and automatic token refresh. Run `qubrics auth:logout my-profile` to revoke the connection.
 
 [OAuth setup and lifecycle](https://qubrics.com/docs/developer-tools/oauth).
 
 ## Command-line access
 
-For command-line access, install the CLI:
+Install the CLI with Homebrew on macOS.
 
 ```sh
-brew install qubrics/tap/sendmux
+brew install qubrics/tap/qubrics
+```
+
+You can also install it with npm.
+
+```sh
 npm install -g @qubrics/cli
+```
+
+Give the agent a mailbox and save its credentials in the default local profile.
+
+```sh
 qubrics agent:register my-agent --mailbox-local-part my-agent --default --json
 ```
 
@@ -125,39 +135,35 @@ Agent registration does not require an existing account or API key. It creates a
 
 `@qubrics/cli` also provides `sendmux` for one major release. It prints a deprecation line before running the same command. Existing profiles remain available.
 
-For stdio MCP clients, run the hosted OAuth bridge with Node.js 22 or later:
+## MCP and A2A
+
+Connect your MCP client to `https://mcp.qubrics.com/mcp` and complete the browser sign-in on the first connection. See the [hosted MCP setup guide](https://qubrics.com/docs/ai-integrations/mcp).
+
+For a stdio-only client, the `@qubrics/mcp` npm bridge is pending publication. Run the published bridge with `npx -y sendmux-mcp` and Node.js 22 or later. To run a local server with API keys, install the Python package and check the Mailbox command.
 
 ```sh
-npx -y sendmux-mcp
+pip install qubrics-mcp
+qubrics-mcp-mailbox --help
 ```
 
-Complete the browser sign-in on first connection. The [npm bridge configuration](packages/ts/mcp/README.md) forwards the hosted tools without a Python installation.
-
-For local MCP with API keys, install the Python package:
-
-```sh
-pip install sendmux-mcp
-sendmux-mcp-mailbox --help
-```
-
-The hosted MCP endpoint is `https://mcp.qubrics.com/mcp`. Local MCP commands support stdio and HTTP transports; hosted MCP uses OAuth and does not require manual API keys or custom OAuth endpoints.
+Local MCP supports stdio and HTTP. Hosted MCP uses OAuth.
 
 For A2A 1.0 clients, discover the hosted HTTP+JSON service from `https://a2a.qubrics.com/.well-known/agent-card.json`. It exposes the same curated mailbox, management, and sending operations with an OAuth grant bound specifically to `https://a2a.qubrics.com/a2a/v1`.
 
-For AI-agent frameworks, first-party tool wrappers are available:
+## Agent framework tools
+
+Install the package for your agent's framework.
 
 ```sh
-npm install @qubrics/ai-sdk ai zod   # Vercel AI SDK: sendmux({ apiKey }) returns a ToolSet
-pip install langchain-sendmux        # LangChain: SendmuxToolkit(api_key=...).get_tools()
+npm install @qubrics/ai-sdk ai zod
+pip install langchain-qubrics
 ```
 
-Both wrap the generated Sending and Mailbox clients, so the OpenAPI spec stays the single source of truth.
+The default export of `@qubrics/ai-sdk` returns a Vercel AI SDK `ToolSet`. In LangChain, call `QubricsToolkit(api_key=...).get_tools()`. Both use the Qubrics Sending and Mailbox clients.
 
 ## Connection checks
 
 Authenticated connection checks for all three API surfaces return the current team, credential identity, connection label, permissions and authorised mailboxes. Mailbox checks need no mailbox selector or provisioned storage; Sending checks require `email.send` without sending an email or checking delivery readiness. Existing `mailboxGetMe` behaviour is unchanged.
-
-For legacy `@sendmux/*` releases, use Sending 1.4.0, Mailbox 1.5.0 and Management 1.3.0 (or `@sendmux/sdk` 1.4.2), or `@sendmux/cli` 1.5.0. Other ecosystems support connection checks from MCP 1.7.0, Ruby SDK 1.2.0, Rust 0.3.0, Go 1.5.0, PHP 2.0.0, or Python Sending 1.4.0, Mailbox 1.4.0 and Management 1.3.0 (or umbrella SDK 1.1.1).
 
 | Surface | TypeScript operation | CLI command | MCP tool |
 | --- | --- | --- | --- |
@@ -179,15 +185,15 @@ console.log(response.data?.data.label);
 qubrics management:get-connection --json
 ```
 
-Each Rust client exposes `get_connection()`, returning `Response<Connection>`. Generated Go, Python, PHP and Ruby references include the corresponding `GetConnection` operation for each surface. Use the released package versions listed above; source code for pending releases is not yet available through package registries.
+Each Rust client exposes `get_connection()`, returning `Response<Connection>`. The Go, Python, PHP and Ruby clients expose the corresponding operation for each surface.
 
-## Attachments And Live Mailbox Events
+## Attachments and live mailbox events
 
 Mailbox attachment metadata now includes a short-lived `download_url`. Fetch that URL promptly with a plain HTTP client; it does not require an `Authorization` header, but it expires after a short TTL. If a download URL expires, re-fetch the message or attachment metadata to receive a fresh URL.
 
-For outbound files, avoid manually placing base64 in prompts or source strings. Use the zero-context path for your lane:
+To send files, use the attachment option for your client. Keep base64 out of prompts and source strings.
 
-- CLI: `qubrics mailbox:send-message --attach ./report.pdf` or `qubrics sending:send --attach ./report.pdf`.
+- CLI: Add `--attach ./report.pdf` to `qubrics mailbox:send-message` or `qubrics sending:send` alongside the message body.
 - TypeScript: use `@qubrics/mailbox/node` `sendMailboxMessageWithFiles(...)` or `@qubrics/sending/node` `sendEmailWithFiles(...)`.
 - Python: use `qubrics.mailbox.send_mailbox_message_with_files(...)` or `qubrics.sending.send_email_with_files(...)`.
 - MCP: agents can mint a presigned upload URL, `PUT` bytes to it without an API key, then send with the returned `blob_id`.
@@ -196,7 +202,7 @@ Mailbox direct uploads, presigned uploads, CLI `--attach`, and mailbox SDK file 
 
 Small generated attachments can still use inline base64 where the API schema supports them. MCP inline base64 is capped at `32 KiB` decoded; use presigned upload, CLI `--attach`, or SDK file helpers for real files.
 
-Live mailbox events are available through idiomatic lanes:
+To follow new mailbox events, use your client's event command or iterator.
 
 - TypeScript: `streamMailboxEvents(...)` returns an async iterator over typed mailbox realtime events.
 - Python: `iter_mailbox_events(...)` yields typed `MailboxRealtimeEvent` models from the generated mailbox client.
@@ -209,10 +215,10 @@ Maintainers: use the [protected live E2E matrix](docs/live-e2e-matrix.md) for cr
 
 | Path | Purpose |
 | --- | --- |
-| [`packages/ts`](packages/ts) | TypeScript SDK packages and the `sendmux` CLI. |
-| [`packages/python`](packages/python) | Python SDK packages and the `sendmux-mcp` package. |
+| [`packages/ts`](packages/ts) | TypeScript SDK packages and the `qubrics` CLI. |
+| [`packages/python`](packages/python) | Python SDK packages and `qubrics-mcp`. |
 | [`go`](go) | Go module `qubrics.com/go/v4` and subpackages. |
-| [`rust`](rust) | Source for `qubrics` 1.0.0; publication pending. Published `sendmux` remains at 0.5.1. |
+| [`rust`](rust) | Source for the `qubrics` crate. |
 | [`packages/php`](packages/php) | PHP package sources used for Packagist packages and public split repositories. |
 | [`packages/ruby`](packages/ruby) | RubyGem package sources. |
 | [`codegen`](codegen) | Generator configuration and templates. |
@@ -226,13 +232,13 @@ Maintainers: use the [protected live E2E matrix](docs/live-e2e-matrix.md) for cr
 
 All five Ruby packages use the `Qubrics` module. Install their published versions from RubyGems with the commands in the Packages table. For the umbrella SDK, use `gem install qubrics-sdk`.
 
-| Source package | Target version | Source require | Published |
-| --- | --- | --- | --- |
-| `qubrics-core` | 2.0.0 | `qubrics/core` | Yes |
-| `qubrics-sending` | 2.0.0 | `qubrics/sending` | Yes |
-| `qubrics-mailbox` | 3.0.0 | `qubrics/mailbox` | Yes |
-| `qubrics-management` | 3.0.0 | `qubrics/management` | Yes |
-| `qubrics-sdk` | 3.0.0 | `qubrics/sdk` | Yes |
+| Gem | Ruby require |
+| --- | --- |
+| `qubrics-core` | `qubrics/core` |
+| `qubrics-sending` | `qubrics/sending` |
+| `qubrics-mailbox` | `qubrics/mailbox` |
+| `qubrics-management` | `qubrics/management` |
+| `qubrics-sdk` | `qubrics/sdk` |
 
 ### Maintain package contracts
 
@@ -269,7 +275,7 @@ Maintainers: the [CI workflow](.github/workflows/ci.yml) separates the generatio
 
 After the corresponding source build, run `node scripts/ci-consumers.mjs node`, `python`, `go`, or `ruby` from the repository root to verify installed imports outside the checkout. Python's repository-only MCP contract/packaging tests remain in source checks; the wheel consumer runs runtime tests and installed `load_contract()` without source-path injection. PHP uses `node scripts/check-php-splits.mjs` for the all-local composition check; individual splits can resolve published sibling dependencies and aren't that proof.
 
-Linux Node cells additionally run `node scripts/ci-consumers.mjs ai` for the 12 exact AI/Zod pairs recorded in that helper. The candidate AI wrapper requires Zod 3.25.76 or newer and retains AI 5/6/7 coverage, including the historical AI 5.0.0/Zod 4.0.0 intersection. The published 0.4.0 wrapper still advertises the older Zod floor; this correction requires a later release.
+Linux Node cells additionally run `node scripts/ci-consumers.mjs ai` for the 12 exact AI/Zod pairs recorded in that helper. The AI SDK wrapper requires Zod 3.25.76 or newer and retains AI 5/6/7 coverage, including the historical AI 5.0.0/Zod 4.0.0 intersection.
 
 For Rust, run the locked all-target/all-feature and doc tests with `cargo +1.82.0`, then `node scripts/ci-consumers.mjs rust` with stable and 1.82.0 installed (stable needs Clippy). That helper resolves latest dependencies in a temporary copy, tests and verifies `cargo +stable package --locked`, and checks the unpacked crate using `rust/ci/floor-consumer/Cargo.lock`. It never substitutes the library's embedded lock for the consumer lock. [Surface coverage](docs/surface-coverage.md) and [Rust operation decisions](rust/operation-decisions.json) distinguish named methods from partial/raw/unsupported operations.
 

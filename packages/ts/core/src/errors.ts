@@ -1,7 +1,7 @@
 import type { ApiError, GeneratedErrorInterceptor } from "./types.js";
 import { isRetryableStatus } from "./retry.js";
 
-export class SendmuxApiError extends Error {
+export class QubricsApiError extends Error {
   readonly body: ApiError | undefined;
   readonly code: string;
   readonly requestId: string | undefined;
@@ -21,7 +21,7 @@ export class SendmuxApiError extends Error {
     response?: Response | undefined;
   }) {
     super(message ?? body?.error.message ?? response?.statusText ?? "Qubrics API request failed", { cause });
-    this.name = "SendmuxApiError";
+    this.name = "QubricsApiError";
     this.body = body;
     this.code = body?.error.code ?? "request_failed";
     this.requestId = body?.meta.request_id;
@@ -31,16 +31,21 @@ export class SendmuxApiError extends Error {
   }
 }
 
-export function mapApiError(error: unknown, response?: Response): SendmuxApiError {
-  if (error instanceof SendmuxApiError) {
+/** @deprecated Use QubricsApiError. */
+export const SendmuxApiError = QubricsApiError;
+/** @deprecated Use QubricsApiError. */
+export type SendmuxApiError = QubricsApiError;
+
+export function mapApiError(error: unknown, response?: Response): QubricsApiError {
+  if (error instanceof QubricsApiError) {
     return error;
   }
 
   if (isApiError(error)) {
-    return new SendmuxApiError({ body: error, cause: error, response });
+    return new QubricsApiError({ body: error, cause: error, response });
   }
 
-  return new SendmuxApiError({ cause: error, response });
+  return new QubricsApiError({ cause: error, response });
 }
 
 export function createErrorInterceptor(): GeneratedErrorInterceptor {

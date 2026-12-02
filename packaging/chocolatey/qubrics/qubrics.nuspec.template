@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>qubrics</id>
+    <version>{{VERSION}}</version>
+    <packageSourceUrl>{{PACKAGE_SOURCE_URL}}</packageSourceUrl>
+    <owners>roshanroyj</owners>
+    <title>Qubrics CLI</title>
+    <authors>Qubrics</authors>
+    <projectUrl>https://qubrics.com</projectUrl>
+    <iconUrl>https://qubrics.com/favicon/web-app-manifest-512x512.png</iconUrl>
+    <licenseUrl>https://github.com/qubrics/qubrics-sdk/blob/main/LICENSE</licenseUrl>
+    <projectSourceUrl>https://github.com/qubrics/qubrics-sdk</projectSourceUrl>
+    <docsUrl>https://qubrics.com/docs</docsUrl>
+    <bugTrackerUrl>https://github.com/qubrics/qubrics-sdk/issues</bugTrackerUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <tags>qubrics email cli api mailbox sending</tags>
+    <summary>Manage Qubrics email from your terminal</summary>
+    <description><![CDATA[
+Qubrics is a gateway for marketing APIs for AI. Email is live.
+
+Use `qubrics` to manage domains, mailboxes and sending from a Windows terminal. Configure local profiles and add `--json` to use the results in scripts.
+
+Run `qubrics --help` to see the available commands. Sign in with OAuth or use a Qubrics API key to make API calls.
+
+[Qubrics documentation](https://qubrics.com/docs)
+]]></description>
+    <releaseNotes>https://github.com/qubrics/qubrics-sdk/releases/tag/{{RELEASE_TAG}}</releaseNotes>
+  </metadata>
+</package>

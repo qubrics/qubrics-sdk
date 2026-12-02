@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 
 const {
-  SendmuxApiError,
+  QubricsApiError,
   assertApiKeyKind,
   idempotencyHeaders,
   paginate,
@@ -172,7 +172,7 @@ function trackingFetch(label) {
 }
 
 process.on("unhandledRejection", (error) => {
-  if (error instanceof SendmuxApiError) {
+  if (error instanceof QubricsApiError) {
     console.error(`${error.status ?? "unknown"} ${error.code}: ${error.message}`);
   }
   throw error;

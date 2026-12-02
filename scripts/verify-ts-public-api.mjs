@@ -14,7 +14,9 @@ const managementGeneratedTypes = readFileSync("packages/ts/management/src/genera
 const requiredCoreExports = [
   "export interface ApiError ",
   "export interface SuccessEnvelope",
-  "export declare class SendmuxApiError",
+  "export declare class QubricsApiError",
+  "export declare const SendmuxApiError: typeof QubricsApiError",
+  "export type SendmuxApiError = QubricsApiError",
 ];
 
 for (const expected of requiredCoreExports) {

@@ -6,8 +6,6 @@ Go client for Qubrics email sending.
 
 ## Install
 
-These commands target unpublished v4 source. Use published `sendmux.ai/go/v3@v3.0.0`.
-
 ```sh
 go get qubrics.com/go/v4@v4.0.0
 ```
@@ -21,6 +19,8 @@ import "qubrics.com/go/v4/sending"
 ## Authentication
 
 Use a send-capable `smx_mbx_` key or owner-approved Sending-resource `smx_agent_` token. `sending.New` validates the prefix before creating the client.
+
+In this checkout, client constructors accept `sending.QubricsOption` and `sending.SendmuxOption` remains a deprecated alias. Version 4.0.0 exports `sending.SendmuxOption`.
 
 ### OAuth access tokens
 

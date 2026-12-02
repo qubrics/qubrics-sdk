@@ -6,12 +6,12 @@ import { join, resolve } from "node:path";
 const specs = [
   {
     name: "app",
-    liveUrl: "https://app.sendmux.ai/api/v1/openapi.json",
+    liveUrl: "https://app.qubrics.com/api/v1/openapi.json",
     snapshot: "openapi-app.json",
   },
   {
     name: "sending",
-    liveUrl: "https://smtp.sendmux.ai/api/v1/openapi.json",
+    liveUrl: "https://smtp.qubrics.com/api/v1/openapi.json",
     snapshot: "openapi-sending.json",
   },
 ];

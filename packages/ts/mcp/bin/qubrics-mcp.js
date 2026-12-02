@@ -9,7 +9,7 @@ const manifestPath = require.resolve("mcp-remote/package.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 const child = spawn(process.execPath, [
   resolve(dirname(manifestPath), manifest.bin["mcp-remote"]),
-  "https://mcp.sendmux.ai/mcp",
+  "https://mcp.qubrics.com/mcp",
   "--transport", "http-only",
 ], { stdio: "inherit" });
 
@@ -19,7 +19,7 @@ process.on("SIGINT", interrupt);
 process.on("SIGTERM", terminate);
 process.once("exit", terminate);
 child.once("error", (error) => {
-  process.stderr.write(`Could not start Sendmux MCP: ${error.message}\n`);
+  process.stderr.write(`Could not start Qubrics MCP: ${error.message}\n`);
   process.exitCode = 1;
 });
 child.once("exit", (code, signal) => {

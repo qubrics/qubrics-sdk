@@ -1,23 +1,23 @@
-name: sendmux
-title: Sendmux CLI
+name: qubrics
+title: Qubrics CLI
 base: core26
-version: "1.7.2"
-summary: Official command-line interface for Sendmux email APIs
+version: "2.0.0"
+summary: Manage Qubrics email from your terminal
 description: |
-  Manage Sendmux from Linux terminals and automation with the official Sendmux CLI.
+  Qubrics is a gateway for marketing APIs for AI. Email is live.
 
-  Use sendmux to configure local profiles, inspect available Management, Mailbox,
-  and Sending API commands, and run Sendmux workflows with JSON output for scripts.
+  Use `qubrics` to manage domains, mailboxes and sending from a Linux terminal.
+  Configure local profiles and add `--json` to use the results in scripts.
 
-  The snap packages the published @sendmux/cli npm release with a bundled Node.js
-  runtime. Authenticate API operations with OAuth or your own Sendmux API key;
-  no credentials are included.
+  Run `qubrics --help` to see the available commands. Sign in with OAuth or use
+  a Qubrics API key to make API calls.
 
 license: MIT
 contact: https://github.com/qubrics/qubrics-sdk/issues
 issues: https://github.com/qubrics/qubrics-sdk/issues
 source-code: https://github.com/qubrics/qubrics-sdk
-website: https://sendmux.ai/docs
+website: https://qubrics.com/docs
+icon: snap/gui/qubrics.png
 
 grade: stable
 confinement: strict
@@ -27,8 +27,8 @@ platforms:
   arm64:
 
 apps:
-  sendmux:
-    command: bin/sendmux
+  qubrics:
+    command: bin/qubrics
     plugs:
       - home
       - network
@@ -39,11 +39,11 @@ apps:
       SENDMUX_CACHE_DIR: $SNAP_USER_COMMON/.cache/sendmux
 
 parts:
-  sendmux:
+  qubrics:
     plugin: npm
-    source: https://registry.npmjs.org/@sendmux/cli/-/cli-1.7.2.tgz
+    source: https://registry.npmjs.org/@qubrics/cli/-/cli-2.0.0.tgz
     source-type: tar
-    source-checksum: sha512/fc88abd7041f7812a09892c0c301723da4d614cdd1b737416411b041ab8558881baabb6a72fb7c6f944ab270900a164257e1c9a1fc098b373dc8eb0f83807f6c
+    source-checksum: sha512/adcc940b3ef621a726e75cba30c5b13ee5805c599018d75f12dd3228800420c9859fe61d036fd871b0992fdb5a6b2e9dbeb115eab7e579cb8f451cdf65f59c8c
     npm-include-node: true
     npm-node-version: "22.22.3"
 

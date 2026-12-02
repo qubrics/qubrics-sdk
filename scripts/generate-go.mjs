@@ -567,11 +567,16 @@ type sendmuxClientConfig struct {
 \tretryOptions core.RetryOptions
 }
 
+// QubricsOption configures a Qubrics ${surface.description} client.
+type QubricsOption func(*sendmuxClientConfig)
+
 // SendmuxOption configures a Qubrics ${surface.description} client.
-type SendmuxOption func(*sendmuxClientConfig)
+//
+// Deprecated: Use QubricsOption.
+type SendmuxOption = QubricsOption
 
 // WithBaseURL overrides the default Qubrics API base URL.
-func WithBaseURL(baseURL string) SendmuxOption {
+func WithBaseURL(baseURL string) QubricsOption {
 \treturn func(config *sendmuxClientConfig) {
 \t\tif baseURL != "" {
 \t\t\tconfig.baseURL = baseURL
@@ -580,7 +585,7 @@ func WithBaseURL(baseURL string) SendmuxOption {
 }
 
 // WithHTTPClient sets the base HTTP client wrapped by the retry transport.
-func WithHTTPClient(client *http.Client) SendmuxOption {
+func WithHTTPClient(client *http.Client) QubricsOption {
 \treturn func(config *sendmuxClientConfig) {
 \t\tif client != nil {
 \t\t\tconfig.httpClient = client
@@ -589,14 +594,14 @@ func WithHTTPClient(client *http.Client) SendmuxOption {
 }
 
 // WithRetryOptions sets retry and rate-limit backoff behaviour.
-func WithRetryOptions(options core.RetryOptions) SendmuxOption {
+func WithRetryOptions(options core.RetryOptions) QubricsOption {
 \treturn func(config *sendmuxClientConfig) {
 \t\tconfig.retryOptions = options
 \t}
 }
 
 // New returns a Qubrics ${surface.description} client authenticated with an API key.
-func New(apiKey string, opts ...SendmuxOption) (*Client, error) {
+func New(apiKey string, opts ...QubricsOption) (*Client, error) {
 \tif apiKey == "" {
 \t\tapiKey = environmentValue("API_KEY", "")
 \t}
@@ -607,7 +612,7 @@ func New(apiKey string, opts ...SendmuxOption) (*Client, error) {
 }
 
 // NewWithAccessToken returns a client authenticated with an OAuth access token.
-func NewWithAccessToken(token string, opts ...SendmuxOption) (*Client, error) {
+func NewWithAccessToken(token string, opts ...QubricsOption) (*Client, error) {
 \tif token == "" {
 \t\ttoken = environmentValue("ACCESS_TOKEN", "")
 \t}
@@ -619,7 +624,7 @@ func NewWithAccessToken(token string, opts ...SendmuxOption) (*Client, error) {
 
 // NewWithTokenProvider resolves an OAuth access token for each API request.
 // The provider must be safe for concurrent calls.
-func NewWithTokenProvider(provider func(context.Context) (string, error), opts ...SendmuxOption) (*Client, error) {
+func NewWithTokenProvider(provider func(context.Context) (string, error), opts ...QubricsOption) (*Client, error) {
 \tif provider == nil {
 \t\treturn nil, errors.New("qubrics: token provider is required")
 \t}

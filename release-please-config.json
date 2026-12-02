@@ -218,15 +218,23 @@
     },
     "packages/ts/mcp": {
       "component": "ts-mcp",
-      "package-name": "sendmux-mcp",
+      "package-name": "@qubrics/mcp",
       "initial-version": "1.0.0",
       "extra-files": [
         {
           "type": "json",
           "path": "/packages/python/mcp/server.json",
-          "jsonpath": "$.packages[?(@.registryType==\"npm\" && @.identifier==\"sendmux-mcp\")].version"
+          "jsonpath": "$.packages[?(@.registryType==\"npm\" && @.identifier==\"@qubrics/mcp\")].version"
         }
       ],
+      "exclude-paths": [
+        "evidence"
+      ]
+    },
+    "packages/ts/mcp-compat": {
+      "component": "ts-mcp-compat",
+      "package-name": "sendmux-mcp",
+      "initial-version": "1.0.3",
       "exclude-paths": [
         "evidence"
       ]

@@ -3865,7 +3865,7 @@ function expectedCliErrorMatches(result, prepared) {
   }
   try {
     const error = JSON.parse(result.stdout).error;
-    return error?.name === "SendmuxApiError" && Number.isInteger(error.status) && error.status >= 400 && error.status < 600 && error.body?.ok === false && prepared.expectedErrorCodes.includes(error.body?.error?.code) && error.code === error.body.error.code && typeof error.requestId === "string" && error.requestId.length > 0 && error.requestId === error.body.meta?.request_id;
+    return ["QubricsApiError", "SendmuxApiError"].includes(error?.name) && Number.isInteger(error.status) && error.status >= 400 && error.status < 600 && error.body?.ok === false && prepared.expectedErrorCodes.includes(error.body?.error?.code) && error.code === error.body.error.code && typeof error.requestId === "string" && error.requestId.length > 0 && error.requestId === error.body.meta?.request_id;
   } catch { return false; }
 }
 

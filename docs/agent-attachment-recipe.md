@@ -1,44 +1,28 @@
-# Agent Recipe - Wait For Email And Read An Attachment
+# Wait for an email and read an attachment
 
 ## Assumptions
 
-1. The agent is connected to the Sendmux Mailbox MCP surface. [file:packages/python/mcp/README.md]
-2. The mailbox credential has permission to read messages and attachments. [file:packages/python/mcp/sendmux_mcp/permissions.py]
+1. The agent is connected to the Qubrics Mailbox MCP surface. See the [MCP package README](../packages/python/mcp/README.md).
+2. The mailbox credential has permission to read messages and attachments.
 
-## MCP Workflow
+## MCP workflow
 
-1. Wait for the message:
-   - Tool: `mailbox_wait_for_message`
-   - Suggested arguments: `{"timeout_seconds": 20, "has_attachment": true}`
-   - If `matched=false`, call the tool again; do not hold an MCP tool call open indefinitely. [file:packages/python/mcp/sendmux_mcp/server.py]
+1. Wait for the message with `qubrics_mailbox_wait_for_message`.
+   - Suggested arguments `{"timeout_seconds": 20, "has_attachment": true}`.
+   - If `matched=false`, call the tool again.
 
-2. Inspect the message:
+2. Inspect the message.
    - Use the returned message summary and `attachments` array.
-   - If full content is needed, call `mailbox_get_message`. [file:packages/python/mcp/sendmux_mcp/curation.py]
+   - If you need the full message, call `qubrics_mailbox_get_message`.
 
-3. Read the attachment:
-   - Tool: `mailbox_read_attachment`
-   - Arguments: `message_id` and the attachment `id`.
-   - For markdown or text, use the returned `data.text`. [file:packages/python/mcp/README.md]
+3. Call `qubrics_mailbox_read_attachment` with `message_id` and `attachment_id`.
+   - For small text attachments, use the returned `data.text`.
 
-4. Fall back to a link only when needed:
-   - Tool: `mailbox_get_attachment`
-   - Use this when metadata is enough, the read result is `resource_link`, or you need to refresh an expired link.
-   - Fetch the returned `download_url` promptly with a plain HTTP GET.
-   - Do not add an `Authorization` header.
-   - If the URL returns an expiry error, call `mailbox_get_attachment` again and retry the new URL. [file:packages/python/mcp/README.md]
+4. For binary or oversized attachments, fetch the URL in `data.resource_link.uri` or `data.download_url` with an HTTP GET outside model context. Omit the `Authorization` header.
+   - Call `qubrics_mailbox_get_attachment` if you only need the metadata or need to refresh an expired download link.
 
-5. Act on the content:
-   - Use inline text directly.
-   - For binary files, use the returned resource link or authenticated SDK/CLI helpers outside model context.
+## Upload and send
 
-## Upload And Send
-
-1. Mailbox sends:
-   - Local stdio MCP: call `mailbox_upload_attachment` with `file_path`.
-   - Hosted or shell-capable agents: call `mailbox_upload_attachment` with `presign_upload_url=true`, PUT the file outside model context, then use the returned `blob_id`.
-   - Use `content_base64` only for tiny generated files. [file:packages/python/mcp/README.md]
-2. Sending API sends:
-   - Local stdio MCP: call `sending_upload_attachment` with `file_path`, then pass `{"attachment_id": "att_..."}` to `sending_send_email.attachments[]`.
-   - Hosted or shell-capable agents: call `sending_create_attachment_upload`, PUT bytes with the returned headers outside model context, then pass the returned `attachment_id`.
-   - CLI `sending:send --attach ./report.pdf` and SDK `sendEmailWithFiles(...)` already upload first and send by ref. [file:packages/python/mcp/README.md]
+- For Mailbox sends, pass the `filename`, exact `size_bytes` and `presign_upload_url=true` to `qubrics_mailbox_upload_attachment`. PUT the file with the returned headers outside model context. Read `data.blob_id` from the upload response and include `blob_id`, `filename` and `content_type` in the attachment for `qubrics_mailbox_send_message`.
+- For Sending API sends, pass the `filename` and exact `size_bytes` to `qubrics_sending_create_attachment_upload`. PUT the file with the returned headers outside model context. Pass `{"attachment_id": "att_..."}` in `qubrics_sending_send_email`'s `attachments` array, replacing `att_...` with the returned ID.
+- Reserve inline base64 for small agent-authored files. The CLI's `--attach` flag and SDK file helpers upload the file and send the attachment reference for you. See the [attachment workflow](../packages/python/mcp/README.md#attachment-workflow-for-agents).

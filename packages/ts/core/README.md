@@ -48,7 +48,7 @@ const headers = {
 - `paginate` iterates cursor-paginated Qubrics list responses.
 - `idempotencyHeaders`, `conditionalHeaders`, and `responseEtag` cover idempotency and conditional requests.
 - `createRetryingFetch` retries safe requests and idempotent `POST` requests with replayable bodies. It honours `retryable: false` and server retry delays; when a delay exceeds the configured deadline or runtime limit, it returns the response instead of retrying early.
-- `SendmuxApiError`, `mapApiError`, and `createErrorInterceptor` normalise API errors.
+- `QubricsApiError`, `mapApiError`, and `createErrorInterceptor` normalise API errors. This checkout exports `QubricsApiError` and keeps `SendmuxApiError` as a deprecated alias. The published 2.0.0 package exports `SendmuxApiError`.
 
 ## Support
 

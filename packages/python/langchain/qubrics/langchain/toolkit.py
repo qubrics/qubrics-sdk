@@ -1,4 +1,4 @@
-"""LangChain toolkit for the Qubrics email API for AI agents."""
+"""LangChain tools for sending email, reading a Qubrics agent mailbox and replying from its address."""
 
 from __future__ import annotations
 

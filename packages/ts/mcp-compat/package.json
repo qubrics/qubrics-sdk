@@ -1,0 +1,28 @@
+{
+  "name": "sendmux-mcp",
+  "version": "1.0.2",
+  "description": "Compatibility package for @qubrics/mcp.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "sendmux-mcp": "./bin/sendmux-mcp.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@qubrics/mcp": "workspace:^"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qubrics/qubrics-sdk.git",
+    "directory": "packages/ts/mcp-compat"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_edge:
-        description: "Publish successful main-branch builds to edge. Stable promotion stays manual."
+        description: "Publish this manual main-branch build to edge. Stable promotion stays manual."
         default: false
         required: true
         type: boolean
@@ -52,13 +52,13 @@ jobs:
         id: build
         uses: snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1
         with:
-          path: snap
+          path: .
           snapcraft-args: --build-for=${{ matrix.arch }}
 
       - name: Upload snap artefact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: sendmux-snap-${{ matrix.arch }}
+          name: qubrics-snap-${{ matrix.arch }}
           path: ${{ steps.build.outputs.snap }}
           retention-days: 30
 
@@ -66,15 +66,15 @@ jobs:
         if: >-
           ${{
             github.ref == 'refs/heads/main' &&
-            (github.event_name == 'push' || inputs.publish_edge == true) &&
+            github.event_name == 'workflow_dispatch' && inputs.publish_edge == true &&
             env.SNAPCRAFT_STORE_CREDENTIALS == ''
           }}
         run: |
-          echo "::error::SNAPCRAFT_STORE_CREDENTIALS is required to publish Sendmux snap builds to edge."
+          echo "::error::SNAPCRAFT_STORE_CREDENTIALS is required to publish Qubrics snap builds to edge."
           exit 1
 
       - name: Prepare pinned skill acceptance source
-        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish_edge == true) && env.SNAPCRAFT_STORE_CREDENTIALS != '' }}
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_edge == true && env.SNAPCRAFT_STORE_CREDENTIALS != '' }}
         uses: ./.github/actions/skill-release-checks
 
       - name: Guard producer before Snap publication
@@ -82,7 +82,7 @@ jobs:
         if: >-
           ${{
             github.ref == 'refs/heads/main' &&
-            (github.event_name == 'push' || inputs.publish_edge == true) &&
+            github.event_name == 'workflow_dispatch' && inputs.publish_edge == true &&
             env.SNAPCRAFT_STORE_CREDENTIALS != ''
           }}
         env:
@@ -93,7 +93,7 @@ jobs:
         if: >-
           ${{
             github.ref == 'refs/heads/main' &&
-            (github.event_name == 'push' || inputs.publish_edge == true) &&
+            github.event_name == 'workflow_dispatch' && inputs.publish_edge == true &&
             env.SNAPCRAFT_STORE_CREDENTIALS != ''
           }}
         uses: snapcore/action-publish@214b86e5ca036ead1668c79afb81e550e6c54d40 # v1.2.0

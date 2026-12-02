@@ -3,11 +3,11 @@ $ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
 if ((Get-OSArchitectureWidth) -ne 64) {
-  throw 'sendmux.portable requires 64-bit Windows.'
+  throw 'qubrics requires 64-bit Windows.'
 }
 
 $packageArgs = @{
-  packageName    = 'sendmux.portable'
+  packageName    = 'qubrics'
   unzipLocation  = $toolsDir
   url64bit       = '{{DOWNLOAD_URL}}'
   checksum64     = '{{CHECKSUM64}}'

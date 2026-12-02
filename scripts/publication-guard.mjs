@@ -340,13 +340,13 @@ async function checkSnap(repo) {
   const source = field(/^    source: (\S+)$/gm);
   const checksum = field(/^    source-checksum: sha512\/([a-f0-9]{128})$/gm);
   const release = await resolveProducer(`ts-cli-v${version}`);
-  const metadata = await registryJson(`https://registry.npmjs.org/@sendmux/cli/${version}`);
-  if (metadata.name !== "@sendmux/cli" || metadata.version !== version
-    || source !== `https://registry.npmjs.org/@sendmux/cli/-/cli-${version}.tgz` || metadata.dist?.tarball !== source
+  const metadata = await registryJson(`https://registry.npmjs.org/@qubrics/cli/${version}`);
+  if (metadata.name !== "@qubrics/cli" || metadata.version !== version
+    || source !== `https://registry.npmjs.org/@qubrics/cli/-/cli-${version}.tgz` || metadata.dist?.tarball !== source
     || metadata.dist?.integrity !== `sha512-${Buffer.from(checksum, "hex").toString("base64")}`) throw new Error("Snap npm source/checksum mismatch");
   // The fixed HTTPS registry is the authority for this published tarball's
   // provenance; no caller-controlled attestation URL or gitHead fallback.
-  const attestations = await registryJson(`https://registry.npmjs.org/-/npm/v1/attestations/@sendmux%2fcli@${version}`);
+  const attestations = await registryJson(`https://registry.npmjs.org/-/npm/v1/attestations/@qubrics%2fcli@${version}`);
   const provenance = attestations.attestations?.filter((entry) => entry.predicateType === "https://slsa.dev/provenance/v1");
   if (provenance?.length !== 1) throw new Error("Missing unambiguous npm producer provenance");
   const statement = JSON.parse(Buffer.from(provenance[0].bundle?.dsseEnvelope?.payload ?? "", "base64"));
@@ -354,7 +354,7 @@ async function checkSnap(repo) {
   const producerRepository = definition?.externalParameters?.workflow?.repository;
   // Published npm attestations retain the repository identity from before the rename.
   if (statement.predicateType !== "https://slsa.dev/provenance/v1"
-    || statement.subject?.length !== 1 || statement.subject[0].name !== `pkg:npm/%40sendmux/cli@${version}` || statement.subject[0].digest?.sha512 !== checksum
+    || statement.subject?.length !== 1 || statement.subject[0].name !== `pkg:npm/%40qubrics/cli@${version}` || statement.subject[0].digest?.sha512 !== checksum
     || ![`https://github.com/${repository}`, "https://github.com/Sendmux/sendmux-sdk"].includes(producerRepository)
     || definition.externalParameters.workflow.path !== ".github/workflows/release-please.yml"
     || !definition.resolvedDependencies?.some((item) => item.uri.startsWith(`git+${producerRepository}@`) && item.digest?.gitCommit === release.sha)) throw new Error("Snap npm provenance does not identify the CLI producer commit");

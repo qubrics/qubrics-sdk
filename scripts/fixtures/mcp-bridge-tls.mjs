@@ -10,7 +10,7 @@ appendFileSync(process.env.SENDMUX_MCP_TEST_PIDS, `${process.pid}\n`);
 // or disabling certificate verification. The real mcp-remote transport still runs.
 setGlobalDispatcher(new Agent({
   connect(options, callback) {
-    if (options.hostname !== "mcp.sendmux.ai") {
+    if (options.hostname !== "mcp.qubrics.com") {
       callback(new Error(`Unexpected remote host: ${options.hostname}`));
       return;
     }

@@ -5,31 +5,25 @@
     <version>{{VERSION}}</version>
     <packageSourceUrl>{{PACKAGE_SOURCE_URL}}</packageSourceUrl>
     <owners>roshanroyj</owners>
-    <title>Sendmux CLI (Portable)</title>
-    <authors>Sendmux</authors>
-    <projectUrl>https://sendmux.ai</projectUrl>
-    <iconUrl>https://sendmux.ai/favicon/favicon.svg</iconUrl>
+    <title>Qubrics CLI (Sendmux Portable compatibility package)</title>
+    <authors>Qubrics</authors>
+    <projectUrl>https://qubrics.com</projectUrl>
+    <iconUrl>https://qubrics.com/favicon/web-app-manifest-512x512.png</iconUrl>
     <licenseUrl>https://github.com/qubrics/qubrics-sdk/blob/main/LICENSE</licenseUrl>
     <projectSourceUrl>https://github.com/qubrics/qubrics-sdk</projectSourceUrl>
-    <docsUrl>https://sendmux.ai/docs</docsUrl>
+    <docsUrl>https://qubrics.com/docs</docsUrl>
     <bugTrackerUrl>https://github.com/qubrics/qubrics-sdk/issues</bugTrackerUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <tags>sendmux email cli api mailbox mcp</tags>
-    <summary>Command-line access to Sendmux email APIs.</summary>
+    <tags>qubrics email cli api mailbox sending</tags>
+    <summary>Compatibility package for the Qubrics CLI</summary>
     <description><![CDATA[
-The Sendmux CLI provides command-line access to Sendmux Management, Mailbox, and Sending API surfaces.
+The `sendmux.portable` package installs the Qubrics CLI through the `qubrics` package.
 
-Use it to manage domains, mailboxes, webhooks, logs, metrics, mailbox messages, and sending operations from Windows terminals and automation.
-
-After installation, run:
-
-```
-sendmux --help
-```
-
-Documentation: https://sendmux.ai/docs
-Source: https://github.com/qubrics/qubrics-sdk
+For new installations, run `choco install qubrics`. See the [Qubrics documentation](https://qubrics.com/docs).
 ]]></description>
     <releaseNotes>https://github.com/qubrics/qubrics-sdk/releases/tag/{{RELEASE_TAG}}</releaseNotes>
+    <dependencies>
+      <dependency id="qubrics" version="[{{VERSION}}]" />
+    </dependencies>
   </metadata>
 </package>

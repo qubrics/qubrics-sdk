@@ -93,7 +93,7 @@ async function networkFixture(t, handler) {
   writeFileSync(preload, `
     const transport = globalThis.fetch;
     globalThis.fetch = (url, options) => {
-      if (!['https://app.sendmux.ai/api/v1/openapi.json', 'https://smtp.sendmux.ai/api/v1/openapi.json'].includes(String(url))) throw new Error('Unexpected network URL');
+      if (!['https://app.qubrics.com/api/v1/openapi.json', 'https://smtp.qubrics.com/api/v1/openapi.json'].includes(String(url))) throw new Error('Unexpected network URL');
       return transport(${JSON.stringify(endpoint)} + '/' + new URL(url).hostname, options);
     };
   `);
@@ -104,6 +104,16 @@ async function networkFixture(t, handler) {
     { timeout: 19_000, maxBuffer: 1024 * 1024 }),
   };
 }
+
+test("reads both Qubrics OpenAPI hosts", async (t) => {
+  const hosts = [];
+  const fixture = await networkFixture(t, (request, response) => {
+    hosts.push(request.url);
+    response.end('{"openapi":"3.1.0","paths":{}}');
+  });
+  await fixture.run();
+  assert.deepEqual(hosts, ["/app.qubrics.com", "/smtp.qubrics.com"]);
+});
 
 test("rejects redirects instead of certifying a redirected contract", async (t) => {
   const fixture = await networkFixture(t, (request, response) => {
