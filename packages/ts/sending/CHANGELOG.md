@@ -8,6 +8,20 @@
 
 * add Node file attachment helper for Sending API email sends
 
+## [2.0.1](https://github.com/qubrics/qubrics-sdk/compare/ts-sending-v2.0.0...ts-sending-v2.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.0.1
+
 ## [2.0.0](https://github.com/qubrics/qubrics-sdk/compare/ts-sending-v1.6.0...ts-sending-v2.0.0) (2026-11-07)
 
 
