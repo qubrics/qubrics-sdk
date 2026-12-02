@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v2.0.0...ts-core-v2.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **core:** preserve reviewed auth source for skills ([cc0c496](https://github.com/qubrics/qubrics-sdk/commit/cc0c496cf5708ecf8262bb234dfafa13c64cdbba))
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+
 ## [2.0.0](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v1.2.0...ts-core-v2.0.0) (2026-11-07)
 
 
