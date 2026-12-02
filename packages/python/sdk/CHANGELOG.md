@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/python-sdk-v4.0.0...python-sdk-v4.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+
 ## [4.0.0](https://github.com/qubrics/qubrics-sdk/compare/python-sdk-v3.0.1...python-sdk-v4.0.0) (2026-11-21)
 
 
