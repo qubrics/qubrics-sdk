@@ -41,7 +41,9 @@ final class Auth
             : ($isTeamKey ? ApiKeySurface::Root : null);
 
         if ($actual === null) {
-            throw new InvalidArgumentException('Qubrics API keys must start with smx_root_, smx_int_, smx_mbx_, or smx_agent_');
+            throw new InvalidArgumentException(
+                'Qubrics API keys must start with smx_root_, smx_int_, smx_mbx_, or smx_agent_'
+            );
         }
 
         $isCompatible = $actual === $expected

@@ -64,7 +64,8 @@ module Qubrics
         actual = surface_for(api_key)
         unless actual
           raise ArgumentError,
-                "Qubrics API keys must start with #{ROOT_PREFIX}, #{INTEGRATION_PREFIX}, #{MAILBOX_PREFIX}, or #{AGENT_PREFIX}"
+                "Qubrics API keys must start with #{ROOT_PREFIX}, #{INTEGRATION_PREFIX}, " \
+                "#{MAILBOX_PREFIX}, or #{AGENT_PREFIX}"
         end
         return actual if compatible_surface?(api_key, actual, expected_surface)
 
