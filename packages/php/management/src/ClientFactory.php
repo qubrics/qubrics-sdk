@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Qubrics\Management;
 
+use Qubrics\Management\Api\APIKeysApi;
 use Qubrics\Management\Api\BillingApi;
 use Qubrics\Management\Api\ConnectionApi;
 use Qubrics\Management\Api\DomainFiltersApi;
@@ -54,6 +55,37 @@ final class ClientFactory
         }
 
         return new Client(['handler' => $stack, 'allow_redirects' => $accessToken === null]);
+    }
+
+    public static function createAPIKeysApi(
+        ?string $apiKey = null,
+        ?string $baseUrl = null,
+        ?RetryOptions $retryOptions = null
+    ): APIKeysApi {
+        return new APIKeysApi(
+            self::httpClient($retryOptions),
+            self::configuration($apiKey, $baseUrl)
+        );
+    }
+
+    /** @param string|callable(): string $accessToken */
+    public static function createAPIKeysApiWithAccessToken(
+        string|callable $accessToken,
+        ?string $baseUrl = null,
+        ?RetryOptions $retryOptions = null
+    ): APIKeysApi {
+        $qubricsBaseUrl = getenv('QUBRICS_BASE_URL');
+        $baseUrl ??= $qubricsBaseUrl !== false && $qubricsBaseUrl !== ''
+            ? $qubricsBaseUrl : (getenv('SENDMUX_BASE_URL') ?: null);
+        $configuration = new Configuration();
+        if ($baseUrl !== null && $baseUrl !== '') {
+            $configuration->setHost($baseUrl);
+        }
+
+        return new APIKeysApi(
+            self::httpClient($retryOptions, $accessToken),
+            $configuration
+        );
     }
 
     public static function createBillingApi(

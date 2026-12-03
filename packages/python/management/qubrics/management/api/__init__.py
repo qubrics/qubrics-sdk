@@ -1,6 +1,7 @@
 # flake8: noqa
 
 # import apis into api package
+from qubrics.management.api.api_keys_api import APIKeysApi
 from qubrics.management.api.billing_api import BillingApi
 from qubrics.management.api.connection_api import ConnectionApi
 from qubrics.management.api.domain_filters_api import DomainFiltersApi

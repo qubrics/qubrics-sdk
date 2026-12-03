@@ -15,7 +15,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 /// Qubrics API key category accepted by a surface.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ApiKeySurface {
-    /// Root/team API keys with the `smx_root_` prefix.
+    /// Team API keys with the `smx_root_` or `smx_int_` prefix.
     Root,
     /// Mailbox-scoped API keys or agent tokens with `smx_mbx_` or `smx_agent_` prefixes.
     Mailbox,
@@ -38,7 +38,9 @@ pub fn validate_api_key(api_key: &str, surface: ApiKeySurface) -> Result<()> {
     match surface {
         _ if api_key.is_empty() => Err(Error::MissingApiKey),
         _ if api_key.contains(['\r', '\n']) => Err(Error::InvalidApiKey),
-        ApiKeySurface::Root if !api_key.starts_with("smx_root_") => {
+        ApiKeySurface::Root
+            if !api_key.starts_with("smx_root_") && !api_key.starts_with("smx_int_") =>
+        {
             Err(Error::InvalidApiKeySurface {
                 expected: ApiKeySurface::Root,
             })

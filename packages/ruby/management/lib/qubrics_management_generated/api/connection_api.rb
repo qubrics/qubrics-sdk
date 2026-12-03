@@ -1,7 +1,7 @@
 =begin
 #Qubrics API
 
-#Programmatic access to your Qubrics email infrastructure.
+#Marketing APIs for AI. Qubrics is building one gateway for partner APIs, hosted services and connected accounts. Email is live. Use the Management API to manage sending providers, domains, agent mailboxes and webhooks.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -75,6 +75,104 @@ module Qubrics::Management::Generated
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: ConnectionApi#management_get_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the API key permission catalogue
+    # Any valid API key can read this free catalogue of categories, permissions, grant levels and endpoints. Categories and permissions can span pages. `meta.version` is shared across pages and changes when the catalogue changes.  To match the dashboard, check the key's scopes against the Management and Mailbox endpoints that require a permission across all pages for each category and permission. A `.write` grant includes reads. Root keys cannot use Mailbox endpoints. Mailbox keys cannot manage sending policies and can read inbox logs with `email.receive` or `mailbox.read`. Evaluate team and inbox sending-policy requirements separately. Integration keys need the corresponding category or permission grant for sending policies.  Coverage is `none` when the key meets no requirements. It is `write` when the key meets every requirement and the group has a write requirement or the key has an explicit write grant. An explicit write grant is `*`, the category's `.write` scope or, for permission coverage, the permission's `.write` scope. Otherwise, use `read` when the key meets exactly the read requirements and `part` when it meets some of the requirements. Coverage describes scopes before resource and spending limits apply.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :if_none_match Send the &#x60;ETag&#x60; from a previous response with the same &#x60;category&#x60;, &#x60;q&#x60;, &#x60;cursor&#x60; and &#x60;limit&#x60;.
+    # @option opts [String] :category
+    # @option opts [String] :q  (default to '')
+    # @option opts [String] :cursor
+    # @option opts [Integer] :limit  (default to 50)
+    # @return [PermissionCatalogueResponse]
+    def management_list_permissions(opts = {})
+      data, _status_code, _headers = management_list_permissions_with_http_info(opts)
+      data
+    end
+
+    # List the API key permission catalogue
+    # Any valid API key can read this free catalogue of categories, permissions, grant levels and endpoints. Categories and permissions can span pages. &#x60;meta.version&#x60; is shared across pages and changes when the catalogue changes.  To match the dashboard, check the key&#39;s scopes against the Management and Mailbox endpoints that require a permission across all pages for each category and permission. A &#x60;.write&#x60; grant includes reads. Root keys cannot use Mailbox endpoints. Mailbox keys cannot manage sending policies and can read inbox logs with &#x60;email.receive&#x60; or &#x60;mailbox.read&#x60;. Evaluate team and inbox sending-policy requirements separately. Integration keys need the corresponding category or permission grant for sending policies.  Coverage is &#x60;none&#x60; when the key meets no requirements. It is &#x60;write&#x60; when the key meets every requirement and the group has a write requirement or the key has an explicit write grant. An explicit write grant is &#x60;*&#x60;, the category&#39;s &#x60;.write&#x60; scope or, for permission coverage, the permission&#39;s &#x60;.write&#x60; scope. Otherwise, use &#x60;read&#x60; when the key meets exactly the read requirements and &#x60;part&#x60; when it meets some of the requirements. Coverage describes scopes before resource and spending limits apply.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :if_none_match Send the &#x60;ETag&#x60; from a previous response with the same &#x60;category&#x60;, &#x60;q&#x60;, &#x60;cursor&#x60; and &#x60;limit&#x60;.
+    # @option opts [String] :category
+    # @option opts [String] :q  (default to '')
+    # @option opts [String] :cursor
+    # @option opts [Integer] :limit  (default to 50)
+    # @return [Array<(PermissionCatalogueResponse, Integer, Hash)>] PermissionCatalogueResponse data, response status code and response headers
+    def management_list_permissions_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ConnectionApi.management_list_permissions ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'category'].nil? && opts[:'category'].to_s.length > 64
+        fail ArgumentError, 'invalid value for "opts[:"category"]" when calling ConnectionApi.management_list_permissions, the character length must be smaller than or equal to 64.'
+      end
+
+      pattern = Regexp.new(/^[a-z][a-z0-9-]*$/)
+      if @api_client.config.client_side_validation && !opts[:'category'].nil? && opts[:'category'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"category\"]' when calling ConnectionApi.management_list_permissions, must conform to the pattern #{pattern}."
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'q'].nil? && opts[:'q'].to_s.length > 128
+        fail ArgumentError, 'invalid value for "opts[:"q"]" when calling ConnectionApi.management_list_permissions, the character length must be smaller than or equal to 128.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'cursor'].nil? && opts[:'cursor'].to_s.length > 128
+        fail ArgumentError, 'invalid value for "opts[:"cursor"]" when calling ConnectionApi.management_list_permissions, the character length must be smaller than or equal to 128.'
+      end
+
+      pattern = Regexp.new(/^[a-zA-Z][a-zA-Z0-9._-]*$/)
+      if @api_client.config.client_side_validation && !opts[:'cursor'].nil? && opts[:'cursor'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"cursor\"]' when calling ConnectionApi.management_list_permissions, must conform to the pattern #{pattern}."
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling ConnectionApi.management_list_permissions, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/permissions'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'category'] = opts[:'category'] if !opts[:'category'].nil?
+      query_params[:'q'] = opts[:'q'] if !opts[:'q'].nil?
+      query_params[:'cursor'] = opts[:'cursor'] if !opts[:'cursor'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'If-None-Match'] = opts[:'if_none_match'] if !opts[:'if_none_match'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'PermissionCatalogueResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2', 'bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"ConnectionApi.management_list_permissions",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ConnectionApi#management_list_permissions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

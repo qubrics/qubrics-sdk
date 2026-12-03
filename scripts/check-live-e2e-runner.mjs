@@ -32,9 +32,15 @@ assert.deepEqual(plan.operations.map((operation) => operation.operationId).sort(
 assert.equal(plan.ok, true);
 assert.deepEqual(plan.adapters, ["typescript", "python", "go", "php", "ruby", "cli", "mcp"]);
 assert.equal(plan.summary.total, supportedOperationIds.length);
-assert.equal(plan.summary.executable, 60);
+const keyMutationsWithoutOwnedFixtures = [
+  "managementCreateApiKey",
+  "managementRevokeApiKey",
+  "managementUpdateApiKey",
+];
+assert.equal(plan.summary.executable, 63);
 assert.equal(plan.summary.gated, 60);
-assert.equal(plan.summary.blocked, 0);
+assert.deepEqual(plan.operations.filter(({ status }) => status === "blocked").map(({ operationId }) => operationId),
+  keyMutationsWithoutOwnedFixtures);
 assert.equal(plan.summary.gatedByRisk.mutation, 32);
 assert.equal(plan.summary.gatedByRisk.destructive, 9);
 assert.equal(plan.summary.gatedByRisk.binary, 11);
@@ -55,8 +61,8 @@ assert.equal(
 );
 assert.equal(
   Number(matrix.match(/^- Blocked behind safety gates: (\d+)\.$/m)?.[1]),
-  plan.summary.gated,
-  "Generated matrix safety-gated count must match the default runner plan",
+  plan.summary.gated + plan.summary.blocked,
+  "Generated matrix must count operations held by safety gates or missing owned fixtures",
 );
 
 const byOperation = new Map(plan.operations.map((operation) => [operation.operationId, operation]));
@@ -129,9 +135,10 @@ assert.equal(gatedResult.status, 0, gatedResult.stderr || gatedResult.stdout);
 const gatedPlan = JSON.parse(gatedResult.stdout);
 assert.deepEqual(gatedPlan.operations.map((operation) => operation.operationId).sort(), supportedOperationIds);
 assert.equal(gatedPlan.summary.total, supportedOperationIds.length);
-assert.equal(gatedPlan.summary.executable, supportedOperationIds.length);
+assert.equal(gatedPlan.summary.executable, supportedOperationIds.length - keyMutationsWithoutOwnedFixtures.length);
 assert.equal(gatedPlan.summary.gated, 0);
-assert.equal(gatedPlan.summary.blocked, 0);
+assert.deepEqual(gatedPlan.operations.filter(({ status }) => status === "blocked").map(({ operationId }) => operationId),
+  keyMutationsWithoutOwnedFixtures);
 
 const runnerSource = readFileSync("scripts/run-live-e2e.mjs", "utf8");
 const manifestWriterSource = readFileSync("scripts/write-live-e2e-audit-manifest.mjs", "utf8");

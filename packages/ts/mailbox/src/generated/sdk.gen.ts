@@ -539,7 +539,7 @@ export const mailboxGetQuotaChanges = <ThrowOnError extends boolean = false>(opt
 /**
  * Get permitted sender choices
  *
- * Intersects current team, inbox and credential policies with provider restrictions and selected delivery groups. Subdomains require separate authorisation. Sending checks these permissions again before submission.
+ * Returns choices allowed by both the team and inbox policies, taking sending account and delivery group restrictions into account. Subdomains require separate authorisation. Sending checks these rules again before submission.
  */
 export const mailboxGetSenderChoices = <ThrowOnError extends boolean = false>(options?: Options<MailboxGetSenderChoicesData, ThrowOnError>) => (options?.client ?? client).get<MailboxGetSenderChoicesResponses, MailboxGetSenderChoicesErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],

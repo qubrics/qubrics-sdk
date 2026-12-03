@@ -51,6 +51,7 @@ const surfaces = [
     generatedGemName: "qubrics_management_generated",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
     tags: [
+      "API keys",
       "Billing",
       "Connection",
       "Domain Filters",

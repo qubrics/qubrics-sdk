@@ -121,7 +121,7 @@ export type ApiError = {
         /**
          * Machine-readable error code
          */
-        code: 'invalid_parameter' | 'missing_parameter' | 'authentication_required' | 'insufficient_permissions' | 'not_found' | 'conflict' | 'limit_exceeded' | 'idempotency_conflict' | 'payload_too_large' | 'validation_error' | 'rate_limit_exceeded' | 'service_unavailable' | 'internal_error';
+        code: 'invalid_parameter' | 'missing_parameter' | 'authentication_required' | 'insufficient_permissions' | 'key_spend_limit_exceeded' | 'not_found' | 'conflict' | 'limit_exceeded' | 'idempotency_conflict' | 'payload_too_large' | 'validation_error' | 'rate_limit_exceeded' | 'service_unavailable' | 'internal_error';
         /**
          * Link to relevant documentation
          */
@@ -934,6 +934,39 @@ export type ProviderListItem = {
     updated_at: string;
 };
 
+export type PermissionCatalogueResponse = SuccessEnvelope & {
+    data: Array<{
+        levels: Array<'read' | 'write'>;
+        name: string;
+        permissions: Array<{
+            endpoints: Array<PermissionCatalogueEndpoint>;
+            label: string;
+            levels: Array<'read' | 'write'>;
+            name: string;
+        }>;
+        unscoped_endpoints: Array<PermissionCatalogueEndpoint>;
+    }>;
+    meta?: {
+        request_id: string;
+        version: string;
+    };
+    pagination: CursorPagination;
+};
+
+export type PermissionCatalogueEndpoint = {
+    access: 'read' | 'write';
+    api: 'management' | 'mailbox' | 'sending';
+    billing: 'paid' | 'free';
+    description: string;
+    method: string;
+    operation_id: string;
+    path: string;
+    /**
+     * Legacy scope requirements. A key must cover every scope in one applicable group. For sending policies, use the group for the requested team or inbox target.
+     */
+    scope_groups: Array<Array<string>>;
+};
+
 export type ConnectionResponse = SuccessEnvelope & {
     data: Connection;
     meta?: ResponseMeta;
@@ -1298,6 +1331,113 @@ export type MailboxSendPolicySnapshot = {
      * Current policy version; also returned in ETag.
      */
     version: string;
+};
+
+export type UpdateTeamKeyRequest = {
+    /**
+     * Expiry date and time. Use null for a key that does not expire.
+     */
+    expires_at?: string | null;
+    name?: string;
+    /**
+     * Replaces the complete resource selection. Omit the field to keep the current selection. An empty array clears it if the calling key has unrestricted access.
+     */
+    resources?: Array<TeamKeyResource>;
+    /**
+     * Scopes from the permission catalogue.
+     */
+    scopes?: Array<string>;
+};
+
+export type TeamKeyResource = {
+    id: string;
+    type: string;
+};
+
+export type TeamKeyResponse = SuccessEnvelope & {
+    data: TeamKey;
+    meta?: ResponseMeta;
+};
+
+export type TeamKey = {
+    created_at: string | null;
+    expires_at: string | null;
+    id: string;
+    /**
+     * Whether the key can send only through the Mailbox API.
+     */
+    mailbox_api_only: boolean;
+    name: string;
+    prefix: string;
+    resources: Array<TeamKeyResource>;
+    /**
+     * Resource types with a restriction. A listed type with no entries in resources has no grant for that type.
+     */
+    restricted_resource_types: Array<string>;
+    revoked_at: string | null;
+    scopes: Array<string>;
+    suffix: string;
+    type: 'root' | 'integration' | 'mailbox';
+};
+
+export type DeletedTeamKeyResponse = SuccessEnvelope & {
+    data: {
+        deleted: true;
+        id: string;
+    };
+    meta?: ResponseMeta;
+};
+
+export type CreateTeamKeyRequest = {
+    /**
+     * Expiry date and time. Use null for a key that does not expire.
+     */
+    expires_at?: string | null;
+    name: string;
+    /**
+     * Select mailbox, sending_account or delivery_group resources. An unlisted type is unrestricted. Choose sending accounts or delivery groups for a key.
+     */
+    resources?: Array<TeamKeyResource>;
+    /**
+     * Scopes from the permission catalogue.
+     */
+    scopes: Array<string>;
+};
+
+export type CreatedTeamKeyResponse = SuccessEnvelope & {
+    data: CreatedTeamKey;
+    meta?: ResponseMeta;
+};
+
+export type CreatedTeamKey = {
+    created_at: string | null;
+    expires_at: string | null;
+    id: string;
+    /**
+     * Whether the key can send only through the Mailbox API.
+     */
+    mailbox_api_only: boolean;
+    name: string;
+    prefix: string;
+    resources: Array<TeamKeyResource>;
+    /**
+     * Resource types with a restriction. A listed type with no entries in resources has no grant for that type.
+     */
+    restricted_resource_types: Array<string>;
+    revoked_at: string | null;
+    scopes: Array<string>;
+    /**
+     * API key secret. Store it securely when you create it.
+     */
+    secret: string;
+    suffix: string;
+    type: 'root' | 'integration' | 'mailbox';
+};
+
+export type TeamKeyPageResponse = SuccessEnvelope & {
+    data: Array<TeamKey>;
+    meta?: ResponseMeta;
+    pagination: CursorPagination;
 };
 
 export type IncomingLogItemResponse = SuccessEnvelope & {
@@ -2527,6 +2667,280 @@ export type ManagementGetInboxLogResponses = {
 
 export type ManagementGetInboxLogResponse = ManagementGetInboxLogResponses[keyof ManagementGetInboxLogResponses];
 
+export type ManagementListApiKeysData = {
+    body?: never;
+    path?: never;
+    query?: {
+        cursor?: string;
+        limit?: number;
+    };
+    url: '/keys';
+};
+
+export type ManagementListApiKeysErrors = {
+    /**
+     * Authentication required
+     */
+    401: ApiError;
+    /**
+     * Insufficient permissions
+     */
+    403: ApiError;
+    /**
+     * Rate limit exceeded
+     */
+    429: ApiError;
+    /**
+     * Internal error
+     */
+    500: ApiError;
+    /**
+     * Service temporarily unavailable
+     */
+    503: ApiError;
+};
+
+export type ManagementListApiKeysError = ManagementListApiKeysErrors[keyof ManagementListApiKeysErrors];
+
+export type ManagementListApiKeysResponses = {
+    /**
+     * API key page
+     */
+    200: TeamKeyPageResponse;
+};
+
+export type ManagementListApiKeysResponse = ManagementListApiKeysResponses[keyof ManagementListApiKeysResponses];
+
+export type ManagementCreateApiKeyData = {
+    body: CreateTeamKeyRequest;
+    headers?: {
+        /**
+         * Use the same value to prevent duplicate keys. A replay returns 409. The first response contains the secret.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/keys';
+};
+
+export type ManagementCreateApiKeyErrors = {
+    /**
+     * Invalid request
+     */
+    400: ApiError;
+    /**
+     * Authentication required
+     */
+    401: ApiError;
+    /**
+     * Insufficient permissions
+     */
+    403: ApiError;
+    /**
+     * Team API key limit reached or request already processed
+     */
+    409: ApiError;
+    /**
+     * Request body too large
+     */
+    413: ApiError;
+    /**
+     * Invalid request
+     */
+    422: ApiError;
+    /**
+     * Rate limit exceeded
+     */
+    429: ApiError;
+    /**
+     * Internal error
+     */
+    500: ApiError;
+    /**
+     * Service temporarily unavailable
+     */
+    503: ApiError;
+};
+
+export type ManagementCreateApiKeyError = ManagementCreateApiKeyErrors[keyof ManagementCreateApiKeyErrors];
+
+export type ManagementCreateApiKeyResponses = {
+    /**
+     * API key created
+     */
+    201: CreatedTeamKeyResponse;
+};
+
+export type ManagementCreateApiKeyResponse = ManagementCreateApiKeyResponses[keyof ManagementCreateApiKeyResponses];
+
+export type ManagementRevokeApiKeyData = {
+    body?: never;
+    path: {
+        public_id: string;
+    };
+    query?: never;
+    url: '/keys/{public_id}';
+};
+
+export type ManagementRevokeApiKeyErrors = {
+    /**
+     * Authentication required
+     */
+    401: ApiError;
+    /**
+     * Insufficient permissions
+     */
+    403: ApiError;
+    /**
+     * API key not found
+     */
+    404: ApiError;
+    /**
+     * Another mail password operation is in progress
+     */
+    409: ApiError;
+    /**
+     * Rate limit exceeded
+     */
+    429: ApiError;
+    /**
+     * Internal error
+     */
+    500: ApiError;
+    /**
+     * Service temporarily unavailable
+     */
+    503: ApiError;
+};
+
+export type ManagementRevokeApiKeyError = ManagementRevokeApiKeyErrors[keyof ManagementRevokeApiKeyErrors];
+
+export type ManagementRevokeApiKeyResponses = {
+    /**
+     * API key revoked
+     */
+    200: DeletedTeamKeyResponse;
+};
+
+export type ManagementRevokeApiKeyResponse = ManagementRevokeApiKeyResponses[keyof ManagementRevokeApiKeyResponses];
+
+export type ManagementGetApiKeyData = {
+    body?: never;
+    headers?: {
+        'If-None-Match'?: string;
+    };
+    path: {
+        public_id: string;
+    };
+    query?: never;
+    url: '/keys/{public_id}';
+};
+
+export type ManagementGetApiKeyErrors = {
+    /**
+     * Authentication required
+     */
+    401: ApiError;
+    /**
+     * Insufficient permissions
+     */
+    403: ApiError;
+    /**
+     * API key not found
+     */
+    404: ApiError;
+    /**
+     * Rate limit exceeded
+     */
+    429: ApiError;
+    /**
+     * Internal error
+     */
+    500: ApiError;
+    /**
+     * Service temporarily unavailable
+     */
+    503: ApiError;
+};
+
+export type ManagementGetApiKeyError = ManagementGetApiKeyErrors[keyof ManagementGetApiKeyErrors];
+
+export type ManagementGetApiKeyResponses = {
+    /**
+     * API key
+     */
+    200: TeamKeyResponse;
+};
+
+export type ManagementGetApiKeyResponse = ManagementGetApiKeyResponses[keyof ManagementGetApiKeyResponses];
+
+export type ManagementUpdateApiKeyData = {
+    body: UpdateTeamKeyRequest;
+    headers?: {
+        'If-Match'?: string;
+    };
+    path: {
+        public_id: string;
+    };
+    query?: never;
+    url: '/keys/{public_id}';
+};
+
+export type ManagementUpdateApiKeyErrors = {
+    /**
+     * Invalid request
+     */
+    400: ApiError;
+    /**
+     * Authentication required
+     */
+    401: ApiError;
+    /**
+     * Insufficient permissions
+     */
+    403: ApiError;
+    /**
+     * API key not found
+     */
+    404: ApiError;
+    /**
+     * API key changed
+     */
+    409: ApiError;
+    /**
+     * Request body too large
+     */
+    413: ApiError;
+    /**
+     * Invalid request
+     */
+    422: ApiError;
+    /**
+     * Rate limit exceeded
+     */
+    429: ApiError;
+    /**
+     * Internal error
+     */
+    500: ApiError;
+    /**
+     * Service temporarily unavailable
+     */
+    503: ApiError;
+};
+
+export type ManagementUpdateApiKeyError = ManagementUpdateApiKeyErrors[keyof ManagementUpdateApiKeyErrors];
+
+export type ManagementUpdateApiKeyResponses = {
+    /**
+     * API key updated
+     */
+    200: TeamKeyResponse;
+};
+
+export type ManagementUpdateApiKeyResponse = ManagementUpdateApiKeyResponses[keyof ManagementUpdateApiKeyResponses];
+
 export type ManagementGetMailboxSendPolicyData = {
     body?: never;
     headers?: {
@@ -2539,9 +2953,9 @@ export type ManagementGetMailboxSendPolicyData = {
         /**
          * Policy level to read or replace.
          */
-        scope: 'team' | 'mailbox' | 'api_key' | 'oauth_grant' | 'agent_registration';
+        scope: 'team' | 'mailbox';
         /**
-         * Public ID of the team, inbox, API key, connected-app grant or agent registration.
+         * Public ID of the team or inbox.
          */
         public_id: string;
     };
@@ -2619,9 +3033,9 @@ export type ManagementReplaceMailboxSendPolicyData = {
         /**
          * Policy level to read or replace.
          */
-        scope: 'team' | 'mailbox' | 'api_key' | 'oauth_grant' | 'agent_registration';
+        scope: 'team' | 'mailbox';
         /**
-         * Public ID of the team, inbox, API key, connected-app grant or agent registration.
+         * Public ID of the team or inbox.
          */
         public_id: string;
     };
@@ -3244,11 +3658,11 @@ export type ManagementGetMailboxCostUsageErrors = {
      */
     401: ApiError;
     /**
-     * Required team-wide access or permission is missing.
+     * Your credential type or permissions do not allow this request.
      */
     403: ApiError;
     /**
-     * Mailbox usage is unavailable to this team.
+     * Mailbox usage is unavailable.
      */
     404: ApiError;
     /**
@@ -3356,6 +3770,70 @@ export type ManagementGetConnectionResponses = {
 };
 
 export type ManagementGetConnectionResponse = ManagementGetConnectionResponses[keyof ManagementGetConnectionResponses];
+
+export type ManagementListPermissionsData = {
+    body?: never;
+    headers?: {
+        /**
+         * Send the `ETag` from a previous response with the same `category`, `q`, `cursor` and `limit`.
+         */
+        'If-None-Match'?: string;
+    };
+    path?: never;
+    query?: {
+        /**
+         * Filter by the exact category name, such as `account`.
+         */
+        category?: string;
+        /**
+         * Match part of a category name, permission name or label, scope, endpoint path or description. Matching ignores case.
+         */
+        q?: string;
+        /**
+         * Omit `cursor` for the first page. Pass `pagination.next_cursor` as `cursor` with the same filters to continue.
+         */
+        cursor?: string;
+        /**
+         * Number of endpoints to return. Values above 100 are capped.
+         */
+        limit?: number;
+    };
+    url: '/permissions';
+};
+
+export type ManagementListPermissionsErrors = {
+    /**
+     * Invalid query parameter
+     */
+    400: ApiError;
+    /**
+     * Authentication required
+     */
+    401: ApiError;
+    /**
+     * Credential is not authorised
+     */
+    403: ApiError;
+    /**
+     * Rate limit exceeded
+     */
+    429: ApiError;
+    /**
+     * Authentication service temporarily unavailable
+     */
+    503: ApiError;
+};
+
+export type ManagementListPermissionsError = ManagementListPermissionsErrors[keyof ManagementListPermissionsErrors];
+
+export type ManagementListPermissionsResponses = {
+    /**
+     * Permission catalogue page
+     */
+    200: PermissionCatalogueResponse;
+};
+
+export type ManagementListPermissionsResponse = ManagementListPermissionsResponses[keyof ManagementListPermissionsResponses];
 
 export type ManagementListProvidersData = {
     body?: never;

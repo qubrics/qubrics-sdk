@@ -25,8 +25,8 @@ def validate_auth(*, api_key: str | None, access_token: AccessToken | None, surf
 
 def validate_api_key(api_key: str, *, surface: ApiKeySurface) -> None:
     if surface == "root":
-        if not api_key.startswith("smx_root_"):
-            raise ValueError("Expected a smx_root_ API key for the root surface")
+        if not api_key.startswith(("smx_root_", "smx_int_")):
+            raise ValueError("Expected a smx_root_ or smx_int_ API key for the management surface")
         return
 
     if surface == "mailbox":

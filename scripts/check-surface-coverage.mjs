@@ -14,6 +14,15 @@ const writeMatrix = process.argv.includes("--write");
 const writeProvenance = process.argv.includes("--write-provenance");
 const inputDir = resolve(process.env.OPENAPI_INPUT_DIR ?? findDefaultInputDir());
 const matrixPath = resolve("docs/surface-coverage.md");
+const rustManagementKeysPath = "rust/src/generated/management_keys.rs";
+const rustManagementKeyIds = new Set([
+  "managementCreateApiKey",
+  "managementGetApiKey",
+  "managementListApiKeys",
+  "managementListPermissions",
+  "managementRevokeApiKey",
+  "managementUpdateApiKey",
+]);
 
 const operations = loadOperations(inputDir);
 const cliOperations = loadCliOperations();
@@ -92,13 +101,54 @@ if (writeProvenance) {
     );
   writeFileSync("rust/operation-decisions.json", `${JSON.stringify(rust.manifest, null, 2)}\n`);
   writeFileSync("rust/src/generated/mod.rs", provenance);
+  writeFileSync(rustManagementKeysPath, rust.managementKeys);
 }
 
 console.log(`Surface coverage checks passed for ${operations.length} OpenAPI operations.`);
 
 function loadRustDecisions() {
   const manifest = readJson("rust/operation-decisions.json");
-  const provenance = readFileSync("rust/src/generated/mod.rs", "utf8");
+  const recordedProvenance = readFileSync("rust/src/generated/mod.rs", "utf8");
+  const generatedOperations = operations.filter(({ operationId }) => rustManagementKeyIds.has(operationId));
+  if (generatedOperations.length !== rustManagementKeyIds.size) failures.push("Rust Management key operations are missing from OpenAPI");
+  const generatedDecisions = generatedOperations.map(({ operationId, method, path, headerParams }) => {
+    const conditionalRead = headerParams.some(({ name }) => name.toLowerCase() === "if-none-match");
+    return {
+      operationId,
+      method: method.toUpperCase(),
+      path,
+      publicMethods: [rustMethodName(operationId)],
+      decision: conditionalRead ? "named-partial" : "named-complete",
+      reason: conditionalRead
+        ? "Generated JSON method. Conditional GET and 304 responses are outside its interface."
+        : "Generated JSON method for this operation.",
+      generated: true,
+    };
+  });
+  const managementKeys = renderRustManagementKeys(generatedOperations);
+  const decisions = [...manifest.operations.filter(({ generated }) => !generated), ...generatedDecisions]
+    .sort((left, right) => left.operationId.localeCompare(right.operationId));
+  const managementConstants = decisions
+    .filter(({ operationId, publicMethods }) => operationId.startsWith("management") && publicMethods.length > 0)
+    .map(({ operationId, method, path }) => {
+      const values = [operationId, method, path].map((value) => JSON.stringify(value));
+      const inline = `    Operation::new(${values.join(", ")}),`;
+      return inline.length <= 100 ? inline : `    Operation::new(\n        ${values.join(",\n        ")},\n    ),`;
+    })
+    .join("\n");
+  const provenance = recordedProvenance.replace(
+    /(pub const MANAGEMENT_OPERATIONS: &\[Operation\] = &\[\n)[\s\S]*?(\n\];)/,
+    (_match, prefix, suffix) => prefix + managementConstants + suffix,
+  );
+  if (writeProvenance) {
+    manifest.operations = decisions;
+  } else {
+    if (stableJson(manifest.operations) !== stableJson(decisions)) failures.push("Rust operation decision drift");
+    if (provenance !== recordedProvenance) failures.push("Rust Management operation provenance drift");
+    if (!existsSync(rustManagementKeysPath) || readFileSync(rustManagementKeysPath, "utf8") !== managementKeys) {
+      failures.push("Rust generated Management key methods are stale");
+    }
+  }
   const hashes = {};
   const paths = {};
   for (const { file } of specs) {
@@ -134,12 +184,82 @@ function loadRustDecisions() {
   for (const operation of operations) if (!entries.has(operation.operationId)) failures.push(`Rust missing decision ${operation.operationId}`);
   for (const operationId of constants.keys()) if (!entries.has(operationId)) failures.push(`Rust stale named provenance ${operationId}`);
   for (const surface of ["sending", "mailbox", "management"]) {
-    const source = readFileSync(`rust/src/${surface}.rs`, "utf8");
+    let source = readFileSync(`rust/src/${surface}.rs`, "utf8");
+    if (surface === "management") source += managementKeys;
     const actual = [...source.matchAll(/pub async fn (\w+)/g)].map((match) => match[1]).filter((method) => !method.startsWith("raw_"));
     const recorded = [...entries.values()].filter((entry) => entry.operationId.startsWith(surface)).flatMap((entry) => entry.publicMethods ?? []);
     if (new Set(recorded).size !== recorded.length || stableJson([...actual].sort()) !== stableJson([...recorded].sort())) failures.push(`Rust ${surface} public method inventory drift`);
   }
-  return { decisions: entries, manifest, provenance, hashes, paths };
+  return { decisions: entries, manifest, provenance, hashes, paths, managementKeys };
+}
+
+function rustMethodName(operationId) {
+  return operationId.slice("management".length).replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
+}
+
+function renderRustManagementKeys(keyOperations) {
+  const methods = keyOperations.map((operation) => {
+    const { method, operationId, path, pathParams, queryParams, headerParams } = operation;
+    const supportedHeader = { get: "if-none-match", post: "idempotency-key", patch: "if-match" }[method];
+    if (headerParams.some(({ name, required }) => required || name.toLowerCase() !== supportedHeader)) {
+      throw new Error(`${operationId}: unsupported Rust request header`);
+    }
+    const hasBody = operation.bodyKind === "json";
+    const argumentsList = ["&self", ...pathParams.map(({ name }) => `${name}: &str`)];
+    const lines = [];
+    let requestPath = JSON.stringify(path);
+    if (pathParams.length > 0) {
+      const format = JSON.stringify(path.replace(/\{\w+\}/g, "{}"));
+      const segments = pathParams.map(({ name }) => `encode_path_segment(${name})`).join(", ");
+      lines.push(`        let path = format!(${format}, ${segments});`);
+      requestPath = "&path";
+    }
+    if (queryParams.length > 0) {
+      lines.push("        let mut query = url::form_urlencoded::Serializer::new(String::new());");
+      for (const { name, schema, required } of queryParams) {
+        const type = { string: "&str", integer: "i64" }[schema?.type];
+        if (required || !type) throw new Error(`${operationId}: unsupported Rust query parameter ${name}`);
+        argumentsList.push(`${name}: Option<${type}>`);
+        const value = type === "&str" ? name : `&${name}.to_string()`;
+        lines.push(`        if let Some(${name}) = ${name} {`, `            query.append_pair("${name}", ${value});`, "        }");
+      }
+      lines.push(
+        "        let query = query.finish();",
+        "        let path = if query.is_empty() {",
+        `            ${requestPath}.to_owned()`,
+        "        } else {",
+        `            format!("{}?{query}", ${requestPath})`,
+        "        };",
+      );
+      requestPath = "&path";
+    }
+    if (hasBody) argumentsList.push("body: &B", "options: &RequestOptions");
+    const requestArguments = hasBody ? `${requestPath}, body, options` : requestPath;
+    lines.push(`        self.raw_${method}(${requestArguments}).await`);
+    const signature = `    pub async fn ${rustMethodName(operationId)}${hasBody ? "<B>" : ""}`;
+    const returnType = "Result<Response<Value>>";
+    const inline = `${signature}(${argumentsList.join(", ")}) -> ${returnType}`;
+    const declaration = inline.length <= 100
+      ? inline
+      : `${signature}(\n${argumentsList.map((argument) => `        ${argument},`).join("\n")}\n    ) -> ${returnType}`;
+    return [
+      hasBody ? `${declaration}\n    where\n        B: Serialize + ?Sized,\n    {` : `${declaration} {`,
+      ...lines,
+      "    }",
+    ].join("\n");
+  });
+  return [
+    "// Generated by scripts/check-surface-coverage.mjs from the Management OpenAPI snapshot.",
+    "use crate::core::{encode_path_segment, RequestOptions, Response, Result};",
+    "use crate::management::ManagementClient;",
+    "use serde::Serialize;",
+    "use serde_json::Value;",
+    "",
+    "impl ManagementClient {",
+    methods.join("\n\n"),
+    "}",
+    "",
+  ].join("\n");
 }
 
 function findDefaultInputDir() {
@@ -415,6 +535,7 @@ function compareCliOperation(operation, cli) {
 }
 
 function commandKeyKindForOperation(operation, surface) {
+  if (operation.operationId === "managementListPermissions") return "any";
   if (operation.operationId === "sendingCompleteAttachmentUpload" ||
       (Array.isArray(operation.security) && operation.security.length === 0)) {
     return "none";
@@ -453,6 +574,10 @@ function mcpDecision(operation, curatedMcp) {
 
 function mcpExclusionReason(operation) {
   const id = operation.operationId;
+
+  if (rustManagementKeyIds.has(id)) {
+    return "Use the SDK or CLI for API key management and permission discovery.";
+  }
 
   if (/^management(Get|Replace)MailboxSendPolicy$/.test(id)) {
     return "Sending policy administration requires scope-dependent administrative permissions; use SDK or CLI with an administrative connection.";

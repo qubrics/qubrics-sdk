@@ -209,6 +209,61 @@ impl Drop for Server {
 }
 
 #[tokio::test]
+async fn management_key_methods_use_the_published_routes() {
+    let mut server = Server::new(json!({
+        "ok": true,
+        "data": {"id": "key_fixture"},
+        "meta": {"request_id": "req_key_fixture"}
+    }));
+    let client = ManagementClient::new("smx_int_fixture")
+        .unwrap()
+        .with_base_url(server.base())
+        .unwrap();
+    let body = json!({
+        "name": "Fixture",
+        "scopes": ["mailbox.read"],
+        "resources": [{"type": "mailbox", "id": "mbx_fixture"}]
+    });
+    let options = RequestOptions::new().idempotency_key("fixture-create");
+
+    client.list_api_keys(Some("a/b"), Some(2)).await.unwrap();
+    let created = client.create_api_key(&body, &options).await.unwrap();
+    assert_eq!(created.data["id"], "key_fixture");
+    client.get_api_key("key/fixture").await.unwrap();
+    let update = RequestOptions::new().if_match("fixture-etag");
+    client
+        .update_api_key("key/fixture", &json!({"name": "Updated"}), &update)
+        .await
+        .unwrap();
+    client.revoke_api_key("key/fixture").await.unwrap();
+    client
+        .list_permissions(Some("key"), Some("key scope"), None, Some(10))
+        .await
+        .unwrap();
+
+    let requests = server.finish();
+    let request_lines: Vec<_> = requests
+        .iter()
+        .filter_map(|request| request.lines().next())
+        .collect();
+    assert_eq!(
+        request_lines,
+        [
+            "GET /api/v1/keys?cursor=a%2Fb&limit=2 HTTP/1.1",
+            "POST /api/v1/keys HTTP/1.1",
+            "GET /api/v1/keys/key%2Ffixture HTTP/1.1",
+            "PATCH /api/v1/keys/key%2Ffixture HTTP/1.1",
+            "DELETE /api/v1/keys/key%2Ffixture HTTP/1.1",
+            "GET /api/v1/permissions?category=key&q=key+scope&limit=10 HTTP/1.1",
+        ],
+    );
+    assert!(requests[1].contains("idempotency-key: fixture-create\r\n"));
+    assert!(requests[3].contains("if-match: fixture-etag\r\n"));
+    let (_, request_body) = requests[1].split_once("\r\n\r\n").unwrap();
+    assert_eq!(serde_json::from_str::<Value>(request_body).unwrap(), body);
+}
+
+#[tokio::test]
 async fn sending_accepts_inline_and_uploaded_attachments_on_single_and_batch_routes() {
     let body = json!({
         "from":{"email":"sender@example.test"},"to":{"email":"recipient@example.test"},

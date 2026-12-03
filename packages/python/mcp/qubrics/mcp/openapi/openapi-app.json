@@ -15,6 +15,7 @@
                   "missing_parameter",
                   "authentication_required",
                   "insufficient_permissions",
+                  "key_spend_limit_exceeded",
                   "not_found",
                   "conflict",
                   "limit_exceeded",
@@ -415,6 +416,117 @@
         ],
         "type": "object"
       },
+      "CreatedTeamKey": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "mailbox_api_only": {
+            "description": "Whether the key can send only through the Mailbox API.",
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/TeamKeyResource"
+            },
+            "type": "array"
+          },
+          "restricted_resource_types": {
+            "description": "Resource types with a restriction. A listed type with no entries in resources has no grant for that type.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "revoked_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "secret": {
+            "description": "API key secret. Store it securely when you create it.",
+            "type": "string"
+          },
+          "suffix": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "root",
+              "integration",
+              "mailbox"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "prefix",
+          "suffix",
+          "scopes",
+          "resources",
+          "restricted_resource_types",
+          "mailbox_api_only",
+          "created_at",
+          "expires_at",
+          "revoked_at",
+          "secret"
+        ],
+        "type": "object"
+      },
+      "CreatedTeamKeyResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SuccessEnvelope"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/CreatedTeamKey"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ResponseMeta"
+              }
+            },
+            "required": [
+              "data"
+            ],
+            "type": "object"
+          }
+        ],
+        "unevaluatedProperties": false
+      },
       "CreateMailboxDraft": {
         "additionalProperties": false,
         "properties": {
@@ -688,6 +800,47 @@
         ],
         "type": "object"
       },
+      "CreateTeamKeyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expires_at": {
+            "description": "Expiry date and time. Use null for a key that does not expire.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "resources": {
+            "description": "Select mailbox, sending_account or delivery_group resources. An unlisted type is unrestricted. Choose sending accounts or delivery groups for a key.",
+            "items": {
+              "$ref": "#/components/schemas/TeamKeyResource"
+            },
+            "maxItems": 300,
+            "type": "array"
+          },
+          "scopes": {
+            "description": "Scopes from the permission catalogue.",
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "scopes"
+        ],
+        "type": "object"
+      },
       "CursorPagination": {
         "additionalProperties": false,
         "properties": {
@@ -702,6 +855,44 @@
           "has_more"
         ],
         "type": "object"
+      },
+      "DeletedTeamKeyResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SuccessEnvelope"
+          },
+          {
+            "properties": {
+              "data": {
+                "additionalProperties": false,
+                "properties": {
+                  "deleted": {
+                    "enum": [
+                      true
+                    ],
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "deleted"
+                ],
+                "type": "object"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ResponseMeta"
+              }
+            },
+            "required": [
+              "data"
+            ],
+            "type": "object"
+          }
+        ],
+        "unevaluatedProperties": false
       },
       "DeliveryLogDetail": {
         "additionalProperties": false,
@@ -1681,6 +1872,85 @@
           }
         ],
         "unevaluatedProperties": false
+      },
+      "KeySpendLimitError": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "key_spend_limit_exceeded"
+                ],
+                "type": "string"
+              },
+              "doc_url": {
+                "type": "string"
+              },
+              "limit_microdollars": {
+                "description": "The API key's spend limit in microdollars.",
+                "exclusiveMinimum": 0,
+                "type": "integer"
+              },
+              "message": {
+                "description": "Human-readable error description",
+                "type": "string"
+              },
+              "resets_at": {
+                "description": "When the spend limit resets, in UTC.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "retryable": {
+                "enum": [
+                  false
+                ],
+                "type": "boolean"
+              },
+              "spent_microdollars": {
+                "description": "Settled spend in the current period.",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "doc_url",
+              "retryable",
+              "limit_microdollars",
+              "spent_microdollars",
+              "resets_at"
+            ],
+            "type": "object"
+          },
+          "meta": {
+            "additionalProperties": false,
+            "properties": {
+              "request_id": {
+                "example": "req_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "type": "string"
+              }
+            },
+            "required": [
+              "request_id"
+            ],
+            "type": "object"
+          },
+          "ok": {
+            "enum": [
+              false
+            ],
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok",
+          "error",
+          "meta"
+        ],
+        "type": "object"
       },
       "Mailbox": {
         "additionalProperties": false,
@@ -7264,6 +7534,173 @@
         },
         "type": "object"
       },
+      "PermissionCatalogueEndpoint": {
+        "additionalProperties": false,
+        "properties": {
+          "access": {
+            "enum": [
+              "read",
+              "write"
+            ],
+            "type": "string"
+          },
+          "api": {
+            "enum": [
+              "management",
+              "mailbox",
+              "sending"
+            ],
+            "type": "string"
+          },
+          "billing": {
+            "enum": [
+              "paid",
+              "free"
+            ],
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "scope_groups": {
+            "description": "Legacy scope requirements. A key must cover every scope in one applicable group. For sending policies, use the group for the requested team or inbox target.",
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "operation_id",
+          "api",
+          "method",
+          "path",
+          "description",
+          "billing",
+          "access",
+          "scope_groups"
+        ],
+        "type": "object"
+      },
+      "PermissionCatalogueResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SuccessEnvelope"
+          },
+          {
+            "properties": {
+              "data": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "levels": {
+                      "items": {
+                        "enum": [
+                          "read",
+                          "write"
+                        ],
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "permissions": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "endpoints": {
+                            "items": {
+                              "$ref": "#/components/schemas/PermissionCatalogueEndpoint"
+                            },
+                            "type": "array"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "levels": {
+                            "items": {
+                              "enum": [
+                                "read",
+                                "write"
+                              ],
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "label",
+                          "levels",
+                          "endpoints"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "unscoped_endpoints": {
+                      "items": {
+                        "$ref": "#/components/schemas/PermissionCatalogueEndpoint"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "levels",
+                    "permissions",
+                    "unscoped_endpoints"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "meta": {
+                "additionalProperties": false,
+                "properties": {
+                  "request_id": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "request_id",
+                  "version"
+                ],
+                "type": "object"
+              },
+              "pagination": {
+                "$ref": "#/components/schemas/CursorPagination"
+              }
+            },
+            "required": [
+              "data",
+              "pagination"
+            ],
+            "type": "object"
+          }
+        ],
+        "unevaluatedProperties": false
+      },
       "ProviderAllowedActions": {
         "additionalProperties": false,
         "properties": {
@@ -9153,6 +9590,161 @@
         ],
         "type": "object"
       },
+      "TeamKey": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "mailbox_api_only": {
+            "description": "Whether the key can send only through the Mailbox API.",
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/TeamKeyResource"
+            },
+            "type": "array"
+          },
+          "restricted_resource_types": {
+            "description": "Resource types with a restriction. A listed type with no entries in resources has no grant for that type.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "revoked_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "suffix": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "root",
+              "integration",
+              "mailbox"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "prefix",
+          "suffix",
+          "scopes",
+          "resources",
+          "restricted_resource_types",
+          "mailbox_api_only",
+          "created_at",
+          "expires_at",
+          "revoked_at"
+        ],
+        "type": "object"
+      },
+      "TeamKeyPageResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SuccessEnvelope"
+          },
+          {
+            "properties": {
+              "data": {
+                "items": {
+                  "$ref": "#/components/schemas/TeamKey"
+                },
+                "type": "array"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ResponseMeta"
+              },
+              "pagination": {
+                "$ref": "#/components/schemas/CursorPagination"
+              }
+            },
+            "required": [
+              "data",
+              "pagination"
+            ],
+            "type": "object"
+          }
+        ],
+        "unevaluatedProperties": false
+      },
+      "TeamKeyResource": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "maxLength": 32,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "type": "object"
+      },
+      "TeamKeyResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SuccessEnvelope"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/TeamKey"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ResponseMeta"
+              }
+            },
+            "required": [
+              "data"
+            ],
+            "type": "object"
+          }
+        ],
+        "unevaluatedProperties": false
+      },
       "Transaction": {
         "additionalProperties": false,
         "properties": {
@@ -9555,6 +10147,44 @@
               "string",
               "null"
             ]
+          }
+        },
+        "type": "object"
+      },
+      "UpdateTeamKeyRequest": {
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "expires_at": {
+            "description": "Expiry date and time. Use null for a key that does not expire.",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "resources": {
+            "description": "Replaces the complete resource selection. Omit the field to keep the current selection. An empty array clears it if the calling key has unrestricted access.",
+            "items": {
+              "$ref": "#/components/schemas/TeamKeyResource"
+            },
+            "maxItems": 300,
+            "type": "array"
+          },
+          "scopes": {
+            "description": "Scopes from the permission catalogue.",
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -10521,7 +11151,7 @@
     }
   },
   "info": {
-    "description": "Programmatic access to your Qubrics email infrastructure.",
+    "description": "Marketing APIs for AI. Qubrics is building one gateway for partner APIs, hosted services and connected accounts. Email is live. Use the Management API to manage sending providers, domains, agent mailboxes and webhooks.",
     "title": "Qubrics API",
     "version": "1.0.0"
   },
@@ -12149,9 +12779,661 @@
         ]
       }
     },
+    "/keys": {
+      "get": {
+        "description": "Lists the team's keys, including mail password keys. Use the previous page's cursor to continue.",
+        "operationId": "managementListApiKeys",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamKeyPageResponse"
+                }
+              }
+            },
+            "description": "API key page"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Insufficient permissions"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service temporarily unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List API keys",
+        "tags": [
+          "API keys"
+        ],
+        "x-qubrics-api-key-scopes": [
+          "key.read"
+        ],
+        "x-qubrics-suspension-exempt": true
+      },
+      "post": {
+        "description": "Creates a team API key and returns its secret once. The calling key limits the scopes, resources and expiry it can grant. A created key remains active if the key that created it is revoked.",
+        "operationId": "managementCreateApiKey",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "description": "Use the same value to prevent duplicate keys. A replay returns 409. The first response contains the secret.",
+              "maxLength": 255,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTeamKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedTeamKeyResponse"
+                }
+              }
+            },
+            "description": "API key created",
+            "headers": {
+              "Location": {
+                "description": "URL of the API key record.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Insufficient permissions"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Team API key limit reached or request already processed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service temporarily unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create an API key",
+        "tags": [
+          "API keys"
+        ],
+        "x-qubrics-api-key-scopes": [
+          "key.create"
+        ],
+        "x-qubrics-suspension-exempt": true
+      }
+    },
+    "/keys/{public_id}": {
+      "delete": {
+        "description": "Revokes a team API key or mail password key. Keys it created remain active.",
+        "operationId": "managementRevokeApiKey",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "public_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedTeamKeyResponse"
+                }
+              }
+            },
+            "description": "API key revoked"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "API key not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Another mail password operation is in progress"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service temporarily unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Revoke an API key",
+        "tags": [
+          "API keys"
+        ],
+        "x-qubrics-api-key-scopes": [
+          "key.revoke"
+        ],
+        "x-qubrics-suspension-exempt": true
+      },
+      "get": {
+        "description": "Returns a team API key's metadata. Use If-None-Match to receive a 304 when it is unchanged.",
+        "operationId": "managementGetApiKey",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "public_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-None-Match",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamKeyResponse"
+                }
+              }
+            },
+            "description": "API key",
+            "headers": {
+              "ETag": {
+                "description": "Weak entity tag for the API key.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "API key unchanged",
+            "headers": {
+              "ETag": {
+                "description": "Weak entity tag for the API key.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "API key not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service temporarily unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get an API key",
+        "tags": [
+          "API keys"
+        ],
+        "x-qubrics-api-key-scopes": [
+          "key.read"
+        ],
+        "x-qubrics-suspension-exempt": true
+      },
+      "patch": {
+        "description": "Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail password keys can be revoked only.",
+        "operationId": "managementUpdateApiKey",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "public_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTeamKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamKeyResponse"
+                }
+              }
+            },
+            "description": "API key updated",
+            "headers": {
+              "ETag": {
+                "description": "Weak entity tag for the API key.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "API key not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "API key changed"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Request body too large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Internal error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Service temporarily unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update an API key",
+        "tags": [
+          "API keys"
+        ],
+        "x-qubrics-api-key-scopes": [
+          "key.update"
+        ],
+        "x-qubrics-suspension-exempt": true
+      }
+    },
     "/mailbox-send-policies/{scope}/{public_id}": {
       "get": {
-        "description": "Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies. Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies. Integration and mailbox keys cannot manage these policies.",
+        "description": "Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative connection. The legacy read and write scopes are team.read and team.update for team policies, and mailbox.admin.read and mailbox.admin.manage for inbox policies.",
         "operationId": "managementGetMailboxSendPolicy",
         "parameters": [
           {
@@ -12163,21 +13445,18 @@
               "description": "Policy level to read or replace.",
               "enum": [
                 "team",
-                "mailbox",
-                "api_key",
-                "oauth_grant",
-                "agent_registration"
+                "mailbox"
               ],
               "type": "string"
             }
           },
           {
-            "description": "Public ID of the team, inbox, API key, connected-app grant or agent registration.",
+            "description": "Public ID of the team or inbox.",
             "in": "path",
             "name": "public_id",
             "required": true,
             "schema": {
-              "description": "Public ID of the team, inbox, API key, connected-app grant or agent registration.",
+              "description": "Public ID of the team or inbox.",
               "maxLength": 128,
               "minLength": 1,
               "type": "string"
@@ -12338,11 +13617,6 @@
             "oauth2": [
               "mailbox.admin.read"
             ]
-          },
-          {
-            "oauth2": [
-              "key.read"
-            ]
           }
         ],
         "summary": "Get a sending policy",
@@ -12351,7 +13625,7 @@
         ]
       },
       "put": {
-        "description": "Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies. Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies. Integration and mailbox keys cannot manage these policies.",
+        "description": "Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative connection. The legacy read and write scopes are team.read and team.update for team policies, and mailbox.admin.read and mailbox.admin.manage for inbox policies.",
         "operationId": "managementReplaceMailboxSendPolicy",
         "parameters": [
           {
@@ -12363,21 +13637,18 @@
               "description": "Policy level to read or replace.",
               "enum": [
                 "team",
-                "mailbox",
-                "api_key",
-                "oauth_grant",
-                "agent_registration"
+                "mailbox"
               ],
               "type": "string"
             }
           },
           {
-            "description": "Public ID of the team, inbox, API key, connected-app grant or agent registration.",
+            "description": "Public ID of the team or inbox.",
             "in": "path",
             "name": "public_id",
             "required": true,
             "schema": {
-              "description": "Public ID of the team, inbox, API key, connected-app grant or agent registration.",
+              "description": "Public ID of the team or inbox.",
               "maxLength": 128,
               "minLength": 1,
               "type": "string"
@@ -12546,11 +13817,6 @@
           {
             "oauth2": [
               "mailbox.admin.manage"
-            ]
-          },
-          {
-            "oauth2": [
-              "key.*"
             ]
           }
         ],
@@ -18193,7 +19459,7 @@
     },
     "/mailbox/sender-choices": {
       "get": {
-        "description": "Intersects current team, inbox and credential policies with provider restrictions and selected delivery groups. Subdomains require separate authorisation. Sending checks these permissions again before submission.",
+        "description": "Returns choices allowed by both the team and inbox policies, taking sending account and delivery group restrictions into account. Subdomains require separate authorisation. Sending checks these rules again before submission.",
         "operationId": "mailboxGetSenderChoices",
         "parameters": [
           {
@@ -19333,7 +20599,7 @@
     },
     "/mailboxes": {
       "get": {
-        "description": "Returns a cursor-paginated list of mailboxes configured for the team, ordered by `created_at` descending. Pass `cursor=<next_cursor>` from the previous response to fetch the next page.",
+        "description": "Lists the mailboxes your credential can access, ordered by `created_at` descending. To fetch the next page, pass `cursor=<next_cursor>` using the `next_cursor` value from the previous response.",
         "operationId": "managementListMailboxes",
         "parameters": [
           {
@@ -20474,7 +21740,7 @@
     },
     "/mailboxes/{public_id}/usage": {
       "get": {
-        "description": "Read cumulative mailbox costs for a half-open window: start is included and end is excluded. Requires mailbox.admin.read and team-wide mailbox access. Retained usage remains readable after mailbox deletion while the team and credential remain active. Quantities and USD amounts are decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are reported separately. A pending result can change. Settle a window only when its state is final. This read does not start or complete settlement.",
+        "description": "Read cumulative mailbox costs for a half-open window: start is included and end is excluded. Requires `mailbox.admin.read` and access to the requested mailbox. Retained usage remains readable after mailbox deletion while the team and credential remain active. Quantities and USD amounts are decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are reported separately. A pending result can change. Settle a window only when its state is final. This read does not start or complete settlement.",
         "operationId": "managementGetMailboxCostUsage",
         "parameters": [
           {
@@ -20580,7 +21846,7 @@
                 }
               }
             },
-            "description": "Required team-wide access or permission is missing."
+            "description": "Your credential type or permissions do not allow this request."
           },
           "404": {
             "content": {
@@ -20590,7 +21856,7 @@
                 }
               }
             },
-            "description": "Mailbox usage is unavailable to this team."
+            "description": "Mailbox usage is unavailable."
           },
           "422": {
             "content": {
@@ -20847,6 +22113,202 @@
           }
         ],
         "summary": "Get Management connection",
+        "tags": [
+          "Connection"
+        ]
+      }
+    },
+    "/permissions": {
+      "get": {
+        "description": "Any valid API key can read this free catalogue of categories, permissions, grant levels and endpoints. Categories and permissions can span pages. `meta.version` is shared across pages and changes when the catalogue changes.\n\nTo match the dashboard, check the key's scopes against the Management and Mailbox endpoints that require a permission across all pages for each category and permission. A `.write` grant includes reads. Root keys cannot use Mailbox endpoints. Mailbox keys cannot manage sending policies and can read inbox logs with `email.receive` or `mailbox.read`. Evaluate team and inbox sending-policy requirements separately. Integration keys need the corresponding category or permission grant for sending policies.\n\nCoverage is `none` when the key meets no requirements. It is `write` when the key meets every requirement and the group has a write requirement or the key has an explicit write grant. An explicit write grant is `*`, the category's `.write` scope or, for permission coverage, the permission's `.write` scope. Otherwise, use `read` when the key meets exactly the read requirements and `part` when it meets some of the requirements. Coverage describes scopes before resource and spending limits apply.",
+        "operationId": "managementListPermissions",
+        "parameters": [
+          {
+            "description": "Send the `ETag` from a previous response with the same `category`, `q`, `cursor` and `limit`.",
+            "in": "header",
+            "name": "If-None-Match",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "description": "Filter by the exact category name, such as `account`.",
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Match part of a category name, permission name or label, scope, endpoint path or description. Matching ignores case.",
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "description": "Omit `cursor` for the first page. Pass `pagination.next_cursor` as `cursor` with the same filters to continue.",
+              "maxLength": 128,
+              "pattern": "^[a-zA-Z][a-zA-Z0-9._-]*$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "description": "Number of endpoints to return. Values above 100 are capped.",
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PermissionCatalogueResponse"
+                }
+              }
+            },
+            "description": "Permission catalogue page",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "The current `ETag` matches `If-None-Match`. The response has no body.",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Invalid query parameter"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Authentication required"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Credential is not authorised"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Rate limit exceeded",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Authentication service temporarily unavailable",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": []
+          }
+        ],
+        "summary": "List the API key permission catalogue",
         "tags": [
           "Connection"
         ]

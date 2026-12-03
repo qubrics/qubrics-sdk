@@ -420,6 +420,68 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 				}
 
+			case 'k': // Prefix: "keys"
+
+				if l := len("keys"); len(elem) >= l && elem[0:l] == "keys" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					switch r.Method {
+					case "GET":
+						s.handleManagementListApiKeysRequest([0]string{}, elemIsEscaped, w, r)
+					case "POST":
+						s.handleManagementCreateApiKeyRequest([0]string{}, elemIsEscaped, w, r)
+					default:
+						s.notAllowed(w, r, "GET,POST")
+					}
+
+					return
+				}
+				switch elem[0] {
+				case '/': // Prefix: "/"
+
+					if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					// Param: "public_id"
+					// Leaf parameter, slashes are prohibited
+					idx := strings.IndexByte(elem, '/')
+					if idx >= 0 {
+						break
+					}
+					args[0] = elem
+					elem = ""
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "DELETE":
+							s.handleManagementRevokeApiKeyRequest([1]string{
+								args[0],
+							}, elemIsEscaped, w, r)
+						case "GET":
+							s.handleManagementGetApiKeyRequest([1]string{
+								args[0],
+							}, elemIsEscaped, w, r)
+						case "PATCH":
+							s.handleManagementUpdateApiKeyRequest([1]string{
+								args[0],
+							}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, "DELETE,GET,PATCH")
+						}
+
+						return
+					}
+
+				}
+
 			case 'm': // Prefix: "m"
 
 				if l := len("m"); len(elem) >= l && elem[0:l] == "m" {
@@ -778,217 +840,54 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 				}
 
-			case 'p': // Prefix: "providers"
+			case 'p': // Prefix: "p"
 
-				if l := len("providers"); len(elem) >= l && elem[0:l] == "providers" {
+				if l := len("p"); len(elem) >= l && elem[0:l] == "p" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					switch r.Method {
-					case "GET":
-						s.handleManagementListProvidersRequest([0]string{}, elemIsEscaped, w, r)
-					case "POST":
-						s.handleManagementCreateProviderRequest([0]string{}, elemIsEscaped, w, r)
-					default:
-						s.notAllowed(w, r, "GET,POST")
-					}
-
-					return
+					break
 				}
 				switch elem[0] {
-				case '/': // Prefix: "/"
+				case 'e': // Prefix: "ermissions"
 
-					if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+					if l := len("ermissions"); len(elem) >= l && elem[0:l] == "ermissions" {
 						elem = elem[l:]
 					} else {
 						break
 					}
 
 					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "GET":
+							s.handleManagementListPermissionsRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, "GET")
+						}
+
+						return
+					}
+
+				case 'r': // Prefix: "roviders"
+
+					if l := len("roviders"); len(elem) >= l && elem[0:l] == "roviders" {
+						elem = elem[l:]
+					} else {
 						break
 					}
-					switch elem[0] {
-					case 'l': // Prefix: "limits"
-						origElem := elem
-						if l := len("limits"); len(elem) >= l && elem[0:l] == "limits" {
-							elem = elem[l:]
-						} else {
-							break
-						}
-
-						if len(elem) == 0 {
-							switch r.Method {
-							case "GET":
-								s.handleManagementGetProviderLimitsRequest([0]string{}, elemIsEscaped, w, r)
-							default:
-								s.notAllowed(w, r, "GET")
-							}
-
-							return
-						}
-						switch elem[0] {
-						case '/': // Prefix: "/sending-accounts/request-increase"
-
-							if l := len("/sending-accounts/request-increase"); len(elem) >= l && elem[0:l] == "/sending-accounts/request-increase" {
-								elem = elem[l:]
-							} else {
-								break
-							}
-
-							if len(elem) == 0 {
-								// Leaf node.
-								switch r.Method {
-								case "POST":
-									s.handleManagementRequestSendingAccountLimitIncreaseRequest([0]string{}, elemIsEscaped, w, r)
-								default:
-									s.notAllowed(w, r, "POST")
-								}
-
-								return
-							}
-
-						}
-
-						elem = origElem
-					case 's': // Prefix: "s"
-						origElem := elem
-						if l := len("s"); len(elem) >= l && elem[0:l] == "s" {
-							elem = elem[l:]
-						} else {
-							break
-						}
-
-						if len(elem) == 0 {
-							break
-						}
-						switch elem[0] {
-						case 'h': // Prefix: "hared-amazon-ses-limit-request"
-
-							if l := len("hared-amazon-ses-limit-request"); len(elem) >= l && elem[0:l] == "hared-amazon-ses-limit-request" {
-								elem = elem[l:]
-							} else {
-								break
-							}
-
-							if len(elem) == 0 {
-								switch r.Method {
-								case "GET":
-									s.handleManagementGetSharedAmazonSesLimitRequestRequest([0]string{}, elemIsEscaped, w, r)
-								case "POST":
-									s.handleManagementCreateSharedAmazonSesLimitRequestRequest([0]string{}, elemIsEscaped, w, r)
-								default:
-									s.notAllowed(w, r, "GET,POST")
-								}
-
-								return
-							}
-							switch elem[0] {
-							case '/': // Prefix: "/"
-
-								if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
-									elem = elem[l:]
-								} else {
-									break
-								}
-
-								// Param: "request_id"
-								// Leaf parameter, slashes are prohibited
-								idx := strings.IndexByte(elem, '/')
-								if idx >= 0 {
-									break
-								}
-								args[0] = elem
-								elem = ""
-
-								if len(elem) == 0 {
-									// Leaf node.
-									switch r.Method {
-									case "DELETE":
-										s.handleManagementCancelSharedAmazonSesLimitRequestRequest([1]string{
-											args[0],
-										}, elemIsEscaped, w, r)
-									default:
-										s.notAllowed(w, r, "DELETE")
-									}
-
-									return
-								}
-
-							}
-
-						case 't': // Prefix: "tats"
-
-							if l := len("tats"); len(elem) >= l && elem[0:l] == "tats" {
-								elem = elem[l:]
-							} else {
-								break
-							}
-
-							if len(elem) == 0 {
-								// Leaf node.
-								switch r.Method {
-								case "GET":
-									s.handleManagementGetProviderStatsRequest([0]string{}, elemIsEscaped, w, r)
-								default:
-									s.notAllowed(w, r, "GET")
-								}
-
-								return
-							}
-
-						}
-
-						elem = origElem
-					case 'u': // Prefix: "usage"
-						origElem := elem
-						if l := len("usage"); len(elem) >= l && elem[0:l] == "usage" {
-							elem = elem[l:]
-						} else {
-							break
-						}
-
-						if len(elem) == 0 {
-							// Leaf node.
-							switch r.Method {
-							case "GET":
-								s.handleManagementGetProviderUsageRequest([0]string{}, elemIsEscaped, w, r)
-							default:
-								s.notAllowed(w, r, "GET")
-							}
-
-							return
-						}
-
-						elem = origElem
-					}
-					// Param: "public_id"
-					// Match until "/"
-					idx := strings.IndexByte(elem, '/')
-					if idx < 0 {
-						idx = len(elem)
-					}
-					args[0] = elem[:idx]
-					elem = elem[idx:]
 
 					if len(elem) == 0 {
 						switch r.Method {
-						case "DELETE":
-							s.handleManagementDeleteProviderRequest([1]string{
-								args[0],
-							}, elemIsEscaped, w, r)
 						case "GET":
-							s.handleManagementGetProviderRequest([1]string{
-								args[0],
-							}, elemIsEscaped, w, r)
-						case "PATCH":
-							s.handleManagementUpdateProviderRequest([1]string{
-								args[0],
-							}, elemIsEscaped, w, r)
+							s.handleManagementListProvidersRequest([0]string{}, elemIsEscaped, w, r)
+						case "POST":
+							s.handleManagementCreateProviderRequest([0]string{}, elemIsEscaped, w, r)
 						default:
-							s.notAllowed(w, r, "DELETE,GET,PATCH")
+							s.notAllowed(w, r, "GET,POST")
 						}
 
 						return
@@ -1006,9 +905,140 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							break
 						}
 						switch elem[0] {
-						case 'a': // Prefix: "activate"
+						case 'l': // Prefix: "limits"
+							origElem := elem
+							if l := len("limits"); len(elem) >= l && elem[0:l] == "limits" {
+								elem = elem[l:]
+							} else {
+								break
+							}
 
-							if l := len("activate"); len(elem) >= l && elem[0:l] == "activate" {
+							if len(elem) == 0 {
+								switch r.Method {
+								case "GET":
+									s.handleManagementGetProviderLimitsRequest([0]string{}, elemIsEscaped, w, r)
+								default:
+									s.notAllowed(w, r, "GET")
+								}
+
+								return
+							}
+							switch elem[0] {
+							case '/': // Prefix: "/sending-accounts/request-increase"
+
+								if l := len("/sending-accounts/request-increase"); len(elem) >= l && elem[0:l] == "/sending-accounts/request-increase" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch r.Method {
+									case "POST":
+										s.handleManagementRequestSendingAccountLimitIncreaseRequest([0]string{}, elemIsEscaped, w, r)
+									default:
+										s.notAllowed(w, r, "POST")
+									}
+
+									return
+								}
+
+							}
+
+							elem = origElem
+						case 's': // Prefix: "s"
+							origElem := elem
+							if l := len("s"); len(elem) >= l && elem[0:l] == "s" {
+								elem = elem[l:]
+							} else {
+								break
+							}
+
+							if len(elem) == 0 {
+								break
+							}
+							switch elem[0] {
+							case 'h': // Prefix: "hared-amazon-ses-limit-request"
+
+								if l := len("hared-amazon-ses-limit-request"); len(elem) >= l && elem[0:l] == "hared-amazon-ses-limit-request" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									switch r.Method {
+									case "GET":
+										s.handleManagementGetSharedAmazonSesLimitRequestRequest([0]string{}, elemIsEscaped, w, r)
+									case "POST":
+										s.handleManagementCreateSharedAmazonSesLimitRequestRequest([0]string{}, elemIsEscaped, w, r)
+									default:
+										s.notAllowed(w, r, "GET,POST")
+									}
+
+									return
+								}
+								switch elem[0] {
+								case '/': // Prefix: "/"
+
+									if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+										elem = elem[l:]
+									} else {
+										break
+									}
+
+									// Param: "request_id"
+									// Leaf parameter, slashes are prohibited
+									idx := strings.IndexByte(elem, '/')
+									if idx >= 0 {
+										break
+									}
+									args[0] = elem
+									elem = ""
+
+									if len(elem) == 0 {
+										// Leaf node.
+										switch r.Method {
+										case "DELETE":
+											s.handleManagementCancelSharedAmazonSesLimitRequestRequest([1]string{
+												args[0],
+											}, elemIsEscaped, w, r)
+										default:
+											s.notAllowed(w, r, "DELETE")
+										}
+
+										return
+									}
+
+								}
+
+							case 't': // Prefix: "tats"
+
+								if l := len("tats"); len(elem) >= l && elem[0:l] == "tats" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch r.Method {
+									case "GET":
+										s.handleManagementGetProviderStatsRequest([0]string{}, elemIsEscaped, w, r)
+									default:
+										s.notAllowed(w, r, "GET")
+									}
+
+									return
+								}
+
+							}
+
+							elem = origElem
+						case 'u': // Prefix: "usage"
+							origElem := elem
+							if l := len("usage"); len(elem) >= l && elem[0:l] == "usage" {
 								elem = elem[l:]
 							} else {
 								break
@@ -1017,59 +1047,125 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							if len(elem) == 0 {
 								// Leaf node.
 								switch r.Method {
-								case "POST":
-									s.handleManagementActivateProviderRequest([1]string{
-										args[0],
-									}, elemIsEscaped, w, r)
+								case "GET":
+									s.handleManagementGetProviderUsageRequest([0]string{}, elemIsEscaped, w, r)
 								default:
-									s.notAllowed(w, r, "POST")
+									s.notAllowed(w, r, "GET")
 								}
 
 								return
 							}
 
-						case 'd': // Prefix: "deactivate"
+							elem = origElem
+						}
+						// Param: "public_id"
+						// Match until "/"
+						idx := strings.IndexByte(elem, '/')
+						if idx < 0 {
+							idx = len(elem)
+						}
+						args[0] = elem[:idx]
+						elem = elem[idx:]
 
-							if l := len("deactivate"); len(elem) >= l && elem[0:l] == "deactivate" {
+						if len(elem) == 0 {
+							switch r.Method {
+							case "DELETE":
+								s.handleManagementDeleteProviderRequest([1]string{
+									args[0],
+								}, elemIsEscaped, w, r)
+							case "GET":
+								s.handleManagementGetProviderRequest([1]string{
+									args[0],
+								}, elemIsEscaped, w, r)
+							case "PATCH":
+								s.handleManagementUpdateProviderRequest([1]string{
+									args[0],
+								}, elemIsEscaped, w, r)
+							default:
+								s.notAllowed(w, r, "DELETE,GET,PATCH")
+							}
+
+							return
+						}
+						switch elem[0] {
+						case '/': // Prefix: "/"
+
+							if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 								elem = elem[l:]
 							} else {
 								break
 							}
 
 							if len(elem) == 0 {
-								// Leaf node.
-								switch r.Method {
-								case "POST":
-									s.handleManagementDeactivateProviderRequest([1]string{
-										args[0],
-									}, elemIsEscaped, w, r)
-								default:
-									s.notAllowed(w, r, "POST")
-								}
-
-								return
-							}
-
-						case 't': // Prefix: "test"
-
-							if l := len("test"); len(elem) >= l && elem[0:l] == "test" {
-								elem = elem[l:]
-							} else {
 								break
 							}
+							switch elem[0] {
+							case 'a': // Prefix: "activate"
 
-							if len(elem) == 0 {
-								// Leaf node.
-								switch r.Method {
-								case "POST":
-									s.handleManagementTestProviderRequest([1]string{
-										args[0],
-									}, elemIsEscaped, w, r)
-								default:
-									s.notAllowed(w, r, "POST")
+								if l := len("activate"); len(elem) >= l && elem[0:l] == "activate" {
+									elem = elem[l:]
+								} else {
+									break
 								}
 
-								return
+								if len(elem) == 0 {
+									// Leaf node.
+									switch r.Method {
+									case "POST":
+										s.handleManagementActivateProviderRequest([1]string{
+											args[0],
+										}, elemIsEscaped, w, r)
+									default:
+										s.notAllowed(w, r, "POST")
+									}
+
+									return
+								}
+
+							case 'd': // Prefix: "deactivate"
+
+								if l := len("deactivate"); len(elem) >= l && elem[0:l] == "deactivate" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch r.Method {
+									case "POST":
+										s.handleManagementDeactivateProviderRequest([1]string{
+											args[0],
+										}, elemIsEscaped, w, r)
+									default:
+										s.notAllowed(w, r, "POST")
+									}
+
+									return
+								}
+
+							case 't': // Prefix: "test"
+
+								if l := len("test"); len(elem) >= l && elem[0:l] == "test" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch r.Method {
+									case "POST":
+										s.handleManagementTestProviderRequest([1]string{
+											args[0],
+										}, elemIsEscaped, w, r)
+									default:
+										s.notAllowed(w, r, "POST")
+									}
+
+									return
+								}
+
 							}
 
 						}
@@ -1779,6 +1875,88 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 
 				}
 
+			case 'k': // Prefix: "keys"
+
+				if l := len("keys"); len(elem) >= l && elem[0:l] == "keys" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					switch method {
+					case "GET":
+						r.name = ManagementListApiKeysOperation
+						r.summary = "List API keys"
+						r.operationID = "managementListApiKeys"
+						r.pathPattern = "/keys"
+						r.args = args
+						r.count = 0
+						return r, true
+					case "POST":
+						r.name = ManagementCreateApiKeyOperation
+						r.summary = "Create an API key"
+						r.operationID = "managementCreateApiKey"
+						r.pathPattern = "/keys"
+						r.args = args
+						r.count = 0
+						return r, true
+					default:
+						return
+					}
+				}
+				switch elem[0] {
+				case '/': // Prefix: "/"
+
+					if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					// Param: "public_id"
+					// Leaf parameter, slashes are prohibited
+					idx := strings.IndexByte(elem, '/')
+					if idx >= 0 {
+						break
+					}
+					args[0] = elem
+					elem = ""
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "DELETE":
+							r.name = ManagementRevokeApiKeyOperation
+							r.summary = "Revoke an API key"
+							r.operationID = "managementRevokeApiKey"
+							r.pathPattern = "/keys/{public_id}"
+							r.args = args
+							r.count = 1
+							return r, true
+						case "GET":
+							r.name = ManagementGetApiKeyOperation
+							r.summary = "Get an API key"
+							r.operationID = "managementGetApiKey"
+							r.pathPattern = "/keys/{public_id}"
+							r.args = args
+							r.count = 1
+							return r, true
+						case "PATCH":
+							r.name = ManagementUpdateApiKeyOperation
+							r.summary = "Update an API key"
+							r.operationID = "managementUpdateApiKey"
+							r.pathPattern = "/keys/{public_id}"
+							r.args = args
+							r.count = 1
+							return r, true
+						default:
+							return
+						}
+					}
+
+				}
+
 			case 'm': // Prefix: "m"
 
 				if l := len("m"); len(elem) >= l && elem[0:l] == "m" {
@@ -2184,264 +2362,67 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 
 				}
 
-			case 'p': // Prefix: "providers"
+			case 'p': // Prefix: "p"
 
-				if l := len("providers"); len(elem) >= l && elem[0:l] == "providers" {
+				if l := len("p"); len(elem) >= l && elem[0:l] == "p" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					switch method {
-					case "GET":
-						r.name = ManagementListProvidersOperation
-						r.summary = "List sending accounts"
-						r.operationID = "managementListProviders"
-						r.pathPattern = "/providers"
-						r.args = args
-						r.count = 0
-						return r, true
-					case "POST":
-						r.name = ManagementCreateProviderOperation
-						r.summary = "Create an SMTP sending account"
-						r.operationID = "managementCreateProvider"
-						r.pathPattern = "/providers"
-						r.args = args
-						r.count = 0
-						return r, true
-					default:
-						return
-					}
+					break
 				}
 				switch elem[0] {
-				case '/': // Prefix: "/"
+				case 'e': // Prefix: "ermissions"
 
-					if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+					if l := len("ermissions"); len(elem) >= l && elem[0:l] == "ermissions" {
 						elem = elem[l:]
 					} else {
 						break
 					}
 
 					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "GET":
+							r.name = ManagementListPermissionsOperation
+							r.summary = "List the API key permission catalogue"
+							r.operationID = "managementListPermissions"
+							r.pathPattern = "/permissions"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'r': // Prefix: "roviders"
+
+					if l := len("roviders"); len(elem) >= l && elem[0:l] == "roviders" {
+						elem = elem[l:]
+					} else {
 						break
 					}
-					switch elem[0] {
-					case 'l': // Prefix: "limits"
-						origElem := elem
-						if l := len("limits"); len(elem) >= l && elem[0:l] == "limits" {
-							elem = elem[l:]
-						} else {
-							break
-						}
-
-						if len(elem) == 0 {
-							switch method {
-							case "GET":
-								r.name = ManagementGetProviderLimitsOperation
-								r.summary = "Get sending account limits"
-								r.operationID = "managementGetProviderLimits"
-								r.pathPattern = "/providers/limits"
-								r.args = args
-								r.count = 0
-								return r, true
-							default:
-								return
-							}
-						}
-						switch elem[0] {
-						case '/': // Prefix: "/sending-accounts/request-increase"
-
-							if l := len("/sending-accounts/request-increase"); len(elem) >= l && elem[0:l] == "/sending-accounts/request-increase" {
-								elem = elem[l:]
-							} else {
-								break
-							}
-
-							if len(elem) == 0 {
-								// Leaf node.
-								switch method {
-								case "POST":
-									r.name = ManagementRequestSendingAccountLimitIncreaseOperation
-									r.summary = "Request a sending account limit increase"
-									r.operationID = "managementRequestSendingAccountLimitIncrease"
-									r.pathPattern = "/providers/limits/sending-accounts/request-increase"
-									r.args = args
-									r.count = 0
-									return r, true
-								default:
-									return
-								}
-							}
-
-						}
-
-						elem = origElem
-					case 's': // Prefix: "s"
-						origElem := elem
-						if l := len("s"); len(elem) >= l && elem[0:l] == "s" {
-							elem = elem[l:]
-						} else {
-							break
-						}
-
-						if len(elem) == 0 {
-							break
-						}
-						switch elem[0] {
-						case 'h': // Prefix: "hared-amazon-ses-limit-request"
-
-							if l := len("hared-amazon-ses-limit-request"); len(elem) >= l && elem[0:l] == "hared-amazon-ses-limit-request" {
-								elem = elem[l:]
-							} else {
-								break
-							}
-
-							if len(elem) == 0 {
-								switch method {
-								case "GET":
-									r.name = ManagementGetSharedAmazonSesLimitRequestOperation
-									r.summary = "Get shared Amazon SES limit request state"
-									r.operationID = "managementGetSharedAmazonSesLimitRequest"
-									r.pathPattern = "/providers/shared-amazon-ses-limit-request"
-									r.args = args
-									r.count = 0
-									return r, true
-								case "POST":
-									r.name = ManagementCreateSharedAmazonSesLimitRequestOperation
-									r.summary = "Request a shared Amazon SES daily limit increase"
-									r.operationID = "managementCreateSharedAmazonSesLimitRequest"
-									r.pathPattern = "/providers/shared-amazon-ses-limit-request"
-									r.args = args
-									r.count = 0
-									return r, true
-								default:
-									return
-								}
-							}
-							switch elem[0] {
-							case '/': // Prefix: "/"
-
-								if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
-									elem = elem[l:]
-								} else {
-									break
-								}
-
-								// Param: "request_id"
-								// Leaf parameter, slashes are prohibited
-								idx := strings.IndexByte(elem, '/')
-								if idx >= 0 {
-									break
-								}
-								args[0] = elem
-								elem = ""
-
-								if len(elem) == 0 {
-									// Leaf node.
-									switch method {
-									case "DELETE":
-										r.name = ManagementCancelSharedAmazonSesLimitRequestOperation
-										r.summary = "Cancel a shared Amazon SES daily limit request"
-										r.operationID = "managementCancelSharedAmazonSesLimitRequest"
-										r.pathPattern = "/providers/shared-amazon-ses-limit-request/{request_id}"
-										r.args = args
-										r.count = 1
-										return r, true
-									default:
-										return
-									}
-								}
-
-							}
-
-						case 't': // Prefix: "tats"
-
-							if l := len("tats"); len(elem) >= l && elem[0:l] == "tats" {
-								elem = elem[l:]
-							} else {
-								break
-							}
-
-							if len(elem) == 0 {
-								// Leaf node.
-								switch method {
-								case "GET":
-									r.name = ManagementGetProviderStatsOperation
-									r.summary = "Get sending account statistics"
-									r.operationID = "managementGetProviderStats"
-									r.pathPattern = "/providers/stats"
-									r.args = args
-									r.count = 0
-									return r, true
-								default:
-									return
-								}
-							}
-
-						}
-
-						elem = origElem
-					case 'u': // Prefix: "usage"
-						origElem := elem
-						if l := len("usage"); len(elem) >= l && elem[0:l] == "usage" {
-							elem = elem[l:]
-						} else {
-							break
-						}
-
-						if len(elem) == 0 {
-							// Leaf node.
-							switch method {
-							case "GET":
-								r.name = ManagementGetProviderUsageOperation
-								r.summary = "Get sending account usage"
-								r.operationID = "managementGetProviderUsage"
-								r.pathPattern = "/providers/usage"
-								r.args = args
-								r.count = 0
-								return r, true
-							default:
-								return
-							}
-						}
-
-						elem = origElem
-					}
-					// Param: "public_id"
-					// Match until "/"
-					idx := strings.IndexByte(elem, '/')
-					if idx < 0 {
-						idx = len(elem)
-					}
-					args[0] = elem[:idx]
-					elem = elem[idx:]
 
 					if len(elem) == 0 {
 						switch method {
-						case "DELETE":
-							r.name = ManagementDeleteProviderOperation
-							r.summary = "Delete a sending account"
-							r.operationID = "managementDeleteProvider"
-							r.pathPattern = "/providers/{public_id}"
-							r.args = args
-							r.count = 1
-							return r, true
 						case "GET":
-							r.name = ManagementGetProviderOperation
-							r.summary = "Get a sending account"
-							r.operationID = "managementGetProvider"
-							r.pathPattern = "/providers/{public_id}"
+							r.name = ManagementListProvidersOperation
+							r.summary = "List sending accounts"
+							r.operationID = "managementListProviders"
+							r.pathPattern = "/providers"
 							r.args = args
-							r.count = 1
+							r.count = 0
 							return r, true
-						case "PATCH":
-							r.name = ManagementUpdateProviderOperation
-							r.summary = "Update a sending account"
-							r.operationID = "managementUpdateProvider"
-							r.pathPattern = "/providers/{public_id}"
+						case "POST":
+							r.name = ManagementCreateProviderOperation
+							r.summary = "Create an SMTP sending account"
+							r.operationID = "managementCreateProvider"
+							r.pathPattern = "/providers"
 							r.args = args
-							r.count = 1
+							r.count = 0
 							return r, true
 						default:
 							return
@@ -2460,9 +2441,164 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 							break
 						}
 						switch elem[0] {
-						case 'a': // Prefix: "activate"
+						case 'l': // Prefix: "limits"
+							origElem := elem
+							if l := len("limits"); len(elem) >= l && elem[0:l] == "limits" {
+								elem = elem[l:]
+							} else {
+								break
+							}
 
-							if l := len("activate"); len(elem) >= l && elem[0:l] == "activate" {
+							if len(elem) == 0 {
+								switch method {
+								case "GET":
+									r.name = ManagementGetProviderLimitsOperation
+									r.summary = "Get sending account limits"
+									r.operationID = "managementGetProviderLimits"
+									r.pathPattern = "/providers/limits"
+									r.args = args
+									r.count = 0
+									return r, true
+								default:
+									return
+								}
+							}
+							switch elem[0] {
+							case '/': // Prefix: "/sending-accounts/request-increase"
+
+								if l := len("/sending-accounts/request-increase"); len(elem) >= l && elem[0:l] == "/sending-accounts/request-increase" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch method {
+									case "POST":
+										r.name = ManagementRequestSendingAccountLimitIncreaseOperation
+										r.summary = "Request a sending account limit increase"
+										r.operationID = "managementRequestSendingAccountLimitIncrease"
+										r.pathPattern = "/providers/limits/sending-accounts/request-increase"
+										r.args = args
+										r.count = 0
+										return r, true
+									default:
+										return
+									}
+								}
+
+							}
+
+							elem = origElem
+						case 's': // Prefix: "s"
+							origElem := elem
+							if l := len("s"); len(elem) >= l && elem[0:l] == "s" {
+								elem = elem[l:]
+							} else {
+								break
+							}
+
+							if len(elem) == 0 {
+								break
+							}
+							switch elem[0] {
+							case 'h': // Prefix: "hared-amazon-ses-limit-request"
+
+								if l := len("hared-amazon-ses-limit-request"); len(elem) >= l && elem[0:l] == "hared-amazon-ses-limit-request" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									switch method {
+									case "GET":
+										r.name = ManagementGetSharedAmazonSesLimitRequestOperation
+										r.summary = "Get shared Amazon SES limit request state"
+										r.operationID = "managementGetSharedAmazonSesLimitRequest"
+										r.pathPattern = "/providers/shared-amazon-ses-limit-request"
+										r.args = args
+										r.count = 0
+										return r, true
+									case "POST":
+										r.name = ManagementCreateSharedAmazonSesLimitRequestOperation
+										r.summary = "Request a shared Amazon SES daily limit increase"
+										r.operationID = "managementCreateSharedAmazonSesLimitRequest"
+										r.pathPattern = "/providers/shared-amazon-ses-limit-request"
+										r.args = args
+										r.count = 0
+										return r, true
+									default:
+										return
+									}
+								}
+								switch elem[0] {
+								case '/': // Prefix: "/"
+
+									if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+										elem = elem[l:]
+									} else {
+										break
+									}
+
+									// Param: "request_id"
+									// Leaf parameter, slashes are prohibited
+									idx := strings.IndexByte(elem, '/')
+									if idx >= 0 {
+										break
+									}
+									args[0] = elem
+									elem = ""
+
+									if len(elem) == 0 {
+										// Leaf node.
+										switch method {
+										case "DELETE":
+											r.name = ManagementCancelSharedAmazonSesLimitRequestOperation
+											r.summary = "Cancel a shared Amazon SES daily limit request"
+											r.operationID = "managementCancelSharedAmazonSesLimitRequest"
+											r.pathPattern = "/providers/shared-amazon-ses-limit-request/{request_id}"
+											r.args = args
+											r.count = 1
+											return r, true
+										default:
+											return
+										}
+									}
+
+								}
+
+							case 't': // Prefix: "tats"
+
+								if l := len("tats"); len(elem) >= l && elem[0:l] == "tats" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch method {
+									case "GET":
+										r.name = ManagementGetProviderStatsOperation
+										r.summary = "Get sending account statistics"
+										r.operationID = "managementGetProviderStats"
+										r.pathPattern = "/providers/stats"
+										r.args = args
+										r.count = 0
+										return r, true
+									default:
+										return
+									}
+								}
+
+							}
+
+							elem = origElem
+						case 'u': // Prefix: "usage"
+							origElem := elem
+							if l := len("usage"); len(elem) >= l && elem[0:l] == "usage" {
 								elem = elem[l:]
 							} else {
 								break
@@ -2471,65 +2607,145 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 							if len(elem) == 0 {
 								// Leaf node.
 								switch method {
-								case "POST":
-									r.name = ManagementActivateProviderOperation
-									r.summary = "Activate a sending account"
-									r.operationID = "managementActivateProvider"
-									r.pathPattern = "/providers/{public_id}/activate"
+								case "GET":
+									r.name = ManagementGetProviderUsageOperation
+									r.summary = "Get sending account usage"
+									r.operationID = "managementGetProviderUsage"
+									r.pathPattern = "/providers/usage"
 									r.args = args
-									r.count = 1
+									r.count = 0
 									return r, true
 								default:
 									return
 								}
 							}
 
-						case 'd': // Prefix: "deactivate"
+							elem = origElem
+						}
+						// Param: "public_id"
+						// Match until "/"
+						idx := strings.IndexByte(elem, '/')
+						if idx < 0 {
+							idx = len(elem)
+						}
+						args[0] = elem[:idx]
+						elem = elem[idx:]
 
-							if l := len("deactivate"); len(elem) >= l && elem[0:l] == "deactivate" {
+						if len(elem) == 0 {
+							switch method {
+							case "DELETE":
+								r.name = ManagementDeleteProviderOperation
+								r.summary = "Delete a sending account"
+								r.operationID = "managementDeleteProvider"
+								r.pathPattern = "/providers/{public_id}"
+								r.args = args
+								r.count = 1
+								return r, true
+							case "GET":
+								r.name = ManagementGetProviderOperation
+								r.summary = "Get a sending account"
+								r.operationID = "managementGetProvider"
+								r.pathPattern = "/providers/{public_id}"
+								r.args = args
+								r.count = 1
+								return r, true
+							case "PATCH":
+								r.name = ManagementUpdateProviderOperation
+								r.summary = "Update a sending account"
+								r.operationID = "managementUpdateProvider"
+								r.pathPattern = "/providers/{public_id}"
+								r.args = args
+								r.count = 1
+								return r, true
+							default:
+								return
+							}
+						}
+						switch elem[0] {
+						case '/': // Prefix: "/"
+
+							if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 								elem = elem[l:]
 							} else {
 								break
 							}
 
 							if len(elem) == 0 {
-								// Leaf node.
-								switch method {
-								case "POST":
-									r.name = ManagementDeactivateProviderOperation
-									r.summary = "Deactivate a sending account"
-									r.operationID = "managementDeactivateProvider"
-									r.pathPattern = "/providers/{public_id}/deactivate"
-									r.args = args
-									r.count = 1
-									return r, true
-								default:
-									return
-								}
-							}
-
-						case 't': // Prefix: "test"
-
-							if l := len("test"); len(elem) >= l && elem[0:l] == "test" {
-								elem = elem[l:]
-							} else {
 								break
 							}
+							switch elem[0] {
+							case 'a': // Prefix: "activate"
 
-							if len(elem) == 0 {
-								// Leaf node.
-								switch method {
-								case "POST":
-									r.name = ManagementTestProviderOperation
-									r.summary = "Test an SMTP sending account"
-									r.operationID = "managementTestProvider"
-									r.pathPattern = "/providers/{public_id}/test"
-									r.args = args
-									r.count = 1
-									return r, true
-								default:
-									return
+								if l := len("activate"); len(elem) >= l && elem[0:l] == "activate" {
+									elem = elem[l:]
+								} else {
+									break
 								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch method {
+									case "POST":
+										r.name = ManagementActivateProviderOperation
+										r.summary = "Activate a sending account"
+										r.operationID = "managementActivateProvider"
+										r.pathPattern = "/providers/{public_id}/activate"
+										r.args = args
+										r.count = 1
+										return r, true
+									default:
+										return
+									}
+								}
+
+							case 'd': // Prefix: "deactivate"
+
+								if l := len("deactivate"); len(elem) >= l && elem[0:l] == "deactivate" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch method {
+									case "POST":
+										r.name = ManagementDeactivateProviderOperation
+										r.summary = "Deactivate a sending account"
+										r.operationID = "managementDeactivateProvider"
+										r.pathPattern = "/providers/{public_id}/deactivate"
+										r.args = args
+										r.count = 1
+										return r, true
+									default:
+										return
+									}
+								}
+
+							case 't': // Prefix: "test"
+
+								if l := len("test"); len(elem) >= l && elem[0:l] == "test" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch method {
+									case "POST":
+										r.name = ManagementTestProviderOperation
+										r.summary = "Test an SMTP sending account"
+										r.operationID = "managementTestProvider"
+										r.pathPattern = "/providers/{public_id}/test"
+										r.args = args
+										r.count = 1
+										return r, true
+									default:
+										return
+									}
+								}
+
 							}
 
 						}

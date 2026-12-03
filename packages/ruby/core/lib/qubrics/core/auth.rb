@@ -6,6 +6,7 @@ module Qubrics
   module Core
     class Auth
       ROOT_PREFIX = 'smx_root_'
+      INTEGRATION_PREFIX = 'smx_int_'
       MAILBOX_PREFIX = 'smx_mbx_'
       AGENT_PREFIX = 'smx_agent_'
 
@@ -63,7 +64,7 @@ module Qubrics
         actual = surface_for(api_key)
         unless actual
           raise ArgumentError,
-                "Qubrics API keys must start with #{ROOT_PREFIX}, #{MAILBOX_PREFIX}, or #{AGENT_PREFIX}"
+                "Qubrics API keys must start with #{ROOT_PREFIX}, #{INTEGRATION_PREFIX}, #{MAILBOX_PREFIX}, or #{AGENT_PREFIX}"
         end
         return actual if compatible_surface?(api_key, actual, expected_surface)
 
@@ -80,7 +81,7 @@ module Qubrics
       end
 
       def self.surface_for(api_key)
-        return ApiKeySurface::ROOT if api_key.start_with?(ROOT_PREFIX)
+        return ApiKeySurface::ROOT if api_key.start_with?(ROOT_PREFIX, INTEGRATION_PREFIX)
         return ApiKeySurface::MAILBOX if api_key.start_with?(MAILBOX_PREFIX)
         return ApiKeySurface::MAILBOX if api_key.start_with?(AGENT_PREFIX)
 

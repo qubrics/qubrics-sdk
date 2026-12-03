@@ -2,7 +2,7 @@
 
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { join } from "node:path";
@@ -20,6 +20,7 @@ const agentKey = "smx_agent_testkey1234567890";
 const durableAgentKey = "smx_agent_durable_read_testkey1234567890";
 const delegatedAgentSendKey = "smx_agent_delegated_send_testkey1234567890";
 const rootKey = "smx_root_testkey1234567890";
+const createdKeySecret = "smx_int_test_generated_secret";
 let releaseConcurrentRegistrationPair;
 const concurrentRegistrationPairReady = new Promise((resolve) => {
   releaseConcurrentRegistrationPair = resolve;
@@ -134,6 +135,15 @@ const server = createServer(async (request, response) => {
   }
 
   const requestUrl = request.url ?? "";
+  if (request.method === "POST" && requestUrl === "/keys") {
+    response.writeHead(201, { "Content-Type": "application/json" });
+    response.end(JSON.stringify({
+      ok: true,
+      data: { id: "key_cli_fixture", ...JSON.parse(body.toString("utf8")), secret: createdKeySecret },
+      meta: { request_id: "req_cli_key_create" },
+    }));
+    return;
+  }
   if (requestUrl === serverState.authStall?.path) {
     serverState.authStall.closed = once(response, "close");
     if (serverState.authStall.stage === "body") {
@@ -472,6 +482,41 @@ try {
   }
 
   const baseUrl = `http://127.0.0.1:${address.port}`;
+  const keyBody = { name: "CLI fixture", scopes: ["mailbox.read"], resources: [{ type: "mailbox", id: "mbx_cli" }] };
+  const requestsBeforeKeyCreate = serverState.requests.length;
+  for (const [apiKey, outputFlags] of [[rootKey, []], [createdKeySecret, ["--json"]]]) {
+    const result = await runCli([
+      "management:create-api-key", "--base-url", baseUrl, "--body", JSON.stringify(keyBody), ...outputFlags,
+    ], { QUBRICS_API_KEY: apiKey });
+    assertCliSuccess(result, "create API key");
+    assertDeepEqual(JSON.parse(result.stdout).data, {
+      id: "key_cli_fixture", ...keyBody, secret: createdKeySecret,
+    }, "Create API key must print the fixture envelope with its secret");
+    assertDeepEqual(result.stdout.split(createdKeySecret).length - 1, 1, "Print the create secret once");
+    assertDeepEqual(result.stderr.includes(createdKeySecret), false, "Keep the secret out of stderr");
+  }
+  assertDeepEqual(serverState.requests.slice(requestsBeforeKeyCreate).map(({ method, url, body, headers }) => ({
+    authorization: headers.authorization, body: JSON.parse(body.toString("utf8")), method, url,
+  })), [
+    { authorization: `Bearer ${rootKey}`, body: keyBody, method: "POST", url: "/keys" },
+    { authorization: `Bearer ${createdKeySecret}`, body: keyBody, method: "POST", url: "/keys" },
+  ], "Create API key must send the scopes and resource in one request");
+  for (const entry of readdirSync(tempHome, { recursive: true, withFileTypes: true })) {
+    if (entry.isFile()) {
+      const contents = readFileSync(join(entry.parentPath, entry.name), "utf8");
+      assertDeepEqual(contents.includes(createdKeySecret), false, "Keep the secret out of CLI files");
+    }
+  }
+  const permissions = await runCli([
+    "management:list-permissions", "--base-url", baseUrl, "--json",
+  ], { QUBRICS_API_KEY: mailboxKey });
+  assertCliSuccess(permissions, "read the permission catalogue with a mailbox key");
+  const catalogueRequest = serverState.requests.at(-1);
+  assertDeepEqual(
+    [catalogueRequest.method, catalogueRequest.url, catalogueRequest.headers.authorization],
+    ["GET", "/permissions", `Bearer ${mailboxKey}`],
+    "The catalogue must accept a valid API key from another surface",
+  );
   for (const [surface, key, route] of [
     ["management", rootKey, "/me"],
     ["mailbox", mailboxKey, "/mailbox/connection"],

@@ -187,6 +187,7 @@ const (
 	ApiErrorErrorCodeMissingParameter        ApiErrorErrorCode = "missing_parameter"
 	ApiErrorErrorCodeAuthenticationRequired  ApiErrorErrorCode = "authentication_required"
 	ApiErrorErrorCodeInsufficientPermissions ApiErrorErrorCode = "insufficient_permissions"
+	ApiErrorErrorCodeKeySpendLimitExceeded   ApiErrorErrorCode = "key_spend_limit_exceeded"
 	ApiErrorErrorCodeNotFound                ApiErrorErrorCode = "not_found"
 	ApiErrorErrorCodeConflict                ApiErrorErrorCode = "conflict"
 	ApiErrorErrorCodeLimitExceeded           ApiErrorErrorCode = "limit_exceeded"
@@ -205,6 +206,7 @@ func (ApiErrorErrorCode) AllValues() []ApiErrorErrorCode {
 		ApiErrorErrorCodeMissingParameter,
 		ApiErrorErrorCodeAuthenticationRequired,
 		ApiErrorErrorCodeInsufficientPermissions,
+		ApiErrorErrorCodeKeySpendLimitExceeded,
 		ApiErrorErrorCodeNotFound,
 		ApiErrorErrorCodeConflict,
 		ApiErrorErrorCodeLimitExceeded,
@@ -227,6 +229,8 @@ func (s ApiErrorErrorCode) MarshalText() ([]byte, error) {
 	case ApiErrorErrorCodeAuthenticationRequired:
 		return []byte(s), nil
 	case ApiErrorErrorCodeInsufficientPermissions:
+		return []byte(s), nil
+	case ApiErrorErrorCodeKeySpendLimitExceeded:
 		return []byte(s), nil
 	case ApiErrorErrorCodeNotFound:
 		return []byte(s), nil
@@ -265,6 +269,9 @@ func (s *ApiErrorErrorCode) UnmarshalText(data []byte) error {
 		return nil
 	case ApiErrorErrorCodeInsufficientPermissions:
 		*s = ApiErrorErrorCodeInsufficientPermissions
+		return nil
+	case ApiErrorErrorCodeKeySpendLimitExceeded:
+		*s = ApiErrorErrorCodeKeySpendLimitExceeded
 		return nil
 	case ApiErrorErrorCodeNotFound:
 		*s = ApiErrorErrorCodeNotFound
@@ -733,6 +740,7 @@ const (
 	ConnectionErrorResponseErrorCodeMissingParameter        ConnectionErrorResponseErrorCode = "missing_parameter"
 	ConnectionErrorResponseErrorCodeAuthenticationRequired  ConnectionErrorResponseErrorCode = "authentication_required"
 	ConnectionErrorResponseErrorCodeInsufficientPermissions ConnectionErrorResponseErrorCode = "insufficient_permissions"
+	ConnectionErrorResponseErrorCodeKeySpendLimitExceeded   ConnectionErrorResponseErrorCode = "key_spend_limit_exceeded"
 	ConnectionErrorResponseErrorCodeNotFound                ConnectionErrorResponseErrorCode = "not_found"
 	ConnectionErrorResponseErrorCodeConflict                ConnectionErrorResponseErrorCode = "conflict"
 	ConnectionErrorResponseErrorCodeLimitExceeded           ConnectionErrorResponseErrorCode = "limit_exceeded"
@@ -751,6 +759,7 @@ func (ConnectionErrorResponseErrorCode) AllValues() []ConnectionErrorResponseErr
 		ConnectionErrorResponseErrorCodeMissingParameter,
 		ConnectionErrorResponseErrorCodeAuthenticationRequired,
 		ConnectionErrorResponseErrorCodeInsufficientPermissions,
+		ConnectionErrorResponseErrorCodeKeySpendLimitExceeded,
 		ConnectionErrorResponseErrorCodeNotFound,
 		ConnectionErrorResponseErrorCodeConflict,
 		ConnectionErrorResponseErrorCodeLimitExceeded,
@@ -773,6 +782,8 @@ func (s ConnectionErrorResponseErrorCode) MarshalText() ([]byte, error) {
 	case ConnectionErrorResponseErrorCodeAuthenticationRequired:
 		return []byte(s), nil
 	case ConnectionErrorResponseErrorCodeInsufficientPermissions:
+		return []byte(s), nil
+	case ConnectionErrorResponseErrorCodeKeySpendLimitExceeded:
 		return []byte(s), nil
 	case ConnectionErrorResponseErrorCodeNotFound:
 		return []byte(s), nil
@@ -811,6 +822,9 @@ func (s *ConnectionErrorResponseErrorCode) UnmarshalText(data []byte) error {
 		return nil
 	case ConnectionErrorResponseErrorCodeInsufficientPermissions:
 		*s = ConnectionErrorResponseErrorCodeInsufficientPermissions
+		return nil
+	case ConnectionErrorResponseErrorCodeKeySpendLimitExceeded:
+		*s = ConnectionErrorResponseErrorCodeKeySpendLimitExceeded
 		return nil
 	case ConnectionErrorResponseErrorCodeNotFound:
 		*s = ConnectionErrorResponseErrorCodeNotFound

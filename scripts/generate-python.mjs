@@ -60,6 +60,7 @@ const surfaces = [
     packageName: "qubrics.management",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
     tags: [
+      "API keys",
       "Billing",
       "Connection",
       "Domain Filters",

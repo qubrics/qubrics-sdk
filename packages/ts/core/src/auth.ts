@@ -7,10 +7,11 @@ import { SendmuxApiError } from "./errors.js";
 export function assertApiKeyKind(apiKey: string, expected?: ApiKeyKind): ApiKeyKind {
   const isMailboxKey = apiKey.startsWith("smx_mbx_");
   const isAgentToken = apiKey.startsWith("smx_agent_");
-  const actual = isMailboxKey || isAgentToken ? "mailbox" : apiKey.startsWith("smx_root_") ? "root" : undefined;
+  const isTeamKey = apiKey.startsWith("smx_root_") || apiKey.startsWith("smx_int_");
+  const actual = isMailboxKey || isAgentToken ? "mailbox" : isTeamKey ? "root" : undefined;
 
   if (!actual) {
-    throw new Error("Qubrics API keys must start with smx_root_, smx_mbx_, or smx_agent_");
+    throw new Error("Qubrics API keys must start with smx_root_, smx_int_, smx_mbx_, or smx_agent_");
   }
 
   const isCompatible =

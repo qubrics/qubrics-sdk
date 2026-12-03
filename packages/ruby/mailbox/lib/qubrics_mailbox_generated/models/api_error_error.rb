@@ -1,7 +1,7 @@
 =begin
 #Qubrics API
 
-#Programmatic access to your Qubrics email infrastructure.
+#Marketing APIs for AI. Qubrics is building one gateway for partner APIs, hosted services and connected accounts. Email is live. Use the Management API to manage sending providers, domains, agent mailboxes and webhooks.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -169,7 +169,7 @@ module Qubrics::Mailbox::Generated
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @code.nil?
-      code_validator = EnumAttributeValidator.new('String', ["invalid_parameter", "missing_parameter", "authentication_required", "insufficient_permissions", "not_found", "conflict", "limit_exceeded", "idempotency_conflict", "payload_too_large", "validation_error", "rate_limit_exceeded", "service_unavailable", "internal_error", "unknown_default_open_api"])
+      code_validator = EnumAttributeValidator.new('String', ["invalid_parameter", "missing_parameter", "authentication_required", "insufficient_permissions", "key_spend_limit_exceeded", "not_found", "conflict", "limit_exceeded", "idempotency_conflict", "payload_too_large", "validation_error", "rate_limit_exceeded", "service_unavailable", "internal_error", "unknown_default_open_api"])
       return false unless code_validator.valid?(@code)
       return false if @message.nil?
       return false if @retryable.nil?
@@ -179,7 +179,7 @@ module Qubrics::Mailbox::Generated
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] code Object to be assigned
     def code=(code)
-      validator = EnumAttributeValidator.new('String', ["invalid_parameter", "missing_parameter", "authentication_required", "insufficient_permissions", "not_found", "conflict", "limit_exceeded", "idempotency_conflict", "payload_too_large", "validation_error", "rate_limit_exceeded", "service_unavailable", "internal_error", "unknown_default_open_api"])
+      validator = EnumAttributeValidator.new('String', ["invalid_parameter", "missing_parameter", "authentication_required", "insufficient_permissions", "key_spend_limit_exceeded", "not_found", "conflict", "limit_exceeded", "idempotency_conflict", "payload_too_large", "validation_error", "rate_limit_exceeded", "service_unavailable", "internal_error", "unknown_default_open_api"])
       unless validator.valid?(code)
         fail ArgumentError, "invalid value for \"code\", must be one of #{validator.allowable_values}."
       end

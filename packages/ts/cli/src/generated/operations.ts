@@ -3072,6 +3072,30 @@ export const operations = {
     "requiredKeyKind": "root",
     "surface": "management"
   },
+  managementCreateApiKey: {
+    "bodyKind": "json",
+    "command": "management:create-api-key",
+    "description": "Create an API key",
+    "headerParams": [
+      {
+        "name": "Idempotency-Key",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    ],
+    "method": "post",
+    "operationId": "managementCreateApiKey",
+    "path": "/keys",
+    "pathParams": [],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": true,
+    "requiredKeyKind": "root",
+    "surface": "management"
+  },
   managementCreateDomain: {
     "bodyKind": "json",
     "command": "management:create-domain",
@@ -3363,6 +3387,37 @@ export const operations = {
     "method": "delete",
     "operationId": "managementDeleteWebhook",
     "path": "/webhooks/{public_id}",
+    "pathParams": [
+      {
+        "name": "public_id",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": false,
+    "requiredKeyKind": "root",
+    "surface": "management"
+  },
+  managementGetApiKey: {
+    "bodyKind": "none",
+    "command": "management:get-api-key",
+    "description": "Get an API key",
+    "headerParams": [
+      {
+        "name": "If-None-Match",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "method": "get",
+    "operationId": "managementGetApiKey",
+    "path": "/keys/{public_id}",
     "pathParams": [
       {
         "name": "public_id",
@@ -3762,10 +3817,7 @@ export const operations = {
           "type": "string",
           "enum": [
             "team",
-            "mailbox",
-            "api_key",
-            "oauth_grant",
-            "agent_registration"
+            "mailbox"
           ]
         }
       },
@@ -3930,6 +3982,38 @@ export const operations = {
       }
     ],
     "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": false,
+    "requiredKeyKind": "root",
+    "surface": "management"
+  },
+  managementListApiKeys: {
+    "bodyKind": "none",
+    "command": "management:list-api-keys",
+    "description": "List API keys",
+    "headerParams": [],
+    "method": "get",
+    "operationId": "managementListApiKeys",
+    "path": "/keys",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    ],
     "responseKind": "json",
     "requestBodyRequired": false,
     "requiredKeyKind": "root",
@@ -4238,6 +4322,64 @@ export const operations = {
     "requiredKeyKind": "root",
     "surface": "management"
   },
+  managementListPermissions: {
+    "bodyKind": "none",
+    "command": "management:list-permissions",
+    "description": "List the API key permission catalogue",
+    "headerParams": [
+      {
+        "name": "If-None-Match",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "method": "get",
+    "operationId": "managementListPermissions",
+    "path": "/permissions",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "category",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        }
+      },
+      {
+        "name": "q",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9._-]*$"
+        }
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    ],
+    "responseKind": "json",
+    "requestBodyRequired": false,
+    "requiredKeyKind": "any",
+    "surface": "management"
+  },
   managementListProviders: {
     "bodyKind": "none",
     "command": "management:providers:list",
@@ -4405,10 +4547,7 @@ export const operations = {
           "type": "string",
           "enum": [
             "team",
-            "mailbox",
-            "api_key",
-            "oauth_grant",
-            "agent_registration"
+            "mailbox"
           ]
         }
       },
@@ -4469,6 +4608,29 @@ export const operations = {
     "method": "post",
     "operationId": "managementResumeMailbox",
     "path": "/mailboxes/{public_id}/resume",
+    "pathParams": [
+      {
+        "name": "public_id",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": false,
+    "requiredKeyKind": "root",
+    "surface": "management"
+  },
+  managementRevokeApiKey: {
+    "bodyKind": "none",
+    "command": "management:revoke-api-key",
+    "description": "Revoke an API key",
+    "headerParams": [],
+    "method": "delete",
+    "operationId": "managementRevokeApiKey",
+    "path": "/keys/{public_id}",
     "pathParams": [
       {
         "name": "public_id",
@@ -4671,6 +4833,37 @@ export const operations = {
     "queryParams": [],
     "responseKind": "json",
     "requestBodyRequired": false,
+    "requiredKeyKind": "root",
+    "surface": "management"
+  },
+  managementUpdateApiKey: {
+    "bodyKind": "json",
+    "command": "management:update-api-key",
+    "description": "Update an API key",
+    "headerParams": [
+      {
+        "name": "If-Match",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "method": "patch",
+    "operationId": "managementUpdateApiKey",
+    "path": "/keys/{public_id}",
+    "pathParams": [
+      {
+        "name": "public_id",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": true,
     "requiredKeyKind": "root",
     "surface": "management"
   },

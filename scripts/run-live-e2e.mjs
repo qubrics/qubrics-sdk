@@ -752,7 +752,7 @@ function requiredKeyKindsFor(selectedOperations) {
     if (operation.requiredKeyKind === "none") {
       continue;
     }
-    if (operation.requiredKeyKind === "root") {
+    if (operation.requiredKeyKind === "root" || operation.requiredKeyKind === "any") {
       kinds.add("root");
       continue;
     }
@@ -890,7 +890,7 @@ async function runCliOperation({ credentials, operation, prepared }) {
     const apiKey =
       operation.requiredKeyKind === "none"
         ? ""
-        : operation.requiredKeyKind === "root"
+        : operation.requiredKeyKind === "root" || operation.requiredKeyKind === "any"
           ? credentials.rootApiKey
           : credentials.mailboxApiKey;
     const baseUrl = operation.surface === "sending" ? credentials.sendingBaseUrl : credentials.appBaseUrl;
