@@ -1,7 +1,7 @@
 =begin
 #Qubrics API
 
-#Programmatic access to your Qubrics email infrastructure.
+#Marketing APIs for AI. Qubrics is building one gateway for partner APIs, hosted services and connected accounts. Email is live. Use the Management API to manage sending providers, domains, agent mailboxes and webhooks.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -430,7 +430,7 @@ module Qubrics::Management::Generated
     end
 
     # Read mailbox costs
-    # Read cumulative mailbox costs for a half-open window: start is included and end is excluded. Requires mailbox.admin.read and team-wide mailbox access. Retained usage remains readable after mailbox deletion while the team and credential remain active. Quantities and USD amounts are decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are reported separately. A pending result can change. Settle a window only when its state is final. This read does not start or complete settlement.
+    # Read cumulative mailbox costs for a half-open window: start is included and end is excluded. Requires `mailbox.admin.read` and access to the requested mailbox. Retained usage remains readable after mailbox deletion while the team and credential remain active. Quantities and USD amounts are decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are reported separately. A pending result can change. Settle a window only when its state is final. This read does not start or complete settlement.
     # @param public_id [String] Mailbox public ID.
     # @param start [Time] Inclusive start. At most millisecond precision.
     # @param _end [Time] Exclusive end. Must be at or after start and at most 366 days later. At most millisecond precision.
@@ -443,7 +443,7 @@ module Qubrics::Management::Generated
     end
 
     # Read mailbox costs
-    # Read cumulative mailbox costs for a half-open window: start is included and end is excluded. Requires mailbox.admin.read and team-wide mailbox access. Retained usage remains readable after mailbox deletion while the team and credential remain active. Quantities and USD amounts are decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are reported separately. A pending result can change. Settle a window only when its state is final. This read does not start or complete settlement.
+    # Read cumulative mailbox costs for a half-open window: start is included and end is excluded. Requires &#x60;mailbox.admin.read&#x60; and access to the requested mailbox. Retained usage remains readable after mailbox deletion while the team and credential remain active. Quantities and USD amounts are decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are reported separately. A pending result can change. Settle a window only when its state is final. This read does not start or complete settlement.
     # @param public_id [String] Mailbox public ID.
     # @param start [Time] Inclusive start. At most millisecond precision.
     # @param _end [Time] Exclusive end. Must be at or after start and at most 366 days later. At most millisecond precision.
@@ -515,9 +515,9 @@ module Qubrics::Management::Generated
     end
 
     # Get a sending policy
-    # Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies. Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies. Integration and mailbox keys cannot manage these policies.
+    # Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative connection. The legacy read and write scopes are team.read and team.update for team policies, and mailbox.admin.read and mailbox.admin.manage for inbox policies.
     # @param scope [String] Policy level to read or replace.
-    # @param public_id [String] Public ID of the team, inbox, API key, connected-app grant or agent registration.
+    # @param public_id [String] Public ID of the team or inbox.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :if_none_match Return 304 when this ETag still matches.
     # @return [MailboxSendPolicyResponse]
@@ -527,9 +527,9 @@ module Qubrics::Management::Generated
     end
 
     # Get a sending policy
-    # Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies. Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies. Integration and mailbox keys cannot manage these policies.
+    # Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative connection. The legacy read and write scopes are team.read and team.update for team policies, and mailbox.admin.read and mailbox.admin.manage for inbox policies.
     # @param scope [String] Policy level to read or replace.
-    # @param public_id [String] Public ID of the team, inbox, API key, connected-app grant or agent registration.
+    # @param public_id [String] Public ID of the team or inbox.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :if_none_match Return 304 when this ETag still matches.
     # @return [Array<(MailboxSendPolicyResponse, Integer, Hash)>] MailboxSendPolicyResponse data, response status code and response headers
@@ -542,7 +542,7 @@ module Qubrics::Management::Generated
         fail ArgumentError, "Missing the required parameter 'scope' when calling MailboxesApi.management_get_mailbox_send_policy"
       end
       # verify enum value
-      allowable_values = ["team", "mailbox", "api_key", "oauth_grant", "agent_registration", "unknown_default_open_api"]
+      allowable_values = ["team", "mailbox", "unknown_default_open_api"]
       if @api_client.config.client_side_validation && !allowable_values.include?(scope)
         fail ArgumentError, "invalid value for \"scope\", must be one of #{allowable_values}"
       end
@@ -600,7 +600,7 @@ module Qubrics::Management::Generated
     end
 
     # List mailboxes
-    # Returns a cursor-paginated list of mailboxes configured for the team, ordered by `created_at` descending. Pass `cursor=<next_cursor>` from the previous response to fetch the next page.
+    # Lists the mailboxes your credential can access, ordered by `created_at` descending. To fetch the next page, pass `cursor=<next_cursor>` using the `next_cursor` value from the previous response.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :cursor
     # @option opts [Integer] :limit
@@ -612,7 +612,7 @@ module Qubrics::Management::Generated
     end
 
     # List mailboxes
-    # Returns a cursor-paginated list of mailboxes configured for the team, ordered by &#x60;created_at&#x60; descending. Pass &#x60;cursor&#x3D;&lt;next_cursor&gt;&#x60; from the previous response to fetch the next page.
+    # Lists the mailboxes your credential can access, ordered by &#x60;created_at&#x60; descending. To fetch the next page, pass &#x60;cursor&#x3D;&lt;next_cursor&gt;&#x60; using the &#x60;next_cursor&#x60; value from the previous response.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :cursor
     # @option opts [Integer] :limit
@@ -678,9 +678,9 @@ module Qubrics::Management::Generated
     end
 
     # Replace a sending policy
-    # Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies. Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies. Integration and mailbox keys cannot manage these policies.
+    # Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative connection. The legacy read and write scopes are team.read and team.update for team policies, and mailbox.admin.read and mailbox.admin.manage for inbox policies.
     # @param scope [String] Policy level to read or replace.
-    # @param public_id [String] Public ID of the team, inbox, API key, connected-app grant or agent registration.
+    # @param public_id [String] Public ID of the team or inbox.
     # @param if_match [String] Required exact ETag from the current policy. Wildcards are not accepted.
     # @param replace_mailbox_send_policy [ReplaceMailboxSendPolicy]
     # @param [Hash] opts the optional parameters
@@ -692,9 +692,9 @@ module Qubrics::Management::Generated
     end
 
     # Replace a sending policy
-    # Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies. Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies. Integration and mailbox keys cannot manage these policies.
+    # Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative connection. The legacy read and write scopes are team.read and team.update for team policies, and mailbox.admin.read and mailbox.admin.manage for inbox policies.
     # @param scope [String] Policy level to read or replace.
-    # @param public_id [String] Public ID of the team, inbox, API key, connected-app grant or agent registration.
+    # @param public_id [String] Public ID of the team or inbox.
     # @param if_match [String] Required exact ETag from the current policy. Wildcards are not accepted.
     # @param replace_mailbox_send_policy [ReplaceMailboxSendPolicy]
     # @param [Hash] opts the optional parameters
@@ -709,7 +709,7 @@ module Qubrics::Management::Generated
         fail ArgumentError, "Missing the required parameter 'scope' when calling MailboxesApi.management_replace_mailbox_send_policy"
       end
       # verify enum value
-      allowable_values = ["team", "mailbox", "api_key", "oauth_grant", "agent_registration", "unknown_default_open_api"]
+      allowable_values = ["team", "mailbox", "unknown_default_open_api"]
       if @api_client.config.client_side_validation && !allowable_values.include?(scope)
         fail ArgumentError, "invalid value for \"scope\", must be one of #{allowable_values}"
       end

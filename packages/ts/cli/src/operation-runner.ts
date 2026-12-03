@@ -47,8 +47,11 @@ export async function runSdkOperation(
   } else {
     const auth = await command.resolveAuth(flags, operation.requiredKeyKind);
     baseUrl = auth.baseUrl;
+    const credentials = auth.apiKeyKind === "oauth" || operation.requiredKeyKind === "any"
+      ? { accessToken: auth.accessToken ?? auth.apiKey }
+      : { apiKey: auth.apiKey };
     client = clientFactories[operation.surface]({
-      ...(auth.apiKeyKind === "oauth" ? { accessToken: auth.accessToken } : { apiKey: auth.apiKey }),
+      ...credentials,
       ...(baseUrl ? { baseUrl } : {}),
     });
   }

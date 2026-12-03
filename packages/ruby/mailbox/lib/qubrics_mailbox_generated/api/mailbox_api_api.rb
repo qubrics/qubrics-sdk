@@ -1,7 +1,7 @@
 =begin
 #Qubrics API
 
-#Programmatic access to your Qubrics email infrastructure.
+#Marketing APIs for AI. Qubrics is building one gateway for partner APIs, hosted services and connected accounts. Email is live. Use the Management API to manage sending providers, domains, agent mailboxes and webhooks.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -1706,7 +1706,7 @@ module Qubrics::Mailbox::Generated
     end
 
     # Get permitted sender choices
-    # Intersects current team, inbox and credential policies with provider restrictions and selected delivery groups. Subdomains require separate authorisation. Sending checks these permissions again before submission.
+    # Returns choices allowed by both the team and inbox policies, taking sending account and delivery group restrictions into account. Subdomains require separate authorisation. Sending checks these rules again before submission.
     # @param [Hash] opts the optional parameters
     # @option opts [Array<String>] :delivery_group_id Restrict choices to these delivery groups.
     # @option opts [String] :if_none_match Return 304 when this ETag still matches.
@@ -1718,7 +1718,7 @@ module Qubrics::Mailbox::Generated
     end
 
     # Get permitted sender choices
-    # Intersects current team, inbox and credential policies with provider restrictions and selected delivery groups. Subdomains require separate authorisation. Sending checks these permissions again before submission.
+    # Returns choices allowed by both the team and inbox policies, taking sending account and delivery group restrictions into account. Subdomains require separate authorisation. Sending checks these rules again before submission.
     # @param [Hash] opts the optional parameters
     # @option opts [Array<String>] :delivery_group_id Restrict choices to these delivery groups.
     # @option opts [String] :if_none_match Return 304 when this ETag still matches.

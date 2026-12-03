@@ -1,9 +1,13 @@
-export type ApiKeyKind = "mailbox" | "root";
-export type RequiredApiKeyKind = ApiKeyKind | "none" | "sending";
+export type ApiKeyKind = "integration" | "mailbox" | "root";
+export type RequiredApiKeyKind = "any" | "mailbox" | "none" | "root" | "sending";
 
 export function inferApiKeyKind(apiKey: string): ApiKeyKind {
   if (apiKey.startsWith("smx_root_")) {
     return "root";
+  }
+
+  if (apiKey.startsWith("smx_int_")) {
+    return "integration";
   }
 
   if (apiKey.startsWith("smx_mbx_")) {
@@ -14,7 +18,7 @@ export function inferApiKeyKind(apiKey: string): ApiKeyKind {
     return "mailbox";
   }
 
-  throw new Error("Qubrics API keys must start with smx_root_, smx_mbx_, or smx_agent_");
+  throw new Error("Qubrics API keys must start with smx_root_, smx_int_, smx_mbx_, or smx_agent_");
 }
 
 export function isApiKeyCompatibleWithKind(apiKey: string, expectedKind: RequiredApiKeyKind): boolean {
@@ -26,10 +30,11 @@ export function isApiKeyCompatibleWithKind(apiKey: string, expectedKind: Require
     return apiKey.startsWith("smx_mbx_") || apiKey.startsWith("smx_agent_");
   }
 
-  return inferApiKeyKind(apiKey) === expectedKind;
+  const actual = inferApiKeyKind(apiKey);
+  return expectedKind === "any" || actual === expectedKind || (expectedKind === "root" && actual === "integration");
 }
 
-export function apiKeyKindLabel(kind: RequiredApiKeyKind): string {
+export function apiKeyKindLabel(kind: RequiredApiKeyKind | ApiKeyKind): string {
   if (kind === "none") {
     return "no";
   }

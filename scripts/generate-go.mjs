@@ -79,6 +79,7 @@ const surfaces = [
     name: "management",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
     tags: [
+      "API keys",
       "Billing",
       "Connection",
       "Domain Filters",

@@ -246,9 +246,9 @@ func (UnimplementedHandler) MailboxGetQuotaChanges(ctx context.Context, params M
 
 // MailboxGetSenderChoices implements mailboxGetSenderChoices operation.
 //
-// Intersects current team, inbox and credential policies with provider restrictions and selected
-// delivery groups. Subdomains require separate authorisation. Sending checks these permissions again
-// before submission.
+// Returns choices allowed by both the team and inbox policies, taking sending account and delivery
+// group restrictions into account. Subdomains require separate authorisation. Sending checks these
+// rules again before submission.
 //
 // GET /mailbox/sender-choices
 func (UnimplementedHandler) MailboxGetSenderChoices(ctx context.Context, params MailboxGetSenderChoicesParams) (r MailboxGetSenderChoicesRes, _ error) {

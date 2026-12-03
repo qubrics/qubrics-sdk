@@ -44,6 +44,16 @@ func (UnimplementedHandler) ManagementCheckMailboxAvailability(ctx context.Conte
 	return r, ht.ErrNotImplemented
 }
 
+// ManagementCreateApiKey implements managementCreateApiKey operation.
+//
+// Creates a team API key and returns its secret once. The calling key limits the scopes, resources
+// and expiry it can grant. A created key remains active if the key that created it is revoked.
+//
+// POST /keys
+func (UnimplementedHandler) ManagementCreateApiKey(ctx context.Context, req *CreateTeamKeyRequest, params ManagementCreateApiKeyParams) (r ManagementCreateApiKeyRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ManagementCreateDomain implements managementCreateDomain operation.
 //
 // Creates a new domain and returns the DNS records the customer must place before verification can
@@ -180,6 +190,15 @@ func (UnimplementedHandler) ManagementDeleteWebhook(ctx context.Context, params 
 	return r, ht.ErrNotImplemented
 }
 
+// ManagementGetApiKey implements managementGetApiKey operation.
+//
+// Returns a team API key's metadata. Use If-None-Match to receive a 304 when it is unchanged.
+//
+// GET /keys/{public_id}
+func (UnimplementedHandler) ManagementGetApiKey(ctx context.Context, params ManagementGetApiKeyParams) (r ManagementGetApiKeyRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ManagementGetConnection implements managementGetConnection operation.
 //
 // Validate this credential and return its team, connection label, permissions and authorised
@@ -282,8 +301,8 @@ func (UnimplementedHandler) ManagementGetMailbox(ctx context.Context, params Man
 // ManagementGetMailboxCostUsage implements managementGetMailboxCostUsage operation.
 //
 // Read cumulative mailbox costs for a half-open window: start is included and end is excluded.
-// Requires mailbox.admin.read and team-wide mailbox access. Retained usage remains readable after
-// mailbox deletion while the team and credential remain active. Quantities and USD amounts are
+// Requires `mailbox.admin.read` and access to the requested mailbox. Retained usage remains readable
+// after mailbox deletion while the team and credential remain active. Quantities and USD amounts are
 // decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are
 // reported separately. A pending result can change. Settle a window only when its state is final.
 // This read does not start or complete settlement.
@@ -308,10 +327,9 @@ func (UnimplementedHandler) ManagementGetMailboxFilters(ctx context.Context, par
 
 // ManagementGetMailboxSendPolicy implements managementGetMailboxSendPolicy operation.
 //
-// Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies.
-// Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.
-// read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies.
-// Integration and mailbox keys cannot manage these policies.
+// Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative
+// connection. The legacy read and write scopes are team.read and team.update for team policies, and
+// mailbox.admin.read and mailbox.admin.manage for inbox policies.
 //
 // GET /mailbox-send-policies/{scope}/{public_id}
 func (UnimplementedHandler) ManagementGetMailboxSendPolicy(ctx context.Context, params ManagementGetMailboxSendPolicyParams) (r ManagementGetMailboxSendPolicyRes, _ error) {
@@ -384,6 +402,15 @@ func (UnimplementedHandler) ManagementGetWebhook(ctx context.Context, params Man
 	return r, ht.ErrNotImplemented
 }
 
+// ManagementListApiKeys implements managementListApiKeys operation.
+//
+// Lists the team's keys, including mail password keys. Use the previous page's cursor to continue.
+//
+// GET /keys
+func (UnimplementedHandler) ManagementListApiKeys(ctx context.Context, params ManagementListApiKeysParams) (r ManagementListApiKeysRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ManagementListBalance implements managementListBalance operation.
 //
 // Returns the current spendable balance.
@@ -436,11 +463,34 @@ func (UnimplementedHandler) ManagementListInboxLogs(ctx context.Context, params 
 
 // ManagementListMailboxes implements managementListMailboxes operation.
 //
-// Returns a cursor-paginated list of mailboxes configured for the team, ordered by `created_at`
-// descending. Pass `cursor=<next_cursor>` from the previous response to fetch the next page.
+// Lists the mailboxes your credential can access, ordered by `created_at` descending. To fetch the
+// next page, pass `cursor=<next_cursor>` using the `next_cursor` value from the previous response.
 //
 // GET /mailboxes
 func (UnimplementedHandler) ManagementListMailboxes(ctx context.Context, params ManagementListMailboxesParams) (r ManagementListMailboxesRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ManagementListPermissions implements managementListPermissions operation.
+//
+// Any valid API key can read this free catalogue of categories, permissions, grant levels and
+// endpoints. Categories and permissions can span pages. `meta.version` is shared across pages and
+// changes when the catalogue changes.
+// To match the dashboard, check the key's scopes against the Management and Mailbox endpoints that
+// require a permission across all pages for each category and permission. A `.write` grant includes
+// reads. Root keys cannot use Mailbox endpoints. Mailbox keys cannot manage sending policies and can
+// read inbox logs with `email.receive` or `mailbox.read`. Evaluate team and inbox sending-policy
+// requirements separately. Integration keys need the corresponding category or permission grant for
+// sending policies.
+// Coverage is `none` when the key meets no requirements. It is `write` when the key meets every
+// requirement and the group has a write requirement or the key has an explicit write grant. An
+// explicit write grant is `*`, the category's `.write` scope or, for permission coverage, the
+// permission's `.write` scope. Otherwise, use `read` when the key meets exactly the read
+// requirements and `part` when it meets some of the requirements. Coverage describes scopes before
+// resource and spending limits apply.
+//
+// GET /permissions
+func (UnimplementedHandler) ManagementListPermissions(ctx context.Context, params ManagementListPermissionsParams) (r ManagementListPermissionsRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -478,10 +528,9 @@ func (UnimplementedHandler) ManagementListWebhooks(ctx context.Context, params M
 
 // ManagementReplaceMailboxSendPolicy implements managementReplaceMailboxSendPolicy operation.
 //
-// Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies.
-// Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.
-// read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies.
-// Integration and mailbox keys cannot manage these policies.
+// Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative
+// connection. The legacy read and write scopes are team.read and team.update for team policies, and
+// mailbox.admin.read and mailbox.admin.manage for inbox policies.
 //
 // PUT /mailbox-send-policies/{scope}/{public_id}
 func (UnimplementedHandler) ManagementReplaceMailboxSendPolicy(ctx context.Context, req *ReplaceMailboxSendPolicy, params ManagementReplaceMailboxSendPolicyParams) (r ManagementReplaceMailboxSendPolicyRes, _ error) {
@@ -505,6 +554,15 @@ func (UnimplementedHandler) ManagementRequestSendingAccountLimitIncrease(ctx con
 //
 // POST /mailboxes/{public_id}/resume
 func (UnimplementedHandler) ManagementResumeMailbox(ctx context.Context, params ManagementResumeMailboxParams) (r ManagementResumeMailboxRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ManagementRevokeApiKey implements managementRevokeApiKey operation.
+//
+// Revokes a team API key or mail password key. Keys it created remain active.
+//
+// DELETE /keys/{public_id}
+func (UnimplementedHandler) ManagementRevokeApiKey(ctx context.Context, params ManagementRevokeApiKeyParams) (r ManagementRevokeApiKeyRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -584,6 +642,16 @@ func (UnimplementedHandler) ManagementTestProvider(ctx context.Context, params M
 //
 // POST /webhooks/{public_id}/test
 func (UnimplementedHandler) ManagementTestWebhook(ctx context.Context, params ManagementTestWebhookParams) (r ManagementTestWebhookRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ManagementUpdateApiKey implements managementUpdateApiKey operation.
+//
+// Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail
+// password keys can be revoked only.
+//
+// PATCH /keys/{public_id}
+func (UnimplementedHandler) ManagementUpdateApiKey(ctx context.Context, req *UpdateTeamKeyRequest, params ManagementUpdateApiKeyParams) (r ManagementUpdateApiKeyRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

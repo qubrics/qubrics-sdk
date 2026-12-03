@@ -38,6 +38,60 @@ func (r *ManagementCheckMailboxAvailabilityUnauthorized) APIError() *core.APIErr
 	return err
 }
 
+// APIError maps ManagementCreateApiKeyBadRequest into the shared typed API error.
+func (r *ManagementCreateApiKeyBadRequest) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 400)
+	return err
+}
+
+// APIError maps ManagementCreateApiKeyConflict into the shared typed API error.
+func (r *ManagementCreateApiKeyConflict) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 409)
+	return err
+}
+
+// APIError maps ManagementCreateApiKeyForbidden into the shared typed API error.
+func (r *ManagementCreateApiKeyForbidden) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 403)
+	return err
+}
+
+// APIError maps ManagementCreateApiKeyInternalServerError into the shared typed API error.
+func (r *ManagementCreateApiKeyInternalServerError) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 500)
+	return err
+}
+
+// APIError maps ManagementCreateApiKeyRequestEntityTooLarge into the shared typed API error.
+func (r *ManagementCreateApiKeyRequestEntityTooLarge) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 413)
+	return err
+}
+
+// APIError maps ManagementCreateApiKeyServiceUnavailable into the shared typed API error.
+func (r *ManagementCreateApiKeyServiceUnavailable) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
+// APIError maps ManagementCreateApiKeyTooManyRequests into the shared typed API error.
+func (r *ManagementCreateApiKeyTooManyRequests) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 429)
+	return err
+}
+
+// APIError maps ManagementCreateApiKeyUnauthorized into the shared typed API error.
+func (r *ManagementCreateApiKeyUnauthorized) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 401)
+	return err
+}
+
+// APIError maps ManagementCreateApiKeyUnprocessableEntity into the shared typed API error.
+func (r *ManagementCreateApiKeyUnprocessableEntity) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 422)
+	return err
+}
+
 // APIError maps ManagementCreateDomainBadRequest into the shared typed API error.
 func (r *ManagementCreateDomainBadRequest) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 400)
@@ -263,6 +317,42 @@ func (r *ManagementDeleteProviderNotFound) APIError() *core.APIError {
 // APIError maps ManagementDeleteProviderUnprocessableEntity into the shared typed API error.
 func (r *ManagementDeleteProviderUnprocessableEntity) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 422)
+	return err
+}
+
+// APIError maps ManagementGetApiKeyForbidden into the shared typed API error.
+func (r *ManagementGetApiKeyForbidden) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 403)
+	return err
+}
+
+// APIError maps ManagementGetApiKeyInternalServerError into the shared typed API error.
+func (r *ManagementGetApiKeyInternalServerError) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 500)
+	return err
+}
+
+// APIError maps ManagementGetApiKeyNotFound into the shared typed API error.
+func (r *ManagementGetApiKeyNotFound) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 404)
+	return err
+}
+
+// APIError maps ManagementGetApiKeyServiceUnavailable into the shared typed API error.
+func (r *ManagementGetApiKeyServiceUnavailable) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
+// APIError maps ManagementGetApiKeyTooManyRequests into the shared typed API error.
+func (r *ManagementGetApiKeyTooManyRequests) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 429)
+	return err
+}
+
+// APIError maps ManagementGetApiKeyUnauthorized into the shared typed API error.
+func (r *ManagementGetApiKeyUnauthorized) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 401)
 	return err
 }
 
@@ -512,6 +602,36 @@ func (r *ManagementGetSpendSummaryUnauthorized) APIError() *core.APIError {
 	return err
 }
 
+// APIError maps ManagementListApiKeysForbidden into the shared typed API error.
+func (r *ManagementListApiKeysForbidden) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 403)
+	return err
+}
+
+// APIError maps ManagementListApiKeysInternalServerError into the shared typed API error.
+func (r *ManagementListApiKeysInternalServerError) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 500)
+	return err
+}
+
+// APIError maps ManagementListApiKeysServiceUnavailable into the shared typed API error.
+func (r *ManagementListApiKeysServiceUnavailable) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
+// APIError maps ManagementListApiKeysTooManyRequests into the shared typed API error.
+func (r *ManagementListApiKeysTooManyRequests) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 429)
+	return err
+}
+
+// APIError maps ManagementListApiKeysUnauthorized into the shared typed API error.
+func (r *ManagementListApiKeysUnauthorized) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 401)
+	return err
+}
+
 // APIError maps ManagementListBalanceForbidden into the shared typed API error.
 func (r *ManagementListBalanceForbidden) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 403)
@@ -592,6 +712,36 @@ func (r *ManagementListMailboxesForbidden) APIError() *core.APIError {
 
 // APIError maps ManagementListMailboxesUnauthorized into the shared typed API error.
 func (r *ManagementListMailboxesUnauthorized) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 401)
+	return err
+}
+
+// APIError maps ManagementListPermissionsBadRequest into the shared typed API error.
+func (r *ManagementListPermissionsBadRequest) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 400)
+	return err
+}
+
+// APIError maps ManagementListPermissionsForbidden into the shared typed API error.
+func (r *ManagementListPermissionsForbidden) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 403)
+	return err
+}
+
+// APIError maps ManagementListPermissionsServiceUnavailable into the shared typed API error.
+func (r *ManagementListPermissionsServiceUnavailable) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
+// APIError maps ManagementListPermissionsTooManyRequests into the shared typed API error.
+func (r *ManagementListPermissionsTooManyRequests) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 429)
+	return err
+}
+
+// APIError maps ManagementListPermissionsUnauthorized into the shared typed API error.
+func (r *ManagementListPermissionsUnauthorized) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 401)
 	return err
 }
@@ -731,6 +881,48 @@ func (r *ManagementResumeMailboxNotFound) APIError() *core.APIError {
 // APIError maps ManagementResumeMailboxServiceUnavailable into the shared typed API error.
 func (r *ManagementResumeMailboxServiceUnavailable) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
+// APIError maps ManagementRevokeApiKeyConflict into the shared typed API error.
+func (r *ManagementRevokeApiKeyConflict) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 409)
+	return err
+}
+
+// APIError maps ManagementRevokeApiKeyForbidden into the shared typed API error.
+func (r *ManagementRevokeApiKeyForbidden) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 403)
+	return err
+}
+
+// APIError maps ManagementRevokeApiKeyInternalServerError into the shared typed API error.
+func (r *ManagementRevokeApiKeyInternalServerError) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 500)
+	return err
+}
+
+// APIError maps ManagementRevokeApiKeyNotFound into the shared typed API error.
+func (r *ManagementRevokeApiKeyNotFound) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 404)
+	return err
+}
+
+// APIError maps ManagementRevokeApiKeyServiceUnavailable into the shared typed API error.
+func (r *ManagementRevokeApiKeyServiceUnavailable) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
+// APIError maps ManagementRevokeApiKeyTooManyRequests into the shared typed API error.
+func (r *ManagementRevokeApiKeyTooManyRequests) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 429)
+	return err
+}
+
+// APIError maps ManagementRevokeApiKeyUnauthorized into the shared typed API error.
+func (r *ManagementRevokeApiKeyUnauthorized) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 401)
 	return err
 }
 
@@ -875,6 +1067,66 @@ func (r *ManagementTestWebhookNotFound) APIError() *core.APIError {
 // APIError maps ManagementTestWebhookServiceUnavailable into the shared typed API error.
 func (r *ManagementTestWebhookServiceUnavailable) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyBadRequest into the shared typed API error.
+func (r *ManagementUpdateApiKeyBadRequest) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 400)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyConflict into the shared typed API error.
+func (r *ManagementUpdateApiKeyConflict) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 409)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyForbidden into the shared typed API error.
+func (r *ManagementUpdateApiKeyForbidden) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 403)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyInternalServerError into the shared typed API error.
+func (r *ManagementUpdateApiKeyInternalServerError) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 500)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyNotFound into the shared typed API error.
+func (r *ManagementUpdateApiKeyNotFound) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 404)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyRequestEntityTooLarge into the shared typed API error.
+func (r *ManagementUpdateApiKeyRequestEntityTooLarge) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 413)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyServiceUnavailable into the shared typed API error.
+func (r *ManagementUpdateApiKeyServiceUnavailable) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyTooManyRequests into the shared typed API error.
+func (r *ManagementUpdateApiKeyTooManyRequests) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 429)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyUnauthorized into the shared typed API error.
+func (r *ManagementUpdateApiKeyUnauthorized) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 401)
+	return err
+}
+
+// APIError maps ManagementUpdateApiKeyUnprocessableEntity into the shared typed API error.
+func (r *ManagementUpdateApiKeyUnprocessableEntity) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 422)
 	return err
 }
 

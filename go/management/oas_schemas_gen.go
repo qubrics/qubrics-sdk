@@ -172,6 +172,7 @@ const (
 	ApiErrorErrorCodeMissingParameter        ApiErrorErrorCode = "missing_parameter"
 	ApiErrorErrorCodeAuthenticationRequired  ApiErrorErrorCode = "authentication_required"
 	ApiErrorErrorCodeInsufficientPermissions ApiErrorErrorCode = "insufficient_permissions"
+	ApiErrorErrorCodeKeySpendLimitExceeded   ApiErrorErrorCode = "key_spend_limit_exceeded"
 	ApiErrorErrorCodeNotFound                ApiErrorErrorCode = "not_found"
 	ApiErrorErrorCodeConflict                ApiErrorErrorCode = "conflict"
 	ApiErrorErrorCodeLimitExceeded           ApiErrorErrorCode = "limit_exceeded"
@@ -190,6 +191,7 @@ func (ApiErrorErrorCode) AllValues() []ApiErrorErrorCode {
 		ApiErrorErrorCodeMissingParameter,
 		ApiErrorErrorCodeAuthenticationRequired,
 		ApiErrorErrorCodeInsufficientPermissions,
+		ApiErrorErrorCodeKeySpendLimitExceeded,
 		ApiErrorErrorCodeNotFound,
 		ApiErrorErrorCodeConflict,
 		ApiErrorErrorCodeLimitExceeded,
@@ -212,6 +214,8 @@ func (s ApiErrorErrorCode) MarshalText() ([]byte, error) {
 	case ApiErrorErrorCodeAuthenticationRequired:
 		return []byte(s), nil
 	case ApiErrorErrorCodeInsufficientPermissions:
+		return []byte(s), nil
+	case ApiErrorErrorCodeKeySpendLimitExceeded:
 		return []byte(s), nil
 	case ApiErrorErrorCodeNotFound:
 		return []byte(s), nil
@@ -250,6 +254,9 @@ func (s *ApiErrorErrorCode) UnmarshalText(data []byte) error {
 		return nil
 	case ApiErrorErrorCodeInsufficientPermissions:
 		*s = ApiErrorErrorCodeInsufficientPermissions
+		return nil
+	case ApiErrorErrorCodeKeySpendLimitExceeded:
+		*s = ApiErrorErrorCodeKeySpendLimitExceeded
 		return nil
 	case ApiErrorErrorCodeNotFound:
 		*s = ApiErrorErrorCodeNotFound
@@ -877,6 +884,7 @@ const (
 	ConnectionErrorResponseErrorCodeMissingParameter        ConnectionErrorResponseErrorCode = "missing_parameter"
 	ConnectionErrorResponseErrorCodeAuthenticationRequired  ConnectionErrorResponseErrorCode = "authentication_required"
 	ConnectionErrorResponseErrorCodeInsufficientPermissions ConnectionErrorResponseErrorCode = "insufficient_permissions"
+	ConnectionErrorResponseErrorCodeKeySpendLimitExceeded   ConnectionErrorResponseErrorCode = "key_spend_limit_exceeded"
 	ConnectionErrorResponseErrorCodeNotFound                ConnectionErrorResponseErrorCode = "not_found"
 	ConnectionErrorResponseErrorCodeConflict                ConnectionErrorResponseErrorCode = "conflict"
 	ConnectionErrorResponseErrorCodeLimitExceeded           ConnectionErrorResponseErrorCode = "limit_exceeded"
@@ -895,6 +903,7 @@ func (ConnectionErrorResponseErrorCode) AllValues() []ConnectionErrorResponseErr
 		ConnectionErrorResponseErrorCodeMissingParameter,
 		ConnectionErrorResponseErrorCodeAuthenticationRequired,
 		ConnectionErrorResponseErrorCodeInsufficientPermissions,
+		ConnectionErrorResponseErrorCodeKeySpendLimitExceeded,
 		ConnectionErrorResponseErrorCodeNotFound,
 		ConnectionErrorResponseErrorCodeConflict,
 		ConnectionErrorResponseErrorCodeLimitExceeded,
@@ -917,6 +926,8 @@ func (s ConnectionErrorResponseErrorCode) MarshalText() ([]byte, error) {
 	case ConnectionErrorResponseErrorCodeAuthenticationRequired:
 		return []byte(s), nil
 	case ConnectionErrorResponseErrorCodeInsufficientPermissions:
+		return []byte(s), nil
+	case ConnectionErrorResponseErrorCodeKeySpendLimitExceeded:
 		return []byte(s), nil
 	case ConnectionErrorResponseErrorCodeNotFound:
 		return []byte(s), nil
@@ -955,6 +966,9 @@ func (s *ConnectionErrorResponseErrorCode) UnmarshalText(data []byte) error {
 		return nil
 	case ConnectionErrorResponseErrorCodeInsufficientPermissions:
 		*s = ConnectionErrorResponseErrorCodeInsufficientPermissions
+		return nil
+	case ConnectionErrorResponseErrorCodeKeySpendLimitExceeded:
+		*s = ConnectionErrorResponseErrorCodeKeySpendLimitExceeded
 		return nil
 	case ConnectionErrorResponseErrorCodeNotFound:
 		*s = ConnectionErrorResponseErrorCodeNotFound
@@ -1230,6 +1244,374 @@ func (s *ConnectionTeam) SetName(val string) {
 	s.Name = val
 }
 
+// Ref: #/components/schemas/CreateTeamKeyRequest
+type CreateTeamKeyRequest struct {
+	// Expiry date and time. Use null for a key that does not expire.
+	ExpiresAt OptNilDateTime `json:"expires_at"`
+	Name      string         `json:"name"`
+	// Select mailbox, sending_account or delivery_group resources. An unlisted type is unrestricted.
+	// Choose sending accounts or delivery groups for a key.
+	Resources []TeamKeyResource `json:"resources"`
+	// Scopes from the permission catalogue.
+	Scopes []string `json:"scopes"`
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *CreateTeamKeyRequest) GetExpiresAt() OptNilDateTime {
+	return s.ExpiresAt
+}
+
+// GetName returns the value of Name.
+func (s *CreateTeamKeyRequest) GetName() string {
+	return s.Name
+}
+
+// GetResources returns the value of Resources.
+func (s *CreateTeamKeyRequest) GetResources() []TeamKeyResource {
+	return s.Resources
+}
+
+// GetScopes returns the value of Scopes.
+func (s *CreateTeamKeyRequest) GetScopes() []string {
+	return s.Scopes
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *CreateTeamKeyRequest) SetExpiresAt(val OptNilDateTime) {
+	s.ExpiresAt = val
+}
+
+// SetName sets the value of Name.
+func (s *CreateTeamKeyRequest) SetName(val string) {
+	s.Name = val
+}
+
+// SetResources sets the value of Resources.
+func (s *CreateTeamKeyRequest) SetResources(val []TeamKeyResource) {
+	s.Resources = val
+}
+
+// SetScopes sets the value of Scopes.
+func (s *CreateTeamKeyRequest) SetScopes(val []string) {
+	s.Scopes = val
+}
+
+// Ref: #/components/schemas/CreatedTeamKey
+type CreatedTeamKey struct {
+	CreatedAt NilDateTime `json:"created_at"`
+	ExpiresAt NilDateTime `json:"expires_at"`
+	ID        string      `json:"id"`
+	// Whether the key can send only through the Mailbox API.
+	MailboxAPIOnly bool              `json:"mailbox_api_only"`
+	Name           string            `json:"name"`
+	Prefix         string            `json:"prefix"`
+	Resources      []TeamKeyResource `json:"resources"`
+	// Resource types with a restriction. A listed type with no entries in resources has no grant for
+	// that type.
+	RestrictedResourceTypes []string    `json:"restricted_resource_types"`
+	RevokedAt               NilDateTime `json:"revoked_at"`
+	Scopes                  []string    `json:"scopes"`
+	// API key secret. Store it securely when you create it.
+	Secret string             `json:"secret"`
+	Suffix string             `json:"suffix"`
+	Type   CreatedTeamKeyType `json:"type"`
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *CreatedTeamKey) GetCreatedAt() NilDateTime {
+	return s.CreatedAt
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *CreatedTeamKey) GetExpiresAt() NilDateTime {
+	return s.ExpiresAt
+}
+
+// GetID returns the value of ID.
+func (s *CreatedTeamKey) GetID() string {
+	return s.ID
+}
+
+// GetMailboxAPIOnly returns the value of MailboxAPIOnly.
+func (s *CreatedTeamKey) GetMailboxAPIOnly() bool {
+	return s.MailboxAPIOnly
+}
+
+// GetName returns the value of Name.
+func (s *CreatedTeamKey) GetName() string {
+	return s.Name
+}
+
+// GetPrefix returns the value of Prefix.
+func (s *CreatedTeamKey) GetPrefix() string {
+	return s.Prefix
+}
+
+// GetResources returns the value of Resources.
+func (s *CreatedTeamKey) GetResources() []TeamKeyResource {
+	return s.Resources
+}
+
+// GetRestrictedResourceTypes returns the value of RestrictedResourceTypes.
+func (s *CreatedTeamKey) GetRestrictedResourceTypes() []string {
+	return s.RestrictedResourceTypes
+}
+
+// GetRevokedAt returns the value of RevokedAt.
+func (s *CreatedTeamKey) GetRevokedAt() NilDateTime {
+	return s.RevokedAt
+}
+
+// GetScopes returns the value of Scopes.
+func (s *CreatedTeamKey) GetScopes() []string {
+	return s.Scopes
+}
+
+// GetSecret returns the value of Secret.
+func (s *CreatedTeamKey) GetSecret() string {
+	return s.Secret
+}
+
+// GetSuffix returns the value of Suffix.
+func (s *CreatedTeamKey) GetSuffix() string {
+	return s.Suffix
+}
+
+// GetType returns the value of Type.
+func (s *CreatedTeamKey) GetType() CreatedTeamKeyType {
+	return s.Type
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *CreatedTeamKey) SetCreatedAt(val NilDateTime) {
+	s.CreatedAt = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *CreatedTeamKey) SetExpiresAt(val NilDateTime) {
+	s.ExpiresAt = val
+}
+
+// SetID sets the value of ID.
+func (s *CreatedTeamKey) SetID(val string) {
+	s.ID = val
+}
+
+// SetMailboxAPIOnly sets the value of MailboxAPIOnly.
+func (s *CreatedTeamKey) SetMailboxAPIOnly(val bool) {
+	s.MailboxAPIOnly = val
+}
+
+// SetName sets the value of Name.
+func (s *CreatedTeamKey) SetName(val string) {
+	s.Name = val
+}
+
+// SetPrefix sets the value of Prefix.
+func (s *CreatedTeamKey) SetPrefix(val string) {
+	s.Prefix = val
+}
+
+// SetResources sets the value of Resources.
+func (s *CreatedTeamKey) SetResources(val []TeamKeyResource) {
+	s.Resources = val
+}
+
+// SetRestrictedResourceTypes sets the value of RestrictedResourceTypes.
+func (s *CreatedTeamKey) SetRestrictedResourceTypes(val []string) {
+	s.RestrictedResourceTypes = val
+}
+
+// SetRevokedAt sets the value of RevokedAt.
+func (s *CreatedTeamKey) SetRevokedAt(val NilDateTime) {
+	s.RevokedAt = val
+}
+
+// SetScopes sets the value of Scopes.
+func (s *CreatedTeamKey) SetScopes(val []string) {
+	s.Scopes = val
+}
+
+// SetSecret sets the value of Secret.
+func (s *CreatedTeamKey) SetSecret(val string) {
+	s.Secret = val
+}
+
+// SetSuffix sets the value of Suffix.
+func (s *CreatedTeamKey) SetSuffix(val string) {
+	s.Suffix = val
+}
+
+// SetType sets the value of Type.
+func (s *CreatedTeamKey) SetType(val CreatedTeamKeyType) {
+	s.Type = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/CreatedTeamKeyResponse
+type CreatedTeamKeyResponse struct {
+	// Merged property.
+	Meta CreatedTeamKeyResponseMeta `json:"meta"`
+	Ok   CreatedTeamKeyResponseOk   `json:"ok"`
+	Data CreatedTeamKey             `json:"data"`
+}
+
+// GetMeta returns the value of Meta.
+func (s *CreatedTeamKeyResponse) GetMeta() CreatedTeamKeyResponseMeta {
+	return s.Meta
+}
+
+// GetOk returns the value of Ok.
+func (s *CreatedTeamKeyResponse) GetOk() CreatedTeamKeyResponseOk {
+	return s.Ok
+}
+
+// GetData returns the value of Data.
+func (s *CreatedTeamKeyResponse) GetData() CreatedTeamKey {
+	return s.Data
+}
+
+// SetMeta sets the value of Meta.
+func (s *CreatedTeamKeyResponse) SetMeta(val CreatedTeamKeyResponseMeta) {
+	s.Meta = val
+}
+
+// SetOk sets the value of Ok.
+func (s *CreatedTeamKeyResponse) SetOk(val CreatedTeamKeyResponseOk) {
+	s.Ok = val
+}
+
+// SetData sets the value of Data.
+func (s *CreatedTeamKeyResponse) SetData(val CreatedTeamKey) {
+	s.Data = val
+}
+
+// CreatedTeamKeyResponseHeaders wraps CreatedTeamKeyResponse with response headers.
+type CreatedTeamKeyResponseHeaders struct {
+	Location OptString
+	Response CreatedTeamKeyResponse
+}
+
+// GetLocation returns the value of Location.
+func (s *CreatedTeamKeyResponseHeaders) GetLocation() OptString {
+	return s.Location
+}
+
+// GetResponse returns the value of Response.
+func (s *CreatedTeamKeyResponseHeaders) GetResponse() CreatedTeamKeyResponse {
+	return s.Response
+}
+
+// SetLocation sets the value of Location.
+func (s *CreatedTeamKeyResponseHeaders) SetLocation(val OptString) {
+	s.Location = val
+}
+
+// SetResponse sets the value of Response.
+func (s *CreatedTeamKeyResponseHeaders) SetResponse(val CreatedTeamKeyResponse) {
+	s.Response = val
+}
+
+func (*CreatedTeamKeyResponseHeaders) managementCreateApiKeyRes() {}
+
+// Merged schema.
+type CreatedTeamKeyResponseMeta struct {
+	RequestID       string `json:"request_id"`
+	AdditionalProps CreatedTeamKeyResponseMetaAdditional
+}
+
+// GetRequestID returns the value of RequestID.
+func (s *CreatedTeamKeyResponseMeta) GetRequestID() string {
+	return s.RequestID
+}
+
+// GetAdditionalProps returns the value of AdditionalProps.
+func (s *CreatedTeamKeyResponseMeta) GetAdditionalProps() CreatedTeamKeyResponseMetaAdditional {
+	return s.AdditionalProps
+}
+
+// SetRequestID sets the value of RequestID.
+func (s *CreatedTeamKeyResponseMeta) SetRequestID(val string) {
+	s.RequestID = val
+}
+
+// SetAdditionalProps sets the value of AdditionalProps.
+func (s *CreatedTeamKeyResponseMeta) SetAdditionalProps(val CreatedTeamKeyResponseMetaAdditional) {
+	s.AdditionalProps = val
+}
+
+type CreatedTeamKeyResponseMetaAdditional map[string]jx.Raw
+
+func (s *CreatedTeamKeyResponseMetaAdditional) init() CreatedTeamKeyResponseMetaAdditional {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+type CreatedTeamKeyResponseOk bool
+
+const (
+	CreatedTeamKeyResponseOkTrue CreatedTeamKeyResponseOk = true
+)
+
+// AllValues returns all CreatedTeamKeyResponseOk values.
+func (CreatedTeamKeyResponseOk) AllValues() []CreatedTeamKeyResponseOk {
+	return []CreatedTeamKeyResponseOk{
+		CreatedTeamKeyResponseOkTrue,
+	}
+}
+
+type CreatedTeamKeyType string
+
+const (
+	CreatedTeamKeyTypeRoot        CreatedTeamKeyType = "root"
+	CreatedTeamKeyTypeIntegration CreatedTeamKeyType = "integration"
+	CreatedTeamKeyTypeMailbox     CreatedTeamKeyType = "mailbox"
+)
+
+// AllValues returns all CreatedTeamKeyType values.
+func (CreatedTeamKeyType) AllValues() []CreatedTeamKeyType {
+	return []CreatedTeamKeyType{
+		CreatedTeamKeyTypeRoot,
+		CreatedTeamKeyTypeIntegration,
+		CreatedTeamKeyTypeMailbox,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreatedTeamKeyType) MarshalText() ([]byte, error) {
+	switch s {
+	case CreatedTeamKeyTypeRoot:
+		return []byte(s), nil
+	case CreatedTeamKeyTypeIntegration:
+		return []byte(s), nil
+	case CreatedTeamKeyTypeMailbox:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreatedTeamKeyType) UnmarshalText(data []byte) error {
+	switch CreatedTeamKeyType(data) {
+	case CreatedTeamKeyTypeRoot:
+		*s = CreatedTeamKeyTypeRoot
+		return nil
+	case CreatedTeamKeyTypeIntegration:
+		*s = CreatedTeamKeyTypeIntegration
+		return nil
+	case CreatedTeamKeyTypeMailbox:
+		*s = CreatedTeamKeyTypeMailbox
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/CursorPagination
 type CursorPagination struct {
 	HasMore    bool      `json:"has_more"`
@@ -1254,6 +1636,135 @@ func (s *CursorPagination) SetHasMore(val bool) {
 // SetNextCursor sets the value of NextCursor.
 func (s *CursorPagination) SetNextCursor(val OptString) {
 	s.NextCursor = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/DeletedTeamKeyResponse
+type DeletedTeamKeyResponse struct {
+	// Merged property.
+	Meta DeletedTeamKeyResponseMeta `json:"meta"`
+	Ok   DeletedTeamKeyResponseOk   `json:"ok"`
+	Data DeletedTeamKeyResponseData `json:"data"`
+}
+
+// GetMeta returns the value of Meta.
+func (s *DeletedTeamKeyResponse) GetMeta() DeletedTeamKeyResponseMeta {
+	return s.Meta
+}
+
+// GetOk returns the value of Ok.
+func (s *DeletedTeamKeyResponse) GetOk() DeletedTeamKeyResponseOk {
+	return s.Ok
+}
+
+// GetData returns the value of Data.
+func (s *DeletedTeamKeyResponse) GetData() DeletedTeamKeyResponseData {
+	return s.Data
+}
+
+// SetMeta sets the value of Meta.
+func (s *DeletedTeamKeyResponse) SetMeta(val DeletedTeamKeyResponseMeta) {
+	s.Meta = val
+}
+
+// SetOk sets the value of Ok.
+func (s *DeletedTeamKeyResponse) SetOk(val DeletedTeamKeyResponseOk) {
+	s.Ok = val
+}
+
+// SetData sets the value of Data.
+func (s *DeletedTeamKeyResponse) SetData(val DeletedTeamKeyResponseData) {
+	s.Data = val
+}
+
+func (*DeletedTeamKeyResponse) managementRevokeApiKeyRes() {}
+
+type DeletedTeamKeyResponseData struct {
+	Deleted DeletedTeamKeyResponseDataDeleted `json:"deleted"`
+	ID      string                            `json:"id"`
+}
+
+// GetDeleted returns the value of Deleted.
+func (s *DeletedTeamKeyResponseData) GetDeleted() DeletedTeamKeyResponseDataDeleted {
+	return s.Deleted
+}
+
+// GetID returns the value of ID.
+func (s *DeletedTeamKeyResponseData) GetID() string {
+	return s.ID
+}
+
+// SetDeleted sets the value of Deleted.
+func (s *DeletedTeamKeyResponseData) SetDeleted(val DeletedTeamKeyResponseDataDeleted) {
+	s.Deleted = val
+}
+
+// SetID sets the value of ID.
+func (s *DeletedTeamKeyResponseData) SetID(val string) {
+	s.ID = val
+}
+
+type DeletedTeamKeyResponseDataDeleted bool
+
+const (
+	DeletedTeamKeyResponseDataDeletedTrue DeletedTeamKeyResponseDataDeleted = true
+)
+
+// AllValues returns all DeletedTeamKeyResponseDataDeleted values.
+func (DeletedTeamKeyResponseDataDeleted) AllValues() []DeletedTeamKeyResponseDataDeleted {
+	return []DeletedTeamKeyResponseDataDeleted{
+		DeletedTeamKeyResponseDataDeletedTrue,
+	}
+}
+
+// Merged schema.
+type DeletedTeamKeyResponseMeta struct {
+	RequestID       string `json:"request_id"`
+	AdditionalProps DeletedTeamKeyResponseMetaAdditional
+}
+
+// GetRequestID returns the value of RequestID.
+func (s *DeletedTeamKeyResponseMeta) GetRequestID() string {
+	return s.RequestID
+}
+
+// GetAdditionalProps returns the value of AdditionalProps.
+func (s *DeletedTeamKeyResponseMeta) GetAdditionalProps() DeletedTeamKeyResponseMetaAdditional {
+	return s.AdditionalProps
+}
+
+// SetRequestID sets the value of RequestID.
+func (s *DeletedTeamKeyResponseMeta) SetRequestID(val string) {
+	s.RequestID = val
+}
+
+// SetAdditionalProps sets the value of AdditionalProps.
+func (s *DeletedTeamKeyResponseMeta) SetAdditionalProps(val DeletedTeamKeyResponseMetaAdditional) {
+	s.AdditionalProps = val
+}
+
+type DeletedTeamKeyResponseMetaAdditional map[string]jx.Raw
+
+func (s *DeletedTeamKeyResponseMetaAdditional) init() DeletedTeamKeyResponseMetaAdditional {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+type DeletedTeamKeyResponseOk bool
+
+const (
+	DeletedTeamKeyResponseOkTrue DeletedTeamKeyResponseOk = true
+)
+
+// AllValues returns all DeletedTeamKeyResponseOk values.
+func (DeletedTeamKeyResponseOk) AllValues() []DeletedTeamKeyResponseOk {
+	return []DeletedTeamKeyResponseOk{
+		DeletedTeamKeyResponseOkTrue,
+	}
 }
 
 // Ref: #/components/schemas/DeliveryLogDetail
@@ -6745,6 +7256,42 @@ type ManagementCheckMailboxAvailabilityUnauthorized ApiErrorHeaders
 
 func (*ManagementCheckMailboxAvailabilityUnauthorized) managementCheckMailboxAvailabilityRes() {}
 
+type ManagementCreateApiKeyBadRequest ApiErrorHeaders
+
+func (*ManagementCreateApiKeyBadRequest) managementCreateApiKeyRes() {}
+
+type ManagementCreateApiKeyConflict ApiErrorHeaders
+
+func (*ManagementCreateApiKeyConflict) managementCreateApiKeyRes() {}
+
+type ManagementCreateApiKeyForbidden ApiErrorHeaders
+
+func (*ManagementCreateApiKeyForbidden) managementCreateApiKeyRes() {}
+
+type ManagementCreateApiKeyInternalServerError ApiErrorHeaders
+
+func (*ManagementCreateApiKeyInternalServerError) managementCreateApiKeyRes() {}
+
+type ManagementCreateApiKeyRequestEntityTooLarge ApiErrorHeaders
+
+func (*ManagementCreateApiKeyRequestEntityTooLarge) managementCreateApiKeyRes() {}
+
+type ManagementCreateApiKeyServiceUnavailable ApiErrorHeaders
+
+func (*ManagementCreateApiKeyServiceUnavailable) managementCreateApiKeyRes() {}
+
+type ManagementCreateApiKeyTooManyRequests ApiErrorHeaders
+
+func (*ManagementCreateApiKeyTooManyRequests) managementCreateApiKeyRes() {}
+
+type ManagementCreateApiKeyUnauthorized ApiErrorHeaders
+
+func (*ManagementCreateApiKeyUnauthorized) managementCreateApiKeyRes() {}
+
+type ManagementCreateApiKeyUnprocessableEntity ApiErrorHeaders
+
+func (*ManagementCreateApiKeyUnprocessableEntity) managementCreateApiKeyRes() {}
+
 type ManagementCreateDomainBadRequest ApiErrorHeaders
 
 func (*ManagementCreateDomainBadRequest) managementCreateDomainRes() {}
@@ -7126,6 +7673,47 @@ func (*ManagementDeleteProviderNotFound) managementDeleteProviderRes() {}
 type ManagementDeleteProviderUnprocessableEntity ApiErrorHeaders
 
 func (*ManagementDeleteProviderUnprocessableEntity) managementDeleteProviderRes() {}
+
+type ManagementGetApiKeyForbidden ApiErrorHeaders
+
+func (*ManagementGetApiKeyForbidden) managementGetApiKeyRes() {}
+
+type ManagementGetApiKeyInternalServerError ApiErrorHeaders
+
+func (*ManagementGetApiKeyInternalServerError) managementGetApiKeyRes() {}
+
+type ManagementGetApiKeyNotFound ApiErrorHeaders
+
+func (*ManagementGetApiKeyNotFound) managementGetApiKeyRes() {}
+
+// ManagementGetApiKeyNotModified is response for ManagementGetApiKey operation.
+type ManagementGetApiKeyNotModified struct {
+	ETag OptString
+}
+
+// GetETag returns the value of ETag.
+func (s *ManagementGetApiKeyNotModified) GetETag() OptString {
+	return s.ETag
+}
+
+// SetETag sets the value of ETag.
+func (s *ManagementGetApiKeyNotModified) SetETag(val OptString) {
+	s.ETag = val
+}
+
+func (*ManagementGetApiKeyNotModified) managementGetApiKeyRes() {}
+
+type ManagementGetApiKeyServiceUnavailable ApiErrorHeaders
+
+func (*ManagementGetApiKeyServiceUnavailable) managementGetApiKeyRes() {}
+
+type ManagementGetApiKeyTooManyRequests ApiErrorHeaders
+
+func (*ManagementGetApiKeyTooManyRequests) managementGetApiKeyRes() {}
+
+type ManagementGetApiKeyUnauthorized ApiErrorHeaders
+
+func (*ManagementGetApiKeyUnauthorized) managementGetApiKeyRes() {}
 
 type ManagementGetConnectionForbidden ConnectionErrorResponseHeaders
 
@@ -7554,11 +8142,8 @@ func (*ManagementGetMailboxSendPolicyRequestEntityTooLarge) managementGetMailbox
 type ManagementGetMailboxSendPolicyScope string
 
 const (
-	ManagementGetMailboxSendPolicyScopeTeam              ManagementGetMailboxSendPolicyScope = "team"
-	ManagementGetMailboxSendPolicyScopeMailbox           ManagementGetMailboxSendPolicyScope = "mailbox"
-	ManagementGetMailboxSendPolicyScopeAPIKey            ManagementGetMailboxSendPolicyScope = "api_key"
-	ManagementGetMailboxSendPolicyScopeOAuthGrant        ManagementGetMailboxSendPolicyScope = "oauth_grant"
-	ManagementGetMailboxSendPolicyScopeAgentRegistration ManagementGetMailboxSendPolicyScope = "agent_registration"
+	ManagementGetMailboxSendPolicyScopeTeam    ManagementGetMailboxSendPolicyScope = "team"
+	ManagementGetMailboxSendPolicyScopeMailbox ManagementGetMailboxSendPolicyScope = "mailbox"
 )
 
 // AllValues returns all ManagementGetMailboxSendPolicyScope values.
@@ -7566,9 +8151,6 @@ func (ManagementGetMailboxSendPolicyScope) AllValues() []ManagementGetMailboxSen
 	return []ManagementGetMailboxSendPolicyScope{
 		ManagementGetMailboxSendPolicyScopeTeam,
 		ManagementGetMailboxSendPolicyScopeMailbox,
-		ManagementGetMailboxSendPolicyScopeAPIKey,
-		ManagementGetMailboxSendPolicyScopeOAuthGrant,
-		ManagementGetMailboxSendPolicyScopeAgentRegistration,
 	}
 }
 
@@ -7578,12 +8160,6 @@ func (s ManagementGetMailboxSendPolicyScope) MarshalText() ([]byte, error) {
 	case ManagementGetMailboxSendPolicyScopeTeam:
 		return []byte(s), nil
 	case ManagementGetMailboxSendPolicyScopeMailbox:
-		return []byte(s), nil
-	case ManagementGetMailboxSendPolicyScopeAPIKey:
-		return []byte(s), nil
-	case ManagementGetMailboxSendPolicyScopeOAuthGrant:
-		return []byte(s), nil
-	case ManagementGetMailboxSendPolicyScopeAgentRegistration:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -7598,15 +8174,6 @@ func (s *ManagementGetMailboxSendPolicyScope) UnmarshalText(data []byte) error {
 		return nil
 	case ManagementGetMailboxSendPolicyScopeMailbox:
 		*s = ManagementGetMailboxSendPolicyScopeMailbox
-		return nil
-	case ManagementGetMailboxSendPolicyScopeAPIKey:
-		*s = ManagementGetMailboxSendPolicyScopeAPIKey
-		return nil
-	case ManagementGetMailboxSendPolicyScopeOAuthGrant:
-		*s = ManagementGetMailboxSendPolicyScopeOAuthGrant
-		return nil
-	case ManagementGetMailboxSendPolicyScopeAgentRegistration:
-		*s = ManagementGetMailboxSendPolicyScopeAgentRegistration
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -7715,6 +8282,26 @@ func (s *ManagementGetWebhookNotModified) SetETag(val OptString) {
 }
 
 func (*ManagementGetWebhookNotModified) managementGetWebhookRes() {}
+
+type ManagementListApiKeysForbidden ApiErrorHeaders
+
+func (*ManagementListApiKeysForbidden) managementListApiKeysRes() {}
+
+type ManagementListApiKeysInternalServerError ApiErrorHeaders
+
+func (*ManagementListApiKeysInternalServerError) managementListApiKeysRes() {}
+
+type ManagementListApiKeysServiceUnavailable ApiErrorHeaders
+
+func (*ManagementListApiKeysServiceUnavailable) managementListApiKeysRes() {}
+
+type ManagementListApiKeysTooManyRequests ApiErrorHeaders
+
+func (*ManagementListApiKeysTooManyRequests) managementListApiKeysRes() {}
+
+type ManagementListApiKeysUnauthorized ApiErrorHeaders
+
+func (*ManagementListApiKeysUnauthorized) managementListApiKeysRes() {}
 
 type ManagementListBalanceForbidden ApiErrorHeaders
 
@@ -8045,6 +8632,76 @@ type ManagementListMailboxesUnauthorized ApiErrorHeaders
 
 func (*ManagementListMailboxesUnauthorized) managementListMailboxesRes() {}
 
+type ManagementListPermissionsBadRequest ApiErrorHeaders
+
+func (*ManagementListPermissionsBadRequest) managementListPermissionsRes() {}
+
+type ManagementListPermissionsForbidden ApiErrorHeaders
+
+func (*ManagementListPermissionsForbidden) managementListPermissionsRes() {}
+
+// ManagementListPermissionsNotModified is response for ManagementListPermissions operation.
+type ManagementListPermissionsNotModified struct {
+	CacheControl OptString
+	ETag         OptString
+	Vary         OptString
+	XRequestID   OptString
+}
+
+// GetCacheControl returns the value of CacheControl.
+func (s *ManagementListPermissionsNotModified) GetCacheControl() OptString {
+	return s.CacheControl
+}
+
+// GetETag returns the value of ETag.
+func (s *ManagementListPermissionsNotModified) GetETag() OptString {
+	return s.ETag
+}
+
+// GetVary returns the value of Vary.
+func (s *ManagementListPermissionsNotModified) GetVary() OptString {
+	return s.Vary
+}
+
+// GetXRequestID returns the value of XRequestID.
+func (s *ManagementListPermissionsNotModified) GetXRequestID() OptString {
+	return s.XRequestID
+}
+
+// SetCacheControl sets the value of CacheControl.
+func (s *ManagementListPermissionsNotModified) SetCacheControl(val OptString) {
+	s.CacheControl = val
+}
+
+// SetETag sets the value of ETag.
+func (s *ManagementListPermissionsNotModified) SetETag(val OptString) {
+	s.ETag = val
+}
+
+// SetVary sets the value of Vary.
+func (s *ManagementListPermissionsNotModified) SetVary(val OptString) {
+	s.Vary = val
+}
+
+// SetXRequestID sets the value of XRequestID.
+func (s *ManagementListPermissionsNotModified) SetXRequestID(val OptString) {
+	s.XRequestID = val
+}
+
+func (*ManagementListPermissionsNotModified) managementListPermissionsRes() {}
+
+type ManagementListPermissionsServiceUnavailable ApiErrorHeaders
+
+func (*ManagementListPermissionsServiceUnavailable) managementListPermissionsRes() {}
+
+type ManagementListPermissionsTooManyRequests ApiErrorHeaders
+
+func (*ManagementListPermissionsTooManyRequests) managementListPermissionsRes() {}
+
+type ManagementListPermissionsUnauthorized ApiErrorHeaders
+
+func (*ManagementListPermissionsUnauthorized) managementListPermissionsRes() {}
+
 type ManagementListProvidersForbidden ApiErrorHeaders
 
 func (*ManagementListProvidersForbidden) managementListProvidersRes() {}
@@ -8271,11 +8928,8 @@ func (*ManagementReplaceMailboxSendPolicyRequestEntityTooLarge) managementReplac
 type ManagementReplaceMailboxSendPolicyScope string
 
 const (
-	ManagementReplaceMailboxSendPolicyScopeTeam              ManagementReplaceMailboxSendPolicyScope = "team"
-	ManagementReplaceMailboxSendPolicyScopeMailbox           ManagementReplaceMailboxSendPolicyScope = "mailbox"
-	ManagementReplaceMailboxSendPolicyScopeAPIKey            ManagementReplaceMailboxSendPolicyScope = "api_key"
-	ManagementReplaceMailboxSendPolicyScopeOAuthGrant        ManagementReplaceMailboxSendPolicyScope = "oauth_grant"
-	ManagementReplaceMailboxSendPolicyScopeAgentRegistration ManagementReplaceMailboxSendPolicyScope = "agent_registration"
+	ManagementReplaceMailboxSendPolicyScopeTeam    ManagementReplaceMailboxSendPolicyScope = "team"
+	ManagementReplaceMailboxSendPolicyScopeMailbox ManagementReplaceMailboxSendPolicyScope = "mailbox"
 )
 
 // AllValues returns all ManagementReplaceMailboxSendPolicyScope values.
@@ -8283,9 +8937,6 @@ func (ManagementReplaceMailboxSendPolicyScope) AllValues() []ManagementReplaceMa
 	return []ManagementReplaceMailboxSendPolicyScope{
 		ManagementReplaceMailboxSendPolicyScopeTeam,
 		ManagementReplaceMailboxSendPolicyScopeMailbox,
-		ManagementReplaceMailboxSendPolicyScopeAPIKey,
-		ManagementReplaceMailboxSendPolicyScopeOAuthGrant,
-		ManagementReplaceMailboxSendPolicyScopeAgentRegistration,
 	}
 }
 
@@ -8295,12 +8946,6 @@ func (s ManagementReplaceMailboxSendPolicyScope) MarshalText() ([]byte, error) {
 	case ManagementReplaceMailboxSendPolicyScopeTeam:
 		return []byte(s), nil
 	case ManagementReplaceMailboxSendPolicyScopeMailbox:
-		return []byte(s), nil
-	case ManagementReplaceMailboxSendPolicyScopeAPIKey:
-		return []byte(s), nil
-	case ManagementReplaceMailboxSendPolicyScopeOAuthGrant:
-		return []byte(s), nil
-	case ManagementReplaceMailboxSendPolicyScopeAgentRegistration:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -8315,15 +8960,6 @@ func (s *ManagementReplaceMailboxSendPolicyScope) UnmarshalText(data []byte) err
 		return nil
 	case ManagementReplaceMailboxSendPolicyScopeMailbox:
 		*s = ManagementReplaceMailboxSendPolicyScopeMailbox
-		return nil
-	case ManagementReplaceMailboxSendPolicyScopeAPIKey:
-		*s = ManagementReplaceMailboxSendPolicyScopeAPIKey
-		return nil
-	case ManagementReplaceMailboxSendPolicyScopeOAuthGrant:
-		*s = ManagementReplaceMailboxSendPolicyScopeOAuthGrant
-		return nil
-	case ManagementReplaceMailboxSendPolicyScopeAgentRegistration:
-		*s = ManagementReplaceMailboxSendPolicyScopeAgentRegistration
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -8378,6 +9014,34 @@ func (*ManagementResumeMailboxNotFound) managementResumeMailboxRes() {}
 type ManagementResumeMailboxServiceUnavailable ApiErrorHeaders
 
 func (*ManagementResumeMailboxServiceUnavailable) managementResumeMailboxRes() {}
+
+type ManagementRevokeApiKeyConflict ApiErrorHeaders
+
+func (*ManagementRevokeApiKeyConflict) managementRevokeApiKeyRes() {}
+
+type ManagementRevokeApiKeyForbidden ApiErrorHeaders
+
+func (*ManagementRevokeApiKeyForbidden) managementRevokeApiKeyRes() {}
+
+type ManagementRevokeApiKeyInternalServerError ApiErrorHeaders
+
+func (*ManagementRevokeApiKeyInternalServerError) managementRevokeApiKeyRes() {}
+
+type ManagementRevokeApiKeyNotFound ApiErrorHeaders
+
+func (*ManagementRevokeApiKeyNotFound) managementRevokeApiKeyRes() {}
+
+type ManagementRevokeApiKeyServiceUnavailable ApiErrorHeaders
+
+func (*ManagementRevokeApiKeyServiceUnavailable) managementRevokeApiKeyRes() {}
+
+type ManagementRevokeApiKeyTooManyRequests ApiErrorHeaders
+
+func (*ManagementRevokeApiKeyTooManyRequests) managementRevokeApiKeyRes() {}
+
+type ManagementRevokeApiKeyUnauthorized ApiErrorHeaders
+
+func (*ManagementRevokeApiKeyUnauthorized) managementRevokeApiKeyRes() {}
 
 type ManagementRotateWebhookSecretConflict ApiErrorHeaders
 
@@ -8564,6 +9228,46 @@ func (ManagementTestWebhookOKOk) AllValues() []ManagementTestWebhookOKOk {
 type ManagementTestWebhookServiceUnavailable ApiErrorHeaders
 
 func (*ManagementTestWebhookServiceUnavailable) managementTestWebhookRes() {}
+
+type ManagementUpdateApiKeyBadRequest ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyBadRequest) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyConflict ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyConflict) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyForbidden ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyForbidden) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyInternalServerError ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyInternalServerError) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyNotFound ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyNotFound) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyRequestEntityTooLarge ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyRequestEntityTooLarge) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyServiceUnavailable ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyServiceUnavailable) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyTooManyRequests ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyTooManyRequests) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyUnauthorized ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyUnauthorized) managementUpdateApiKeyRes() {}
+
+type ManagementUpdateApiKeyUnprocessableEntity ApiErrorHeaders
+
+func (*ManagementUpdateApiKeyUnprocessableEntity) managementUpdateApiKeyRes() {}
 
 type ManagementUpdateDomainBadRequest ApiErrorHeaders
 
@@ -10219,6 +10923,69 @@ func (o OptManagementUpdateDomainReq) Or(d ManagementUpdateDomainReq) Management
 	return d
 }
 
+// NewOptNilDateTime returns new OptNilDateTime with value set to v.
+func NewOptNilDateTime(v time.Time) OptNilDateTime {
+	return OptNilDateTime{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilDateTime is optional nullable time.Time.
+type OptNilDateTime struct {
+	Value time.Time
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilDateTime was set.
+func (o OptNilDateTime) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilDateTime) Reset() {
+	var v time.Time
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilDateTime) SetTo(v time.Time) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilDateTime) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilDateTime) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v time.Time
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilDateTime) Get() (v time.Time, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilDateTime) Or(d time.Time) time.Time {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptNilMailboxSendPolicyRecipientsAllow returns new OptNilMailboxSendPolicyRecipientsAllow with value set to v.
 func NewOptNilMailboxSendPolicyRecipientsAllow(v MailboxSendPolicyRecipientsAllow) OptNilMailboxSendPolicyRecipientsAllow {
 	return OptNilMailboxSendPolicyRecipientsAllow{
@@ -11648,6 +12415,578 @@ func (o OptWebhookUpdateBodyFilters) Or(d WebhookUpdateBodyFilters) WebhookUpdat
 		return v
 	}
 	return d
+}
+
+// Ref: #/components/schemas/PermissionCatalogueEndpoint
+type PermissionCatalogueEndpoint struct {
+	Access      PermissionCatalogueEndpointAccess  `json:"access"`
+	API         PermissionCatalogueEndpointAPI     `json:"api"`
+	Billing     PermissionCatalogueEndpointBilling `json:"billing"`
+	Description string                             `json:"description"`
+	Method      string                             `json:"method"`
+	OperationID string                             `json:"operation_id"`
+	Path        string                             `json:"path"`
+	// Legacy scope requirements. A key must cover every scope in one applicable group. For sending
+	// policies, use the group for the requested team or inbox target.
+	ScopeGroups [][]string `json:"scope_groups"`
+}
+
+// GetAccess returns the value of Access.
+func (s *PermissionCatalogueEndpoint) GetAccess() PermissionCatalogueEndpointAccess {
+	return s.Access
+}
+
+// GetAPI returns the value of API.
+func (s *PermissionCatalogueEndpoint) GetAPI() PermissionCatalogueEndpointAPI {
+	return s.API
+}
+
+// GetBilling returns the value of Billing.
+func (s *PermissionCatalogueEndpoint) GetBilling() PermissionCatalogueEndpointBilling {
+	return s.Billing
+}
+
+// GetDescription returns the value of Description.
+func (s *PermissionCatalogueEndpoint) GetDescription() string {
+	return s.Description
+}
+
+// GetMethod returns the value of Method.
+func (s *PermissionCatalogueEndpoint) GetMethod() string {
+	return s.Method
+}
+
+// GetOperationID returns the value of OperationID.
+func (s *PermissionCatalogueEndpoint) GetOperationID() string {
+	return s.OperationID
+}
+
+// GetPath returns the value of Path.
+func (s *PermissionCatalogueEndpoint) GetPath() string {
+	return s.Path
+}
+
+// GetScopeGroups returns the value of ScopeGroups.
+func (s *PermissionCatalogueEndpoint) GetScopeGroups() [][]string {
+	return s.ScopeGroups
+}
+
+// SetAccess sets the value of Access.
+func (s *PermissionCatalogueEndpoint) SetAccess(val PermissionCatalogueEndpointAccess) {
+	s.Access = val
+}
+
+// SetAPI sets the value of API.
+func (s *PermissionCatalogueEndpoint) SetAPI(val PermissionCatalogueEndpointAPI) {
+	s.API = val
+}
+
+// SetBilling sets the value of Billing.
+func (s *PermissionCatalogueEndpoint) SetBilling(val PermissionCatalogueEndpointBilling) {
+	s.Billing = val
+}
+
+// SetDescription sets the value of Description.
+func (s *PermissionCatalogueEndpoint) SetDescription(val string) {
+	s.Description = val
+}
+
+// SetMethod sets the value of Method.
+func (s *PermissionCatalogueEndpoint) SetMethod(val string) {
+	s.Method = val
+}
+
+// SetOperationID sets the value of OperationID.
+func (s *PermissionCatalogueEndpoint) SetOperationID(val string) {
+	s.OperationID = val
+}
+
+// SetPath sets the value of Path.
+func (s *PermissionCatalogueEndpoint) SetPath(val string) {
+	s.Path = val
+}
+
+// SetScopeGroups sets the value of ScopeGroups.
+func (s *PermissionCatalogueEndpoint) SetScopeGroups(val [][]string) {
+	s.ScopeGroups = val
+}
+
+type PermissionCatalogueEndpointAPI string
+
+const (
+	PermissionCatalogueEndpointAPIManagement PermissionCatalogueEndpointAPI = "management"
+	PermissionCatalogueEndpointAPIMailbox    PermissionCatalogueEndpointAPI = "mailbox"
+	PermissionCatalogueEndpointAPISending    PermissionCatalogueEndpointAPI = "sending"
+)
+
+// AllValues returns all PermissionCatalogueEndpointAPI values.
+func (PermissionCatalogueEndpointAPI) AllValues() []PermissionCatalogueEndpointAPI {
+	return []PermissionCatalogueEndpointAPI{
+		PermissionCatalogueEndpointAPIManagement,
+		PermissionCatalogueEndpointAPIMailbox,
+		PermissionCatalogueEndpointAPISending,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PermissionCatalogueEndpointAPI) MarshalText() ([]byte, error) {
+	switch s {
+	case PermissionCatalogueEndpointAPIManagement:
+		return []byte(s), nil
+	case PermissionCatalogueEndpointAPIMailbox:
+		return []byte(s), nil
+	case PermissionCatalogueEndpointAPISending:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PermissionCatalogueEndpointAPI) UnmarshalText(data []byte) error {
+	switch PermissionCatalogueEndpointAPI(data) {
+	case PermissionCatalogueEndpointAPIManagement:
+		*s = PermissionCatalogueEndpointAPIManagement
+		return nil
+	case PermissionCatalogueEndpointAPIMailbox:
+		*s = PermissionCatalogueEndpointAPIMailbox
+		return nil
+	case PermissionCatalogueEndpointAPISending:
+		*s = PermissionCatalogueEndpointAPISending
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type PermissionCatalogueEndpointAccess string
+
+const (
+	PermissionCatalogueEndpointAccessRead  PermissionCatalogueEndpointAccess = "read"
+	PermissionCatalogueEndpointAccessWrite PermissionCatalogueEndpointAccess = "write"
+)
+
+// AllValues returns all PermissionCatalogueEndpointAccess values.
+func (PermissionCatalogueEndpointAccess) AllValues() []PermissionCatalogueEndpointAccess {
+	return []PermissionCatalogueEndpointAccess{
+		PermissionCatalogueEndpointAccessRead,
+		PermissionCatalogueEndpointAccessWrite,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PermissionCatalogueEndpointAccess) MarshalText() ([]byte, error) {
+	switch s {
+	case PermissionCatalogueEndpointAccessRead:
+		return []byte(s), nil
+	case PermissionCatalogueEndpointAccessWrite:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PermissionCatalogueEndpointAccess) UnmarshalText(data []byte) error {
+	switch PermissionCatalogueEndpointAccess(data) {
+	case PermissionCatalogueEndpointAccessRead:
+		*s = PermissionCatalogueEndpointAccessRead
+		return nil
+	case PermissionCatalogueEndpointAccessWrite:
+		*s = PermissionCatalogueEndpointAccessWrite
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type PermissionCatalogueEndpointBilling string
+
+const (
+	PermissionCatalogueEndpointBillingPaid PermissionCatalogueEndpointBilling = "paid"
+	PermissionCatalogueEndpointBillingFree PermissionCatalogueEndpointBilling = "free"
+)
+
+// AllValues returns all PermissionCatalogueEndpointBilling values.
+func (PermissionCatalogueEndpointBilling) AllValues() []PermissionCatalogueEndpointBilling {
+	return []PermissionCatalogueEndpointBilling{
+		PermissionCatalogueEndpointBillingPaid,
+		PermissionCatalogueEndpointBillingFree,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PermissionCatalogueEndpointBilling) MarshalText() ([]byte, error) {
+	switch s {
+	case PermissionCatalogueEndpointBillingPaid:
+		return []byte(s), nil
+	case PermissionCatalogueEndpointBillingFree:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PermissionCatalogueEndpointBilling) UnmarshalText(data []byte) error {
+	switch PermissionCatalogueEndpointBilling(data) {
+	case PermissionCatalogueEndpointBillingPaid:
+		*s = PermissionCatalogueEndpointBillingPaid
+		return nil
+	case PermissionCatalogueEndpointBillingFree:
+		*s = PermissionCatalogueEndpointBillingFree
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Merged schema.
+// Ref: #/components/schemas/PermissionCatalogueResponse
+type PermissionCatalogueResponse struct {
+	// Merged property.
+	Meta       PermissionCatalogueResponseMeta       `json:"meta"`
+	Ok         PermissionCatalogueResponseOk         `json:"ok"`
+	Data       []PermissionCatalogueResponseDataItem `json:"data"`
+	Pagination CursorPagination                      `json:"pagination"`
+}
+
+// GetMeta returns the value of Meta.
+func (s *PermissionCatalogueResponse) GetMeta() PermissionCatalogueResponseMeta {
+	return s.Meta
+}
+
+// GetOk returns the value of Ok.
+func (s *PermissionCatalogueResponse) GetOk() PermissionCatalogueResponseOk {
+	return s.Ok
+}
+
+// GetData returns the value of Data.
+func (s *PermissionCatalogueResponse) GetData() []PermissionCatalogueResponseDataItem {
+	return s.Data
+}
+
+// GetPagination returns the value of Pagination.
+func (s *PermissionCatalogueResponse) GetPagination() CursorPagination {
+	return s.Pagination
+}
+
+// SetMeta sets the value of Meta.
+func (s *PermissionCatalogueResponse) SetMeta(val PermissionCatalogueResponseMeta) {
+	s.Meta = val
+}
+
+// SetOk sets the value of Ok.
+func (s *PermissionCatalogueResponse) SetOk(val PermissionCatalogueResponseOk) {
+	s.Ok = val
+}
+
+// SetData sets the value of Data.
+func (s *PermissionCatalogueResponse) SetData(val []PermissionCatalogueResponseDataItem) {
+	s.Data = val
+}
+
+// SetPagination sets the value of Pagination.
+func (s *PermissionCatalogueResponse) SetPagination(val CursorPagination) {
+	s.Pagination = val
+}
+
+type PermissionCatalogueResponseDataItem struct {
+	Levels            []PermissionCatalogueResponseDataItemLevelsItem      `json:"levels"`
+	Name              string                                               `json:"name"`
+	Permissions       []PermissionCatalogueResponseDataItemPermissionsItem `json:"permissions"`
+	UnscopedEndpoints []PermissionCatalogueEndpoint                        `json:"unscoped_endpoints"`
+}
+
+// GetLevels returns the value of Levels.
+func (s *PermissionCatalogueResponseDataItem) GetLevels() []PermissionCatalogueResponseDataItemLevelsItem {
+	return s.Levels
+}
+
+// GetName returns the value of Name.
+func (s *PermissionCatalogueResponseDataItem) GetName() string {
+	return s.Name
+}
+
+// GetPermissions returns the value of Permissions.
+func (s *PermissionCatalogueResponseDataItem) GetPermissions() []PermissionCatalogueResponseDataItemPermissionsItem {
+	return s.Permissions
+}
+
+// GetUnscopedEndpoints returns the value of UnscopedEndpoints.
+func (s *PermissionCatalogueResponseDataItem) GetUnscopedEndpoints() []PermissionCatalogueEndpoint {
+	return s.UnscopedEndpoints
+}
+
+// SetLevels sets the value of Levels.
+func (s *PermissionCatalogueResponseDataItem) SetLevels(val []PermissionCatalogueResponseDataItemLevelsItem) {
+	s.Levels = val
+}
+
+// SetName sets the value of Name.
+func (s *PermissionCatalogueResponseDataItem) SetName(val string) {
+	s.Name = val
+}
+
+// SetPermissions sets the value of Permissions.
+func (s *PermissionCatalogueResponseDataItem) SetPermissions(val []PermissionCatalogueResponseDataItemPermissionsItem) {
+	s.Permissions = val
+}
+
+// SetUnscopedEndpoints sets the value of UnscopedEndpoints.
+func (s *PermissionCatalogueResponseDataItem) SetUnscopedEndpoints(val []PermissionCatalogueEndpoint) {
+	s.UnscopedEndpoints = val
+}
+
+type PermissionCatalogueResponseDataItemLevelsItem string
+
+const (
+	PermissionCatalogueResponseDataItemLevelsItemRead  PermissionCatalogueResponseDataItemLevelsItem = "read"
+	PermissionCatalogueResponseDataItemLevelsItemWrite PermissionCatalogueResponseDataItemLevelsItem = "write"
+)
+
+// AllValues returns all PermissionCatalogueResponseDataItemLevelsItem values.
+func (PermissionCatalogueResponseDataItemLevelsItem) AllValues() []PermissionCatalogueResponseDataItemLevelsItem {
+	return []PermissionCatalogueResponseDataItemLevelsItem{
+		PermissionCatalogueResponseDataItemLevelsItemRead,
+		PermissionCatalogueResponseDataItemLevelsItemWrite,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PermissionCatalogueResponseDataItemLevelsItem) MarshalText() ([]byte, error) {
+	switch s {
+	case PermissionCatalogueResponseDataItemLevelsItemRead:
+		return []byte(s), nil
+	case PermissionCatalogueResponseDataItemLevelsItemWrite:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PermissionCatalogueResponseDataItemLevelsItem) UnmarshalText(data []byte) error {
+	switch PermissionCatalogueResponseDataItemLevelsItem(data) {
+	case PermissionCatalogueResponseDataItemLevelsItemRead:
+		*s = PermissionCatalogueResponseDataItemLevelsItemRead
+		return nil
+	case PermissionCatalogueResponseDataItemLevelsItemWrite:
+		*s = PermissionCatalogueResponseDataItemLevelsItemWrite
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type PermissionCatalogueResponseDataItemPermissionsItem struct {
+	Endpoints []PermissionCatalogueEndpoint                                  `json:"endpoints"`
+	Label     string                                                         `json:"label"`
+	Levels    []PermissionCatalogueResponseDataItemPermissionsItemLevelsItem `json:"levels"`
+	Name      string                                                         `json:"name"`
+}
+
+// GetEndpoints returns the value of Endpoints.
+func (s *PermissionCatalogueResponseDataItemPermissionsItem) GetEndpoints() []PermissionCatalogueEndpoint {
+	return s.Endpoints
+}
+
+// GetLabel returns the value of Label.
+func (s *PermissionCatalogueResponseDataItemPermissionsItem) GetLabel() string {
+	return s.Label
+}
+
+// GetLevels returns the value of Levels.
+func (s *PermissionCatalogueResponseDataItemPermissionsItem) GetLevels() []PermissionCatalogueResponseDataItemPermissionsItemLevelsItem {
+	return s.Levels
+}
+
+// GetName returns the value of Name.
+func (s *PermissionCatalogueResponseDataItemPermissionsItem) GetName() string {
+	return s.Name
+}
+
+// SetEndpoints sets the value of Endpoints.
+func (s *PermissionCatalogueResponseDataItemPermissionsItem) SetEndpoints(val []PermissionCatalogueEndpoint) {
+	s.Endpoints = val
+}
+
+// SetLabel sets the value of Label.
+func (s *PermissionCatalogueResponseDataItemPermissionsItem) SetLabel(val string) {
+	s.Label = val
+}
+
+// SetLevels sets the value of Levels.
+func (s *PermissionCatalogueResponseDataItemPermissionsItem) SetLevels(val []PermissionCatalogueResponseDataItemPermissionsItemLevelsItem) {
+	s.Levels = val
+}
+
+// SetName sets the value of Name.
+func (s *PermissionCatalogueResponseDataItemPermissionsItem) SetName(val string) {
+	s.Name = val
+}
+
+type PermissionCatalogueResponseDataItemPermissionsItemLevelsItem string
+
+const (
+	PermissionCatalogueResponseDataItemPermissionsItemLevelsItemRead  PermissionCatalogueResponseDataItemPermissionsItemLevelsItem = "read"
+	PermissionCatalogueResponseDataItemPermissionsItemLevelsItemWrite PermissionCatalogueResponseDataItemPermissionsItemLevelsItem = "write"
+)
+
+// AllValues returns all PermissionCatalogueResponseDataItemPermissionsItemLevelsItem values.
+func (PermissionCatalogueResponseDataItemPermissionsItemLevelsItem) AllValues() []PermissionCatalogueResponseDataItemPermissionsItemLevelsItem {
+	return []PermissionCatalogueResponseDataItemPermissionsItemLevelsItem{
+		PermissionCatalogueResponseDataItemPermissionsItemLevelsItemRead,
+		PermissionCatalogueResponseDataItemPermissionsItemLevelsItemWrite,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s PermissionCatalogueResponseDataItemPermissionsItemLevelsItem) MarshalText() ([]byte, error) {
+	switch s {
+	case PermissionCatalogueResponseDataItemPermissionsItemLevelsItemRead:
+		return []byte(s), nil
+	case PermissionCatalogueResponseDataItemPermissionsItemLevelsItemWrite:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *PermissionCatalogueResponseDataItemPermissionsItemLevelsItem) UnmarshalText(data []byte) error {
+	switch PermissionCatalogueResponseDataItemPermissionsItemLevelsItem(data) {
+	case PermissionCatalogueResponseDataItemPermissionsItemLevelsItemRead:
+		*s = PermissionCatalogueResponseDataItemPermissionsItemLevelsItemRead
+		return nil
+	case PermissionCatalogueResponseDataItemPermissionsItemLevelsItemWrite:
+		*s = PermissionCatalogueResponseDataItemPermissionsItemLevelsItemWrite
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// PermissionCatalogueResponseHeaders wraps PermissionCatalogueResponse with response headers.
+type PermissionCatalogueResponseHeaders struct {
+	CacheControl OptString
+	ETag         OptString
+	Vary         OptString
+	XRequestID   OptString
+	Response     PermissionCatalogueResponse
+}
+
+// GetCacheControl returns the value of CacheControl.
+func (s *PermissionCatalogueResponseHeaders) GetCacheControl() OptString {
+	return s.CacheControl
+}
+
+// GetETag returns the value of ETag.
+func (s *PermissionCatalogueResponseHeaders) GetETag() OptString {
+	return s.ETag
+}
+
+// GetVary returns the value of Vary.
+func (s *PermissionCatalogueResponseHeaders) GetVary() OptString {
+	return s.Vary
+}
+
+// GetXRequestID returns the value of XRequestID.
+func (s *PermissionCatalogueResponseHeaders) GetXRequestID() OptString {
+	return s.XRequestID
+}
+
+// GetResponse returns the value of Response.
+func (s *PermissionCatalogueResponseHeaders) GetResponse() PermissionCatalogueResponse {
+	return s.Response
+}
+
+// SetCacheControl sets the value of CacheControl.
+func (s *PermissionCatalogueResponseHeaders) SetCacheControl(val OptString) {
+	s.CacheControl = val
+}
+
+// SetETag sets the value of ETag.
+func (s *PermissionCatalogueResponseHeaders) SetETag(val OptString) {
+	s.ETag = val
+}
+
+// SetVary sets the value of Vary.
+func (s *PermissionCatalogueResponseHeaders) SetVary(val OptString) {
+	s.Vary = val
+}
+
+// SetXRequestID sets the value of XRequestID.
+func (s *PermissionCatalogueResponseHeaders) SetXRequestID(val OptString) {
+	s.XRequestID = val
+}
+
+// SetResponse sets the value of Response.
+func (s *PermissionCatalogueResponseHeaders) SetResponse(val PermissionCatalogueResponse) {
+	s.Response = val
+}
+
+func (*PermissionCatalogueResponseHeaders) managementListPermissionsRes() {}
+
+// Merged schema.
+type PermissionCatalogueResponseMeta struct {
+	RequestID       string `json:"request_id"`
+	Version         string `json:"version"`
+	AdditionalProps PermissionCatalogueResponseMetaAdditional
+}
+
+// GetRequestID returns the value of RequestID.
+func (s *PermissionCatalogueResponseMeta) GetRequestID() string {
+	return s.RequestID
+}
+
+// GetVersion returns the value of Version.
+func (s *PermissionCatalogueResponseMeta) GetVersion() string {
+	return s.Version
+}
+
+// GetAdditionalProps returns the value of AdditionalProps.
+func (s *PermissionCatalogueResponseMeta) GetAdditionalProps() PermissionCatalogueResponseMetaAdditional {
+	return s.AdditionalProps
+}
+
+// SetRequestID sets the value of RequestID.
+func (s *PermissionCatalogueResponseMeta) SetRequestID(val string) {
+	s.RequestID = val
+}
+
+// SetVersion sets the value of Version.
+func (s *PermissionCatalogueResponseMeta) SetVersion(val string) {
+	s.Version = val
+}
+
+// SetAdditionalProps sets the value of AdditionalProps.
+func (s *PermissionCatalogueResponseMeta) SetAdditionalProps(val PermissionCatalogueResponseMetaAdditional) {
+	s.AdditionalProps = val
+}
+
+type PermissionCatalogueResponseMetaAdditional map[string]jx.Raw
+
+func (s *PermissionCatalogueResponseMetaAdditional) init() PermissionCatalogueResponseMetaAdditional {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+type PermissionCatalogueResponseOk bool
+
+const (
+	PermissionCatalogueResponseOkTrue PermissionCatalogueResponseOk = true
+)
+
+// AllValues returns all PermissionCatalogueResponseOk values.
+func (PermissionCatalogueResponseOk) AllValues() []PermissionCatalogueResponseOk {
+	return []PermissionCatalogueResponseOk{
+		PermissionCatalogueResponseOkTrue,
+	}
 }
 
 // Ref: #/components/schemas/ProviderAllowedActions
@@ -16418,6 +17757,439 @@ func (SpendSummaryResponseOk) AllValues() []SpendSummaryResponseOk {
 	}
 }
 
+// Ref: #/components/schemas/TeamKey
+type TeamKey struct {
+	CreatedAt NilDateTime `json:"created_at"`
+	ExpiresAt NilDateTime `json:"expires_at"`
+	ID        string      `json:"id"`
+	// Whether the key can send only through the Mailbox API.
+	MailboxAPIOnly bool              `json:"mailbox_api_only"`
+	Name           string            `json:"name"`
+	Prefix         string            `json:"prefix"`
+	Resources      []TeamKeyResource `json:"resources"`
+	// Resource types with a restriction. A listed type with no entries in resources has no grant for
+	// that type.
+	RestrictedResourceTypes []string    `json:"restricted_resource_types"`
+	RevokedAt               NilDateTime `json:"revoked_at"`
+	Scopes                  []string    `json:"scopes"`
+	Suffix                  string      `json:"suffix"`
+	Type                    TeamKeyType `json:"type"`
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *TeamKey) GetCreatedAt() NilDateTime {
+	return s.CreatedAt
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *TeamKey) GetExpiresAt() NilDateTime {
+	return s.ExpiresAt
+}
+
+// GetID returns the value of ID.
+func (s *TeamKey) GetID() string {
+	return s.ID
+}
+
+// GetMailboxAPIOnly returns the value of MailboxAPIOnly.
+func (s *TeamKey) GetMailboxAPIOnly() bool {
+	return s.MailboxAPIOnly
+}
+
+// GetName returns the value of Name.
+func (s *TeamKey) GetName() string {
+	return s.Name
+}
+
+// GetPrefix returns the value of Prefix.
+func (s *TeamKey) GetPrefix() string {
+	return s.Prefix
+}
+
+// GetResources returns the value of Resources.
+func (s *TeamKey) GetResources() []TeamKeyResource {
+	return s.Resources
+}
+
+// GetRestrictedResourceTypes returns the value of RestrictedResourceTypes.
+func (s *TeamKey) GetRestrictedResourceTypes() []string {
+	return s.RestrictedResourceTypes
+}
+
+// GetRevokedAt returns the value of RevokedAt.
+func (s *TeamKey) GetRevokedAt() NilDateTime {
+	return s.RevokedAt
+}
+
+// GetScopes returns the value of Scopes.
+func (s *TeamKey) GetScopes() []string {
+	return s.Scopes
+}
+
+// GetSuffix returns the value of Suffix.
+func (s *TeamKey) GetSuffix() string {
+	return s.Suffix
+}
+
+// GetType returns the value of Type.
+func (s *TeamKey) GetType() TeamKeyType {
+	return s.Type
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *TeamKey) SetCreatedAt(val NilDateTime) {
+	s.CreatedAt = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *TeamKey) SetExpiresAt(val NilDateTime) {
+	s.ExpiresAt = val
+}
+
+// SetID sets the value of ID.
+func (s *TeamKey) SetID(val string) {
+	s.ID = val
+}
+
+// SetMailboxAPIOnly sets the value of MailboxAPIOnly.
+func (s *TeamKey) SetMailboxAPIOnly(val bool) {
+	s.MailboxAPIOnly = val
+}
+
+// SetName sets the value of Name.
+func (s *TeamKey) SetName(val string) {
+	s.Name = val
+}
+
+// SetPrefix sets the value of Prefix.
+func (s *TeamKey) SetPrefix(val string) {
+	s.Prefix = val
+}
+
+// SetResources sets the value of Resources.
+func (s *TeamKey) SetResources(val []TeamKeyResource) {
+	s.Resources = val
+}
+
+// SetRestrictedResourceTypes sets the value of RestrictedResourceTypes.
+func (s *TeamKey) SetRestrictedResourceTypes(val []string) {
+	s.RestrictedResourceTypes = val
+}
+
+// SetRevokedAt sets the value of RevokedAt.
+func (s *TeamKey) SetRevokedAt(val NilDateTime) {
+	s.RevokedAt = val
+}
+
+// SetScopes sets the value of Scopes.
+func (s *TeamKey) SetScopes(val []string) {
+	s.Scopes = val
+}
+
+// SetSuffix sets the value of Suffix.
+func (s *TeamKey) SetSuffix(val string) {
+	s.Suffix = val
+}
+
+// SetType sets the value of Type.
+func (s *TeamKey) SetType(val TeamKeyType) {
+	s.Type = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/TeamKeyPageResponse
+type TeamKeyPageResponse struct {
+	// Merged property.
+	Meta       TeamKeyPageResponseMeta `json:"meta"`
+	Ok         TeamKeyPageResponseOk   `json:"ok"`
+	Data       []TeamKey               `json:"data"`
+	Pagination CursorPagination        `json:"pagination"`
+}
+
+// GetMeta returns the value of Meta.
+func (s *TeamKeyPageResponse) GetMeta() TeamKeyPageResponseMeta {
+	return s.Meta
+}
+
+// GetOk returns the value of Ok.
+func (s *TeamKeyPageResponse) GetOk() TeamKeyPageResponseOk {
+	return s.Ok
+}
+
+// GetData returns the value of Data.
+func (s *TeamKeyPageResponse) GetData() []TeamKey {
+	return s.Data
+}
+
+// GetPagination returns the value of Pagination.
+func (s *TeamKeyPageResponse) GetPagination() CursorPagination {
+	return s.Pagination
+}
+
+// SetMeta sets the value of Meta.
+func (s *TeamKeyPageResponse) SetMeta(val TeamKeyPageResponseMeta) {
+	s.Meta = val
+}
+
+// SetOk sets the value of Ok.
+func (s *TeamKeyPageResponse) SetOk(val TeamKeyPageResponseOk) {
+	s.Ok = val
+}
+
+// SetData sets the value of Data.
+func (s *TeamKeyPageResponse) SetData(val []TeamKey) {
+	s.Data = val
+}
+
+// SetPagination sets the value of Pagination.
+func (s *TeamKeyPageResponse) SetPagination(val CursorPagination) {
+	s.Pagination = val
+}
+
+func (*TeamKeyPageResponse) managementListApiKeysRes() {}
+
+// Merged schema.
+type TeamKeyPageResponseMeta struct {
+	RequestID       string `json:"request_id"`
+	AdditionalProps TeamKeyPageResponseMetaAdditional
+}
+
+// GetRequestID returns the value of RequestID.
+func (s *TeamKeyPageResponseMeta) GetRequestID() string {
+	return s.RequestID
+}
+
+// GetAdditionalProps returns the value of AdditionalProps.
+func (s *TeamKeyPageResponseMeta) GetAdditionalProps() TeamKeyPageResponseMetaAdditional {
+	return s.AdditionalProps
+}
+
+// SetRequestID sets the value of RequestID.
+func (s *TeamKeyPageResponseMeta) SetRequestID(val string) {
+	s.RequestID = val
+}
+
+// SetAdditionalProps sets the value of AdditionalProps.
+func (s *TeamKeyPageResponseMeta) SetAdditionalProps(val TeamKeyPageResponseMetaAdditional) {
+	s.AdditionalProps = val
+}
+
+type TeamKeyPageResponseMetaAdditional map[string]jx.Raw
+
+func (s *TeamKeyPageResponseMetaAdditional) init() TeamKeyPageResponseMetaAdditional {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+type TeamKeyPageResponseOk bool
+
+const (
+	TeamKeyPageResponseOkTrue TeamKeyPageResponseOk = true
+)
+
+// AllValues returns all TeamKeyPageResponseOk values.
+func (TeamKeyPageResponseOk) AllValues() []TeamKeyPageResponseOk {
+	return []TeamKeyPageResponseOk{
+		TeamKeyPageResponseOkTrue,
+	}
+}
+
+// Ref: #/components/schemas/TeamKeyResource
+type TeamKeyResource struct {
+	ID   string `json:"id"`
+	Type string `json:"type"`
+}
+
+// GetID returns the value of ID.
+func (s *TeamKeyResource) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *TeamKeyResource) GetType() string {
+	return s.Type
+}
+
+// SetID sets the value of ID.
+func (s *TeamKeyResource) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *TeamKeyResource) SetType(val string) {
+	s.Type = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/TeamKeyResponse
+type TeamKeyResponse struct {
+	// Merged property.
+	Meta TeamKeyResponseMeta `json:"meta"`
+	Ok   TeamKeyResponseOk   `json:"ok"`
+	Data TeamKey             `json:"data"`
+}
+
+// GetMeta returns the value of Meta.
+func (s *TeamKeyResponse) GetMeta() TeamKeyResponseMeta {
+	return s.Meta
+}
+
+// GetOk returns the value of Ok.
+func (s *TeamKeyResponse) GetOk() TeamKeyResponseOk {
+	return s.Ok
+}
+
+// GetData returns the value of Data.
+func (s *TeamKeyResponse) GetData() TeamKey {
+	return s.Data
+}
+
+// SetMeta sets the value of Meta.
+func (s *TeamKeyResponse) SetMeta(val TeamKeyResponseMeta) {
+	s.Meta = val
+}
+
+// SetOk sets the value of Ok.
+func (s *TeamKeyResponse) SetOk(val TeamKeyResponseOk) {
+	s.Ok = val
+}
+
+// SetData sets the value of Data.
+func (s *TeamKeyResponse) SetData(val TeamKey) {
+	s.Data = val
+}
+
+// TeamKeyResponseHeaders wraps TeamKeyResponse with response headers.
+type TeamKeyResponseHeaders struct {
+	ETag     OptString
+	Response TeamKeyResponse
+}
+
+// GetETag returns the value of ETag.
+func (s *TeamKeyResponseHeaders) GetETag() OptString {
+	return s.ETag
+}
+
+// GetResponse returns the value of Response.
+func (s *TeamKeyResponseHeaders) GetResponse() TeamKeyResponse {
+	return s.Response
+}
+
+// SetETag sets the value of ETag.
+func (s *TeamKeyResponseHeaders) SetETag(val OptString) {
+	s.ETag = val
+}
+
+// SetResponse sets the value of Response.
+func (s *TeamKeyResponseHeaders) SetResponse(val TeamKeyResponse) {
+	s.Response = val
+}
+
+func (*TeamKeyResponseHeaders) managementGetApiKeyRes()    {}
+func (*TeamKeyResponseHeaders) managementUpdateApiKeyRes() {}
+
+// Merged schema.
+type TeamKeyResponseMeta struct {
+	RequestID       string `json:"request_id"`
+	AdditionalProps TeamKeyResponseMetaAdditional
+}
+
+// GetRequestID returns the value of RequestID.
+func (s *TeamKeyResponseMeta) GetRequestID() string {
+	return s.RequestID
+}
+
+// GetAdditionalProps returns the value of AdditionalProps.
+func (s *TeamKeyResponseMeta) GetAdditionalProps() TeamKeyResponseMetaAdditional {
+	return s.AdditionalProps
+}
+
+// SetRequestID sets the value of RequestID.
+func (s *TeamKeyResponseMeta) SetRequestID(val string) {
+	s.RequestID = val
+}
+
+// SetAdditionalProps sets the value of AdditionalProps.
+func (s *TeamKeyResponseMeta) SetAdditionalProps(val TeamKeyResponseMetaAdditional) {
+	s.AdditionalProps = val
+}
+
+type TeamKeyResponseMetaAdditional map[string]jx.Raw
+
+func (s *TeamKeyResponseMetaAdditional) init() TeamKeyResponseMetaAdditional {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+type TeamKeyResponseOk bool
+
+const (
+	TeamKeyResponseOkTrue TeamKeyResponseOk = true
+)
+
+// AllValues returns all TeamKeyResponseOk values.
+func (TeamKeyResponseOk) AllValues() []TeamKeyResponseOk {
+	return []TeamKeyResponseOk{
+		TeamKeyResponseOkTrue,
+	}
+}
+
+type TeamKeyType string
+
+const (
+	TeamKeyTypeRoot        TeamKeyType = "root"
+	TeamKeyTypeIntegration TeamKeyType = "integration"
+	TeamKeyTypeMailbox     TeamKeyType = "mailbox"
+)
+
+// AllValues returns all TeamKeyType values.
+func (TeamKeyType) AllValues() []TeamKeyType {
+	return []TeamKeyType{
+		TeamKeyTypeRoot,
+		TeamKeyTypeIntegration,
+		TeamKeyTypeMailbox,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s TeamKeyType) MarshalText() ([]byte, error) {
+	switch s {
+	case TeamKeyTypeRoot:
+		return []byte(s), nil
+	case TeamKeyTypeIntegration:
+		return []byte(s), nil
+	case TeamKeyTypeMailbox:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *TeamKeyType) UnmarshalText(data []byte) error {
+	switch TeamKeyType(data) {
+	case TeamKeyTypeRoot:
+		*s = TeamKeyTypeRoot
+		return nil
+	case TeamKeyTypeIntegration:
+		*s = TeamKeyTypeIntegration
+		return nil
+	case TeamKeyTypeMailbox:
+		*s = TeamKeyTypeMailbox
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/Transaction
 type Transaction struct {
 	// DECIMAL(19,6) amount.
@@ -16807,6 +18579,58 @@ func (s *UpdateMailboxBodySendScopeType) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// Ref: #/components/schemas/UpdateTeamKeyRequest
+type UpdateTeamKeyRequest struct {
+	// Expiry date and time. Use null for a key that does not expire.
+	ExpiresAt OptNilDateTime `json:"expires_at"`
+	Name      OptString      `json:"name"`
+	// Replaces the complete resource selection. Omit the field to keep the current selection. An empty
+	// array clears it if the calling key has unrestricted access.
+	Resources []TeamKeyResource `json:"resources"`
+	// Scopes from the permission catalogue.
+	Scopes []string `json:"scopes"`
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *UpdateTeamKeyRequest) GetExpiresAt() OptNilDateTime {
+	return s.ExpiresAt
+}
+
+// GetName returns the value of Name.
+func (s *UpdateTeamKeyRequest) GetName() OptString {
+	return s.Name
+}
+
+// GetResources returns the value of Resources.
+func (s *UpdateTeamKeyRequest) GetResources() []TeamKeyResource {
+	return s.Resources
+}
+
+// GetScopes returns the value of Scopes.
+func (s *UpdateTeamKeyRequest) GetScopes() []string {
+	return s.Scopes
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *UpdateTeamKeyRequest) SetExpiresAt(val OptNilDateTime) {
+	s.ExpiresAt = val
+}
+
+// SetName sets the value of Name.
+func (s *UpdateTeamKeyRequest) SetName(val OptString) {
+	s.Name = val
+}
+
+// SetResources sets the value of Resources.
+func (s *UpdateTeamKeyRequest) SetResources(val []TeamKeyResource) {
+	s.Resources = val
+}
+
+// SetScopes sets the value of Scopes.
+func (s *UpdateTeamKeyRequest) SetScopes(val []string) {
+	s.Scopes = val
 }
 
 // Ref: #/components/schemas/WebhookCreateBody

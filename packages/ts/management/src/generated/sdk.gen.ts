@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, Options as Options2, TDataShape } from './client/index.js';
-import type { ManagementActivateProviderData, ManagementActivateProviderErrors, ManagementActivateProviderResponses, ManagementCancelSharedAmazonSesLimitRequestData, ManagementCancelSharedAmazonSesLimitRequestErrors, ManagementCancelSharedAmazonSesLimitRequestResponses, ManagementCheckMailboxAvailabilityData, ManagementCheckMailboxAvailabilityErrors, ManagementCheckMailboxAvailabilityResponses, ManagementCreateDomainData, ManagementCreateDomainErrors, ManagementCreateDomainResponses, ManagementCreateMailboxData, ManagementCreateMailboxErrors, ManagementCreateMailboxKeyData, ManagementCreateMailboxKeyErrors, ManagementCreateMailboxKeyResponses, ManagementCreateMailboxResponses, ManagementCreateProviderData, ManagementCreateProviderErrors, ManagementCreateProviderResponses, ManagementCreateSharedAmazonSesLimitRequestData, ManagementCreateSharedAmazonSesLimitRequestErrors, ManagementCreateSharedAmazonSesLimitRequestResponses, ManagementCreateWebhookData, ManagementCreateWebhookErrors, ManagementCreateWebhookResponses, ManagementDeactivateProviderData, ManagementDeactivateProviderErrors, ManagementDeactivateProviderResponses, ManagementDeleteDomainData, ManagementDeleteDomainErrors, ManagementDeleteDomainResponses, ManagementDeleteMailboxData, ManagementDeleteMailboxErrors, ManagementDeleteMailboxKeyData, ManagementDeleteMailboxKeyErrors, ManagementDeleteMailboxKeyResponses, ManagementDeleteMailboxResponses, ManagementDeleteProviderData, ManagementDeleteProviderErrors, ManagementDeleteProviderResponses, ManagementDeleteWebhookData, ManagementDeleteWebhookErrors, ManagementDeleteWebhookResponses, ManagementGetConnectionData, ManagementGetConnectionErrors, ManagementGetConnectionResponses, ManagementGetDeliveryPayloadData, ManagementGetDeliveryPayloadErrors, ManagementGetDeliveryPayloadResponses, ManagementGetDomainData, ManagementGetDomainErrors, ManagementGetDomainFiltersData, ManagementGetDomainFiltersErrors, ManagementGetDomainFiltersResponses, ManagementGetDomainResponses, ManagementGetDomainZoneFileData, ManagementGetDomainZoneFileErrors, ManagementGetDomainZoneFileResponses, ManagementGetEmailLogData, ManagementGetEmailLogErrors, ManagementGetEmailLogResponses, ManagementGetEmailMetricsData, ManagementGetEmailMetricsErrors, ManagementGetEmailMetricsResponses, ManagementGetInboxLogData, ManagementGetInboxLogErrors, ManagementGetInboxLogResponses, ManagementGetMailboxCostUsageData, ManagementGetMailboxCostUsageErrors, ManagementGetMailboxCostUsageResponses, ManagementGetMailboxData, ManagementGetMailboxErrors, ManagementGetMailboxFiltersData, ManagementGetMailboxFiltersErrors, ManagementGetMailboxFiltersResponses, ManagementGetMailboxResponses, ManagementGetMailboxSendPolicyData, ManagementGetMailboxSendPolicyErrors, ManagementGetMailboxSendPolicyResponses, ManagementGetProviderData, ManagementGetProviderErrors, ManagementGetProviderLimitsData, ManagementGetProviderLimitsResponses, ManagementGetProviderResponses, ManagementGetProviderStatsData, ManagementGetProviderStatsErrors, ManagementGetProviderStatsResponses, ManagementGetProviderUsageData, ManagementGetProviderUsageResponses, ManagementGetSharedAmazonSesLimitRequestData, ManagementGetSharedAmazonSesLimitRequestResponses, ManagementGetSpendSummaryData, ManagementGetSpendSummaryErrors, ManagementGetSpendSummaryResponses, ManagementGetWebhookData, ManagementGetWebhookErrors, ManagementGetWebhookResponses, ManagementListBalanceData, ManagementListBalanceErrors, ManagementListBalanceResponses, ManagementListDeliveryData, ManagementListDeliveryErrors, ManagementListDeliveryResponses, ManagementListDomainsData, ManagementListDomainsErrors, ManagementListDomainsResponses, ManagementListEmailLogsData, ManagementListEmailLogsErrors, ManagementListEmailLogsResponses, ManagementListInboxLogsData, ManagementListInboxLogsErrors, ManagementListInboxLogsResponses, ManagementListMailboxesData, ManagementListMailboxesErrors, ManagementListMailboxesResponses, ManagementListProvidersData, ManagementListProvidersErrors, ManagementListProvidersResponses, ManagementListTransactionsData, ManagementListTransactionsErrors, ManagementListTransactionsResponses, ManagementListWebhooksData, ManagementListWebhooksErrors, ManagementListWebhooksResponses, ManagementReplaceMailboxSendPolicyData, ManagementReplaceMailboxSendPolicyErrors, ManagementReplaceMailboxSendPolicyResponses, ManagementRequestSendingAccountLimitIncreaseData, ManagementRequestSendingAccountLimitIncreaseErrors, ManagementRequestSendingAccountLimitIncreaseResponses, ManagementResumeMailboxData, ManagementResumeMailboxErrors, ManagementResumeMailboxResponses, ManagementRotateWebhookSecretData, ManagementRotateWebhookSecretErrors, ManagementRotateWebhookSecretResponses, ManagementSetDomainFiltersData, ManagementSetDomainFiltersErrors, ManagementSetDomainFiltersResponses, ManagementSetMailboxFiltersData, ManagementSetMailboxFiltersErrors, ManagementSetMailboxFiltersResponses, ManagementSuspendMailboxData, ManagementSuspendMailboxErrors, ManagementSuspendMailboxResponses, ManagementTestProviderData, ManagementTestProviderErrors, ManagementTestProviderResponses, ManagementTestWebhookData, ManagementTestWebhookErrors, ManagementTestWebhookResponses, ManagementUpdateDomainData, ManagementUpdateDomainErrors, ManagementUpdateDomainResponses, ManagementUpdateMailboxData, ManagementUpdateMailboxErrors, ManagementUpdateMailboxResponses, ManagementUpdateProviderData, ManagementUpdateProviderErrors, ManagementUpdateProviderResponses, ManagementUpdateWebhookData, ManagementUpdateWebhookErrors, ManagementUpdateWebhookResponses, ManagementVerifyDomainData, ManagementVerifyDomainErrors, ManagementVerifyDomainResponses } from './types.gen.js';
+import type { ManagementActivateProviderData, ManagementActivateProviderErrors, ManagementActivateProviderResponses, ManagementCancelSharedAmazonSesLimitRequestData, ManagementCancelSharedAmazonSesLimitRequestErrors, ManagementCancelSharedAmazonSesLimitRequestResponses, ManagementCheckMailboxAvailabilityData, ManagementCheckMailboxAvailabilityErrors, ManagementCheckMailboxAvailabilityResponses, ManagementCreateApiKeyData, ManagementCreateApiKeyErrors, ManagementCreateApiKeyResponses, ManagementCreateDomainData, ManagementCreateDomainErrors, ManagementCreateDomainResponses, ManagementCreateMailboxData, ManagementCreateMailboxErrors, ManagementCreateMailboxKeyData, ManagementCreateMailboxKeyErrors, ManagementCreateMailboxKeyResponses, ManagementCreateMailboxResponses, ManagementCreateProviderData, ManagementCreateProviderErrors, ManagementCreateProviderResponses, ManagementCreateSharedAmazonSesLimitRequestData, ManagementCreateSharedAmazonSesLimitRequestErrors, ManagementCreateSharedAmazonSesLimitRequestResponses, ManagementCreateWebhookData, ManagementCreateWebhookErrors, ManagementCreateWebhookResponses, ManagementDeactivateProviderData, ManagementDeactivateProviderErrors, ManagementDeactivateProviderResponses, ManagementDeleteDomainData, ManagementDeleteDomainErrors, ManagementDeleteDomainResponses, ManagementDeleteMailboxData, ManagementDeleteMailboxErrors, ManagementDeleteMailboxKeyData, ManagementDeleteMailboxKeyErrors, ManagementDeleteMailboxKeyResponses, ManagementDeleteMailboxResponses, ManagementDeleteProviderData, ManagementDeleteProviderErrors, ManagementDeleteProviderResponses, ManagementDeleteWebhookData, ManagementDeleteWebhookErrors, ManagementDeleteWebhookResponses, ManagementGetApiKeyData, ManagementGetApiKeyErrors, ManagementGetApiKeyResponses, ManagementGetConnectionData, ManagementGetConnectionErrors, ManagementGetConnectionResponses, ManagementGetDeliveryPayloadData, ManagementGetDeliveryPayloadErrors, ManagementGetDeliveryPayloadResponses, ManagementGetDomainData, ManagementGetDomainErrors, ManagementGetDomainFiltersData, ManagementGetDomainFiltersErrors, ManagementGetDomainFiltersResponses, ManagementGetDomainResponses, ManagementGetDomainZoneFileData, ManagementGetDomainZoneFileErrors, ManagementGetDomainZoneFileResponses, ManagementGetEmailLogData, ManagementGetEmailLogErrors, ManagementGetEmailLogResponses, ManagementGetEmailMetricsData, ManagementGetEmailMetricsErrors, ManagementGetEmailMetricsResponses, ManagementGetInboxLogData, ManagementGetInboxLogErrors, ManagementGetInboxLogResponses, ManagementGetMailboxCostUsageData, ManagementGetMailboxCostUsageErrors, ManagementGetMailboxCostUsageResponses, ManagementGetMailboxData, ManagementGetMailboxErrors, ManagementGetMailboxFiltersData, ManagementGetMailboxFiltersErrors, ManagementGetMailboxFiltersResponses, ManagementGetMailboxResponses, ManagementGetMailboxSendPolicyData, ManagementGetMailboxSendPolicyErrors, ManagementGetMailboxSendPolicyResponses, ManagementGetProviderData, ManagementGetProviderErrors, ManagementGetProviderLimitsData, ManagementGetProviderLimitsResponses, ManagementGetProviderResponses, ManagementGetProviderStatsData, ManagementGetProviderStatsErrors, ManagementGetProviderStatsResponses, ManagementGetProviderUsageData, ManagementGetProviderUsageResponses, ManagementGetSharedAmazonSesLimitRequestData, ManagementGetSharedAmazonSesLimitRequestResponses, ManagementGetSpendSummaryData, ManagementGetSpendSummaryErrors, ManagementGetSpendSummaryResponses, ManagementGetWebhookData, ManagementGetWebhookErrors, ManagementGetWebhookResponses, ManagementListApiKeysData, ManagementListApiKeysErrors, ManagementListApiKeysResponses, ManagementListBalanceData, ManagementListBalanceErrors, ManagementListBalanceResponses, ManagementListDeliveryData, ManagementListDeliveryErrors, ManagementListDeliveryResponses, ManagementListDomainsData, ManagementListDomainsErrors, ManagementListDomainsResponses, ManagementListEmailLogsData, ManagementListEmailLogsErrors, ManagementListEmailLogsResponses, ManagementListInboxLogsData, ManagementListInboxLogsErrors, ManagementListInboxLogsResponses, ManagementListMailboxesData, ManagementListMailboxesErrors, ManagementListMailboxesResponses, ManagementListPermissionsData, ManagementListPermissionsErrors, ManagementListPermissionsResponses, ManagementListProvidersData, ManagementListProvidersErrors, ManagementListProvidersResponses, ManagementListTransactionsData, ManagementListTransactionsErrors, ManagementListTransactionsResponses, ManagementListWebhooksData, ManagementListWebhooksErrors, ManagementListWebhooksResponses, ManagementReplaceMailboxSendPolicyData, ManagementReplaceMailboxSendPolicyErrors, ManagementReplaceMailboxSendPolicyResponses, ManagementRequestSendingAccountLimitIncreaseData, ManagementRequestSendingAccountLimitIncreaseErrors, ManagementRequestSendingAccountLimitIncreaseResponses, ManagementResumeMailboxData, ManagementResumeMailboxErrors, ManagementResumeMailboxResponses, ManagementRevokeApiKeyData, ManagementRevokeApiKeyErrors, ManagementRevokeApiKeyResponses, ManagementRotateWebhookSecretData, ManagementRotateWebhookSecretErrors, ManagementRotateWebhookSecretResponses, ManagementSetDomainFiltersData, ManagementSetDomainFiltersErrors, ManagementSetDomainFiltersResponses, ManagementSetMailboxFiltersData, ManagementSetMailboxFiltersErrors, ManagementSetMailboxFiltersResponses, ManagementSuspendMailboxData, ManagementSuspendMailboxErrors, ManagementSuspendMailboxResponses, ManagementTestProviderData, ManagementTestProviderErrors, ManagementTestProviderResponses, ManagementTestWebhookData, ManagementTestWebhookErrors, ManagementTestWebhookResponses, ManagementUpdateApiKeyData, ManagementUpdateApiKeyErrors, ManagementUpdateApiKeyResponses, ManagementUpdateDomainData, ManagementUpdateDomainErrors, ManagementUpdateDomainResponses, ManagementUpdateMailboxData, ManagementUpdateMailboxErrors, ManagementUpdateMailboxResponses, ManagementUpdateProviderData, ManagementUpdateProviderErrors, ManagementUpdateProviderResponses, ManagementUpdateWebhookData, ManagementUpdateWebhookErrors, ManagementUpdateWebhookResponses, ManagementVerifyDomainData, ManagementVerifyDomainErrors, ManagementVerifyDomainResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -224,9 +224,72 @@ export const managementGetInboxLog = <ThrowOnError extends boolean = false>(opti
 });
 
 /**
+ * List API keys
+ *
+ * Lists the team's keys, including mail password keys. Use the previous page's cursor to continue.
+ */
+export const managementListApiKeys = <ThrowOnError extends boolean = false>(options?: Options<ManagementListApiKeysData, ThrowOnError>) => (options?.client ?? client).get<ManagementListApiKeysResponses, ManagementListApiKeysErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/keys',
+    ...options
+});
+
+/**
+ * Create an API key
+ *
+ * Creates a team API key and returns its secret once. The calling key limits the scopes, resources and expiry it can grant. A created key remains active if the key that created it is revoked.
+ */
+export const managementCreateApiKey = <ThrowOnError extends boolean = false>(options: Options<ManagementCreateApiKeyData, ThrowOnError>) => (options.client ?? client).post<ManagementCreateApiKeyResponses, ManagementCreateApiKeyErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/keys',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Revoke an API key
+ *
+ * Revokes a team API key or mail password key. Keys it created remain active.
+ */
+export const managementRevokeApiKey = <ThrowOnError extends boolean = false>(options: Options<ManagementRevokeApiKeyData, ThrowOnError>) => (options.client ?? client).delete<ManagementRevokeApiKeyResponses, ManagementRevokeApiKeyErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/keys/{public_id}',
+    ...options
+});
+
+/**
+ * Get an API key
+ *
+ * Returns a team API key's metadata. Use If-None-Match to receive a 304 when it is unchanged.
+ */
+export const managementGetApiKey = <ThrowOnError extends boolean = false>(options: Options<ManagementGetApiKeyData, ThrowOnError>) => (options.client ?? client).get<ManagementGetApiKeyResponses, ManagementGetApiKeyErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/keys/{public_id}',
+    ...options
+});
+
+/**
+ * Update an API key
+ *
+ * Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail password keys can be revoked only.
+ */
+export const managementUpdateApiKey = <ThrowOnError extends boolean = false>(options: Options<ManagementUpdateApiKeyData, ThrowOnError>) => (options.client ?? client).patch<ManagementUpdateApiKeyResponses, ManagementUpdateApiKeyErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/keys/{public_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Get a sending policy
  *
- * Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies. Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies. Integration and mailbox keys cannot manage these policies.
+ * Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative connection. The legacy read and write scopes are team.read and team.update for team policies, and mailbox.admin.read and mailbox.admin.manage for inbox policies.
  */
 export const managementGetMailboxSendPolicy = <ThrowOnError extends boolean = false>(options: Options<ManagementGetMailboxSendPolicyData, ThrowOnError>) => (options.client ?? client).get<ManagementGetMailboxSendPolicyResponses, ManagementGetMailboxSendPolicyErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
@@ -237,7 +300,7 @@ export const managementGetMailboxSendPolicy = <ThrowOnError extends boolean = fa
 /**
  * Replace a sending policy
  *
- * Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies. Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies. Integration and mailbox keys cannot manage these policies.
+ * Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative connection. The legacy read and write scopes are team.read and team.update for team policies, and mailbox.admin.read and mailbox.admin.manage for inbox policies.
  */
 export const managementReplaceMailboxSendPolicy = <ThrowOnError extends boolean = false>(options: Options<ManagementReplaceMailboxSendPolicyData, ThrowOnError>) => (options.client ?? client).put<ManagementReplaceMailboxSendPolicyResponses, ManagementReplaceMailboxSendPolicyErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
@@ -252,7 +315,7 @@ export const managementReplaceMailboxSendPolicy = <ThrowOnError extends boolean 
 /**
  * List mailboxes
  *
- * Returns a cursor-paginated list of mailboxes configured for the team, ordered by `created_at` descending. Pass `cursor=<next_cursor>` from the previous response to fetch the next page.
+ * Lists the mailboxes your credential can access, ordered by `created_at` descending. To fetch the next page, pass `cursor=<next_cursor>` using the `next_cursor` value from the previous response.
  */
 export const managementListMailboxes = <ThrowOnError extends boolean = false>(options?: Options<ManagementListMailboxesData, ThrowOnError>) => (options?.client ?? client).get<ManagementListMailboxesResponses, ManagementListMailboxesErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
@@ -399,7 +462,7 @@ export const managementSuspendMailbox = <ThrowOnError extends boolean = false>(o
 /**
  * Read mailbox costs
  *
- * Read cumulative mailbox costs for a half-open window: start is included and end is excluded. Requires mailbox.admin.read and team-wide mailbox access. Retained usage remains readable after mailbox deletion while the team and credential remain active. Quantities and USD amounts are decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are reported separately. A pending result can change. Settle a window only when its state is final. This read does not start or complete settlement.
+ * Read cumulative mailbox costs for a half-open window: start is included and end is excluded. Requires `mailbox.admin.read` and access to the requested mailbox. Retained usage remains readable after mailbox deletion while the team and credential remain active. Quantities and USD amounts are decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are reported separately. A pending result can change. Settle a window only when its state is final. This read does not start or complete settlement.
  */
 export const managementGetMailboxCostUsage = <ThrowOnError extends boolean = false>(options: Options<ManagementGetMailboxCostUsageData, ThrowOnError>) => (options.client ?? client).get<ManagementGetMailboxCostUsageResponses, ManagementGetMailboxCostUsageErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
@@ -426,6 +489,21 @@ export const managementCheckMailboxAvailability = <ThrowOnError extends boolean 
 export const managementGetConnection = <ThrowOnError extends boolean = false>(options?: Options<ManagementGetConnectionData, ThrowOnError>) => (options?.client ?? client).get<ManagementGetConnectionResponses, ManagementGetConnectionErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
     url: '/me',
+    ...options
+});
+
+/**
+ * List the API key permission catalogue
+ *
+ * Any valid API key can read this free catalogue of categories, permissions, grant levels and endpoints. Categories and permissions can span pages. `meta.version` is shared across pages and changes when the catalogue changes.
+ *
+ * To match the dashboard, check the key's scopes against the Management and Mailbox endpoints that require a permission across all pages for each category and permission. A `.write` grant includes reads. Root keys cannot use Mailbox endpoints. Mailbox keys cannot manage sending policies and can read inbox logs with `email.receive` or `mailbox.read`. Evaluate team and inbox sending-policy requirements separately. Integration keys need the corresponding category or permission grant for sending policies.
+ *
+ * Coverage is `none` when the key meets no requirements. It is `write` when the key meets every requirement and the group has a write requirement or the key has an explicit write grant. An explicit write grant is `*`, the category's `.write` scope or, for permission coverage, the permission's `.write` scope. Otherwise, use `read` when the key meets exactly the read requirements and `part` when it meets some of the requirements. Coverage describes scopes before resource and spending limits apply.
+ */
+export const managementListPermissions = <ThrowOnError extends boolean = false>(options?: Options<ManagementListPermissionsData, ThrowOnError>) => (options?.client ?? client).get<ManagementListPermissionsResponses, ManagementListPermissionsErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
+    url: '/permissions',
     ...options
 });
 

@@ -1,7 +1,7 @@
 {
   "sources": {
-    "openapi-app.json": "2c55839bc227f897a3c91fc95ae930a3fef117196773bc2a77826489ed6b01f7",
-    "openapi-sending.json": "d2c32e1371929ab99e49c5a92a09800373dc07839a0be8926ba91ef6a14b57f4"
+    "openapi-app.json": "d5535b1fd80ef489d7b36b9119b1ebd048c3cd4dde3fa1a029917c5dc1c60d80",
+    "openapi-sending.json": "2cab9e39644f09f00c7d60aa922363539a658cfbd3a998270015cb68a3e0053e"
   },
   "operations": [
     {
@@ -467,6 +467,17 @@
       "reason": "No named operation-specific API or certification; manual relative-path JSON calls only."
     },
     {
+      "operationId": "managementCreateApiKey",
+      "method": "POST",
+      "path": "/keys",
+      "publicMethods": [
+        "create_api_key"
+      ],
+      "decision": "named-complete",
+      "reason": "Generated JSON method for this operation.",
+      "generated": true
+    },
+    {
       "operationId": "managementCreateDomain",
       "method": "POST",
       "path": "/domains",
@@ -565,6 +576,17 @@
       "publicMethods": [],
       "decision": "raw-json-only",
       "reason": "No named operation-specific API or certification; manual relative-path JSON calls only."
+    },
+    {
+      "operationId": "managementGetApiKey",
+      "method": "GET",
+      "path": "/keys/{public_id}",
+      "publicMethods": [
+        "get_api_key"
+      ],
+      "decision": "named-partial",
+      "reason": "Generated JSON method. Conditional GET and 304 responses are outside its interface.",
+      "generated": true
     },
     {
       "operationId": "managementGetConnection",
@@ -725,6 +747,17 @@
       "reason": "No named operation-specific API or certification; manual relative-path JSON calls only."
     },
     {
+      "operationId": "managementListApiKeys",
+      "method": "GET",
+      "path": "/keys",
+      "publicMethods": [
+        "list_api_keys"
+      ],
+      "decision": "named-complete",
+      "reason": "Generated JSON method for this operation.",
+      "generated": true
+    },
+    {
       "operationId": "managementListBalance",
       "method": "GET",
       "path": "/billing/balance",
@@ -781,6 +814,17 @@
       "reason": "Cursor progression is supported; other optional limit/filter/selector inputs are not exposed."
     },
     {
+      "operationId": "managementListPermissions",
+      "method": "GET",
+      "path": "/permissions",
+      "publicMethods": [
+        "list_permissions"
+      ],
+      "decision": "named-partial",
+      "reason": "Generated JSON method. Conditional GET and 304 responses are outside its interface.",
+      "generated": true
+    },
+    {
       "operationId": "managementListProviders",
       "method": "GET",
       "path": "/providers",
@@ -835,6 +879,17 @@
       "reason": "No named operation-specific API or certification; manual relative-path JSON calls only."
     },
     {
+      "operationId": "managementRevokeApiKey",
+      "method": "DELETE",
+      "path": "/keys/{public_id}",
+      "publicMethods": [
+        "revoke_api_key"
+      ],
+      "decision": "named-complete",
+      "reason": "Generated JSON method for this operation.",
+      "generated": true
+    },
+    {
       "operationId": "managementRotateWebhookSecret",
       "method": "POST",
       "path": "/webhooks/{public_id}/rotate-secret",
@@ -881,6 +936,17 @@
       "publicMethods": [],
       "decision": "raw-json-only",
       "reason": "No named operation-specific API or certification; manual relative-path JSON calls only."
+    },
+    {
+      "operationId": "managementUpdateApiKey",
+      "method": "PATCH",
+      "path": "/keys/{public_id}",
+      "publicMethods": [
+        "update_api_key"
+      ],
+      "decision": "named-complete",
+      "reason": "Generated JSON method for this operation.",
+      "generated": true
     },
     {
       "operationId": "managementUpdateDomain",

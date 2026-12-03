@@ -1,7 +1,7 @@
 =begin
 #Qubrics API
 
-#Programmatic access to your Qubrics email infrastructure.
+#Marketing APIs for AI. Qubrics is building one gateway for partner APIs, hosted services and connected accounts. Email is live. Use the Management API to manage sending providers, domains, agent mailboxes and webhooks.
 
 The version of the OpenAPI document: 1.0.0
 

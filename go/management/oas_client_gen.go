@@ -51,6 +51,13 @@ type Invoker interface {
 	//
 	// GET /mailboxes/availability
 	ManagementCheckMailboxAvailability(ctx context.Context, params ManagementCheckMailboxAvailabilityParams) (ManagementCheckMailboxAvailabilityRes, error)
+	// ManagementCreateApiKey invokes managementCreateApiKey operation.
+	//
+	// Creates a team API key and returns its secret once. The calling key limits the scopes, resources
+	// and expiry it can grant. A created key remains active if the key that created it is revoked.
+	//
+	// POST /keys
+	ManagementCreateApiKey(ctx context.Context, request *CreateTeamKeyRequest, params ManagementCreateApiKeyParams) (ManagementCreateApiKeyRes, error)
 	// ManagementCreateDomain invokes managementCreateDomain operation.
 	//
 	// Creates a new domain and returns the DNS records the customer must place before verification can
@@ -149,6 +156,12 @@ type Invoker interface {
 	//
 	// DELETE /webhooks/{public_id}
 	ManagementDeleteWebhook(ctx context.Context, params ManagementDeleteWebhookParams) (ManagementDeleteWebhookRes, error)
+	// ManagementGetApiKey invokes managementGetApiKey operation.
+	//
+	// Returns a team API key's metadata. Use If-None-Match to receive a 304 when it is unchanged.
+	//
+	// GET /keys/{public_id}
+	ManagementGetApiKey(ctx context.Context, params ManagementGetApiKeyParams) (ManagementGetApiKeyRes, error)
 	// ManagementGetDeliveryPayload invokes managementGetDeliveryPayload operation.
 	//
 	// Returns the retained JSON request body for one delivery attempt. Payloads are retained for 7 days
@@ -215,8 +228,8 @@ type Invoker interface {
 	// ManagementGetMailboxCostUsage invokes managementGetMailboxCostUsage operation.
 	//
 	// Read cumulative mailbox costs for a half-open window: start is included and end is excluded.
-	// Requires mailbox.admin.read and team-wide mailbox access. Retained usage remains readable after
-	// mailbox deletion while the team and credential remain active. Quantities and USD amounts are
+	// Requires `mailbox.admin.read` and access to the requested mailbox. Retained usage remains readable
+	// after mailbox deletion while the team and credential remain active. Quantities and USD amounts are
 	// decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are
 	// reported separately. A pending result can change. Settle a window only when its state is final.
 	// This read does not start or complete settlement.
@@ -235,10 +248,9 @@ type Invoker interface {
 	ManagementGetMailboxFilters(ctx context.Context, params ManagementGetMailboxFiltersParams) (ManagementGetMailboxFiltersRes, error)
 	// ManagementGetMailboxSendPolicy invokes managementGetMailboxSendPolicy operation.
 	//
-	// Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies.
-	// Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.
-	// read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies.
-	// Integration and mailbox keys cannot manage these policies.
+	// Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative
+	// connection. The legacy read and write scopes are team.read and team.update for team policies, and
+	// mailbox.admin.read and mailbox.admin.manage for inbox policies.
 	//
 	// GET /mailbox-send-policies/{scope}/{public_id}
 	ManagementGetMailboxSendPolicy(ctx context.Context, params ManagementGetMailboxSendPolicyParams) (ManagementGetMailboxSendPolicyRes, error)
@@ -287,6 +299,12 @@ type Invoker interface {
 	//
 	// GET /webhooks/{public_id}
 	ManagementGetWebhook(ctx context.Context, params ManagementGetWebhookParams) (ManagementGetWebhookRes, error)
+	// ManagementListApiKeys invokes managementListApiKeys operation.
+	//
+	// Lists the team's keys, including mail password keys. Use the previous page's cursor to continue.
+	//
+	// GET /keys
+	ManagementListApiKeys(ctx context.Context, params ManagementListApiKeysParams) (ManagementListApiKeysRes, error)
 	// ManagementListBalance invokes managementListBalance operation.
 	//
 	// Returns the current spendable balance.
@@ -324,11 +342,31 @@ type Invoker interface {
 	ManagementListInboxLogs(ctx context.Context, params ManagementListInboxLogsParams) (ManagementListInboxLogsRes, error)
 	// ManagementListMailboxes invokes managementListMailboxes operation.
 	//
-	// Returns a cursor-paginated list of mailboxes configured for the team, ordered by `created_at`
-	// descending. Pass `cursor=<next_cursor>` from the previous response to fetch the next page.
+	// Lists the mailboxes your credential can access, ordered by `created_at` descending. To fetch the
+	// next page, pass `cursor=<next_cursor>` using the `next_cursor` value from the previous response.
 	//
 	// GET /mailboxes
 	ManagementListMailboxes(ctx context.Context, params ManagementListMailboxesParams) (ManagementListMailboxesRes, error)
+	// ManagementListPermissions invokes managementListPermissions operation.
+	//
+	// Any valid API key can read this free catalogue of categories, permissions, grant levels and
+	// endpoints. Categories and permissions can span pages. `meta.version` is shared across pages and
+	// changes when the catalogue changes.
+	// To match the dashboard, check the key's scopes against the Management and Mailbox endpoints that
+	// require a permission across all pages for each category and permission. A `.write` grant includes
+	// reads. Root keys cannot use Mailbox endpoints. Mailbox keys cannot manage sending policies and can
+	// read inbox logs with `email.receive` or `mailbox.read`. Evaluate team and inbox sending-policy
+	// requirements separately. Integration keys need the corresponding category or permission grant for
+	// sending policies.
+	// Coverage is `none` when the key meets no requirements. It is `write` when the key meets every
+	// requirement and the group has a write requirement or the key has an explicit write grant. An
+	// explicit write grant is `*`, the category's `.write` scope or, for permission coverage, the
+	// permission's `.write` scope. Otherwise, use `read` when the key meets exactly the read
+	// requirements and `part` when it meets some of the requirements. Coverage describes scopes before
+	// resource and spending limits apply.
+	//
+	// GET /permissions
+	ManagementListPermissions(ctx context.Context, params ManagementListPermissionsParams) (ManagementListPermissionsRes, error)
 	// ManagementListProviders invokes managementListProviders operation.
 	//
 	// Returns a cursor-paginated list of sending accounts. Credentials are never returned. The shared
@@ -354,10 +392,9 @@ type Invoker interface {
 	ManagementListWebhooks(ctx context.Context, params ManagementListWebhooksParams) (ManagementListWebhooksRes, error)
 	// ManagementReplaceMailboxSendPolicy invokes managementReplaceMailboxSendPolicy operation.
 	//
-	// Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies.
-	// Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.
-	// read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies.
-	// Integration and mailbox keys cannot manage these policies.
+	// Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative
+	// connection. The legacy read and write scopes are team.read and team.update for team policies, and
+	// mailbox.admin.read and mailbox.admin.manage for inbox policies.
 	//
 	// PUT /mailbox-send-policies/{scope}/{public_id}
 	ManagementReplaceMailboxSendPolicy(ctx context.Context, request *ReplaceMailboxSendPolicy, params ManagementReplaceMailboxSendPolicyParams) (ManagementReplaceMailboxSendPolicyRes, error)
@@ -375,6 +412,12 @@ type Invoker interface {
 	//
 	// POST /mailboxes/{public_id}/resume
 	ManagementResumeMailbox(ctx context.Context, params ManagementResumeMailboxParams) (ManagementResumeMailboxRes, error)
+	// ManagementRevokeApiKey invokes managementRevokeApiKey operation.
+	//
+	// Revokes a team API key or mail password key. Keys it created remain active.
+	//
+	// DELETE /keys/{public_id}
+	ManagementRevokeApiKey(ctx context.Context, params ManagementRevokeApiKeyParams) (ManagementRevokeApiKeyRes, error)
 	// ManagementRotateWebhookSecret invokes managementRotateWebhookSecret operation.
 	//
 	// Generates a fresh signing secret and returns it ONCE. The old secret is immediately invalidated
@@ -434,6 +477,13 @@ type Invoker interface {
 	//
 	// POST /webhooks/{public_id}/test
 	ManagementTestWebhook(ctx context.Context, params ManagementTestWebhookParams) (ManagementTestWebhookRes, error)
+	// ManagementUpdateApiKey invokes managementUpdateApiKey operation.
+	//
+	// Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail
+	// password keys can be revoked only.
+	//
+	// PATCH /keys/{public_id}
+	ManagementUpdateApiKey(ctx context.Context, request *UpdateTeamKeyRequest, params ManagementUpdateApiKeyParams) (ManagementUpdateApiKeyRes, error)
 	// ManagementUpdateDomain invokes managementUpdateDomain operation.
 	//
 	// Upgrades a send-only domain to sending and receiving. Downgrades are rejected. After upgrade, the
@@ -913,6 +963,132 @@ func (c *Client) sendManagementCheckMailboxAvailability(ctx context.Context, par
 
 	stage = "DecodeResponse"
 	result, err := decodeManagementCheckMailboxAvailabilityResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ManagementCreateApiKey invokes managementCreateApiKey operation.
+//
+// Creates a team API key and returns its secret once. The calling key limits the scopes, resources
+// and expiry it can grant. A created key remains active if the key that created it is revoked.
+//
+// POST /keys
+func (c *Client) ManagementCreateApiKey(ctx context.Context, request *CreateTeamKeyRequest, params ManagementCreateApiKeyParams) (ManagementCreateApiKeyRes, error) {
+	res, err := c.sendManagementCreateApiKey(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendManagementCreateApiKey(ctx context.Context, request *CreateTeamKeyRequest, params ManagementCreateApiKeyParams) (res ManagementCreateApiKeyRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("managementCreateApiKey"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.HTTPRouteKey.String("/keys"),
+	}
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ManagementCreateApiKeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/keys"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeManagementCreateApiKeyRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Idempotency-Key",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IdempotencyKey.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:BearerAuth"
+			switch err := c.securityBearerAuth(ctx, ManagementCreateApiKeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	defer resp.Body.Close()
+
+	stage = "DecodeResponse"
+	result, err := decodeManagementCreateApiKeyResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -2489,6 +2665,146 @@ func (c *Client) sendManagementDeleteWebhook(ctx context.Context, params Managem
 	return result, nil
 }
 
+// ManagementGetApiKey invokes managementGetApiKey operation.
+//
+// Returns a team API key's metadata. Use If-None-Match to receive a 304 when it is unchanged.
+//
+// GET /keys/{public_id}
+func (c *Client) ManagementGetApiKey(ctx context.Context, params ManagementGetApiKeyParams) (ManagementGetApiKeyRes, error) {
+	res, err := c.sendManagementGetApiKey(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendManagementGetApiKey(ctx context.Context, params ManagementGetApiKeyParams) (res ManagementGetApiKeyRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("managementGetApiKey"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.HTTPRouteKey.String("/keys/{public_id}"),
+	}
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ManagementGetApiKeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/keys/"
+	{
+		// Encode "public_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "public_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.PublicID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "If-None-Match",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IfNoneMatch.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:BearerAuth"
+			switch err := c.securityBearerAuth(ctx, ManagementGetApiKeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	defer resp.Body.Close()
+
+	stage = "DecodeResponse"
+	result, err := decodeManagementGetApiKeyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ManagementGetConnection invokes managementGetConnection operation.
 //
 // Validate this credential and return its team, connection label, permissions and authorised
@@ -3777,8 +4093,8 @@ func (c *Client) sendManagementGetMailbox(ctx context.Context, params Management
 // ManagementGetMailboxCostUsage invokes managementGetMailboxCostUsage operation.
 //
 // Read cumulative mailbox costs for a half-open window: start is included and end is excluded.
-// Requires mailbox.admin.read and team-wide mailbox access. Retained usage remains readable after
-// mailbox deletion while the team and credential remain active. Quantities and USD amounts are
+// Requires `mailbox.admin.read` and access to the requested mailbox. Retained usage remains readable
+// after mailbox deletion while the team and credential remain active. Quantities and USD amounts are
 // decimal strings. posted_amount includes only posted charges; incurred and unbillable amounts are
 // reported separately. A pending result can change. Settle a window only when its state is final.
 // This read does not start or complete settlement.
@@ -4099,10 +4415,9 @@ func (c *Client) sendManagementGetMailboxFilters(ctx context.Context, params Man
 
 // ManagementGetMailboxSendPolicy invokes managementGetMailboxSendPolicy operation.
 //
-// Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies.
-// Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.
-// read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies.
-// Integration and mailbox keys cannot manage these policies.
+// Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative
+// connection. The legacy read and write scopes are team.read and team.update for team policies, and
+// mailbox.admin.read and mailbox.admin.manage for inbox policies.
 //
 // GET /mailbox-send-policies/{scope}/{public_id}
 func (c *Client) ManagementGetMailboxSendPolicy(ctx context.Context, params ManagementGetMailboxSendPolicyParams) (ManagementGetMailboxSendPolicyRes, error) {
@@ -5088,6 +5403,149 @@ func (c *Client) sendManagementGetWebhook(ctx context.Context, params Management
 	return result, nil
 }
 
+// ManagementListApiKeys invokes managementListApiKeys operation.
+//
+// Lists the team's keys, including mail password keys. Use the previous page's cursor to continue.
+//
+// GET /keys
+func (c *Client) ManagementListApiKeys(ctx context.Context, params ManagementListApiKeysParams) (ManagementListApiKeysRes, error) {
+	res, err := c.sendManagementListApiKeys(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendManagementListApiKeys(ctx context.Context, params ManagementListApiKeysParams) (res ManagementListApiKeysRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("managementListApiKeys"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.HTTPRouteKey.String("/keys"),
+	}
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ManagementListApiKeysOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/keys"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "cursor" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "cursor",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Cursor.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:BearerAuth"
+			switch err := c.securityBearerAuth(ctx, ManagementListApiKeysOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	defer resp.Body.Close()
+
+	stage = "DecodeResponse"
+	result, err := decodeManagementListApiKeysResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ManagementListBalance invokes managementListBalance operation.
 //
 // Returns the current spendable balance.
@@ -5995,8 +6453,8 @@ func (c *Client) sendManagementListInboxLogs(ctx context.Context, params Managem
 
 // ManagementListMailboxes invokes managementListMailboxes operation.
 //
-// Returns a cursor-paginated list of mailboxes configured for the team, ordered by `created_at`
-// descending. Pass `cursor=<next_cursor>` from the previous response to fetch the next page.
+// Lists the mailboxes your credential can access, ordered by `created_at` descending. To fetch the
+// next page, pass `cursor=<next_cursor>` using the `next_cursor` value from the previous response.
 //
 // GET /mailboxes
 func (c *Client) ManagementListMailboxes(ctx context.Context, params ManagementListMailboxesParams) (ManagementListMailboxesRes, error) {
@@ -6147,6 +6605,214 @@ func (c *Client) sendManagementListMailboxes(ctx context.Context, params Managem
 
 	stage = "DecodeResponse"
 	result, err := decodeManagementListMailboxesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ManagementListPermissions invokes managementListPermissions operation.
+//
+// Any valid API key can read this free catalogue of categories, permissions, grant levels and
+// endpoints. Categories and permissions can span pages. `meta.version` is shared across pages and
+// changes when the catalogue changes.
+// To match the dashboard, check the key's scopes against the Management and Mailbox endpoints that
+// require a permission across all pages for each category and permission. A `.write` grant includes
+// reads. Root keys cannot use Mailbox endpoints. Mailbox keys cannot manage sending policies and can
+// read inbox logs with `email.receive` or `mailbox.read`. Evaluate team and inbox sending-policy
+// requirements separately. Integration keys need the corresponding category or permission grant for
+// sending policies.
+// Coverage is `none` when the key meets no requirements. It is `write` when the key meets every
+// requirement and the group has a write requirement or the key has an explicit write grant. An
+// explicit write grant is `*`, the category's `.write` scope or, for permission coverage, the
+// permission's `.write` scope. Otherwise, use `read` when the key meets exactly the read
+// requirements and `part` when it meets some of the requirements. Coverage describes scopes before
+// resource and spending limits apply.
+//
+// GET /permissions
+func (c *Client) ManagementListPermissions(ctx context.Context, params ManagementListPermissionsParams) (ManagementListPermissionsRes, error) {
+	res, err := c.sendManagementListPermissions(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendManagementListPermissions(ctx context.Context, params ManagementListPermissionsParams) (res ManagementListPermissionsRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("managementListPermissions"),
+		semconv.HTTPRequestMethodKey.String("GET"),
+		semconv.HTTPRouteKey.String("/permissions"),
+	}
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ManagementListPermissionsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/permissions"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeQueryParams"
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "category" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "category",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Category.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "q" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "q",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Q.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "cursor" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "cursor",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Cursor.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "limit" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "limit",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Limit.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "If-None-Match",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IfNoneMatch.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:BearerAuth"
+			switch err := c.securityBearerAuth(ctx, ManagementListPermissionsOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	defer resp.Body.Close()
+
+	stage = "DecodeResponse"
+	result, err := decodeManagementListPermissionsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -6641,10 +7307,9 @@ func (c *Client) sendManagementListWebhooks(ctx context.Context, params Manageme
 
 // ManagementReplaceMailboxSendPolicy invokes managementReplaceMailboxSendPolicy operation.
 //
-// Sender, Reply-To and recipient restrictions intersect across team, inbox and credential policies.
-// Requires an administrative connection: team.read/team.update for team policies, mailbox.admin.
-// read/mailbox.admin.manage for inbox policies, or key.read/key.* for credential policies.
-// Integration and mailbox keys cannot manage these policies.
+// Team and inbox policies both apply to From, Reply-To and recipients. Use an administrative
+// connection. The legacy read and write scopes are team.read and team.update for team policies, and
+// mailbox.admin.read and mailbox.admin.manage for inbox policies.
 //
 // PUT /mailbox-send-policies/{scope}/{public_id}
 func (c *Client) ManagementReplaceMailboxSendPolicy(ctx context.Context, request *ReplaceMailboxSendPolicy, params ManagementReplaceMailboxSendPolicyParams) (ManagementReplaceMailboxSendPolicyRes, error) {
@@ -7073,6 +7738,129 @@ func (c *Client) sendManagementResumeMailbox(ctx context.Context, params Managem
 
 	stage = "DecodeResponse"
 	result, err := decodeManagementResumeMailboxResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ManagementRevokeApiKey invokes managementRevokeApiKey operation.
+//
+// Revokes a team API key or mail password key. Keys it created remain active.
+//
+// DELETE /keys/{public_id}
+func (c *Client) ManagementRevokeApiKey(ctx context.Context, params ManagementRevokeApiKeyParams) (ManagementRevokeApiKeyRes, error) {
+	res, err := c.sendManagementRevokeApiKey(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendManagementRevokeApiKey(ctx context.Context, params ManagementRevokeApiKeyParams) (res ManagementRevokeApiKeyRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("managementRevokeApiKey"),
+		semconv.HTTPRequestMethodKey.String("DELETE"),
+		semconv.HTTPRouteKey.String("/keys/{public_id}"),
+	}
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ManagementRevokeApiKeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/keys/"
+	{
+		// Encode "public_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "public_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.PublicID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:BearerAuth"
+			switch err := c.securityBearerAuth(ctx, ManagementRevokeApiKeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	defer resp.Body.Close()
+
+	stage = "DecodeResponse"
+	result, err := decodeManagementRevokeApiKeyResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -7950,6 +8738,150 @@ func (c *Client) sendManagementTestWebhook(ctx context.Context, params Managemen
 
 	stage = "DecodeResponse"
 	result, err := decodeManagementTestWebhookResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ManagementUpdateApiKey invokes managementUpdateApiKey operation.
+//
+// Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail
+// password keys can be revoked only.
+//
+// PATCH /keys/{public_id}
+func (c *Client) ManagementUpdateApiKey(ctx context.Context, request *UpdateTeamKeyRequest, params ManagementUpdateApiKeyParams) (ManagementUpdateApiKeyRes, error) {
+	res, err := c.sendManagementUpdateApiKey(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendManagementUpdateApiKey(ctx context.Context, request *UpdateTeamKeyRequest, params ManagementUpdateApiKeyParams) (res ManagementUpdateApiKeyRes, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("managementUpdateApiKey"),
+		semconv.HTTPRequestMethodKey.String("PATCH"),
+		semconv.HTTPRouteKey.String("/keys/{public_id}"),
+	}
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ManagementUpdateApiKeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/keys/"
+	{
+		// Encode "public_id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "public_id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.PublicID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeManagementUpdateApiKeyRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "EncodeHeaderParams"
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "If-Match",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.IfMatch.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
+	{
+		type bitset = [1]uint8
+		var satisfied bitset
+		{
+			stage = "Security:BearerAuth"
+			switch err := c.securityBearerAuth(ctx, ManagementUpdateApiKeyOperation, r); {
+			case err == nil: // if NO error
+				satisfied[0] |= 1 << 0
+			case errors.Is(err, ogenerrors.ErrSkipClientSecurity):
+				// Skip this security.
+			default:
+				return res, errors.Wrap(err, "security \"BearerAuth\"")
+			}
+		}
+
+		if ok := func() bool {
+		nextRequirement:
+			for _, requirement := range []bitset{
+				{0b00000001},
+			} {
+				for i, mask := range requirement {
+					if satisfied[i]&mask != mask {
+						continue nextRequirement
+					}
+				}
+				return true
+			}
+			return false
+		}(); !ok {
+			return res, ogenerrors.ErrSecurityRequirementIsNotSatisfied
+		}
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	defer resp.Body.Close()
+
+	stage = "DecodeResponse"
+	result, err := decodeManagementUpdateApiKeyResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

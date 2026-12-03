@@ -55,6 +55,10 @@ module Qubrics
         @api_client = ApiClient.new(@configuration)
       end
 
+      def apikeys
+        @apikeys ||= Generated::APIKeysApi.new(@api_client)
+      end
+
       def billing
         @billing ||= Generated::BillingApi.new(@api_client)
       end

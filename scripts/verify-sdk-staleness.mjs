@@ -28,7 +28,7 @@ const generatedPackageDirs = [
   "packages/ts/sending/src/generated",
   "packages/ts/cli/src/generated",
   "rust/operation-decisions.json",
-  "rust/src/generated/mod.rs",
+  "rust/src/generated",
 ];
 
 const unstagedDiff = execFileSync("git", ["diff", "--name-status", "--", ...generatedPackageDirs], {

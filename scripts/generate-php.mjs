@@ -49,6 +49,7 @@ const surfaces = [
     namespace: "Qubrics\\Management",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
     tags: [
+      "API keys",
       "Billing",
       "Connection",
       "Domain Filters",

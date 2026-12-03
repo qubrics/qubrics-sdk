@@ -77,6 +77,8 @@ func (s ApiErrorErrorCode) Validate() error {
 		return nil
 	case "insufficient_permissions":
 		return nil
+	case "key_spend_limit_exceeded":
+		return nil
 	case "not_found":
 		return nil
 	case "conflict":
@@ -335,6 +337,8 @@ func (s ConnectionErrorResponseErrorCode) Validate() error {
 	case "authentication_required":
 		return nil
 	case "insufficient_permissions":
+		return nil
+	case "key_spend_limit_exceeded":
 		return nil
 	case "not_found":
 		return nil

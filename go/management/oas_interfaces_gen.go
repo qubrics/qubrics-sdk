@@ -13,6 +13,10 @@ type ManagementCheckMailboxAvailabilityRes interface {
 	managementCheckMailboxAvailabilityRes()
 }
 
+type ManagementCreateApiKeyRes interface {
+	managementCreateApiKeyRes()
+}
+
 type ManagementCreateDomainRes interface {
 	managementCreateDomainRes()
 }
@@ -59,6 +63,10 @@ type ManagementDeleteProviderRes interface {
 
 type ManagementDeleteWebhookRes interface {
 	managementDeleteWebhookRes()
+}
+
+type ManagementGetApiKeyRes interface {
+	managementGetApiKeyRes()
 }
 
 type ManagementGetConnectionRes interface {
@@ -125,6 +133,10 @@ type ManagementGetWebhookRes interface {
 	managementGetWebhookRes()
 }
 
+type ManagementListApiKeysRes interface {
+	managementListApiKeysRes()
+}
+
 type ManagementListBalanceRes interface {
 	managementListBalanceRes()
 }
@@ -147,6 +159,10 @@ type ManagementListInboxLogsRes interface {
 
 type ManagementListMailboxesRes interface {
 	managementListMailboxesRes()
+}
+
+type ManagementListPermissionsRes interface {
+	managementListPermissionsRes()
 }
 
 type ManagementListProvidersRes interface {
@@ -173,6 +189,10 @@ type ManagementResumeMailboxRes interface {
 	managementResumeMailboxRes()
 }
 
+type ManagementRevokeApiKeyRes interface {
+	managementRevokeApiKeyRes()
+}
+
 type ManagementRotateWebhookSecretRes interface {
 	managementRotateWebhookSecretRes()
 }
@@ -195,6 +215,10 @@ type ManagementTestProviderRes interface {
 
 type ManagementTestWebhookRes interface {
 	managementTestWebhookRes()
+}
+
+type ManagementUpdateApiKeyRes interface {
+	managementUpdateApiKeyRes()
 }
 
 type ManagementUpdateDomainRes interface {

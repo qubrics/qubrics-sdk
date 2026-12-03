@@ -1815,6 +1815,39 @@
       "mode": "read_fixture",
       "risk": "read"
     },
+    "managementCreateApiKey": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "json",
+        "headers": [
+          "Idempotency-Key"
+        ],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "e2e-created"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "create_cleanup",
+      "risk": "mutation"
+    },
     "managementCreateDomain": {
       "adapters": {
         "cli": true,
@@ -2215,6 +2248,38 @@
       ],
       "mode": "destructive_cleanup_only",
       "risk": "destructive"
+    },
+    "managementGetApiKey": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "read-response-shape"
+      ],
+      "fixture": {
+        "body": "none",
+        "headers": [
+          "If-None-Match"
+        ],
+        "pathParams": [
+          "public_id"
+        ],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [],
+      "mode": "read_fixture",
+      "risk": "read"
     },
     "managementGetConnection": {
       "adapters": {
@@ -2800,6 +2865,34 @@
       "mode": "read_fixture",
       "risk": "read"
     },
+    "managementListApiKeys": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "read-response-shape"
+      ],
+      "fixture": {
+        "body": "none",
+        "headers": [],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [],
+      "mode": "read",
+      "risk": "read"
+    },
     "managementListBalance": {
       "adapters": {
         "cli": true,
@@ -2962,6 +3055,36 @@
       "fixture": {
         "body": "none",
         "headers": [],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [],
+      "mode": "read",
+      "risk": "read"
+    },
+    "managementListPermissions": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "read-response-shape"
+      ],
+      "fixture": {
+        "body": "none",
+        "headers": [
+          "If-None-Match"
+        ],
         "pathParams": [],
         "queryParams": [],
         "resourceOwnership": "fixture"
@@ -3158,6 +3281,39 @@
       ],
       "mode": "mutation_fixture",
       "risk": "mutation"
+    },
+    "managementRevokeApiKey": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "none",
+        "headers": [],
+        "pathParams": [
+          "public_id"
+        ],
+        "queryParams": [],
+        "resourceOwnership": "e2e-owned"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "destructive_cleanup_only",
+      "risk": "destructive"
     },
     "managementRotateWebhookSecret": {
       "adapters": {
@@ -3367,6 +3523,41 @@
         "E2E resource ownership registry"
       ],
       "mode": "mutation_fixture",
+      "risk": "mutation"
+    },
+    "managementUpdateApiKey": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "json",
+        "headers": [
+          "If-Match"
+        ],
+        "pathParams": [
+          "public_id"
+        ],
+        "queryParams": [],
+        "resourceOwnership": "restore-original"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "update_restore",
       "risk": "mutation"
     },
     "managementUpdateDomain": {

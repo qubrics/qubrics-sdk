@@ -60,6 +60,7 @@ export default defineConfig([
         schemas: { include: ["WebhookEventPayload"] },
         tags: {
           include: [
+            "API keys",
             "Billing",
             "Connection",
             "Domain Filters",

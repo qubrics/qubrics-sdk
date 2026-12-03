@@ -32,16 +32,16 @@ Available successful CLI JSON records selective resource ownership even when int
 
 ## Summary
 
-- Operations: 120 total; 118 OpenAPI operations and 2 custom MCP operation.
-- OpenAPI operations by surface: management 57, mailbox 53, sending 8.
+- Operations: 126 total; 124 OpenAPI operations and 2 custom MCP operation.
+- OpenAPI operations by surface: management 63, mailbox 53, sending 8.
 - CLI adapters required per available OpenAPI operation.
 - Applicable MCP operation pairs: 66 (not a unique tool count).
-- Default executable live operations: 60.
-- Blocked behind safety gates: 60.
+- Default executable live operations: 63.
+- Blocked behind safety gates: 63.
 - Withheld operations (no applicable adapters): 0.
 - Fixture setup sources: mailboxSubmissionId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_STAGING_SEND=1; SENDMUX_LIVE_E2E_FIXTURE_SEND_TO allowlist), managementWebhookDeliveryId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_LIVE_E2E_WEBHOOK_URL allowlist), managementWebhookId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_LIVE_E2E_WEBHOOK_URL allowlist).
-- Risks: binary 11, destructive 9, mutation 32, read 62, send 5, stream 1.
-- Modes: binary_fixture 11, create_cleanup 8, destructive_cleanup_only 9, mutation_fixture 14, read 38, read_fixture 24, send 5, stream 1, update_restore 10.
+- Risks: binary 11, destructive 10, mutation 34, read 65, send 5, stream 1.
+- Modes: binary_fixture 11, create_cleanup 9, destructive_cleanup_only 10, mutation_fixture 14, read 40, read_fixture 25, send 5, stream 1, update_restore 11.
 
 ## Matrix
 
@@ -105,6 +105,7 @@ Available successful CLI JSON records selective resource ownership even when int
 | management | `managementActivateProvider` | POST | `/providers/{public_id}/activate` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | management | `managementCancelSharedAmazonSesLimitRequest` | DELETE | `/providers/shared-amazon-ses-limit-request/{request_id}` | destructive_cleanup_only | destructive | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-owned |
 | management | `managementCheckMailboxAvailability` | GET | `/mailboxes/availability` | read_fixture | read | typescript, python, go, php, ruby | yes | management_check_mailbox_availability | none | fixture |
+| management | `managementCreateApiKey` | POST | `/keys` | create_cleanup | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-created |
 | management | `managementCreateDomain` | POST | `/domains` | create_cleanup | mutation | typescript, python, go, php, ruby | yes | management_create_domain | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-created |
 | management | `managementCreateMailbox` | POST | `/mailboxes` | create_cleanup | mutation | typescript, python, go, php, ruby | yes | management_create_mailbox | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-created |
 | management | `managementCreateMailboxKey` | POST | `/mailboxes/{public_id}/keys` | create_cleanup | mutation | typescript, python, go, php, ruby | yes | management_create_mailbox_key | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-created |
@@ -117,6 +118,7 @@ Available successful CLI JSON records selective resource ownership even when int
 | management | `managementDeleteMailboxKey` | DELETE | `/mailboxes/{public_id}/keys/{key_id}` | destructive_cleanup_only | destructive | typescript, python, go, php, ruby | yes | management_delete_mailbox_key | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-owned |
 | management | `managementDeleteProvider` | DELETE | `/providers/{public_id}` | destructive_cleanup_only | destructive | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-owned |
 | management | `managementDeleteWebhook` | DELETE | `/webhooks/{public_id}` | destructive_cleanup_only | destructive | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-owned |
+| management | `managementGetApiKey` | GET | `/keys/{public_id}` | read_fixture | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementGetConnection` | GET | `/me` | read | read | typescript, python, go, php, ruby | yes | management_get_connection | none | fixture |
 | management | `managementGetDeliveryPayload` | GET | `/webhooks/{public_id}/deliveries/{delivery_id}/payload` | read_fixture | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementGetDomain` | GET | `/domains/{public_id}` | read_fixture | read | typescript, python, go, php, ruby | yes | management_get_domain | none | fixture |
@@ -136,24 +138,28 @@ Available successful CLI JSON records selective resource ownership even when int
 | management | `managementGetSharedAmazonSesLimitRequest` | GET | `/providers/shared-amazon-ses-limit-request` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementGetSpendSummary` | GET | `/billing/summary` | read | read | typescript, python, go, php, ruby | yes | management_get_spend_summary | none | fixture |
 | management | `managementGetWebhook` | GET | `/webhooks/{public_id}` | read_fixture | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
+| management | `managementListApiKeys` | GET | `/keys` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementListBalance` | GET | `/billing/balance` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementListDelivery` | GET | `/webhooks/{public_id}/deliveries` | read_fixture | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementListDomains` | GET | `/domains` | read | read | typescript, python, go, php, ruby | yes | management_list_domains | none | fixture |
 | management | `managementListEmailLogs` | GET | `/emails/logs` | read | read | typescript, python, go, php, ruby | yes | management_list_email_logs | none | fixture |
 | management | `managementListInboxLogs` | GET | `/inboxes/logs` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementListMailboxes` | GET | `/mailboxes` | read | read | typescript, python, go, php, ruby | yes | management_list_mailboxes | none | fixture |
+| management | `managementListPermissions` | GET | `/permissions` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementListProviders` | GET | `/providers` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementListTransactions` | GET | `/billing/transactions` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementListWebhooks` | GET | `/webhooks` | read | read | typescript, python, go, php, ruby | yes | management_list_webhooks | none | fixture |
 | management | `managementReplaceMailboxSendPolicy` | PUT | `/mailbox-send-policies/{scope}/{public_id}` | update_restore | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |
 | management | `managementRequestSendingAccountLimitIncrease` | POST | `/providers/limits/sending-accounts/request-increase` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | management | `managementResumeMailbox` | POST | `/mailboxes/{public_id}/resume` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | management_resume_mailbox | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
+| management | `managementRevokeApiKey` | DELETE | `/keys/{public_id}` | destructive_cleanup_only | destructive | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-owned |
 | management | `managementRotateWebhookSecret` | POST | `/webhooks/{public_id}/rotate-secret` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | management | `managementSetDomainFilters` | PUT | `/domains/{public_id}/filters` | update_restore | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |
 | management | `managementSetMailboxFilters` | PUT | `/mailboxes/{public_id}/filters` | update_restore | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |
 | management | `managementSuspendMailbox` | POST | `/mailboxes/{public_id}/suspend` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | management_suspend_mailbox | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | management | `managementTestProvider` | POST | `/providers/{public_id}/test` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | management | `managementTestWebhook` | POST | `/webhooks/{public_id}/test` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | management_test_webhook | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
+| management | `managementUpdateApiKey` | PATCH | `/keys/{public_id}` | update_restore | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |
 | management | `managementUpdateDomain` | PATCH | `/domains/{public_id}` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-owned |
 | management | `managementUpdateMailbox` | PATCH | `/mailboxes/{public_id}` | update_restore | mutation | typescript, python, go, php, ruby | yes | management_update_mailbox | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |
 | management | `managementUpdateProvider` | PATCH | `/providers/{public_id}` | update_restore | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |

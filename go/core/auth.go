@@ -35,8 +35,8 @@ func ValidateAPIKey(apiKey string, surface KeySurface) error {
 		return errors.New("qubrics: api key is required")
 	case strings.ContainsAny(apiKey, "\r\n"):
 		return errors.New("qubrics: api key must not contain control newlines")
-	case surface == KeySurfaceRoot && !strings.HasPrefix(apiKey, "smx_root_"):
-		return errors.New("qubrics: root API key must start with smx_root_")
+	case surface == KeySurfaceRoot && !strings.HasPrefix(apiKey, "smx_root_") && !strings.HasPrefix(apiKey, "smx_int_"):
+		return errors.New("qubrics: management API key must start with smx_root_ or smx_int_")
 	case surface == KeySurfaceMailbox && !isMailboxCompatibleAPIKey(apiKey):
 		return errors.New("qubrics: mailbox API key must start with smx_mbx_ or smx_agent_")
 	case surface == KeySurfaceSending && !isMailboxCompatibleAPIKey(apiKey):

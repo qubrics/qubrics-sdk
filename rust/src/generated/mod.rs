@@ -4,6 +4,8 @@
 //! metadata. Hand-written client helpers live in `core`, `sending`, `mailbox`,
 //! and `management`.
 
+mod management_keys;
+
 /// Repository-relative OpenAPI snapshot path used for Sendmux provenance.
 ///
 /// This path is relative to the `sendmux-sdk` monorepo, not to downstream
@@ -13,7 +15,7 @@ pub const SENDING_OPENAPI_PATH: &str =
 
 /// SHA-256 of `SENDING_OPENAPI_PATH` at the time this crate surface was added.
 pub const SENDING_OPENAPI_SHA256: &str =
-    "d2c32e1371929ab99e49c5a92a09800373dc07839a0be8926ba91ef6a14b57f4";
+    "2cab9e39644f09f00c7d60aa922363539a658cfbd3a998270015cb68a3e0053e";
 
 /// Repository-relative OpenAPI snapshot path used for Sendmux provenance.
 ///
@@ -23,7 +25,7 @@ pub const APP_OPENAPI_PATH: &str = "packages/python/mcp/qubrics/mcp/openapi/open
 
 /// SHA-256 of `APP_OPENAPI_PATH` at the time this crate surface was added.
 pub const APP_OPENAPI_SHA256: &str =
-    "2c55839bc227f897a3c91fc95ae930a3fef117196773bc2a77826489ed6b01f7";
+    "d5535b1fd80ef489d7b36b9119b1ebd048c3cd4dde3fa1a029917c5dc1c60d80";
 
 /// Tags included from the Sending API snapshot.
 pub const SENDING_TAGS: &[&str] = &["Emails", "Meta"];
@@ -33,7 +35,9 @@ pub const MAILBOX_TAGS: &[&str] = &["Mailbox API"];
 
 /// Tags included from the app API snapshot for the Management surface.
 pub const MANAGEMENT_TAGS: &[&str] = &[
+    "API keys",
     "Billing",
+    "Connection",
     "Domain Filters",
     "Domains",
     "Emails",
@@ -64,16 +68,22 @@ pub const MAILBOX_OPERATIONS: &[Operation] = &[
 
 /// Named management operations represented by this curated client.
 pub const MANAGEMENT_OPERATIONS: &[Operation] = &[
+    Operation::new("managementCreateApiKey", "POST", "/keys"),
     Operation::new("managementCreateDomain", "POST", "/domains"),
     Operation::new("managementCreateMailbox", "POST", "/mailboxes"),
+    Operation::new("managementGetApiKey", "GET", "/keys/{public_id}"),
     Operation::new("managementGetConnection", "GET", "/me"),
     Operation::new("managementGetDomain", "GET", "/domains/{public_id}"),
     Operation::new("managementGetMailbox", "GET", "/mailboxes/{public_id}"),
+    Operation::new("managementListApiKeys", "GET", "/keys"),
     Operation::new("managementListBalance", "GET", "/billing/balance"),
     Operation::new("managementListDomains", "GET", "/domains"),
     Operation::new("managementListMailboxes", "GET", "/mailboxes"),
+    Operation::new("managementListPermissions", "GET", "/permissions"),
     Operation::new("managementListProviders", "GET", "/providers"),
     Operation::new("managementListWebhooks", "GET", "/webhooks"),
+    Operation::new("managementRevokeApiKey", "DELETE", "/keys/{public_id}"),
+    Operation::new("managementUpdateApiKey", "PATCH", "/keys/{public_id}"),
 ];
 
 /// Minimal OpenAPI operation provenance.

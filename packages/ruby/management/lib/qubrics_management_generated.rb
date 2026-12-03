@@ -1,7 +1,7 @@
 =begin
 #Qubrics API
 
-#Programmatic access to your Qubrics email infrastructure.
+#Marketing APIs for AI. Qubrics is building one gateway for partner APIs, hosted services and connected accounts. Email is live. Use the Management API to manage sending providers, domains, agent mailboxes and webhooks.
 
 The version of the OpenAPI document: 1.0.0
 
@@ -30,7 +30,11 @@ require 'qubrics_management_generated/models/connection_credential'
 require 'qubrics_management_generated/models/connection_mailboxes_inner'
 require 'qubrics_management_generated/models/connection_response'
 require 'qubrics_management_generated/models/connection_team'
+require 'qubrics_management_generated/models/create_team_key_request'
+require 'qubrics_management_generated/models/created_team_key'
+require 'qubrics_management_generated/models/created_team_key_response'
 require 'qubrics_management_generated/models/cursor_pagination'
+require 'qubrics_management_generated/models/deleted_team_key_response'
 require 'qubrics_management_generated/models/delivery_log_detail'
 require 'qubrics_management_generated/models/delivery_log_item'
 require 'qubrics_management_generated/models/delivery_log_item_cursor_list_response'
@@ -94,6 +98,11 @@ require 'qubrics_management_generated/models/management_create_mailbox_request'
 require 'qubrics_management_generated/models/management_create_mailbox_request_send_scope'
 require 'qubrics_management_generated/models/management_test_webhook200_response'
 require 'qubrics_management_generated/models/management_update_domain_request'
+require 'qubrics_management_generated/models/permission_catalogue_endpoint'
+require 'qubrics_management_generated/models/permission_catalogue_response'
+require 'qubrics_management_generated/models/permission_catalogue_response_all_of_data'
+require 'qubrics_management_generated/models/permission_catalogue_response_all_of_meta'
+require 'qubrics_management_generated/models/permission_catalogue_response_all_of_permissions'
 require 'qubrics_management_generated/models/provider_allowed_actions'
 require 'qubrics_management_generated/models/provider_create_body'
 require 'qubrics_management_generated/models/provider_create_body_quotas'
@@ -135,10 +144,15 @@ require 'qubrics_management_generated/models/shared_amazon_ses_limit_request_pag
 require 'qubrics_management_generated/models/spend_summary'
 require 'qubrics_management_generated/models/spend_summary_response'
 require 'qubrics_management_generated/models/success_envelope'
+require 'qubrics_management_generated/models/team_key'
+require 'qubrics_management_generated/models/team_key_page_response'
+require 'qubrics_management_generated/models/team_key_resource'
+require 'qubrics_management_generated/models/team_key_response'
 require 'qubrics_management_generated/models/transaction'
 require 'qubrics_management_generated/models/transaction_cursor_list_response'
 require 'qubrics_management_generated/models/update_mailbox_body'
 require 'qubrics_management_generated/models/update_mailbox_body_send_scope'
+require 'qubrics_management_generated/models/update_team_key_request'
 require 'qubrics_management_generated/models/webhook_create_body'
 require 'qubrics_management_generated/models/webhook_deleted_response'
 require 'qubrics_management_generated/models/webhook_delivery_attempt'
@@ -157,6 +171,7 @@ require 'qubrics_management_generated/models/webhook_test_response'
 require 'qubrics_management_generated/models/webhook_update_body'
 
 # APIs
+require 'qubrics_management_generated/api/api_keys_api'
 require 'qubrics_management_generated/api/billing_api'
 require 'qubrics_management_generated/api/connection_api'
 require 'qubrics_management_generated/api/domain_filters_api'

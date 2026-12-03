@@ -482,6 +482,8 @@ func (s *ApiErrorErrorCode) Decode(d *jx.Decoder) error {
 		*s = ApiErrorErrorCodeAuthenticationRequired
 	case ApiErrorErrorCodeInsufficientPermissions:
 		*s = ApiErrorErrorCodeInsufficientPermissions
+	case ApiErrorErrorCodeKeySpendLimitExceeded:
+		*s = ApiErrorErrorCodeKeySpendLimitExceeded
 	case ApiErrorErrorCodeNotFound:
 		*s = ApiErrorErrorCodeNotFound
 	case ApiErrorErrorCodeConflict:
@@ -1710,6 +1712,8 @@ func (s *ConnectionErrorResponseErrorCode) Decode(d *jx.Decoder) error {
 		*s = ConnectionErrorResponseErrorCodeAuthenticationRequired
 	case ConnectionErrorResponseErrorCodeInsufficientPermissions:
 		*s = ConnectionErrorResponseErrorCodeInsufficientPermissions
+	case ConnectionErrorResponseErrorCodeKeySpendLimitExceeded:
+		*s = ConnectionErrorResponseErrorCodeKeySpendLimitExceeded
 	case ConnectionErrorResponseErrorCodeNotFound:
 		*s = ConnectionErrorResponseErrorCodeNotFound
 	case ConnectionErrorResponseErrorCodeConflict:
