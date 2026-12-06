@@ -11,6 +11,21 @@ const goModulePath = "qubrics.com/go/v4";
 
 const surfaces = [
   {
+    name: "gateway",
+    spec: ".codegen/openapi-gateway.openapi-generator.codegen.json",
+    tags: null,
+    defaultBaseUrl: "https://api.qubrics.com",
+    keySurface: "root",
+    description: "Gateway API",
+    packageDoc: [
+      "Package gateway contains the Qubrics Gateway API client.",
+      "",
+      "Create a client with New and a root or integration API key. The client exposes typed",
+      "validation, discovery, execution, supplier-order and usage operations, including",
+      "the structured payment-required response.",
+    ],
+  },
+  {
     name: "sending",
     spec: ".codegen/openapi-sending.openapi-generator.codegen.json",
     tags: ["Attachments", "Emails", "Meta"],
@@ -146,7 +161,7 @@ mkdirSync(outputRoot, { recursive: true });
 // ogen generates the full schema but cannot synthesise object/array defaults;
 // omitted policy objects retain the API's server-side defaults.
 const ogenConfig = join(outputRoot, "ogen.yml");
-writeFileSync(ogenConfig, "generator:\n  ignore_not_implemented: [\"object defaults\", \"array defaults\"]\n");
+writeFileSync(ogenConfig, "generator:\n  ignore_not_implemented: [\"object defaults\", \"array defaults\", \"discriminator inference\", \"non-primitive enum\"]\n");
 
 for (const surface of surfaces) {
   const packageDir = join(root, "go", surface.name);
@@ -166,7 +181,7 @@ for (const surface of surfaces) {
   ]);
 
   if (surface.name === "management") writeRetainedManagementModels(packageDir);
-  patchEmptyRawObjectFields(packageDir);
+  if (surface.name !== "gateway") patchEmptyRawObjectFields(packageDir);
   writeSurfaceFiles(surface, inputSpec);
 }
 
@@ -216,8 +231,9 @@ function writeFilteredSpec(surface) {
   // snapshots remain the 3.1 source of truth.
   const source = JSON.parse(readFileSync(join(root, surface.spec), "utf8"));
   if (surface.name === "management") preserveWebhookHistory(source);
+  if (surface.name === "gateway") simplifyGatewayForOgen(source);
   normalizeGoBearerSecurity(source);
-  const allowed = new Set(surface.tags);
+  const allowed = new Set(surface.tags ?? []);
   const paths = {};
 
   for (const [path, pathItem] of Object.entries(source.paths ?? {})) {
@@ -228,7 +244,7 @@ function writeFilteredSpec(surface) {
         continue;
       }
 
-      if ((operation.tags ?? []).some((tag) => allowed.has(tag))) {
+      if (!surface.tags || (operation.tags ?? []).some((tag) => allowed.has(tag))) {
         if (operation.operationId?.endsWith("GetConnection")) {
           // Keep new connection headers from changing existing public error types.
           for (const [status, response] of Object.entries(operation.responses ?? {})) {
@@ -252,6 +268,39 @@ function writeFilteredSpec(surface) {
   const outputPath = join(outputRoot, `${surface.name}.openapi-generator.codegen.json`);
   writeFileSync(outputPath, `${JSON.stringify(normalizeForOgen(pruneComponents({ ...source, paths }, surface.name === "management" ? retainedManagementSchemaRefs : [])), null, 2)}\n`);
   return outputPath;
+}
+
+function simplifyGatewayForOgen(document) {
+  const execute = document.paths?.["/v1/execute"]?.post;
+  if (execute) {
+    execute.responses["200"].content["application/json"].schema = {
+      type: "object",
+      additionalProperties: true,
+    };
+  }
+
+  for (const operation of Object.values(document.paths ?? {}).flatMap((item) => Object.values(item))) {
+    for (const response of Object.values(operation?.responses ?? {})) {
+      delete response.headers;
+    }
+    if (operation?.responses?.["429"]?.content?.["application/json"]?.schema?.oneOf) {
+      operation.responses["429"].content["application/json"].schema = {
+        $ref: "#/components/schemas/ErrorResponse",
+      };
+    }
+  }
+
+  const search = document.paths?.["/v1/search"]?.post;
+  if (search) {
+    search.requestBody.content["application/json"].schema.properties.category = { type: "string" };
+    search.responses["200"].content["application/json"].schema = {
+      $ref: "#/components/schemas/SearchResponse",
+    };
+    document.components.schemas.SearchResponse.properties.data.items.properties.price = {
+      type: "object",
+      additionalProperties: true,
+    };
+  }
 }
 
 function normalizeForOgen(value) {
@@ -517,7 +566,7 @@ function collectRefs(value, refs) {
 
 function writeSurfaceFiles(surface, specPath) {
   const packageDir = join(root, "go", surface.name);
-  patchConnectionInterfaceCompatibility(surface, packageDir);
+  if (surface.name !== "gateway") patchConnectionInterfaceCompatibility(surface, packageDir);
   if (surface.name === "sending") {
     patchSendingAttachmentCompatibility(packageDir);
   }

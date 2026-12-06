@@ -52,6 +52,9 @@
       "agent": {
         "description": "Register and link agent inboxes"
       },
+      "gateway": {
+        "description": "Gateway API commands"
+      },
       "mailbox": {
         "description": "Mailbox API commands"
       },

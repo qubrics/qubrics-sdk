@@ -2,6 +2,7 @@
 
 pub mod core;
 pub mod generated;
+pub mod gateway;
 pub mod mailbox;
 pub mod management;
 pub mod sending;
@@ -12,6 +13,7 @@ pub use crate::core::{
     RequestOptions, Response, ResponseMeta, Result,
 };
 pub use crate::mailbox::MailboxClient;
+pub use crate::gateway::GatewayClient;
 pub use crate::management::ManagementClient;
 pub use crate::sending::SendingClient;
 
@@ -28,4 +30,8 @@ pub fn mailbox(api_key: impl Into<String>) -> Result<MailboxClient> {
 /// Creates a Management API client with a root `smx_root_*` API key.
 pub fn management(api_key: impl Into<String>) -> Result<ManagementClient> {
     ManagementClient::new(api_key)
+}
+
+pub fn gateway(api_key: impl Into<String>) -> Result<GatewayClient> {
+    GatewayClient::new(api_key)
 }

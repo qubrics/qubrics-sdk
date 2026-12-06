@@ -10,6 +10,17 @@ const templateDir = join(root, "codegen", "templates", "ruby");
 
 const surfaces = [
   {
+    name: "gateway",
+    moduleName: "Gateway",
+    gemName: "qubrics-gateway",
+    generatedGemName: "qubrics_gateway_generated",
+    spec: ".codegen/openapi-gateway.openapi-generator.codegen.json",
+    tags: null,
+    keySurface: "ROOT",
+    defaultBaseUrl: "https://api.qubrics.com",
+    modelNameMappings: [],
+  },
+  {
     name: "sending",
     moduleName: "Sending",
     gemName: "qubrics-sending",
@@ -94,6 +105,7 @@ for (const surface of surfaces) {
     generatedRoot,
     "-t",
     templateDir,
+    ...(surface.name === "gateway" ? ["--skip-validate-spec"] : []),
     `--additional-properties=${[
       `gemName=${surface.generatedGemName}`,
       `moduleName=Qubrics::${surface.moduleName}::Generated`,
@@ -146,9 +158,9 @@ function writeFilteredSpec(surface) {
   const source = JSON.parse(readFileSync(join(root, surface.spec), "utf8"));
   if (surface.name === "management") preserveWebhookHistory(source);
   source.info.title = source.info.title.replaceAll("Sendmux", "Qubrics");
-  source.info.description = source.info.description.replaceAll("Sendmux", "Qubrics");
+  source.info.description = source.info.description?.replaceAll("Sendmux", "Qubrics") ?? "";
   prepareNilSafeValidation(source, surface);
-  const allowed = new Set(surface.tags);
+  const allowed = new Set(surface.tags ?? []);
   const paths = {};
 
   for (const [path, pathItem] of Object.entries(source.paths ?? {})) {
@@ -159,7 +171,7 @@ function writeFilteredSpec(surface) {
         continue;
       }
 
-      if ((operation.tags ?? []).some((tag) => allowed.has(tag))) {
+      if (!surface.tags || (operation.tags ?? []).some((tag) => allowed.has(tag))) {
         nextPathItem[method] = operation;
       }
     }

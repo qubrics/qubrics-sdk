@@ -16,6 +16,7 @@ type SdkOperation = (options: Record<string, unknown>) => Promise<unknown>;
 type ClientFactory = (config: sdk.core.SurfaceClientConfig) => unknown;
 type MailboxClient = ReturnType<typeof sdk.mailbox.createMailboxClient>;
 type SendingClient = ReturnType<typeof sdk.sending.createSendingClient>;
+type GatewayClient = ReturnType<typeof sdk.gateway.createGatewayClient>;
 
 const MAX_SENDING_ATTACHMENTS = 10;
 // Absolute Sending service ceiling; deployment policy may impose a lower limit.
@@ -25,12 +26,14 @@ const surfaceModules = {
   mailbox: sdk.mailbox,
   management: sdk.management,
   sending: sdk.sending,
+  gateway: sdk.gateway,
 } as const;
 
 const clientFactories = {
   mailbox: sdk.mailbox.createMailboxClient,
   management: sdk.management.createManagementClient,
   sending: sdk.sending.createSendingClient,
+  gateway: sdk.gateway.createGatewayClient,
 } satisfies Record<OperationDefinition["surface"], ClientFactory>;
 
 export async function runSdkOperation(

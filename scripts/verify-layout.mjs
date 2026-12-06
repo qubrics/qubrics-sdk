@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 const languages = ["ts", "python", "go", "php", "ruby"];
-const surfaces = ["core", "sending", "mailbox", "management", "sdk"];
+const surfaces = ["core", "sending", "mailbox", "management", "gateway", "sdk"];
 const roots = {
   go: "go",
 };

@@ -7,11 +7,20 @@ import { preserveWebhookHistory, retainedManagementSchemaRefs } from "./webhook-
 const root = process.cwd();
 const outputRoot = join(root, ".tmp", "php-codegen");
 const templateDir = join(root, "codegen", "templates", "php-nextgen");
-const generatedSourceDirs = ["mailbox", "management", "sending"].map((name) =>
+const generatedSourceDirs = ["mailbox", "management", "sending", "gateway"].map((name) =>
   join("packages", "php", name, "src"),
 );
 
 const surfaces = [
+  {
+    name: "gateway",
+    artifactVersion: "1.0.0",
+    composerName: "qubrics/gateway",
+    namespace: "Qubrics\\Gateway",
+    spec: ".codegen/openapi-gateway.openapi-generator.codegen.json",
+    tags: null,
+    keySurface: "Root",
+  },
   {
     name: "sending",
     artifactVersion: "3.0.0",
@@ -85,6 +94,7 @@ for (const surface of surfaces) {
     generatedRoot,
     "-t",
     templateDir,
+    ...(surface.name === "gateway" ? ["--skip-validate-spec"] : []),
     ...(surface.name === "management" ? ["--openapi-normalizer=SIMPLIFY_ONEOF_ANYOF=false"] : []),
     `--additional-properties=${[
       `composerPackageName=${surface.composerName}`,
@@ -114,11 +124,11 @@ function writeFilteredSpec(surface) {
   if (surface.name === "management") preserveWebhookHistory(source, { exposeKnownLabels: true });
   source.info.title = source.info.title.replaceAll("Sendmux", "Qubrics");
   source.info.description = source.info.description?.replaceAll("Sendmux", "Qubrics");
-  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : "https://app.qubrics.com/api/v1" }];
+  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://app.qubrics.com/api/v1" }];
   prepareAttachmentUnion(source);
   prepareDeliveryGroupPrimitiveUnion(source, surface);
   prepareDiscriminatorPropertyTypes(source, surface);
-  const allowed = new Set(surface.tags);
+  const allowed = new Set(surface.tags ?? []);
   const paths = {};
 
   for (const [path, pathItem] of Object.entries(source.paths ?? {})) {
@@ -129,7 +139,7 @@ function writeFilteredSpec(surface) {
         continue;
       }
 
-      if ((operation.tags ?? []).some((tag) => allowed.has(tag))) {
+      if (!surface.tags || (operation.tags ?? []).some((tag) => allowed.has(tag))) {
         nextPathItem[method] = markMailboxChangesResponseUnion(markBodylessSuccessResponses(operation), surface);
       }
     }

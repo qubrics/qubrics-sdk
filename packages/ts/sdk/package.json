@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@qubrics/core": "workspace:*",
+    "@qubrics/gateway": "workspace:*",
     "@qubrics/mailbox": "workspace:*",
     "@qubrics/management": "workspace:*",
     "@qubrics/sending": "workspace:*"

@@ -24,6 +24,7 @@ const binaryResponseOperationIds = new Set(["mailboxGetMessageAttachment"]);
 
 const options = parseArgs(process.argv.slice(2));
 const inputDir = resolve(options.inputDir ?? process.env.OPENAPI_INPUT_DIR ?? findDefaultInputDir());
+const gatewaySpecPath = resolve(options.gatewayInput ?? process.env.OPENAPI_GATEWAY_INPUT ?? (options.inputDir ? join(inputDir, "openapi-gateway.json") : "openapi-gateway.json"));
 const outputPath = resolve(options.output ?? "packages/ts/cli/src/generated/operations.ts");
 const cliSourceDir = resolve(options.cliSourceDir ?? "packages/ts/cli/src");
 const commandsDir = resolve(options.commandsDir ?? join(cliSourceDir, "commands"));
@@ -64,6 +65,10 @@ for (const { file } of specs) {
   }
 }
 
+if (existsSync(gatewaySpecPath)) {
+  addOperations(readJson(gatewaySpecPath));
+}
+
 operations.sort((left, right) => left.operationId.localeCompare(right.operationId));
 writeOperations(outputPath, operations);
 writeCommandModules({ commandsDir, cliSourceDir, operations });
@@ -84,6 +89,12 @@ function parseArgs(args) {
 
     if (arg === "--output") {
       parsed.output = requireValue({ args, index, arg });
+      index += 1;
+      continue;
+    }
+
+    if (arg === "--gateway-input") {
+      parsed.gatewayInput = requireValue({ args, index, arg });
       index += 1;
       continue;
     }
@@ -127,6 +138,32 @@ function findDefaultInputDir() {
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function addOperations(spec) {
+  for (const [path, pathItem] of Object.entries(spec.paths ?? {})) {
+    const pathParameters = normalizeParameters(spec, pathItem.parameters);
+    for (const [method, operation] of Object.entries(pathItem)) {
+      if (!httpMethods.has(method) || !operation?.operationId) continue;
+      const surface = surfaceForOperationId(operation.operationId);
+      const parameters = [...pathParameters, ...normalizeParameters(spec, operation.parameters)];
+      operations.push({
+        bodyKind: bodyKindForOperation(operation),
+        command: curatedCommands[operation.operationId] ?? defaultCommand(surface, operation.operationId),
+        description: oneLine(operation.summary ?? operation.description ?? operation.operationId),
+        headerParams: parameters.filter((parameter) => parameter.in === "header").map(toPublicParameter),
+        method,
+        operationId: operation.operationId,
+        path,
+        pathParams: parameters.filter((parameter) => parameter.in === "path").map(toPublicParameter),
+        queryParams: parameters.filter((parameter) => parameter.in === "query").map(toPublicParameter),
+        responseKind: responseKindForOperation(operation),
+        requestBodyRequired: Boolean(operation.requestBody?.required),
+        requiredKeyKind: requiredKeyKindForOperation(operation, surface),
+        surface,
+      });
+    }
+  }
 }
 
 function normalizeParameters(spec, parameters) {
@@ -274,6 +311,10 @@ function responseKindForOperation(operation) {
 }
 
 function surfaceForOperationId(operationId) {
+  if (["execute", "getSupplierOrder", "listUsage", "search", "setSupplierOrder", "validateEmail"].includes(operationId)) {
+    return "gateway";
+  }
+
   if (operationId.startsWith("mailbox")) {
     return "mailbox";
   }
@@ -296,7 +337,7 @@ function requiredKeyKindForOperation(operation, surface) {
     return "none";
   }
 
-  if (surface === "management") {
+  if (surface === "management" || surface === "gateway") {
     return "root";
   }
   if (surface === "sending") {
@@ -355,7 +396,7 @@ function writeOperations(path, operationDefinitions) {
 }
 
 function writeCommandModules({ commandsDir, cliSourceDir, operations }) {
-  for (const surface of ["mailbox", "management", "sending"]) {
+  for (const surface of ["gateway", "mailbox", "management", "sending"]) {
     rmSync(join(commandsDir, surface), { force: true, recursive: true });
   }
 

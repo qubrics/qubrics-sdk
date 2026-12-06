@@ -7,7 +7,7 @@ const root = process.cwd();
 const ruby = commandWithRbenv("ruby");
 const bundle = commandWithRbenv("bundle");
 const gem = commandWithRbenv("gem");
-const packages = ["core", "sending", "mailbox", "management", "sdk"];
+const packages = ["core", "sending", "mailbox", "management", "gateway", "sdk"];
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   run([process.execPath], ["scripts/test-ruby-release-guardrails.mjs"]);

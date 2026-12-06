@@ -77,4 +77,12 @@ export default defineConfig([
     },
     plugins: ["@hey-api/typescript", { auth: true, name: "@hey-api/sdk" }],
   },
+  {
+    input: "openapi-gateway.json",
+    output: {
+      ...baseOutput,
+      path: "packages/ts/gateway/src/generated",
+    },
+    plugins: ["@hey-api/typescript", { auth: true, name: "@hey-api/sdk" }],
+  },
 ]);

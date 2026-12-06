@@ -9,12 +9,13 @@ import { setTimeout as delay } from "node:timers/promises";
 import { startWindowsConsumer } from "./windows-consumer-owner.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const nativePackages = ["core", "sending", "mailbox", "management", "sdk"];
+const nativePackages = ["core", "sending", "mailbox", "management", "gateway", "sdk"];
 export const pythonPackages = [
   { name: "core", distribution: "qubrics-core", module: "qubrics.core" },
   { name: "sending", distribution: "qubrics-sending", module: "qubrics.sending" },
   { name: "mailbox", distribution: "qubrics-mailbox", module: "qubrics.mailbox" },
   { name: "management", distribution: "qubrics-management", module: "qubrics.management" },
+  { name: "gateway", distribution: "qubrics-gateway", module: "qubrics.gateway" },
   { name: "sdk", distribution: "qubrics-sdk", module: "qubrics.sdk" },
   { name: "mcp", distribution: "qubrics-mcp", module: "qubrics.mcp" },
   { name: "langchain", distribution: "langchain-qubrics", module: "qubrics.langchain" },

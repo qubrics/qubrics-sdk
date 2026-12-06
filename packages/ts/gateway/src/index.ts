@@ -1,0 +1,21 @@
+import {
+  configureGeneratedClient,
+  type SurfaceClientConfig,
+} from "@qubrics/core";
+
+import {
+  createClient,
+  type Client,
+} from "./generated/client/index.js";
+
+export * from "./generated/sdk.gen.js";
+export type { Client as GatewayClient } from "./generated/client/index.js";
+
+const DEFAULT_BASE_URL = "https://api.qubrics.com";
+
+export function createGatewayClient(config: SurfaceClientConfig): Client {
+  const client = createClient({ baseUrl: config.baseUrl ?? DEFAULT_BASE_URL });
+  return configureGeneratedClient(client, config, "root");
+}
+
+export const configureGateway = createGatewayClient;

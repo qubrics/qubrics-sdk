@@ -2,7 +2,7 @@ import { Converter } from "@apiture/openapi-down-convert";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 
-const specs = ["openapi-app.json", "openapi-sending.json"];
+const specs = ["openapi-app.json", "openapi-sending.json", "openapi-gateway.json"];
 
 const options = parseArgs(process.argv.slice(2));
 const inputDir = resolve(options.inputDir ?? process.env.OPENAPI_INPUT_DIR ?? findDefaultInputDir());
@@ -11,7 +11,9 @@ const outputDir = resolve(options.outputDir ?? process.env.OPENAPI_OUTPUT_DIR ??
 mkdirSync(outputDir, { recursive: true });
 
 for (const spec of specs) {
-  const inputPath = join(inputDir, spec);
+  const inputPath = spec === "openapi-gateway.json" && !existsSync(join(inputDir, spec))
+    ? resolve(process.env.OPENAPI_GATEWAY_INPUT ?? spec)
+    : join(inputDir, spec);
   if (!existsSync(inputPath)) {
     throw new Error(`Missing OpenAPI snapshot: ${inputPath}`);
   }

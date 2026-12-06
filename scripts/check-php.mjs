@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
 const composer = existsSync(join(root, "composer.phar")) ? "php composer.phar" : "composer";
-const packages = ["core", "sending", "mailbox", "management", "sdk"];
+const packages = ["core", "sending", "mailbox", "management", "gateway", "sdk"];
 
 checkGeneratedClientCorrections();
 checkGeneratedMailboxBodyParamOrder();

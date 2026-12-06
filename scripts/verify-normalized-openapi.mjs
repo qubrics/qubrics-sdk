@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const specs = ["openapi-app", "openapi-sending"];
+const specs = ["openapi-app", "openapi-sending", "openapi-gateway"];
 const outputDir = resolve(parseArgs(process.argv.slice(2)).outputDir ?? process.env.OPENAPI_OUTPUT_DIR ?? ".codegen");
 
 for (const spec of specs) {

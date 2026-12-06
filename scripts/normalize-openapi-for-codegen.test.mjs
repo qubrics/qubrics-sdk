@@ -34,7 +34,7 @@ function normalize(directory, label, document) {
   const inputDir = join(directory, label, "input");
   const outputDir = join(directory, label, "output");
   mkdirSync(inputDir, { recursive: true });
-  for (const filename of ["openapi-app.json", "openapi-sending.json"]) {
+  for (const filename of ["openapi-app.json", "openapi-sending.json", "openapi-gateway.json"]) {
     writeFileSync(join(inputDir, filename), `${JSON.stringify(document)}\n`);
   }
   const child = spawnSync(process.execPath, [normalizer, "--input-dir", inputDir, "--output-dir", outputDir], {

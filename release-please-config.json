@@ -31,6 +31,14 @@
         "evidence"
       ]
     },
+    "packages/ts/gateway": {
+      "component": "ts-gateway",
+      "package-name": "@qubrics/gateway",
+      "initial-version": "1.0.0",
+      "exclude-paths": [
+        "evidence"
+      ]
+    },
     "packages/ts/mailbox": {
       "component": "ts-mailbox",
       "package-name": "@qubrics/mailbox",
@@ -110,6 +118,15 @@
     "packages/python/management": {
       "component": "python-management",
       "package-name": "qubrics-management",
+      "release-type": "python",
+      "initial-version": "1.0.0",
+      "exclude-paths": [
+        "evidence"
+      ]
+    },
+    "packages/python/gateway": {
+      "component": "python-gateway",
+      "package-name": "qubrics-gateway",
       "release-type": "python",
       "initial-version": "1.0.0",
       "exclude-paths": [
@@ -201,6 +218,16 @@
       "package-name": "qubrics-management",
       "release-type": "ruby",
       "version-file": "lib/qubrics/management/version.rb",
+      "initial-version": "1.0.0",
+      "exclude-paths": [
+        "evidence"
+      ]
+    },
+    "packages/ruby/gateway": {
+      "component": "ruby-gateway",
+      "package-name": "qubrics-gateway",
+      "release-type": "ruby",
+      "version-file": "lib/qubrics/gateway/version.rb",
       "initial-version": "1.0.0",
       "exclude-paths": [
         "evidence"
