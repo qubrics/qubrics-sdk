@@ -63,14 +63,13 @@ module Qubrics::Gateway::Generated
     def self.openapi_types
       {
         :'currency' => :'String',
-        :'microdollars' => :'Object'
+        :'microdollars' => :'Float'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'microdollars'
       ])
     end
 
@@ -112,6 +111,10 @@ module Qubrics::Gateway::Generated
         invalid_properties.push('invalid value for "currency", currency cannot be nil.')
       end
 
+      if @microdollars.nil?
+        invalid_properties.push('invalid value for "microdollars", microdollars cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -122,6 +125,9 @@ module Qubrics::Gateway::Generated
       return false if @currency.nil?
       currency_validator = EnumAttributeValidator.new('String', ["USD", "unknown_default_open_api"])
       return false unless currency_validator.valid?(@currency)
+      return false if @microdollars.nil?
+      microdollars_validator = EnumAttributeValidator.new('Float', [0, 11184809])
+      return false unless microdollars_validator.valid?(@microdollars)
       true
     end
 
@@ -133,6 +139,16 @@ module Qubrics::Gateway::Generated
         fail ArgumentError, "invalid value for \"currency\", must be one of #{validator.allowable_values}."
       end
       @currency = currency
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] microdollars Object to be assigned
+    def microdollars=(microdollars)
+      validator = EnumAttributeValidator.new('Float', [0, 11184809])
+      unless validator.valid?(microdollars)
+        fail ArgumentError, "invalid value for \"microdollars\", must be one of #{validator.allowable_values}."
+      end
+      @microdollars = microdollars
     end
 
     # Checks equality by comparing each attribute.

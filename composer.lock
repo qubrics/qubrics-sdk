@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e27a0ee20b314e1a0eb35e1d5d3e165a",
+    "content-hash": "0ed1fae8f0a318bc48c5f25f6c485e14",
     "packages": [],
     "packages-dev": [
         {
@@ -1284,6 +1284,34 @@
             }
         },
         {
+            "name": "qubrics/gateway",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/php/gateway",
+                "reference": "f24e8c32888498e28c07968b88ae3197d342e066"
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^7.0",
+                "php": "^8.2",
+                "qubrics/core": "^3.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Qubrics\\Gateway\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Generated PHP client for the Qubrics Gateway API.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "qubrics/mailbox",
             "version": "3.0.0",
             "dist": {
@@ -1358,11 +1386,12 @@
             "dist": {
                 "type": "path",
                 "url": "packages/php/sdk",
-                "reference": "930ae50abea38b6d3178ea8747af7bcfddbed3b1"
+                "reference": "0d36514c75257b482e2eccdf8aac5be11f393286"
             },
             "require": {
                 "php": "^8.2",
                 "qubrics/core": "^3.0",
+                "qubrics/gateway": "^1.0",
                 "qubrics/mailbox": "^3.0",
                 "qubrics/management": "^3.0",
                 "qubrics/sending": "^3.0"

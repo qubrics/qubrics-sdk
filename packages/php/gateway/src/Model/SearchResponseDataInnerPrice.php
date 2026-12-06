@@ -60,7 +60,7 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $openAPITypes = [
         'currency' => 'string',
-        'microdollars' => 'mixed',
+        'microdollars' => 'float',
         'suppliers' => '\Qubrics\Gateway\Model\SearchResponseDataInnerPriceOneOf1SuppliersInner[]'
     ];
 
@@ -82,7 +82,7 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $openAPINullables = [
         'currency' => false,
-        'microdollars' => true,
+        'microdollars' => false,
         'suppliers' => false
     ];
 
@@ -223,6 +223,8 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
 
     public const CURRENCY_USD = 'USD';
     public const CURRENCY_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
+    public const MICRODOLLARS_NUMBER_0 = 0;
+    public const MICRODOLLARS_UNKNOWN_DEFAULT_OPEN_API = 11184809;
 
     /**
      * Gets allowable values of the enum
@@ -234,6 +236,19 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
         return [
             self::CURRENCY_USD,
             self::CURRENCY_UNKNOWN_DEFAULT_OPEN_API,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public static function getMicrodollarsAllowableValues()
+    {
+        return [
+            self::MICRODOLLARS_NUMBER_0,
+            self::MICRODOLLARS_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -293,9 +308,18 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
             );
         }
 
-        if ($this->container['microdollars'] === null && !$this->isNullableSetToNull('microdollars')) {
-            $invalidProperties[] = "'microdollars' is required";
+        if ($this->container['microdollars'] === null) {
+            $invalidProperties[] = "'microdollars' can't be null";
         }
+        $allowedValues = self::getMicrodollarsAllowableValues();
+        if (!is_null($this->container['microdollars']) && !in_array($this->container['microdollars'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'microdollars', must be one of '%s'",
+                $this->container['microdollars'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['suppliers'] === null) {
             $invalidProperties[] = "'suppliers' can't be null";
         }
@@ -345,9 +369,9 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets microdollars
      *
-     * @return mixed|null
+     * @return float
      */
-    public function getMicrodollars(): mixed
+    public function getMicrodollars(): float
     {
         return $this->container['microdollars'];
     }
@@ -355,21 +379,18 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets microdollars
      *
-     * @param mixed|null $microdollars microdollars
+     * @param float $microdollars microdollars
      *
      * @return $this
      */
-    public function setMicrodollars(mixed $microdollars): static
+    public function setMicrodollars(float $microdollars): static
     {
         if (is_null($microdollars)) {
-            array_push($this->openAPINullablesSetToNull, 'microdollars');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('microdollars', $nullablesSetToNull);
-            if ($index !== false) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new InvalidArgumentException('non-nullable microdollars cannot be null');
+        }
+        $allowedValues = self::getMicrodollarsAllowableValues();
+        if (!in_array($microdollars, $allowedValues, true)) {
+            $microdollars = self::MICRODOLLARS_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['microdollars'] = $microdollars;
 

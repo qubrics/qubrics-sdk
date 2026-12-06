@@ -39,7 +39,7 @@ func (s *BearerAuth) SetRoles(val []string) {
 type ErrorResponse struct {
 	Error ErrorResponseError `json:"error"`
 	Meta  RequestMeta        `json:"meta"`
-	Ok    bool               `json:"ok"`
+	Ok    ErrorResponseOk    `json:"ok"`
 }
 
 // GetError returns the value of Error.
@@ -53,7 +53,7 @@ func (s *ErrorResponse) GetMeta() RequestMeta {
 }
 
 // GetOk returns the value of Ok.
-func (s *ErrorResponse) GetOk() bool {
+func (s *ErrorResponse) GetOk() ErrorResponseOk {
 	return s.Ok
 }
 
@@ -68,7 +68,7 @@ func (s *ErrorResponse) SetMeta(val RequestMeta) {
 }
 
 // SetOk sets the value of Ok.
-func (s *ErrorResponse) SetOk(val bool) {
+func (s *ErrorResponse) SetOk(val ErrorResponseOk) {
 	s.Ok = val
 }
 
@@ -119,325 +119,42 @@ func (s *ErrorResponseError) SetRetryable(val bool) {
 	s.Retryable = val
 }
 
-// ErrorResponseHeaders wraps ErrorResponse with response headers.
-type ErrorResponseHeaders struct {
-	CacheControl        GetSupplierOrderBadRequestCacheControl
-	RetryAfter          OptInt
-	WWWAuthenticate     OptString
-	XRateLimitLimit     OptInt
-	XRateLimitRemaining OptInt
-	XRateLimitReset     OptInt
-	XRequestID          string
-	Response            ErrorResponse
+type ErrorResponseOk bool
+
+const (
+	ErrorResponseOkFalse ErrorResponseOk = false
+)
+
+// AllValues returns all ErrorResponseOk values.
+func (ErrorResponseOk) AllValues() []ErrorResponseOk {
+	return []ErrorResponseOk{
+		ErrorResponseOkFalse,
+	}
 }
 
-// GetCacheControl returns the value of CacheControl.
-func (s *ErrorResponseHeaders) GetCacheControl() GetSupplierOrderBadRequestCacheControl {
-	return s.CacheControl
-}
-
-// GetRetryAfter returns the value of RetryAfter.
-func (s *ErrorResponseHeaders) GetRetryAfter() OptInt {
-	return s.RetryAfter
-}
-
-// GetWWWAuthenticate returns the value of WWWAuthenticate.
-func (s *ErrorResponseHeaders) GetWWWAuthenticate() OptString {
-	return s.WWWAuthenticate
-}
-
-// GetXRateLimitLimit returns the value of XRateLimitLimit.
-func (s *ErrorResponseHeaders) GetXRateLimitLimit() OptInt {
-	return s.XRateLimitLimit
-}
-
-// GetXRateLimitRemaining returns the value of XRateLimitRemaining.
-func (s *ErrorResponseHeaders) GetXRateLimitRemaining() OptInt {
-	return s.XRateLimitRemaining
-}
-
-// GetXRateLimitReset returns the value of XRateLimitReset.
-func (s *ErrorResponseHeaders) GetXRateLimitReset() OptInt {
-	return s.XRateLimitReset
-}
-
-// GetXRequestID returns the value of XRequestID.
-func (s *ErrorResponseHeaders) GetXRequestID() string {
-	return s.XRequestID
-}
-
-// GetResponse returns the value of Response.
-func (s *ErrorResponseHeaders) GetResponse() ErrorResponse {
-	return s.Response
-}
-
-// SetCacheControl sets the value of CacheControl.
-func (s *ErrorResponseHeaders) SetCacheControl(val GetSupplierOrderBadRequestCacheControl) {
-	s.CacheControl = val
-}
-
-// SetRetryAfter sets the value of RetryAfter.
-func (s *ErrorResponseHeaders) SetRetryAfter(val OptInt) {
-	s.RetryAfter = val
-}
-
-// SetWWWAuthenticate sets the value of WWWAuthenticate.
-func (s *ErrorResponseHeaders) SetWWWAuthenticate(val OptString) {
-	s.WWWAuthenticate = val
-}
-
-// SetXRateLimitLimit sets the value of XRateLimitLimit.
-func (s *ErrorResponseHeaders) SetXRateLimitLimit(val OptInt) {
-	s.XRateLimitLimit = val
-}
-
-// SetXRateLimitRemaining sets the value of XRateLimitRemaining.
-func (s *ErrorResponseHeaders) SetXRateLimitRemaining(val OptInt) {
-	s.XRateLimitRemaining = val
-}
-
-// SetXRateLimitReset sets the value of XRateLimitReset.
-func (s *ErrorResponseHeaders) SetXRateLimitReset(val OptInt) {
-	s.XRateLimitReset = val
-}
-
-// SetXRequestID sets the value of XRequestID.
-func (s *ErrorResponseHeaders) SetXRequestID(val string) {
-	s.XRequestID = val
-}
-
-// SetResponse sets the value of Response.
-func (s *ErrorResponseHeaders) SetResponse(val ErrorResponse) {
-	s.Response = val
-}
-
-type ExecuteBadGateway ErrorResponseHeaders
+type ExecuteBadGateway ErrorResponse
 
 func (*ExecuteBadGateway) executeRes() {}
 
-type ExecuteBadGatewayCacheControl string
-
-const (
-	ExecuteBadGatewayCacheControlNoStore ExecuteBadGatewayCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteBadGatewayCacheControl values.
-func (ExecuteBadGatewayCacheControl) AllValues() []ExecuteBadGatewayCacheControl {
-	return []ExecuteBadGatewayCacheControl{
-		ExecuteBadGatewayCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteBadGatewayCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteBadGatewayCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteBadGatewayCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteBadGatewayCacheControl(data) {
-	case ExecuteBadGatewayCacheControlNoStore:
-		*s = ExecuteBadGatewayCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ExecuteBadRequest ErrorResponseHeaders
+type ExecuteBadRequest ErrorResponse
 
 func (*ExecuteBadRequest) executeRes() {}
 
-type ExecuteBadRequestCacheControl string
-
-const (
-	ExecuteBadRequestCacheControlNoStore ExecuteBadRequestCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteBadRequestCacheControl values.
-func (ExecuteBadRequestCacheControl) AllValues() []ExecuteBadRequestCacheControl {
-	return []ExecuteBadRequestCacheControl{
-		ExecuteBadRequestCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteBadRequestCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteBadRequestCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteBadRequestCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteBadRequestCacheControl(data) {
-	case ExecuteBadRequestCacheControlNoStore:
-		*s = ExecuteBadRequestCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ExecuteForbidden ErrorResponseHeaders
+type ExecuteForbidden ErrorResponse
 
 func (*ExecuteForbidden) executeRes() {}
 
-type ExecuteForbiddenCacheControl string
-
-const (
-	ExecuteForbiddenCacheControlNoStore ExecuteForbiddenCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteForbiddenCacheControl values.
-func (ExecuteForbiddenCacheControl) AllValues() []ExecuteForbiddenCacheControl {
-	return []ExecuteForbiddenCacheControl{
-		ExecuteForbiddenCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteForbiddenCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteForbiddenCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteForbiddenCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteForbiddenCacheControl(data) {
-	case ExecuteForbiddenCacheControlNoStore:
-		*s = ExecuteForbiddenCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ExecuteGatewayTimeout ErrorResponseHeaders
+type ExecuteGatewayTimeout ErrorResponse
 
 func (*ExecuteGatewayTimeout) executeRes() {}
 
-type ExecuteGatewayTimeoutCacheControl string
-
-const (
-	ExecuteGatewayTimeoutCacheControlNoStore ExecuteGatewayTimeoutCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteGatewayTimeoutCacheControl values.
-func (ExecuteGatewayTimeoutCacheControl) AllValues() []ExecuteGatewayTimeoutCacheControl {
-	return []ExecuteGatewayTimeoutCacheControl{
-		ExecuteGatewayTimeoutCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteGatewayTimeoutCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteGatewayTimeoutCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteGatewayTimeoutCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteGatewayTimeoutCacheControl(data) {
-	case ExecuteGatewayTimeoutCacheControlNoStore:
-		*s = ExecuteGatewayTimeoutCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ExecuteInternalServerError ErrorResponseHeaders
+type ExecuteInternalServerError ErrorResponse
 
 func (*ExecuteInternalServerError) executeRes() {}
 
-type ExecuteInternalServerErrorCacheControl string
-
-const (
-	ExecuteInternalServerErrorCacheControlNoStore ExecuteInternalServerErrorCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteInternalServerErrorCacheControl values.
-func (ExecuteInternalServerErrorCacheControl) AllValues() []ExecuteInternalServerErrorCacheControl {
-	return []ExecuteInternalServerErrorCacheControl{
-		ExecuteInternalServerErrorCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteInternalServerErrorCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteInternalServerErrorCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteInternalServerErrorCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteInternalServerErrorCacheControl(data) {
-	case ExecuteInternalServerErrorCacheControlNoStore:
-		*s = ExecuteInternalServerErrorCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ExecuteNotFound ErrorResponseHeaders
+type ExecuteNotFound ErrorResponse
 
 func (*ExecuteNotFound) executeRes() {}
-
-type ExecuteNotFoundCacheControl string
-
-const (
-	ExecuteNotFoundCacheControlNoStore ExecuteNotFoundCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteNotFoundCacheControl values.
-func (ExecuteNotFoundCacheControl) AllValues() []ExecuteNotFoundCacheControl {
-	return []ExecuteNotFoundCacheControl{
-		ExecuteNotFoundCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteNotFoundCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteNotFoundCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteNotFoundCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteNotFoundCacheControl(data) {
-	case ExecuteNotFoundCacheControlNoStore:
-		*s = ExecuteNotFoundCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 type ExecuteOK map[string]jx.Raw
 
@@ -450,112 +167,7 @@ func (s *ExecuteOK) init() ExecuteOK {
 	return m
 }
 
-type ExecuteOKCacheControl string
-
-const (
-	ExecuteOKCacheControlNoStore ExecuteOKCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteOKCacheControl values.
-func (ExecuteOKCacheControl) AllValues() []ExecuteOKCacheControl {
-	return []ExecuteOKCacheControl{
-		ExecuteOKCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteOKCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteOKCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteOKCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteOKCacheControl(data) {
-	case ExecuteOKCacheControlNoStore:
-		*s = ExecuteOKCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-// ExecuteOKHeaders wraps ExecuteOK with response headers.
-type ExecuteOKHeaders struct {
-	CacheControl ExecuteOKCacheControl
-	XRequestID   string
-	Response     ExecuteOK
-}
-
-// GetCacheControl returns the value of CacheControl.
-func (s *ExecuteOKHeaders) GetCacheControl() ExecuteOKCacheControl {
-	return s.CacheControl
-}
-
-// GetXRequestID returns the value of XRequestID.
-func (s *ExecuteOKHeaders) GetXRequestID() string {
-	return s.XRequestID
-}
-
-// GetResponse returns the value of Response.
-func (s *ExecuteOKHeaders) GetResponse() ExecuteOK {
-	return s.Response
-}
-
-// SetCacheControl sets the value of CacheControl.
-func (s *ExecuteOKHeaders) SetCacheControl(val ExecuteOKCacheControl) {
-	s.CacheControl = val
-}
-
-// SetXRequestID sets the value of XRequestID.
-func (s *ExecuteOKHeaders) SetXRequestID(val string) {
-	s.XRequestID = val
-}
-
-// SetResponse sets the value of Response.
-func (s *ExecuteOKHeaders) SetResponse(val ExecuteOK) {
-	s.Response = val
-}
-
-func (*ExecuteOKHeaders) executeRes() {}
-
-type ExecutePaymentRequiredCacheControl string
-
-const (
-	ExecutePaymentRequiredCacheControlNoStore ExecutePaymentRequiredCacheControl = "no-store"
-)
-
-// AllValues returns all ExecutePaymentRequiredCacheControl values.
-func (ExecutePaymentRequiredCacheControl) AllValues() []ExecutePaymentRequiredCacheControl {
-	return []ExecutePaymentRequiredCacheControl{
-		ExecutePaymentRequiredCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecutePaymentRequiredCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecutePaymentRequiredCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecutePaymentRequiredCacheControl) UnmarshalText(data []byte) error {
-	switch ExecutePaymentRequiredCacheControl(data) {
-	case ExecutePaymentRequiredCacheControlNoStore:
-		*s = ExecutePaymentRequiredCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
+func (*ExecuteOK) executeRes() {}
 
 type ExecuteReq struct {
 	// Endpoint ID returned by search.
@@ -596,343 +208,37 @@ func (s *ExecuteReqParams) init() ExecuteReqParams {
 	return m
 }
 
-type ExecuteRequestEntityTooLarge ErrorResponseHeaders
+type ExecuteRequestEntityTooLarge ErrorResponse
 
 func (*ExecuteRequestEntityTooLarge) executeRes() {}
 
-type ExecuteRequestEntityTooLargeCacheControl string
-
-const (
-	ExecuteRequestEntityTooLargeCacheControlNoStore ExecuteRequestEntityTooLargeCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteRequestEntityTooLargeCacheControl values.
-func (ExecuteRequestEntityTooLargeCacheControl) AllValues() []ExecuteRequestEntityTooLargeCacheControl {
-	return []ExecuteRequestEntityTooLargeCacheControl{
-		ExecuteRequestEntityTooLargeCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteRequestEntityTooLargeCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteRequestEntityTooLargeCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteRequestEntityTooLargeCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteRequestEntityTooLargeCacheControl(data) {
-	case ExecuteRequestEntityTooLargeCacheControlNoStore:
-		*s = ExecuteRequestEntityTooLargeCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ExecuteServiceUnavailable ErrorResponseHeaders
+type ExecuteServiceUnavailable ErrorResponse
 
 func (*ExecuteServiceUnavailable) executeRes() {}
 
-type ExecuteServiceUnavailableCacheControl string
-
-const (
-	ExecuteServiceUnavailableCacheControlNoStore ExecuteServiceUnavailableCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteServiceUnavailableCacheControl values.
-func (ExecuteServiceUnavailableCacheControl) AllValues() []ExecuteServiceUnavailableCacheControl {
-	return []ExecuteServiceUnavailableCacheControl{
-		ExecuteServiceUnavailableCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteServiceUnavailableCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteServiceUnavailableCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteServiceUnavailableCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteServiceUnavailableCacheControl(data) {
-	case ExecuteServiceUnavailableCacheControlNoStore:
-		*s = ExecuteServiceUnavailableCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ExecuteTooManyRequests ErrorResponseHeaders
+type ExecuteTooManyRequests ErrorResponse
 
 func (*ExecuteTooManyRequests) executeRes() {}
 
-type ExecuteTooManyRequestsCacheControl string
-
-const (
-	ExecuteTooManyRequestsCacheControlNoStore ExecuteTooManyRequestsCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteTooManyRequestsCacheControl values.
-func (ExecuteTooManyRequestsCacheControl) AllValues() []ExecuteTooManyRequestsCacheControl {
-	return []ExecuteTooManyRequestsCacheControl{
-		ExecuteTooManyRequestsCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteTooManyRequestsCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteTooManyRequestsCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteTooManyRequestsCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteTooManyRequestsCacheControl(data) {
-	case ExecuteTooManyRequestsCacheControlNoStore:
-		*s = ExecuteTooManyRequestsCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ExecuteUnauthorized ErrorResponseHeaders
+type ExecuteUnauthorized ErrorResponse
 
 func (*ExecuteUnauthorized) executeRes() {}
 
-type ExecuteUnauthorizedCacheControl string
-
-const (
-	ExecuteUnauthorizedCacheControlNoStore ExecuteUnauthorizedCacheControl = "no-store"
-)
-
-// AllValues returns all ExecuteUnauthorizedCacheControl values.
-func (ExecuteUnauthorizedCacheControl) AllValues() []ExecuteUnauthorizedCacheControl {
-	return []ExecuteUnauthorizedCacheControl{
-		ExecuteUnauthorizedCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ExecuteUnauthorizedCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ExecuteUnauthorizedCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ExecuteUnauthorizedCacheControl) UnmarshalText(data []byte) error {
-	switch ExecuteUnauthorizedCacheControl(data) {
-	case ExecuteUnauthorizedCacheControlNoStore:
-		*s = ExecuteUnauthorizedCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type GetSupplierOrderBadRequest ErrorResponseHeaders
+type GetSupplierOrderBadRequest ErrorResponse
 
 func (*GetSupplierOrderBadRequest) getSupplierOrderRes() {}
 
-type GetSupplierOrderBadRequestCacheControl string
-
-const (
-	GetSupplierOrderBadRequestCacheControlNoStore GetSupplierOrderBadRequestCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderBadRequestCacheControl values.
-func (GetSupplierOrderBadRequestCacheControl) AllValues() []GetSupplierOrderBadRequestCacheControl {
-	return []GetSupplierOrderBadRequestCacheControl{
-		GetSupplierOrderBadRequestCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderBadRequestCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderBadRequestCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderBadRequestCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderBadRequestCacheControl(data) {
-	case GetSupplierOrderBadRequestCacheControlNoStore:
-		*s = GetSupplierOrderBadRequestCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type GetSupplierOrderForbidden ErrorResponseHeaders
+type GetSupplierOrderForbidden ErrorResponse
 
 func (*GetSupplierOrderForbidden) getSupplierOrderRes() {}
 
-type GetSupplierOrderForbiddenCacheControl string
-
-const (
-	GetSupplierOrderForbiddenCacheControlNoStore GetSupplierOrderForbiddenCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderForbiddenCacheControl values.
-func (GetSupplierOrderForbiddenCacheControl) AllValues() []GetSupplierOrderForbiddenCacheControl {
-	return []GetSupplierOrderForbiddenCacheControl{
-		GetSupplierOrderForbiddenCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderForbiddenCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderForbiddenCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderForbiddenCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderForbiddenCacheControl(data) {
-	case GetSupplierOrderForbiddenCacheControlNoStore:
-		*s = GetSupplierOrderForbiddenCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type GetSupplierOrderInternalServerError ErrorResponseHeaders
+type GetSupplierOrderInternalServerError ErrorResponse
 
 func (*GetSupplierOrderInternalServerError) getSupplierOrderRes() {}
 
-type GetSupplierOrderInternalServerErrorCacheControl string
-
-const (
-	GetSupplierOrderInternalServerErrorCacheControlNoStore GetSupplierOrderInternalServerErrorCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderInternalServerErrorCacheControl values.
-func (GetSupplierOrderInternalServerErrorCacheControl) AllValues() []GetSupplierOrderInternalServerErrorCacheControl {
-	return []GetSupplierOrderInternalServerErrorCacheControl{
-		GetSupplierOrderInternalServerErrorCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderInternalServerErrorCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderInternalServerErrorCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderInternalServerErrorCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderInternalServerErrorCacheControl(data) {
-	case GetSupplierOrderInternalServerErrorCacheControlNoStore:
-		*s = GetSupplierOrderInternalServerErrorCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type GetSupplierOrderNotFound ErrorResponseHeaders
+type GetSupplierOrderNotFound ErrorResponse
 
 func (*GetSupplierOrderNotFound) getSupplierOrderRes() {}
-
-type GetSupplierOrderNotFoundCacheControl string
-
-const (
-	GetSupplierOrderNotFoundCacheControlNoStore GetSupplierOrderNotFoundCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderNotFoundCacheControl values.
-func (GetSupplierOrderNotFoundCacheControl) AllValues() []GetSupplierOrderNotFoundCacheControl {
-	return []GetSupplierOrderNotFoundCacheControl{
-		GetSupplierOrderNotFoundCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderNotFoundCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderNotFoundCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderNotFoundCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderNotFoundCacheControl(data) {
-	case GetSupplierOrderNotFoundCacheControlNoStore:
-		*s = GetSupplierOrderNotFoundCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type GetSupplierOrderOKCacheControl string
-
-const (
-	GetSupplierOrderOKCacheControlNoStore GetSupplierOrderOKCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderOKCacheControl values.
-func (GetSupplierOrderOKCacheControl) AllValues() []GetSupplierOrderOKCacheControl {
-	return []GetSupplierOrderOKCacheControl{
-		GetSupplierOrderOKCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderOKCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderOKCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderOKCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderOKCacheControl(data) {
-	case GetSupplierOrderOKCacheControlNoStore:
-		*s = GetSupplierOrderOKCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 type GetSupplierOrderReq struct {
 	EndpointID string `json:"endpoint_id"`
@@ -948,339 +254,33 @@ func (s *GetSupplierOrderReq) SetEndpointID(val string) {
 	s.EndpointID = val
 }
 
-type GetSupplierOrderRequestEntityTooLarge ErrorResponseHeaders
+type GetSupplierOrderRequestEntityTooLarge ErrorResponse
 
 func (*GetSupplierOrderRequestEntityTooLarge) getSupplierOrderRes() {}
 
-type GetSupplierOrderRequestEntityTooLargeCacheControl string
-
-const (
-	GetSupplierOrderRequestEntityTooLargeCacheControlNoStore GetSupplierOrderRequestEntityTooLargeCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderRequestEntityTooLargeCacheControl values.
-func (GetSupplierOrderRequestEntityTooLargeCacheControl) AllValues() []GetSupplierOrderRequestEntityTooLargeCacheControl {
-	return []GetSupplierOrderRequestEntityTooLargeCacheControl{
-		GetSupplierOrderRequestEntityTooLargeCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderRequestEntityTooLargeCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderRequestEntityTooLargeCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderRequestEntityTooLargeCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderRequestEntityTooLargeCacheControl(data) {
-	case GetSupplierOrderRequestEntityTooLargeCacheControlNoStore:
-		*s = GetSupplierOrderRequestEntityTooLargeCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type GetSupplierOrderServiceUnavailable ErrorResponseHeaders
+type GetSupplierOrderServiceUnavailable ErrorResponse
 
 func (*GetSupplierOrderServiceUnavailable) getSupplierOrderRes() {}
 
-type GetSupplierOrderServiceUnavailableCacheControl string
-
-const (
-	GetSupplierOrderServiceUnavailableCacheControlNoStore GetSupplierOrderServiceUnavailableCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderServiceUnavailableCacheControl values.
-func (GetSupplierOrderServiceUnavailableCacheControl) AllValues() []GetSupplierOrderServiceUnavailableCacheControl {
-	return []GetSupplierOrderServiceUnavailableCacheControl{
-		GetSupplierOrderServiceUnavailableCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderServiceUnavailableCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderServiceUnavailableCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderServiceUnavailableCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderServiceUnavailableCacheControl(data) {
-	case GetSupplierOrderServiceUnavailableCacheControlNoStore:
-		*s = GetSupplierOrderServiceUnavailableCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type GetSupplierOrderTooManyRequestsCacheControl string
-
-const (
-	GetSupplierOrderTooManyRequestsCacheControlNoStore GetSupplierOrderTooManyRequestsCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderTooManyRequestsCacheControl values.
-func (GetSupplierOrderTooManyRequestsCacheControl) AllValues() []GetSupplierOrderTooManyRequestsCacheControl {
-	return []GetSupplierOrderTooManyRequestsCacheControl{
-		GetSupplierOrderTooManyRequestsCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderTooManyRequestsCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderTooManyRequestsCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderTooManyRequestsCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderTooManyRequestsCacheControl(data) {
-	case GetSupplierOrderTooManyRequestsCacheControlNoStore:
-		*s = GetSupplierOrderTooManyRequestsCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type GetSupplierOrderUnauthorized ErrorResponseHeaders
+type GetSupplierOrderUnauthorized ErrorResponse
 
 func (*GetSupplierOrderUnauthorized) getSupplierOrderRes() {}
 
-type GetSupplierOrderUnauthorizedCacheControl string
-
-const (
-	GetSupplierOrderUnauthorizedCacheControlNoStore GetSupplierOrderUnauthorizedCacheControl = "no-store"
-)
-
-// AllValues returns all GetSupplierOrderUnauthorizedCacheControl values.
-func (GetSupplierOrderUnauthorizedCacheControl) AllValues() []GetSupplierOrderUnauthorizedCacheControl {
-	return []GetSupplierOrderUnauthorizedCacheControl{
-		GetSupplierOrderUnauthorizedCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s GetSupplierOrderUnauthorizedCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case GetSupplierOrderUnauthorizedCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *GetSupplierOrderUnauthorizedCacheControl) UnmarshalText(data []byte) error {
-	switch GetSupplierOrderUnauthorizedCacheControl(data) {
-	case GetSupplierOrderUnauthorizedCacheControlNoStore:
-		*s = GetSupplierOrderUnauthorizedCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ListUsageBadRequest ErrorResponseHeaders
+type ListUsageBadRequest ErrorResponse
 
 func (*ListUsageBadRequest) listUsageRes() {}
 
-type ListUsageBadRequestCacheControl string
-
-const (
-	ListUsageBadRequestCacheControlNoStore ListUsageBadRequestCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageBadRequestCacheControl values.
-func (ListUsageBadRequestCacheControl) AllValues() []ListUsageBadRequestCacheControl {
-	return []ListUsageBadRequestCacheControl{
-		ListUsageBadRequestCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageBadRequestCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageBadRequestCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageBadRequestCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageBadRequestCacheControl(data) {
-	case ListUsageBadRequestCacheControlNoStore:
-		*s = ListUsageBadRequestCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ListUsageForbidden ErrorResponseHeaders
+type ListUsageForbidden ErrorResponse
 
 func (*ListUsageForbidden) listUsageRes() {}
 
-type ListUsageForbiddenCacheControl string
-
-const (
-	ListUsageForbiddenCacheControlNoStore ListUsageForbiddenCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageForbiddenCacheControl values.
-func (ListUsageForbiddenCacheControl) AllValues() []ListUsageForbiddenCacheControl {
-	return []ListUsageForbiddenCacheControl{
-		ListUsageForbiddenCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageForbiddenCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageForbiddenCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageForbiddenCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageForbiddenCacheControl(data) {
-	case ListUsageForbiddenCacheControlNoStore:
-		*s = ListUsageForbiddenCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ListUsageInternalServerError ErrorResponseHeaders
+type ListUsageInternalServerError ErrorResponse
 
 func (*ListUsageInternalServerError) listUsageRes() {}
 
-type ListUsageInternalServerErrorCacheControl string
-
-const (
-	ListUsageInternalServerErrorCacheControlNoStore ListUsageInternalServerErrorCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageInternalServerErrorCacheControl values.
-func (ListUsageInternalServerErrorCacheControl) AllValues() []ListUsageInternalServerErrorCacheControl {
-	return []ListUsageInternalServerErrorCacheControl{
-		ListUsageInternalServerErrorCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageInternalServerErrorCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageInternalServerErrorCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageInternalServerErrorCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageInternalServerErrorCacheControl(data) {
-	case ListUsageInternalServerErrorCacheControlNoStore:
-		*s = ListUsageInternalServerErrorCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ListUsageNotFound ErrorResponseHeaders
+type ListUsageNotFound ErrorResponse
 
 func (*ListUsageNotFound) listUsageRes() {}
-
-type ListUsageNotFoundCacheControl string
-
-const (
-	ListUsageNotFoundCacheControlNoStore ListUsageNotFoundCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageNotFoundCacheControl values.
-func (ListUsageNotFoundCacheControl) AllValues() []ListUsageNotFoundCacheControl {
-	return []ListUsageNotFoundCacheControl{
-		ListUsageNotFoundCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageNotFoundCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageNotFoundCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageNotFoundCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageNotFoundCacheControl(data) {
-	case ListUsageNotFoundCacheControlNoStore:
-		*s = ListUsageNotFoundCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ListUsageOKCacheControl string
-
-const (
-	ListUsageOKCacheControlNoStore ListUsageOKCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageOKCacheControl values.
-func (ListUsageOKCacheControl) AllValues() []ListUsageOKCacheControl {
-	return []ListUsageOKCacheControl{
-		ListUsageOKCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageOKCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageOKCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageOKCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageOKCacheControl(data) {
-	case ListUsageOKCacheControlNoStore:
-		*s = ListUsageOKCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 type ListUsageReq struct {
 	// Cursor from the previous page. Use the same time range.
@@ -1332,153 +332,17 @@ func (s *ListUsageReq) SetStartAt(val time.Time) {
 	s.StartAt = val
 }
 
-type ListUsageRequestEntityTooLarge ErrorResponseHeaders
+type ListUsageRequestEntityTooLarge ErrorResponse
 
 func (*ListUsageRequestEntityTooLarge) listUsageRes() {}
 
-type ListUsageRequestEntityTooLargeCacheControl string
-
-const (
-	ListUsageRequestEntityTooLargeCacheControlNoStore ListUsageRequestEntityTooLargeCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageRequestEntityTooLargeCacheControl values.
-func (ListUsageRequestEntityTooLargeCacheControl) AllValues() []ListUsageRequestEntityTooLargeCacheControl {
-	return []ListUsageRequestEntityTooLargeCacheControl{
-		ListUsageRequestEntityTooLargeCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageRequestEntityTooLargeCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageRequestEntityTooLargeCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageRequestEntityTooLargeCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageRequestEntityTooLargeCacheControl(data) {
-	case ListUsageRequestEntityTooLargeCacheControlNoStore:
-		*s = ListUsageRequestEntityTooLargeCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ListUsageServiceUnavailable ErrorResponseHeaders
+type ListUsageServiceUnavailable ErrorResponse
 
 func (*ListUsageServiceUnavailable) listUsageRes() {}
 
-type ListUsageServiceUnavailableCacheControl string
-
-const (
-	ListUsageServiceUnavailableCacheControlNoStore ListUsageServiceUnavailableCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageServiceUnavailableCacheControl values.
-func (ListUsageServiceUnavailableCacheControl) AllValues() []ListUsageServiceUnavailableCacheControl {
-	return []ListUsageServiceUnavailableCacheControl{
-		ListUsageServiceUnavailableCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageServiceUnavailableCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageServiceUnavailableCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageServiceUnavailableCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageServiceUnavailableCacheControl(data) {
-	case ListUsageServiceUnavailableCacheControlNoStore:
-		*s = ListUsageServiceUnavailableCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ListUsageTooManyRequestsCacheControl string
-
-const (
-	ListUsageTooManyRequestsCacheControlNoStore ListUsageTooManyRequestsCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageTooManyRequestsCacheControl values.
-func (ListUsageTooManyRequestsCacheControl) AllValues() []ListUsageTooManyRequestsCacheControl {
-	return []ListUsageTooManyRequestsCacheControl{
-		ListUsageTooManyRequestsCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageTooManyRequestsCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageTooManyRequestsCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageTooManyRequestsCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageTooManyRequestsCacheControl(data) {
-	case ListUsageTooManyRequestsCacheControlNoStore:
-		*s = ListUsageTooManyRequestsCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ListUsageUnauthorized ErrorResponseHeaders
+type ListUsageUnauthorized ErrorResponse
 
 func (*ListUsageUnauthorized) listUsageRes() {}
-
-type ListUsageUnauthorizedCacheControl string
-
-const (
-	ListUsageUnauthorizedCacheControlNoStore ListUsageUnauthorizedCacheControl = "no-store"
-)
-
-// AllValues returns all ListUsageUnauthorizedCacheControl values.
-func (ListUsageUnauthorizedCacheControl) AllValues() []ListUsageUnauthorizedCacheControl {
-	return []ListUsageUnauthorizedCacheControl{
-		ListUsageUnauthorizedCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ListUsageUnauthorizedCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ListUsageUnauthorizedCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ListUsageUnauthorizedCacheControl) UnmarshalText(data []byte) error {
-	switch ListUsageUnauthorizedCacheControl(data) {
-	case ListUsageUnauthorizedCacheControlNoStore:
-		*s = ListUsageUnauthorizedCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 // NewNilString returns new NilString with value set to v.
 func NewNilString(v string) NilString {
@@ -1565,52 +429,6 @@ func (o OptBool) Get() (v bool, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptBool) Or(d bool) bool {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptInt returns new OptInt with value set to v.
-func NewOptInt(v int) OptInt {
-	return OptInt{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptInt is optional int.
-type OptInt struct {
-	Value int
-	Set   bool
-}
-
-// IsSet returns true if OptInt was set.
-func (o OptInt) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptInt) Reset() {
-	var v int
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptInt) SetTo(v int) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptInt) Get() (v int, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptInt) Or(d int) int {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1885,7 +703,7 @@ func (o OptURI) Or(d url.URL) url.URL {
 type PaymentRequired struct {
 	Error PaymentRequiredError `json:"error"`
 	Meta  RequestMeta          `json:"meta"`
-	Ok    bool                 `json:"ok"`
+	Ok    PaymentRequiredOk    `json:"ok"`
 }
 
 // GetError returns the value of Error.
@@ -1899,7 +717,7 @@ func (s *PaymentRequired) GetMeta() RequestMeta {
 }
 
 // GetOk returns the value of Ok.
-func (s *PaymentRequired) GetOk() bool {
+func (s *PaymentRequired) GetOk() PaymentRequiredOk {
 	return s.Ok
 }
 
@@ -1914,9 +732,12 @@ func (s *PaymentRequired) SetMeta(val RequestMeta) {
 }
 
 // SetOk sets the value of Ok.
-func (s *PaymentRequired) SetOk(val bool) {
+func (s *PaymentRequired) SetOk(val PaymentRequiredOk) {
 	s.Ok = val
 }
+
+func (*PaymentRequired) executeRes()       {}
+func (*PaymentRequired) validateEmailRes() {}
 
 // PaymentRequiredError represents sum type.
 type PaymentRequiredError struct {
@@ -2225,45 +1046,18 @@ func (s *PaymentRequiredError1Code) UnmarshalText(data []byte) error {
 	}
 }
 
-// PaymentRequiredHeaders wraps PaymentRequired with response headers.
-type PaymentRequiredHeaders struct {
-	CacheControl ValidateEmailPaymentRequiredCacheControl
-	XRequestID   string
-	Response     PaymentRequired
-}
+type PaymentRequiredOk bool
 
-// GetCacheControl returns the value of CacheControl.
-func (s *PaymentRequiredHeaders) GetCacheControl() ValidateEmailPaymentRequiredCacheControl {
-	return s.CacheControl
-}
+const (
+	PaymentRequiredOkFalse PaymentRequiredOk = false
+)
 
-// GetXRequestID returns the value of XRequestID.
-func (s *PaymentRequiredHeaders) GetXRequestID() string {
-	return s.XRequestID
+// AllValues returns all PaymentRequiredOk values.
+func (PaymentRequiredOk) AllValues() []PaymentRequiredOk {
+	return []PaymentRequiredOk{
+		PaymentRequiredOkFalse,
+	}
 }
-
-// GetResponse returns the value of Response.
-func (s *PaymentRequiredHeaders) GetResponse() PaymentRequired {
-	return s.Response
-}
-
-// SetCacheControl sets the value of CacheControl.
-func (s *PaymentRequiredHeaders) SetCacheControl(val ValidateEmailPaymentRequiredCacheControl) {
-	s.CacheControl = val
-}
-
-// SetXRequestID sets the value of XRequestID.
-func (s *PaymentRequiredHeaders) SetXRequestID(val string) {
-	s.XRequestID = val
-}
-
-// SetResponse sets the value of Response.
-func (s *PaymentRequiredHeaders) SetResponse(val PaymentRequired) {
-	s.Response = val
-}
-
-func (*PaymentRequiredHeaders) executeRes()       {}
-func (*PaymentRequiredHeaders) validateEmailRes() {}
 
 // Ref: #/components/schemas/RequestMeta
 type RequestMeta struct {
@@ -2280,115 +1074,13 @@ func (s *RequestMeta) SetRequestID(val string) {
 	s.RequestID = val
 }
 
-type SearchBadRequest ErrorResponseHeaders
+type SearchBadRequest ErrorResponse
 
 func (*SearchBadRequest) searchRes() {}
 
-type SearchBadRequestCacheControl string
-
-const (
-	SearchBadRequestCacheControlNoStore SearchBadRequestCacheControl = "no-store"
-)
-
-// AllValues returns all SearchBadRequestCacheControl values.
-func (SearchBadRequestCacheControl) AllValues() []SearchBadRequestCacheControl {
-	return []SearchBadRequestCacheControl{
-		SearchBadRequestCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SearchBadRequestCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SearchBadRequestCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SearchBadRequestCacheControl) UnmarshalText(data []byte) error {
-	switch SearchBadRequestCacheControl(data) {
-	case SearchBadRequestCacheControlNoStore:
-		*s = SearchBadRequestCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SearchInternalServerError ErrorResponseHeaders
+type SearchInternalServerError ErrorResponse
 
 func (*SearchInternalServerError) searchRes() {}
-
-type SearchInternalServerErrorCacheControl string
-
-const (
-	SearchInternalServerErrorCacheControlNoStore SearchInternalServerErrorCacheControl = "no-store"
-)
-
-// AllValues returns all SearchInternalServerErrorCacheControl values.
-func (SearchInternalServerErrorCacheControl) AllValues() []SearchInternalServerErrorCacheControl {
-	return []SearchInternalServerErrorCacheControl{
-		SearchInternalServerErrorCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SearchInternalServerErrorCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SearchInternalServerErrorCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SearchInternalServerErrorCacheControl) UnmarshalText(data []byte) error {
-	switch SearchInternalServerErrorCacheControl(data) {
-	case SearchInternalServerErrorCacheControlNoStore:
-		*s = SearchInternalServerErrorCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SearchOKCacheControl string
-
-const (
-	SearchOKCacheControlNoStore SearchOKCacheControl = "no-store"
-)
-
-// AllValues returns all SearchOKCacheControl values.
-func (SearchOKCacheControl) AllValues() []SearchOKCacheControl {
-	return []SearchOKCacheControl{
-		SearchOKCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SearchOKCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SearchOKCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SearchOKCacheControl) UnmarshalText(data []byte) error {
-	switch SearchOKCacheControl(data) {
-	case SearchOKCacheControlNoStore:
-		*s = SearchOKCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 type SearchReq struct {
 	Category OptString `json:"category"`
@@ -2428,43 +1120,9 @@ func (s *SearchReq) SetQuery(val string) {
 	s.Query = val
 }
 
-type SearchRequestEntityTooLarge ErrorResponseHeaders
+type SearchRequestEntityTooLarge ErrorResponse
 
 func (*SearchRequestEntityTooLarge) searchRes() {}
-
-type SearchRequestEntityTooLargeCacheControl string
-
-const (
-	SearchRequestEntityTooLargeCacheControlNoStore SearchRequestEntityTooLargeCacheControl = "no-store"
-)
-
-// AllValues returns all SearchRequestEntityTooLargeCacheControl values.
-func (SearchRequestEntityTooLargeCacheControl) AllValues() []SearchRequestEntityTooLargeCacheControl {
-	return []SearchRequestEntityTooLargeCacheControl{
-		SearchRequestEntityTooLargeCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SearchRequestEntityTooLargeCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SearchRequestEntityTooLargeCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SearchRequestEntityTooLargeCacheControl) UnmarshalText(data []byte) error {
-	switch SearchRequestEntityTooLargeCacheControl(data) {
-	case SearchRequestEntityTooLargeCacheControlNoStore:
-		*s = SearchRequestEntityTooLargeCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 // Ref: #/components/schemas/SearchResponse
 type SearchResponse struct {
@@ -2502,6 +1160,8 @@ func (s *SearchResponse) SetMeta(val RequestMeta) {
 func (s *SearchResponse) SetOk(val SearchResponseOk) {
 	s.Ok = val
 }
+
+func (*SearchResponse) searchRes() {}
 
 type SearchResponseDataItem struct {
 	Access             SearchResponseDataItemAccess         `json:"access"`
@@ -2635,45 +1295,6 @@ func (s *SearchResponseDataItemPrice) init() SearchResponseDataItemPrice {
 	return m
 }
 
-// SearchResponseHeaders wraps SearchResponse with response headers.
-type SearchResponseHeaders struct {
-	CacheControl SearchOKCacheControl
-	XRequestID   string
-	Response     SearchResponse
-}
-
-// GetCacheControl returns the value of CacheControl.
-func (s *SearchResponseHeaders) GetCacheControl() SearchOKCacheControl {
-	return s.CacheControl
-}
-
-// GetXRequestID returns the value of XRequestID.
-func (s *SearchResponseHeaders) GetXRequestID() string {
-	return s.XRequestID
-}
-
-// GetResponse returns the value of Response.
-func (s *SearchResponseHeaders) GetResponse() SearchResponse {
-	return s.Response
-}
-
-// SetCacheControl sets the value of CacheControl.
-func (s *SearchResponseHeaders) SetCacheControl(val SearchOKCacheControl) {
-	s.CacheControl = val
-}
-
-// SetXRequestID sets the value of XRequestID.
-func (s *SearchResponseHeaders) SetXRequestID(val string) {
-	s.XRequestID = val
-}
-
-// SetResponse sets the value of Response.
-func (s *SearchResponseHeaders) SetResponse(val SearchResponse) {
-	s.Response = val
-}
-
-func (*SearchResponseHeaders) searchRes() {}
-
 type SearchResponseOk bool
 
 const (
@@ -2687,301 +1308,29 @@ func (SearchResponseOk) AllValues() []SearchResponseOk {
 	}
 }
 
-type SearchServiceUnavailable ErrorResponseHeaders
+type SearchServiceUnavailable ErrorResponse
 
 func (*SearchServiceUnavailable) searchRes() {}
 
-type SearchServiceUnavailableCacheControl string
-
-const (
-	SearchServiceUnavailableCacheControlNoStore SearchServiceUnavailableCacheControl = "no-store"
-)
-
-// AllValues returns all SearchServiceUnavailableCacheControl values.
-func (SearchServiceUnavailableCacheControl) AllValues() []SearchServiceUnavailableCacheControl {
-	return []SearchServiceUnavailableCacheControl{
-		SearchServiceUnavailableCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SearchServiceUnavailableCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SearchServiceUnavailableCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SearchServiceUnavailableCacheControl) UnmarshalText(data []byte) error {
-	switch SearchServiceUnavailableCacheControl(data) {
-	case SearchServiceUnavailableCacheControlNoStore:
-		*s = SearchServiceUnavailableCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SearchTooManyRequestsCacheControl string
-
-const (
-	SearchTooManyRequestsCacheControlNoStore SearchTooManyRequestsCacheControl = "no-store"
-)
-
-// AllValues returns all SearchTooManyRequestsCacheControl values.
-func (SearchTooManyRequestsCacheControl) AllValues() []SearchTooManyRequestsCacheControl {
-	return []SearchTooManyRequestsCacheControl{
-		SearchTooManyRequestsCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SearchTooManyRequestsCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SearchTooManyRequestsCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SearchTooManyRequestsCacheControl) UnmarshalText(data []byte) error {
-	switch SearchTooManyRequestsCacheControl(data) {
-	case SearchTooManyRequestsCacheControlNoStore:
-		*s = SearchTooManyRequestsCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SearchUnauthorized ErrorResponseHeaders
+type SearchUnauthorized ErrorResponse
 
 func (*SearchUnauthorized) searchRes() {}
 
-type SearchUnauthorizedCacheControl string
-
-const (
-	SearchUnauthorizedCacheControlNoStore SearchUnauthorizedCacheControl = "no-store"
-)
-
-// AllValues returns all SearchUnauthorizedCacheControl values.
-func (SearchUnauthorizedCacheControl) AllValues() []SearchUnauthorizedCacheControl {
-	return []SearchUnauthorizedCacheControl{
-		SearchUnauthorizedCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SearchUnauthorizedCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SearchUnauthorizedCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SearchUnauthorizedCacheControl) UnmarshalText(data []byte) error {
-	switch SearchUnauthorizedCacheControl(data) {
-	case SearchUnauthorizedCacheControlNoStore:
-		*s = SearchUnauthorizedCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SetSupplierOrderBadRequest ErrorResponseHeaders
+type SetSupplierOrderBadRequest ErrorResponse
 
 func (*SetSupplierOrderBadRequest) setSupplierOrderRes() {}
 
-type SetSupplierOrderBadRequestCacheControl string
-
-const (
-	SetSupplierOrderBadRequestCacheControlNoStore SetSupplierOrderBadRequestCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderBadRequestCacheControl values.
-func (SetSupplierOrderBadRequestCacheControl) AllValues() []SetSupplierOrderBadRequestCacheControl {
-	return []SetSupplierOrderBadRequestCacheControl{
-		SetSupplierOrderBadRequestCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderBadRequestCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderBadRequestCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderBadRequestCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderBadRequestCacheControl(data) {
-	case SetSupplierOrderBadRequestCacheControlNoStore:
-		*s = SetSupplierOrderBadRequestCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SetSupplierOrderForbidden ErrorResponseHeaders
+type SetSupplierOrderForbidden ErrorResponse
 
 func (*SetSupplierOrderForbidden) setSupplierOrderRes() {}
 
-type SetSupplierOrderForbiddenCacheControl string
-
-const (
-	SetSupplierOrderForbiddenCacheControlNoStore SetSupplierOrderForbiddenCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderForbiddenCacheControl values.
-func (SetSupplierOrderForbiddenCacheControl) AllValues() []SetSupplierOrderForbiddenCacheControl {
-	return []SetSupplierOrderForbiddenCacheControl{
-		SetSupplierOrderForbiddenCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderForbiddenCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderForbiddenCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderForbiddenCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderForbiddenCacheControl(data) {
-	case SetSupplierOrderForbiddenCacheControlNoStore:
-		*s = SetSupplierOrderForbiddenCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SetSupplierOrderInternalServerError ErrorResponseHeaders
+type SetSupplierOrderInternalServerError ErrorResponse
 
 func (*SetSupplierOrderInternalServerError) setSupplierOrderRes() {}
 
-type SetSupplierOrderInternalServerErrorCacheControl string
-
-const (
-	SetSupplierOrderInternalServerErrorCacheControlNoStore SetSupplierOrderInternalServerErrorCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderInternalServerErrorCacheControl values.
-func (SetSupplierOrderInternalServerErrorCacheControl) AllValues() []SetSupplierOrderInternalServerErrorCacheControl {
-	return []SetSupplierOrderInternalServerErrorCacheControl{
-		SetSupplierOrderInternalServerErrorCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderInternalServerErrorCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderInternalServerErrorCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderInternalServerErrorCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderInternalServerErrorCacheControl(data) {
-	case SetSupplierOrderInternalServerErrorCacheControlNoStore:
-		*s = SetSupplierOrderInternalServerErrorCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SetSupplierOrderNotFound ErrorResponseHeaders
+type SetSupplierOrderNotFound ErrorResponse
 
 func (*SetSupplierOrderNotFound) setSupplierOrderRes() {}
-
-type SetSupplierOrderNotFoundCacheControl string
-
-const (
-	SetSupplierOrderNotFoundCacheControlNoStore SetSupplierOrderNotFoundCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderNotFoundCacheControl values.
-func (SetSupplierOrderNotFoundCacheControl) AllValues() []SetSupplierOrderNotFoundCacheControl {
-	return []SetSupplierOrderNotFoundCacheControl{
-		SetSupplierOrderNotFoundCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderNotFoundCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderNotFoundCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderNotFoundCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderNotFoundCacheControl(data) {
-	case SetSupplierOrderNotFoundCacheControlNoStore:
-		*s = SetSupplierOrderNotFoundCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SetSupplierOrderOKCacheControl string
-
-const (
-	SetSupplierOrderOKCacheControlNoStore SetSupplierOrderOKCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderOKCacheControl values.
-func (SetSupplierOrderOKCacheControl) AllValues() []SetSupplierOrderOKCacheControl {
-	return []SetSupplierOrderOKCacheControl{
-		SetSupplierOrderOKCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderOKCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderOKCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderOKCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderOKCacheControl(data) {
-	case SetSupplierOrderOKCacheControlNoStore:
-		*s = SetSupplierOrderOKCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 type SetSupplierOrderReq struct {
 	EndpointID    string   `json:"endpoint_id"`
@@ -3008,153 +1357,17 @@ func (s *SetSupplierOrderReq) SetSupplierOrder(val []string) {
 	s.SupplierOrder = val
 }
 
-type SetSupplierOrderRequestEntityTooLarge ErrorResponseHeaders
+type SetSupplierOrderRequestEntityTooLarge ErrorResponse
 
 func (*SetSupplierOrderRequestEntityTooLarge) setSupplierOrderRes() {}
 
-type SetSupplierOrderRequestEntityTooLargeCacheControl string
-
-const (
-	SetSupplierOrderRequestEntityTooLargeCacheControlNoStore SetSupplierOrderRequestEntityTooLargeCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderRequestEntityTooLargeCacheControl values.
-func (SetSupplierOrderRequestEntityTooLargeCacheControl) AllValues() []SetSupplierOrderRequestEntityTooLargeCacheControl {
-	return []SetSupplierOrderRequestEntityTooLargeCacheControl{
-		SetSupplierOrderRequestEntityTooLargeCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderRequestEntityTooLargeCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderRequestEntityTooLargeCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderRequestEntityTooLargeCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderRequestEntityTooLargeCacheControl(data) {
-	case SetSupplierOrderRequestEntityTooLargeCacheControlNoStore:
-		*s = SetSupplierOrderRequestEntityTooLargeCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SetSupplierOrderServiceUnavailable ErrorResponseHeaders
+type SetSupplierOrderServiceUnavailable ErrorResponse
 
 func (*SetSupplierOrderServiceUnavailable) setSupplierOrderRes() {}
 
-type SetSupplierOrderServiceUnavailableCacheControl string
-
-const (
-	SetSupplierOrderServiceUnavailableCacheControlNoStore SetSupplierOrderServiceUnavailableCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderServiceUnavailableCacheControl values.
-func (SetSupplierOrderServiceUnavailableCacheControl) AllValues() []SetSupplierOrderServiceUnavailableCacheControl {
-	return []SetSupplierOrderServiceUnavailableCacheControl{
-		SetSupplierOrderServiceUnavailableCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderServiceUnavailableCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderServiceUnavailableCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderServiceUnavailableCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderServiceUnavailableCacheControl(data) {
-	case SetSupplierOrderServiceUnavailableCacheControlNoStore:
-		*s = SetSupplierOrderServiceUnavailableCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SetSupplierOrderTooManyRequestsCacheControl string
-
-const (
-	SetSupplierOrderTooManyRequestsCacheControlNoStore SetSupplierOrderTooManyRequestsCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderTooManyRequestsCacheControl values.
-func (SetSupplierOrderTooManyRequestsCacheControl) AllValues() []SetSupplierOrderTooManyRequestsCacheControl {
-	return []SetSupplierOrderTooManyRequestsCacheControl{
-		SetSupplierOrderTooManyRequestsCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderTooManyRequestsCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderTooManyRequestsCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderTooManyRequestsCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderTooManyRequestsCacheControl(data) {
-	case SetSupplierOrderTooManyRequestsCacheControlNoStore:
-		*s = SetSupplierOrderTooManyRequestsCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type SetSupplierOrderUnauthorized ErrorResponseHeaders
+type SetSupplierOrderUnauthorized ErrorResponse
 
 func (*SetSupplierOrderUnauthorized) setSupplierOrderRes() {}
-
-type SetSupplierOrderUnauthorizedCacheControl string
-
-const (
-	SetSupplierOrderUnauthorizedCacheControlNoStore SetSupplierOrderUnauthorizedCacheControl = "no-store"
-)
-
-// AllValues returns all SetSupplierOrderUnauthorizedCacheControl values.
-func (SetSupplierOrderUnauthorizedCacheControl) AllValues() []SetSupplierOrderUnauthorizedCacheControl {
-	return []SetSupplierOrderUnauthorizedCacheControl{
-		SetSupplierOrderUnauthorizedCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s SetSupplierOrderUnauthorizedCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case SetSupplierOrderUnauthorizedCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *SetSupplierOrderUnauthorizedCacheControl) UnmarshalText(data []byte) error {
-	switch SetSupplierOrderUnauthorizedCacheControl(data) {
-	case SetSupplierOrderUnauthorizedCacheControlNoStore:
-		*s = SetSupplierOrderUnauthorizedCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 // Ref: #/components/schemas/SupplierOrderResponse
 type SupplierOrderResponse struct {
@@ -3193,6 +1406,9 @@ func (s *SupplierOrderResponse) SetOk(val SupplierOrderResponseOk) {
 	s.Ok = val
 }
 
+func (*SupplierOrderResponse) getSupplierOrderRes() {}
+func (*SupplierOrderResponse) setSupplierOrderRes() {}
+
 type SupplierOrderResponseData struct {
 	EndpointID    string   `json:"endpoint_id"`
 	SupplierOrder []string `json:"supplier_order"`
@@ -3218,46 +1434,6 @@ func (s *SupplierOrderResponseData) SetSupplierOrder(val []string) {
 	s.SupplierOrder = val
 }
 
-// SupplierOrderResponseHeaders wraps SupplierOrderResponse with response headers.
-type SupplierOrderResponseHeaders struct {
-	CacheControl GetSupplierOrderOKCacheControl
-	XRequestID   string
-	Response     SupplierOrderResponse
-}
-
-// GetCacheControl returns the value of CacheControl.
-func (s *SupplierOrderResponseHeaders) GetCacheControl() GetSupplierOrderOKCacheControl {
-	return s.CacheControl
-}
-
-// GetXRequestID returns the value of XRequestID.
-func (s *SupplierOrderResponseHeaders) GetXRequestID() string {
-	return s.XRequestID
-}
-
-// GetResponse returns the value of Response.
-func (s *SupplierOrderResponseHeaders) GetResponse() SupplierOrderResponse {
-	return s.Response
-}
-
-// SetCacheControl sets the value of CacheControl.
-func (s *SupplierOrderResponseHeaders) SetCacheControl(val GetSupplierOrderOKCacheControl) {
-	s.CacheControl = val
-}
-
-// SetXRequestID sets the value of XRequestID.
-func (s *SupplierOrderResponseHeaders) SetXRequestID(val string) {
-	s.XRequestID = val
-}
-
-// SetResponse sets the value of Response.
-func (s *SupplierOrderResponseHeaders) SetResponse(val SupplierOrderResponse) {
-	s.Response = val
-}
-
-func (*SupplierOrderResponseHeaders) getSupplierOrderRes() {}
-func (*SupplierOrderResponseHeaders) setSupplierOrderRes() {}
-
 type SupplierOrderResponseOk bool
 
 const (
@@ -3275,7 +1451,7 @@ func (SupplierOrderResponseOk) AllValues() []SupplierOrderResponseOk {
 type TeamRateLimited struct {
 	Error TeamRateLimitedError `json:"error"`
 	Meta  RequestMeta          `json:"meta"`
-	Ok    bool                 `json:"ok"`
+	Ok    TeamRateLimitedOk    `json:"ok"`
 }
 
 // GetError returns the value of Error.
@@ -3289,7 +1465,7 @@ func (s *TeamRateLimited) GetMeta() RequestMeta {
 }
 
 // GetOk returns the value of Ok.
-func (s *TeamRateLimited) GetOk() bool {
+func (s *TeamRateLimited) GetOk() TeamRateLimitedOk {
 	return s.Ok
 }
 
@@ -3304,9 +1480,14 @@ func (s *TeamRateLimited) SetMeta(val RequestMeta) {
 }
 
 // SetOk sets the value of Ok.
-func (s *TeamRateLimited) SetOk(val bool) {
+func (s *TeamRateLimited) SetOk(val TeamRateLimitedOk) {
 	s.Ok = val
 }
+
+func (*TeamRateLimited) getSupplierOrderRes() {}
+func (*TeamRateLimited) listUsageRes()        {}
+func (*TeamRateLimited) searchRes()           {}
+func (*TeamRateLimited) setSupplierOrderRes() {}
 
 type TeamRateLimitedError struct {
 	Code      TeamRateLimitedErrorCode      `json:"code"`
@@ -3402,91 +1583,18 @@ func (TeamRateLimitedErrorRetryable) AllValues() []TeamRateLimitedErrorRetryable
 	}
 }
 
-// TeamRateLimitedHeaders wraps TeamRateLimited with response headers.
-type TeamRateLimitedHeaders struct {
-	CacheControl        GetSupplierOrderTooManyRequestsCacheControl
-	RetryAfter          int
-	XRateLimitLimit     int
-	XRateLimitRemaining int
-	XRateLimitReset     int
-	XRequestID          string
-	Response            TeamRateLimited
-}
+type TeamRateLimitedOk bool
 
-// GetCacheControl returns the value of CacheControl.
-func (s *TeamRateLimitedHeaders) GetCacheControl() GetSupplierOrderTooManyRequestsCacheControl {
-	return s.CacheControl
-}
+const (
+	TeamRateLimitedOkFalse TeamRateLimitedOk = false
+)
 
-// GetRetryAfter returns the value of RetryAfter.
-func (s *TeamRateLimitedHeaders) GetRetryAfter() int {
-	return s.RetryAfter
+// AllValues returns all TeamRateLimitedOk values.
+func (TeamRateLimitedOk) AllValues() []TeamRateLimitedOk {
+	return []TeamRateLimitedOk{
+		TeamRateLimitedOkFalse,
+	}
 }
-
-// GetXRateLimitLimit returns the value of XRateLimitLimit.
-func (s *TeamRateLimitedHeaders) GetXRateLimitLimit() int {
-	return s.XRateLimitLimit
-}
-
-// GetXRateLimitRemaining returns the value of XRateLimitRemaining.
-func (s *TeamRateLimitedHeaders) GetXRateLimitRemaining() int {
-	return s.XRateLimitRemaining
-}
-
-// GetXRateLimitReset returns the value of XRateLimitReset.
-func (s *TeamRateLimitedHeaders) GetXRateLimitReset() int {
-	return s.XRateLimitReset
-}
-
-// GetXRequestID returns the value of XRequestID.
-func (s *TeamRateLimitedHeaders) GetXRequestID() string {
-	return s.XRequestID
-}
-
-// GetResponse returns the value of Response.
-func (s *TeamRateLimitedHeaders) GetResponse() TeamRateLimited {
-	return s.Response
-}
-
-// SetCacheControl sets the value of CacheControl.
-func (s *TeamRateLimitedHeaders) SetCacheControl(val GetSupplierOrderTooManyRequestsCacheControl) {
-	s.CacheControl = val
-}
-
-// SetRetryAfter sets the value of RetryAfter.
-func (s *TeamRateLimitedHeaders) SetRetryAfter(val int) {
-	s.RetryAfter = val
-}
-
-// SetXRateLimitLimit sets the value of XRateLimitLimit.
-func (s *TeamRateLimitedHeaders) SetXRateLimitLimit(val int) {
-	s.XRateLimitLimit = val
-}
-
-// SetXRateLimitRemaining sets the value of XRateLimitRemaining.
-func (s *TeamRateLimitedHeaders) SetXRateLimitRemaining(val int) {
-	s.XRateLimitRemaining = val
-}
-
-// SetXRateLimitReset sets the value of XRateLimitReset.
-func (s *TeamRateLimitedHeaders) SetXRateLimitReset(val int) {
-	s.XRateLimitReset = val
-}
-
-// SetXRequestID sets the value of XRequestID.
-func (s *TeamRateLimitedHeaders) SetXRequestID(val string) {
-	s.XRequestID = val
-}
-
-// SetResponse sets the value of Response.
-func (s *TeamRateLimitedHeaders) SetResponse(val TeamRateLimited) {
-	s.Response = val
-}
-
-func (*TeamRateLimitedHeaders) getSupplierOrderRes() {}
-func (*TeamRateLimitedHeaders) listUsageRes()        {}
-func (*TeamRateLimitedHeaders) searchRes()           {}
-func (*TeamRateLimitedHeaders) setSupplierOrderRes() {}
 
 // Ref: #/components/schemas/UsageResponse
 type UsageResponse struct {
@@ -3535,6 +1643,8 @@ func (s *UsageResponse) SetOk(val UsageResponseOk) {
 func (s *UsageResponse) SetPagination(val UsageResponsePagination) {
 	s.Pagination = val
 }
+
+func (*UsageResponse) listUsageRes() {}
 
 type UsageResponseData struct {
 	Calls       []UsageResponseDataCallsItem       `json:"calls"`
@@ -3655,45 +1765,6 @@ func (s *UsageResponseDataDailyTotalsItem) SetPriceMicrodollars(val int) {
 	s.PriceMicrodollars = val
 }
 
-// UsageResponseHeaders wraps UsageResponse with response headers.
-type UsageResponseHeaders struct {
-	CacheControl ListUsageOKCacheControl
-	XRequestID   string
-	Response     UsageResponse
-}
-
-// GetCacheControl returns the value of CacheControl.
-func (s *UsageResponseHeaders) GetCacheControl() ListUsageOKCacheControl {
-	return s.CacheControl
-}
-
-// GetXRequestID returns the value of XRequestID.
-func (s *UsageResponseHeaders) GetXRequestID() string {
-	return s.XRequestID
-}
-
-// GetResponse returns the value of Response.
-func (s *UsageResponseHeaders) GetResponse() UsageResponse {
-	return s.Response
-}
-
-// SetCacheControl sets the value of CacheControl.
-func (s *UsageResponseHeaders) SetCacheControl(val ListUsageOKCacheControl) {
-	s.CacheControl = val
-}
-
-// SetXRequestID sets the value of XRequestID.
-func (s *UsageResponseHeaders) SetXRequestID(val string) {
-	s.XRequestID = val
-}
-
-// SetResponse sets the value of Response.
-func (s *UsageResponseHeaders) SetResponse(val UsageResponse) {
-	s.Response = val
-}
-
-func (*UsageResponseHeaders) listUsageRes() {}
-
 type UsageResponseOk bool
 
 const (
@@ -3732,301 +1803,29 @@ func (s *UsageResponsePagination) SetNextCursor(val NilString) {
 	s.NextCursor = val
 }
 
-type ValidateEmailBadGateway ErrorResponseHeaders
+type ValidateEmailBadGateway ErrorResponse
 
 func (*ValidateEmailBadGateway) validateEmailRes() {}
 
-type ValidateEmailBadGatewayCacheControl string
-
-const (
-	ValidateEmailBadGatewayCacheControlNoStore ValidateEmailBadGatewayCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailBadGatewayCacheControl values.
-func (ValidateEmailBadGatewayCacheControl) AllValues() []ValidateEmailBadGatewayCacheControl {
-	return []ValidateEmailBadGatewayCacheControl{
-		ValidateEmailBadGatewayCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailBadGatewayCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailBadGatewayCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailBadGatewayCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailBadGatewayCacheControl(data) {
-	case ValidateEmailBadGatewayCacheControlNoStore:
-		*s = ValidateEmailBadGatewayCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailBadRequest ErrorResponseHeaders
+type ValidateEmailBadRequest ErrorResponse
 
 func (*ValidateEmailBadRequest) validateEmailRes() {}
 
-type ValidateEmailBadRequestCacheControl string
-
-const (
-	ValidateEmailBadRequestCacheControlNoStore ValidateEmailBadRequestCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailBadRequestCacheControl values.
-func (ValidateEmailBadRequestCacheControl) AllValues() []ValidateEmailBadRequestCacheControl {
-	return []ValidateEmailBadRequestCacheControl{
-		ValidateEmailBadRequestCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailBadRequestCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailBadRequestCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailBadRequestCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailBadRequestCacheControl(data) {
-	case ValidateEmailBadRequestCacheControlNoStore:
-		*s = ValidateEmailBadRequestCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailForbidden ErrorResponseHeaders
+type ValidateEmailForbidden ErrorResponse
 
 func (*ValidateEmailForbidden) validateEmailRes() {}
 
-type ValidateEmailForbiddenCacheControl string
-
-const (
-	ValidateEmailForbiddenCacheControlNoStore ValidateEmailForbiddenCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailForbiddenCacheControl values.
-func (ValidateEmailForbiddenCacheControl) AllValues() []ValidateEmailForbiddenCacheControl {
-	return []ValidateEmailForbiddenCacheControl{
-		ValidateEmailForbiddenCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailForbiddenCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailForbiddenCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailForbiddenCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailForbiddenCacheControl(data) {
-	case ValidateEmailForbiddenCacheControlNoStore:
-		*s = ValidateEmailForbiddenCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailGatewayTimeout ErrorResponseHeaders
+type ValidateEmailGatewayTimeout ErrorResponse
 
 func (*ValidateEmailGatewayTimeout) validateEmailRes() {}
 
-type ValidateEmailGatewayTimeoutCacheControl string
-
-const (
-	ValidateEmailGatewayTimeoutCacheControlNoStore ValidateEmailGatewayTimeoutCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailGatewayTimeoutCacheControl values.
-func (ValidateEmailGatewayTimeoutCacheControl) AllValues() []ValidateEmailGatewayTimeoutCacheControl {
-	return []ValidateEmailGatewayTimeoutCacheControl{
-		ValidateEmailGatewayTimeoutCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailGatewayTimeoutCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailGatewayTimeoutCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailGatewayTimeoutCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailGatewayTimeoutCacheControl(data) {
-	case ValidateEmailGatewayTimeoutCacheControlNoStore:
-		*s = ValidateEmailGatewayTimeoutCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailInternalServerError ErrorResponseHeaders
+type ValidateEmailInternalServerError ErrorResponse
 
 func (*ValidateEmailInternalServerError) validateEmailRes() {}
 
-type ValidateEmailInternalServerErrorCacheControl string
-
-const (
-	ValidateEmailInternalServerErrorCacheControlNoStore ValidateEmailInternalServerErrorCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailInternalServerErrorCacheControl values.
-func (ValidateEmailInternalServerErrorCacheControl) AllValues() []ValidateEmailInternalServerErrorCacheControl {
-	return []ValidateEmailInternalServerErrorCacheControl{
-		ValidateEmailInternalServerErrorCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailInternalServerErrorCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailInternalServerErrorCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailInternalServerErrorCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailInternalServerErrorCacheControl(data) {
-	case ValidateEmailInternalServerErrorCacheControlNoStore:
-		*s = ValidateEmailInternalServerErrorCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailNotFound ErrorResponseHeaders
+type ValidateEmailNotFound ErrorResponse
 
 func (*ValidateEmailNotFound) validateEmailRes() {}
-
-type ValidateEmailNotFoundCacheControl string
-
-const (
-	ValidateEmailNotFoundCacheControlNoStore ValidateEmailNotFoundCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailNotFoundCacheControl values.
-func (ValidateEmailNotFoundCacheControl) AllValues() []ValidateEmailNotFoundCacheControl {
-	return []ValidateEmailNotFoundCacheControl{
-		ValidateEmailNotFoundCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailNotFoundCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailNotFoundCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailNotFoundCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailNotFoundCacheControl(data) {
-	case ValidateEmailNotFoundCacheControlNoStore:
-		*s = ValidateEmailNotFoundCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailOKCacheControl string
-
-const (
-	ValidateEmailOKCacheControlNoStore ValidateEmailOKCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailOKCacheControl values.
-func (ValidateEmailOKCacheControl) AllValues() []ValidateEmailOKCacheControl {
-	return []ValidateEmailOKCacheControl{
-		ValidateEmailOKCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailOKCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailOKCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailOKCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailOKCacheControl(data) {
-	case ValidateEmailOKCacheControlNoStore:
-		*s = ValidateEmailOKCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailPaymentRequiredCacheControl string
-
-const (
-	ValidateEmailPaymentRequiredCacheControlNoStore ValidateEmailPaymentRequiredCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailPaymentRequiredCacheControl values.
-func (ValidateEmailPaymentRequiredCacheControl) AllValues() []ValidateEmailPaymentRequiredCacheControl {
-	return []ValidateEmailPaymentRequiredCacheControl{
-		ValidateEmailPaymentRequiredCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailPaymentRequiredCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailPaymentRequiredCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailPaymentRequiredCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailPaymentRequiredCacheControl(data) {
-	case ValidateEmailPaymentRequiredCacheControlNoStore:
-		*s = ValidateEmailPaymentRequiredCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 type ValidateEmailReq struct {
 	Email     string  `json:"email"`
@@ -4053,157 +1852,21 @@ func (s *ValidateEmailReq) SetWaterfall(val OptBool) {
 	s.Waterfall = val
 }
 
-type ValidateEmailRequestEntityTooLarge ErrorResponseHeaders
+type ValidateEmailRequestEntityTooLarge ErrorResponse
 
 func (*ValidateEmailRequestEntityTooLarge) validateEmailRes() {}
 
-type ValidateEmailRequestEntityTooLargeCacheControl string
-
-const (
-	ValidateEmailRequestEntityTooLargeCacheControlNoStore ValidateEmailRequestEntityTooLargeCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailRequestEntityTooLargeCacheControl values.
-func (ValidateEmailRequestEntityTooLargeCacheControl) AllValues() []ValidateEmailRequestEntityTooLargeCacheControl {
-	return []ValidateEmailRequestEntityTooLargeCacheControl{
-		ValidateEmailRequestEntityTooLargeCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailRequestEntityTooLargeCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailRequestEntityTooLargeCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailRequestEntityTooLargeCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailRequestEntityTooLargeCacheControl(data) {
-	case ValidateEmailRequestEntityTooLargeCacheControlNoStore:
-		*s = ValidateEmailRequestEntityTooLargeCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailServiceUnavailable ErrorResponseHeaders
+type ValidateEmailServiceUnavailable ErrorResponse
 
 func (*ValidateEmailServiceUnavailable) validateEmailRes() {}
 
-type ValidateEmailServiceUnavailableCacheControl string
-
-const (
-	ValidateEmailServiceUnavailableCacheControlNoStore ValidateEmailServiceUnavailableCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailServiceUnavailableCacheControl values.
-func (ValidateEmailServiceUnavailableCacheControl) AllValues() []ValidateEmailServiceUnavailableCacheControl {
-	return []ValidateEmailServiceUnavailableCacheControl{
-		ValidateEmailServiceUnavailableCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailServiceUnavailableCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailServiceUnavailableCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailServiceUnavailableCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailServiceUnavailableCacheControl(data) {
-	case ValidateEmailServiceUnavailableCacheControlNoStore:
-		*s = ValidateEmailServiceUnavailableCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailTooManyRequests ErrorResponseHeaders
+type ValidateEmailTooManyRequests ErrorResponse
 
 func (*ValidateEmailTooManyRequests) validateEmailRes() {}
 
-type ValidateEmailTooManyRequestsCacheControl string
-
-const (
-	ValidateEmailTooManyRequestsCacheControlNoStore ValidateEmailTooManyRequestsCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailTooManyRequestsCacheControl values.
-func (ValidateEmailTooManyRequestsCacheControl) AllValues() []ValidateEmailTooManyRequestsCacheControl {
-	return []ValidateEmailTooManyRequestsCacheControl{
-		ValidateEmailTooManyRequestsCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailTooManyRequestsCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailTooManyRequestsCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailTooManyRequestsCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailTooManyRequestsCacheControl(data) {
-	case ValidateEmailTooManyRequestsCacheControlNoStore:
-		*s = ValidateEmailTooManyRequestsCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-type ValidateEmailUnauthorized ErrorResponseHeaders
+type ValidateEmailUnauthorized ErrorResponse
 
 func (*ValidateEmailUnauthorized) validateEmailRes() {}
-
-type ValidateEmailUnauthorizedCacheControl string
-
-const (
-	ValidateEmailUnauthorizedCacheControlNoStore ValidateEmailUnauthorizedCacheControl = "no-store"
-)
-
-// AllValues returns all ValidateEmailUnauthorizedCacheControl values.
-func (ValidateEmailUnauthorizedCacheControl) AllValues() []ValidateEmailUnauthorizedCacheControl {
-	return []ValidateEmailUnauthorizedCacheControl{
-		ValidateEmailUnauthorizedCacheControlNoStore,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ValidateEmailUnauthorizedCacheControl) MarshalText() ([]byte, error) {
-	switch s {
-	case ValidateEmailUnauthorizedCacheControlNoStore:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ValidateEmailUnauthorizedCacheControl) UnmarshalText(data []byte) error {
-	switch ValidateEmailUnauthorizedCacheControl(data) {
-	case ValidateEmailUnauthorizedCacheControlNoStore:
-		*s = ValidateEmailUnauthorizedCacheControlNoStore
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
 
 // Ref: #/components/schemas/ValidationResponse
 type ValidationResponse struct {
@@ -4241,6 +1904,8 @@ func (s *ValidationResponse) SetMeta(val RequestMeta) {
 func (s *ValidationResponse) SetOk(val ValidationResponseOk) {
 	s.Ok = val
 }
+
+func (*ValidationResponse) validateEmailRes() {}
 
 type ValidationResponseData struct {
 	Email            string                       `json:"email"`
@@ -4350,45 +2015,6 @@ func (s *ValidationResponseDataResult) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
-
-// ValidationResponseHeaders wraps ValidationResponse with response headers.
-type ValidationResponseHeaders struct {
-	CacheControl ValidateEmailOKCacheControl
-	XRequestID   string
-	Response     ValidationResponse
-}
-
-// GetCacheControl returns the value of CacheControl.
-func (s *ValidationResponseHeaders) GetCacheControl() ValidateEmailOKCacheControl {
-	return s.CacheControl
-}
-
-// GetXRequestID returns the value of XRequestID.
-func (s *ValidationResponseHeaders) GetXRequestID() string {
-	return s.XRequestID
-}
-
-// GetResponse returns the value of Response.
-func (s *ValidationResponseHeaders) GetResponse() ValidationResponse {
-	return s.Response
-}
-
-// SetCacheControl sets the value of CacheControl.
-func (s *ValidationResponseHeaders) SetCacheControl(val ValidateEmailOKCacheControl) {
-	s.CacheControl = val
-}
-
-// SetXRequestID sets the value of XRequestID.
-func (s *ValidationResponseHeaders) SetXRequestID(val string) {
-	s.XRequestID = val
-}
-
-// SetResponse sets the value of Response.
-func (s *ValidationResponseHeaders) SetResponse(val ValidationResponse) {
-	s.Response = val
-}
-
-func (*ValidationResponseHeaders) validateEmailRes() {}
 
 type ValidationResponseOk bool
 

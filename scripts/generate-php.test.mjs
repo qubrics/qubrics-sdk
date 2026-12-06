@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { run, workspace } from "./ci-consumers.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const surfaces = ["sending", "mailbox", "management"];
+const surfaces = ["sending", "mailbox", "management", "gateway"];
 
 function generatedHashes(directory) {
   const hashes = {};
@@ -30,6 +30,7 @@ function prepareFixture(directory) {
   for (const name of ["package.json", "openapitools.json", "phpcs.xml"]) cpSync(join(root, name), join(directory, name));
   cpSync(join(root, "codegen/templates/php-nextgen"), join(directory, "codegen/templates/php-nextgen"), { recursive: true });
   cpSync(join(root, "packages/python/mcp/qubrics/mcp/openapi"), join(directory, "sendmux-docs"), { recursive: true });
+  cpSync(join(root, "openapi-gateway.json"), join(directory, "openapi-gateway.json"));
   for (const name of ["node_modules", "vendor"]) symlinkSync(join(root, name), join(directory, name), "junction");
   writeFileSync(join(directory, "versions.php"), String.raw`<?php
 $result = [];
@@ -72,7 +73,7 @@ await test("Mailbox generation can change version without changing sibling packa
 
 await test("PHP split verification honours independent versions and the aggregate Mailbox range", async () => {
   await workspace("php-split-versions", async (directory) => {
-    const versions = { core: "3.0.0", sending: "3.0.0", mailbox: "3.0.0", management: "3.0.0", sdk: "3.0.0" };
+    const versions = { core: "3.0.0", sending: "3.0.0", mailbox: "3.0.0", management: "3.0.0", gateway: "1.0.0", sdk: "3.0.0" };
     let checker = readFileSync(join(root, "scripts/check-php-splits.mjs"), "utf8");
     for (const [name, version] of Object.entries(versions)) {
       cpSync(join(root, "packages/php", name), join(directory, "packages/php", name), { recursive: true });
@@ -111,7 +112,7 @@ writeFileSync("split-result.json", JSON.stringify({ status: child.status, stdout
     const installed = JSON.parse(await run("php", ["-r", String.raw`
 require '.tmp/php-split-consumer/vendor/autoload.php';
 $versions = [];
-foreach (['core', 'sending', 'mailbox', 'management', 'sdk'] as $name) {
+foreach (['core', 'sending', 'mailbox', 'management', 'gateway', 'sdk'] as $name) {
     $versions[$name] = ltrim(Composer\InstalledVersions::getPrettyVersion('qubrics/' . $name), 'v');
 }
 echo json_encode($versions, JSON_THROW_ON_ERROR);
@@ -128,7 +129,8 @@ await test("PHP split verification installs every candidate against synthetic si
       sending: "92.3.4",
       mailbox: "93.4.5",
       management: "94.5.6",
-      sdk: "95.6.7",
+      gateway: "95.6.7",
+      sdk: "96.7.8",
     };
     let checker = readFileSync(join(root, "scripts/check-php-splits.mjs"), "utf8");
 
@@ -154,7 +156,8 @@ await test("PHP split verification installs every candidate against synthetic si
       sending: ["core"],
       mailbox: ["core"],
       management: ["core"],
-      sdk: ["core", "sending", "mailbox", "management"],
+      gateway: ["core"],
+      sdk: ["core", "sending", "mailbox", "management", "gateway"],
     };
     for (const [name, dependencies] of Object.entries(internalDependencies)) {
       const splitRoot = join(directory, ".tmp", "php-splits", `qubrics-php-${name}`);

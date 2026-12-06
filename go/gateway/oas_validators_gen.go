@@ -10,101 +10,20 @@ import (
 	"github.com/ogen-go/ogen/validate"
 )
 
-func (s *ErrorResponseHeaders) Validate() error {
+func (s *ErrorResponse) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
 	}
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.CacheControl.Validate(); err != nil {
+		if err := s.Ok.Validate(); err != nil {
 			return err
 		}
 		return nil
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
-			Name:  "CacheControl",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.XRateLimitLimit.Get(); ok {
-			if err := func() error {
-				if err := (validate.Int{
-					MinSet:        true,
-					Min:           0,
-					MaxSet:        false,
-					Max:           0,
-					MinExclusive:  false,
-					MaxExclusive:  false,
-					MultipleOfSet: false,
-					MultipleOf:    0,
-				}).Validate(int64(value)); err != nil {
-					return errors.Wrap(err, "int")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "XRateLimitLimit",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.XRateLimitRemaining.Get(); ok {
-			if err := func() error {
-				if err := (validate.Int{
-					MinSet:        true,
-					Min:           0,
-					MaxSet:        false,
-					Max:           0,
-					MinExclusive:  false,
-					MaxExclusive:  false,
-					MultipleOfSet: false,
-					MultipleOf:    0,
-				}).Validate(int64(value)); err != nil {
-					return errors.Wrap(err, "int")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "XRateLimitRemaining",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if value, ok := s.XRateLimitReset.Get(); ok {
-			if err := func() error {
-				if err := (validate.Int{
-					MinSet:        true,
-					Min:           0,
-					MaxSet:        false,
-					Max:           0,
-					MinExclusive:  false,
-					MaxExclusive:  false,
-					MultipleOfSet: false,
-					MultipleOf:    0,
-				}).Validate(int64(value)); err != nil {
-					return errors.Wrap(err, "int")
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "XRateLimitReset",
+			Name:  "ok",
 			Error: err,
 		})
 	}
@@ -112,294 +31,127 @@ func (s *ErrorResponseHeaders) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s ErrorResponseOk) Validate() error {
+	switch s {
+	case false:
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *ExecuteBadGateway) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteBadGatewayCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteBadRequest) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteBadRequestCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteForbidden) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteForbiddenCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteGatewayTimeout) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteGatewayTimeoutCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteInternalServerError) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteInternalServerErrorCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteNotFound) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteNotFoundCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s ExecuteOKCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s *ExecuteOKHeaders) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CacheControl.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "CacheControl",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
-func (s ExecutePaymentRequiredCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteRequestEntityTooLarge) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteRequestEntityTooLargeCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteServiceUnavailable) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteServiceUnavailableCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteTooManyRequests) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteTooManyRequestsCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ExecuteUnauthorized) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ExecuteUnauthorizedCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *GetSupplierOrderBadRequest) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s GetSupplierOrderBadRequestCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *GetSupplierOrderForbidden) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s GetSupplierOrderForbiddenCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *GetSupplierOrderInternalServerError) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s GetSupplierOrderInternalServerErrorCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *GetSupplierOrderNotFound) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s GetSupplierOrderNotFoundCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s GetSupplierOrderOKCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *GetSupplierOrderReq) Validate() error {
@@ -434,140 +186,59 @@ func (s *GetSupplierOrderReq) Validate() error {
 }
 
 func (s *GetSupplierOrderRequestEntityTooLarge) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s GetSupplierOrderRequestEntityTooLargeCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *GetSupplierOrderServiceUnavailable) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s GetSupplierOrderServiceUnavailableCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s GetSupplierOrderTooManyRequestsCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *GetSupplierOrderUnauthorized) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s GetSupplierOrderUnauthorizedCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ListUsageBadRequest) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ListUsageBadRequestCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ListUsageForbidden) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ListUsageForbiddenCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ListUsageInternalServerError) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ListUsageInternalServerErrorCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ListUsageNotFound) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ListUsageNotFoundCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s ListUsageOKCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ListUsageReq) Validate() error {
@@ -636,63 +307,27 @@ func (s *ListUsageReq) Validate() error {
 }
 
 func (s *ListUsageRequestEntityTooLarge) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ListUsageRequestEntityTooLargeCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ListUsageServiceUnavailable) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ListUsageServiceUnavailableCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s ListUsageTooManyRequestsCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ListUsageUnauthorized) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ListUsageUnauthorizedCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *PaymentRequired) Validate() error {
@@ -709,6 +344,17 @@ func (s *PaymentRequired) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "error",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.Ok.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "ok",
 			Error: err,
 		})
 	}
@@ -859,81 +505,29 @@ func (s PaymentRequiredError1Code) Validate() error {
 	}
 }
 
-func (s *PaymentRequiredHeaders) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CacheControl.Validate(); err != nil {
-			return err
-		}
+func (s PaymentRequiredOk) Validate() error {
+	switch s {
+	case false:
 		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "CacheControl",
-			Error: err,
-		})
+	default:
+		return errors.Errorf("invalid value: %v", s)
 	}
-	if err := func() error {
-		if err := s.Response.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "Response",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
 }
 
 func (s *SearchBadRequest) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SearchBadRequestCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SearchInternalServerError) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SearchInternalServerErrorCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s SearchOKCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SearchReq) Validate() error {
@@ -968,20 +562,11 @@ func (s *SearchReq) Validate() error {
 }
 
 func (s *SearchRequestEntityTooLarge) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SearchRequestEntityTooLargeCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SearchResponse) Validate() error {
@@ -1088,40 +673,6 @@ func (s SearchResponseDataItemAccess) Validate() error {
 	}
 }
 
-func (s *SearchResponseHeaders) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CacheControl.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "CacheControl",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.Response.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "Response",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s SearchResponseOk) Validate() error {
 	switch s {
 	case true:
@@ -1132,123 +683,51 @@ func (s SearchResponseOk) Validate() error {
 }
 
 func (s *SearchServiceUnavailable) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SearchServiceUnavailableCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s SearchTooManyRequestsCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SearchUnauthorized) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SearchUnauthorizedCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SetSupplierOrderBadRequest) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SetSupplierOrderBadRequestCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SetSupplierOrderForbidden) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SetSupplierOrderForbiddenCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SetSupplierOrderInternalServerError) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SetSupplierOrderInternalServerErrorCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SetSupplierOrderNotFound) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SetSupplierOrderNotFoundCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s SetSupplierOrderOKCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SetSupplierOrderReq) Validate() error {
@@ -1305,63 +784,27 @@ func (s *SetSupplierOrderReq) Validate() error {
 }
 
 func (s *SetSupplierOrderRequestEntityTooLarge) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SetSupplierOrderRequestEntityTooLargeCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SetSupplierOrderServiceUnavailable) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SetSupplierOrderServiceUnavailableCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s SetSupplierOrderTooManyRequestsCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SetSupplierOrderUnauthorized) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s SetSupplierOrderUnauthorizedCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *SupplierOrderResponse) Validate() error {
@@ -1421,40 +864,6 @@ func (s *SupplierOrderResponseData) Validate() error {
 	return nil
 }
 
-func (s *SupplierOrderResponseHeaders) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CacheControl.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "CacheControl",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.Response.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "Response",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s SupplierOrderResponseOk) Validate() error {
 	switch s {
 	case true:
@@ -1478,6 +887,17 @@ func (s *TeamRateLimited) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "error",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.Ok.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "ok",
 			Error: err,
 		})
 	}
@@ -1539,118 +959,13 @@ func (s TeamRateLimitedErrorRetryable) Validate() error {
 	}
 }
 
-func (s *TeamRateLimitedHeaders) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CacheControl.Validate(); err != nil {
-			return err
-		}
+func (s TeamRateLimitedOk) Validate() error {
+	switch s {
+	case false:
 		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "CacheControl",
-			Error: err,
-		})
+	default:
+		return errors.Errorf("invalid value: %v", s)
 	}
-	if err := func() error {
-		if err := (validate.Int{
-			MinSet:        true,
-			Min:           1,
-			MaxSet:        false,
-			Max:           0,
-			MinExclusive:  false,
-			MaxExclusive:  false,
-			MultipleOfSet: false,
-			MultipleOf:    0,
-		}).Validate(int64(s.RetryAfter)); err != nil {
-			return errors.Wrap(err, "int")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "RetryAfter",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := (validate.Int{
-			MinSet:        true,
-			Min:           0,
-			MaxSet:        false,
-			Max:           0,
-			MinExclusive:  false,
-			MaxExclusive:  false,
-			MultipleOfSet: false,
-			MultipleOf:    0,
-		}).Validate(int64(s.XRateLimitLimit)); err != nil {
-			return errors.Wrap(err, "int")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "XRateLimitLimit",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := (validate.Int{
-			MinSet:        true,
-			Min:           0,
-			MaxSet:        false,
-			Max:           0,
-			MinExclusive:  false,
-			MaxExclusive:  false,
-			MultipleOfSet: false,
-			MultipleOf:    0,
-		}).Validate(int64(s.XRateLimitRemaining)); err != nil {
-			return errors.Wrap(err, "int")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "XRateLimitRemaining",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := (validate.Int{
-			MinSet:        true,
-			Min:           0,
-			MaxSet:        false,
-			Max:           0,
-			MinExclusive:  false,
-			MaxExclusive:  false,
-			MultipleOfSet: false,
-			MultipleOf:    0,
-		}).Validate(int64(s.XRateLimitReset)); err != nil {
-			return errors.Wrap(err, "int")
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "XRateLimitReset",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.Response.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "Response",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
 }
 
 func (s *UsageResponse) Validate() error {
@@ -1819,40 +1134,6 @@ func (s *UsageResponseDataDailyTotalsItem) Validate() error {
 	return nil
 }
 
-func (s *UsageResponseHeaders) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CacheControl.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "CacheControl",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.Response.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "Response",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
-}
-
 func (s UsageResponseOk) Validate() error {
 	switch s {
 	case true:
@@ -1863,123 +1144,51 @@ func (s UsageResponseOk) Validate() error {
 }
 
 func (s *ValidateEmailBadGateway) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailBadGatewayCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailBadRequest) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailBadRequestCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailForbidden) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailForbiddenCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailGatewayTimeout) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailGatewayTimeoutCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailInternalServerError) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailInternalServerErrorCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailNotFound) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailNotFoundCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s ValidateEmailOKCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
-func (s ValidateEmailPaymentRequiredCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailReq) Validate() error {
@@ -2014,71 +1223,35 @@ func (s *ValidateEmailReq) Validate() error {
 }
 
 func (s *ValidateEmailRequestEntityTooLarge) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailRequestEntityTooLargeCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailServiceUnavailable) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailServiceUnavailableCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailTooManyRequests) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailTooManyRequestsCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidateEmailUnauthorized) Validate() error {
-	alias := (*ErrorResponseHeaders)(s)
+	alias := (*ErrorResponse)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
 	return nil
-}
-
-func (s ValidateEmailUnauthorizedCacheControl) Validate() error {
-	switch s {
-	case "no-store":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
 }
 
 func (s *ValidationResponse) Validate() error {
@@ -2172,40 +1345,6 @@ func (s ValidationResponseDataResult) Validate() error {
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
-}
-
-func (s *ValidationResponseHeaders) Validate() error {
-	if s == nil {
-		return validate.ErrNilPointer
-	}
-
-	var failures []validate.FieldError
-	if err := func() error {
-		if err := s.CacheControl.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "CacheControl",
-			Error: err,
-		})
-	}
-	if err := func() error {
-		if err := s.Response.Validate(); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		failures = append(failures, validate.FieldError{
-			Name:  "Response",
-			Error: err,
-		})
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-	return nil
 }
 
 func (s ValidationResponseOk) Validate() error {

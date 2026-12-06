@@ -50,6 +50,7 @@ function normalize(directory, label, document) {
     stderr: child.stderr,
     openApi31Text: read("openapi-app.codegen.json"),
     openApiGeneratorText: read("openapi-app.openapi-generator.codegen.json"),
+    gatewayOpenApiGeneratorText: read("openapi-gateway.openapi-generator.codegen.json"),
   };
 }
 
@@ -114,5 +115,37 @@ await test("a nullable reference to a null-only component fails naming the refer
     assert.notEqual(result.status, 0, "a null-only target has no OAS 3.0 type and must not normalise silently");
     assert.match(result.stderr, /#\/components\/schemas\/Address/);
     assert.match(result.stderr, /OAS 3\.0 type/);
+  });
+});
+
+await test("OpenAPI 3.1 const values become singleton enums in the OAS 3.0 output", async () => {
+  await workspace("normalize-const", async (directory) => {
+    const result = normalize(directory, "const", fixture({
+      from: {
+        additionalProperties: false,
+        properties: { ok: { const: false, type: "boolean" } },
+        required: ["ok"],
+        type: "object",
+      },
+    }));
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(fromSchema(result, "openApi31Text"), {
+      additionalProperties: false,
+      properties: { ok: { const: false, type: "boolean" } },
+      required: ["ok"],
+      type: "object",
+    });
+    assert.deepEqual(fromSchema(result, "openApiGeneratorText"), {
+      additionalProperties: false,
+      properties: { ok: { const: false, type: "boolean" } },
+      required: ["ok"],
+      type: "object",
+    });
+    assert.deepEqual(fromSchema(result, "gatewayOpenApiGeneratorText"), {
+      additionalProperties: false,
+      properties: { ok: { enum: [false], type: "boolean" } },
+      required: ["ok"],
+      type: "object",
+    });
   });
 });

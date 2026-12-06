@@ -1,0 +1,34 @@
+# Issue #1372 SDK gateway candidate
+
+Base WIP: `37333e5a` on `agent/infra-migration-g-1372`.
+
+The candidate adds the gateway OpenAPI surface to the TypeScript, Python, Go, PHP, Ruby and Rust SDKs, exports it through each umbrella SDK, and adds the six gateway CLI commands. The typed 402 models retain balance, amount-needed, top-up and owner-invite fields. `packages/php/gateway/tests/public-contract.php` proves the Gateway host, root-key authentication and idempotency header at the public package seam.
+
+## Local verification
+
+- `node --test scripts/gateway-surface.test.mjs scripts/normalize-openapi-for-codegen.test.mjs` passed, 7 tests.
+- `pnpm check:cli` passed, including CLI build and runtime contract checks.
+- `pnpm verify:ts-public-api` and `pnpm verify:layout` passed.
+- `pnpm check:python` passed, including mypy and 212 Python tests.
+- `pnpm check:php` passed, including PHPCS, PHPStan, PHPUnit with 146 tests and 1,097 assertions, package contracts and split-package checks.
+- `cargo test --manifest-path rust/Cargo.toml` passed, 41 tests including doc tests.
+- `node scripts/check-go.mjs` and Go tests passed.
+- `OPENAPI_INPUT_DIR=/Users/rj/Desktop/GIT-REPOS/sendmux-docs pnpm normalize:check` passed with the current docs snapshot.
+
+## Local tool limits
+
+- `pnpm check:ruby` stops before dependency installation because `.ruby-version` pins Ruby `3.4.12`, which is not installed on this host. CI provisions that version.
+- `pnpm check:go` reaches generated checks and Go tests, then its pinned `golangci-lint` requires Go `>=1.26.0`; this host has Go `1.23.4` with `GOTOOLCHAIN=local`.
+
+No package was published, no release tag was created, and no production call was made. Production smoke and publication remain operator-gated.
+
+## Recheck root cause
+
+The missing gateway manifest version came from the SDK guardrail test fixture, not the package. The fixture hard-coded its gateway core floor at `scripts/test-python-release-guardrails.mjs:336`, while the real gateway package declares `qubrics-core>=2.0.0,<3.0.0` at `packages/python/gateway/pyproject.toml:16`, matching `.release-please-manifest.json:1`. The fixture now derives its gateway floor from the manifest core version. The assertion at `scripts/test-python-release-guardrails.mjs:241` is unchanged. `pnpm exec node --test scripts/test-python-release-guardrails.mjs` passed, and `OPENAPI_INPUT_DIR=/Users/rj/Desktop/GIT-REPOS/sendmux-docs pnpm verify:core` passed with exit 0.
+
+## Change-set retro
+
+- `pnpm verify:core` first stopped because `OPENAPI_INPUT_DIR` was unset. Retried with the checked docs snapshot path and passed.
+- The release-guardrail fixture failed twice while adding the gateway surface. Root cause was the fixture's hard-coded core floor. The fixture now derives that floor from its manifest.
+- `pnpm check:fast` is absent from package scripts. The plan records `verify:core` as this session's composed gate.
+- Ruby and Go local tool limits remain documented above. No new repo rule was warranted.

@@ -195,7 +195,7 @@ try {
     /Could not determine changed files for Python release guardrails/,
   );
 
-  for (const surface of ["sending", "mailbox", "management"]) {
+  for (const surface of ["sending", "mailbox", "management", "gateway"]) {
     const surfaceErrorPattern = new RegExp(
       `${surface}[\\\\/]pyproject\\.toml must require qubrics-core`,
     );
@@ -329,17 +329,22 @@ function writeFixture({ manifest, sdkDependencies = [], mcpDependencies = [], su
   mkdirSync(join(root, "packages", "python", "sdk"), { recursive: true });
   mkdirSync(join(root, "packages", "python", "mcp"), { recursive: true });
   mkdirSync(join(root, "packages", "python", "langchain"), { recursive: true });
-  for (const surface of ["sending", "mailbox", "management"]) {
+  const coreVersion = manifest["packages/python/core"] ?? "1.2.0";
+  const gatewayCoreDependency = `"qubrics-core>=${coreVersion},<${Number(coreVersion.split(".")[0]) + 1}.0.0"`;
+  for (const surface of ["sending", "mailbox", "management", "gateway"]) {
     mkdirSync(join(root, "packages", "python", surface), { recursive: true });
     writeFileSync(
       join(root, "packages", "python", surface, "pyproject.toml"),
-      `dependencies = [\n  ${surfaceCoreDependencies[surface] ?? '"qubrics-core>=1.2.0,<2.0.0"'}\n]\n`,
+      `dependencies = [\n  ${surfaceCoreDependencies[surface] ?? (surface === "gateway" ? gatewayCoreDependency : '"qubrics-core>=1.2.0,<2.0.0"')}\n]\n`,
     );
   }
-  writeFileSync(join(root, ".release-please-manifest.json"), `${JSON.stringify(manifest)}\n`);
+  writeFileSync(
+    join(root, ".release-please-manifest.json"),
+    `${JSON.stringify({ "packages/python/gateway": "1.0.0", ...manifest })}\n`,
+  );
   writeFileSync(
     join(root, "packages", "python", "sdk", "pyproject.toml"),
-    `dependencies = [\n  ${sdkDependencies.join(",\n  ")}\n]\n`,
+    `dependencies = [\n  "qubrics-gateway>=1.0.0,<2.0.0",\n  ${sdkDependencies.join(",\n  ")}\n]\n`,
   );
   writeFileSync(
     join(root, "packages", "python", "mcp", "pyproject.toml"),

@@ -159,8 +159,8 @@ for package in packages:
     print(json.dumps({'source_distribution': package['distribution'], 'version': distribution.version, 'module': package['module'], 'location': str(location)}))
 names = {package['name'] for package in packages}
 if 'sdk' in names:
-    from qubrics.sdk import core, mailbox, management, sending
-    assert all(module.__name__.startswith('qubrics.') for module in [core, mailbox, management, sending])
+    from qubrics.sdk import core, gateway, mailbox, management, sending
+    assert all(module.__name__.startswith('qubrics.') for module in [core, gateway, mailbox, management, sending])
 `, "utf8");
 }
 

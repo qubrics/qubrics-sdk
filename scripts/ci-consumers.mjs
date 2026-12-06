@@ -21,7 +21,7 @@ export const pythonPackages = [
   { name: "langchain", distribution: "langchain-qubrics", module: "qubrics.langchain" },
 ];
 export const pythonVerificationCohorts = [
-  { name: "native", packages: pythonPackages.filter(({ name }) => ["core", "sending", "mailbox", "management", "mcp"].includes(name)) },
+  { name: "native", packages: pythonPackages.filter(({ name }) => ["core", "sending", "mailbox", "management", "gateway", "mcp"].includes(name)) },
   { name: "sdk", packages: pythonPackages.filter(({ name }) => name === "sdk") },
   { name: "langchain", packages: pythonPackages.filter(({ name }) => ["sending", "langchain"].includes(name)) },
 ];
@@ -305,8 +305,8 @@ for target in targets:
 
 target_names = {target['name'] for target in targets}
 if 'sdk' in target_names:
-    from qubrics.sdk import core, mailbox, management, sending
-    assert all(module.__name__.startswith('qubrics.') for module in [core, mailbox, management, sending])
+    from qubrics.sdk import core, gateway, mailbox, management, sending
+    assert all(module.__name__.startswith('qubrics.') for module in [core, gateway, mailbox, management, sending])
 if 'mcp' in target_names:
     from qubrics.mcp.contract import load_contract
     assert load_contract()['package']['identity'] == 'qubrics-mcp'

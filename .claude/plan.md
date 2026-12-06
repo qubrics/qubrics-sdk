@@ -1,13 +1,13 @@
-Goal:      Open a Qubrics SDK PR that exposes validation, search, execute, usage and supplier-order routes with typed calls and typed 402 data, plus matching CLI commands.
-In scope:  openapi-gateway.json, generated gateway clients and exports for TypeScript, Python, Go, PHP, Ruby and Rust, CLI generation, release metadata, focused surface tests, and the tracked Qubrics evidence receipt.
-OUT:       Gateway implementation, production rollout, package publication and docs/skills/changelog work owned by #1373.
-Success:   SDK generation and focused public-surface tests pass; each supported language exposes the six gateway operations; CLI help exposes the same operations; a 402 fixture preserves balance, amount-needed and top-up fields; SDK PR and evidence PR are pushed and open.
-Spec:      qubrics/qubrics#1372, `specs/infra-migration-g/spec.md` A48, D30 and D35, Evidence API surface.
-Slices:    1: add gateway OpenAPI input, TypeScript gateway client and CLI tracer; 2: generate and export Python, Go, PHP, Ruby and Rust gateway clients; 3: add typed 402 regression and release/evidence receipts.
-Budget:    shared generated clients and one HTTP call per SDK operation; no per-record work; request bodies stay bounded by the OpenAPI schemas; no durable residue.
-Stack:     OpenAPI-generated TypeScript, Python, Go, PHP and Ruby clients plus the existing Rust SDK; npm, PyPI, Go, Packagist, RubyGems and crates release surfaces already used by qubrics-sdk.
-Precedent: qubrics-sdk/scripts/generate-cli.mjs, scripts/generate-{go,python,php,ruby}.mjs, packages/ts/core/src/generated-client.ts, packages/python/core/qubrics/core/errors.py and rust/src/core.rs.
-Tier:      reversible; no production or published-package mutation.
-Skills:    implement, tdd, code-review, protocol-tooling, protocol-delivery, protocol-gates, protocol-ship, qubrics-api-contracts applied to the generated public contract.
-Approvals: none for code and PR creation; production smoke and publication remain outside this ticket.
-Parked:    docs, changelog and agent-skill updates in #1373; production smoke and release publication after the PR merges.
+Goal:      Issue #1372 complete: every published SDK and the CLI expose the gateway validation, search, execute, supplier-order and usage calls with typed 402 errors, tests pass, PR is merged and production smoke evidence is recorded.
+In scope:  qubrics-sdk gateway code generation, package exports and metadata, CLI commands, generator/staleness/layout tests, release manifest review, evidence file, PR and CI.
+OUT:       Publishing or release creation, production writes, unrelated SDK changes, and qubrics/qubrics application code.
+Success:   All supported language package checks and repository CI pass; generated surfaces match openapi-gateway.json; PR is merged; production smoke proof and rollback note are recorded in the required evidence PR.
+Spec:      qubrics/qubrics `specs/infra-migration-g/spec.md`, Accepts A48 and issue #1372.
+Slices:    [1: audit and finish all language SDK and CLI gateway surfaces] [2: focused tests and repository gates] [3: review, evidence, PR and merge]
+Budget:    one shared code-generation run and pooled package checks; bounded generated trees and CI artifacts; no per-language service or durable runtime state.
+Stack:     none, no workload row applies to published client packages; existing TypeScript, Python, Go, PHP, Ruby and Rust package tooling stays in place.
+Precedent: existing generated surfaces in `packages/ts/sending`, `packages/python/sending`, `go/sending`, `packages/php/sending`, `packages/ruby/sending` and `rust/src/generated`.
+Tier:      reversible, except production smoke/publish steps which remain operator-gated and are not executed here.
+Skills:    implement, protocol-session-start, protocol-tooling, protocol-delivery, protocol-gates, protocol-root-cause, protocol-tests, protocol-ship, tdd; no database, UI or infrastructure skill applies.
+Approvals: operator approval required for any package publish or release; merge follows repository rules and standing Ops Watch coordination.
+Parked:    production publication and any release-version bump unless the spec or release automation requires it; docs-repo evidence PR details until SDK PR exists; repository has no `check:fast` script, so `verify:core` is the composed local gate for this session.

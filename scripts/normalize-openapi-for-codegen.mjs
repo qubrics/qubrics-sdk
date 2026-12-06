@@ -30,7 +30,10 @@ for (const spec of specs) {
   writeJson(join(outputDir, codegenName), openApi31Codegen);
 
   const converter = new Converter(stripped, {});
-  writeJson(join(outputDir, oagCodegenName), normalizeOpenApiGeneratorDocument(converter.convert()));
+  writeJson(
+    join(outputDir, oagCodegenName),
+    normalizeOpenApiGeneratorDocument(converter.convert(), spec === "openapi-gateway.json"),
+  );
 }
 
 console.log(`Wrote codegen OpenAPI artifacts to ${outputDir}`);
@@ -135,12 +138,24 @@ function preserveMailboxStreamParameterOrder(document) {
   operation.parameters.push(mailboxId);
 }
 
-function normalizeOpenApiGeneratorDocument(document) {
+function normalizeOpenApiGeneratorDocument(document, normalizeConstants) {
   return walkSchemaLikeObjects(document, (schema) => {
+    if (normalizeConstants) {
+      normalizeConst(schema);
+    }
     normalizeExclusiveBounds(schema);
     normalizeComposedNullBranches(schema, document);
     return schema;
   });
+}
+
+function normalizeConst(schema) {
+  if (!Object.hasOwn(schema, "const")) {
+    return;
+  }
+
+  schema.enum = [schema.const];
+  delete schema.const;
 }
 
 function normalizeOpenApi31Document(document) {
