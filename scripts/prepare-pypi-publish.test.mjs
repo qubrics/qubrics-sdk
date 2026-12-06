@@ -87,8 +87,8 @@ test("absent Python selector preserves explicit local all-package preparation", 
 });
 
 for (const [helper, released, dependencies] of [
-  ["checkPythonSurfaceDependencyFloors", ["sending", "mailbox", "management"], ["core"]],
-  ["checkPythonSdkDependencyFloors", ["sdk"], ["core", "mailbox", "management", "sending"]],
+  ["checkPythonSurfaceDependencyFloors", ["sending", "mailbox", "management", "gateway"], ["core"]],
+  ["checkPythonSdkDependencyFloors", ["sdk"], ["core", "gateway", "mailbox", "management", "sending"]],
   ["checkPythonMcpDependencyFloors", ["mcp"], ["core"]],
   ["checkPythonLangchainDependencyFloors", ["langchain"], ["sending", "mailbox"]],
 ]) {
