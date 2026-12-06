@@ -104,11 +104,15 @@ struct UsageRequest<'a> {
 
 impl GatewayClient {
     pub fn new(api_key: impl Into<String>) -> Result<Self> {
-        Ok(Self { transport: Transport::new(api_key, ApiKeySurface::Root, DEFAULT_BASE_URL)? })
+        Ok(Self {
+            transport: Transport::new(api_key, ApiKeySurface::Root, DEFAULT_BASE_URL)?,
+        })
     }
 
     pub fn new_with_access_token(token: impl Into<String>) -> Result<Self> {
-        Ok(Self { transport: Transport::new_with_access_token(token, DEFAULT_BASE_URL)? })
+        Ok(Self {
+            transport: Transport::new_with_access_token(token, DEFAULT_BASE_URL)?,
+        })
     }
 
     pub fn with_base_url(mut self, base_url: impl AsRef<str>) -> Result<Self> {
@@ -121,27 +125,106 @@ impl GatewayClient {
         self
     }
 
-    pub async fn validate_email(&self, email: &str, waterfall: bool, options: &RequestOptions) -> Result<Response<ValidationResult>> {
-        self.transport.post_json("/v1/enrichment/validate-email", &ValidateEmailRequest { email, waterfall }, Some(options)).await
+    pub async fn validate_email(
+        &self,
+        email: &str,
+        waterfall: bool,
+        options: &RequestOptions,
+    ) -> Result<Response<ValidationResult>> {
+        self.transport
+            .post_json(
+                "/v1/enrichment/validate-email",
+                &ValidateEmailRequest { email, waterfall },
+                Some(options),
+            )
+            .await
     }
 
-    pub async fn search(&self, query: &str, category: Option<&str>, detail: bool) -> Result<Response<Vec<SearchResult>>> {
-        self.transport.post_json("/v1/search", &SearchRequest { query, category, detail }, None).await
+    pub async fn search(
+        &self,
+        query: &str,
+        category: Option<&str>,
+        detail: bool,
+    ) -> Result<Response<Vec<SearchResult>>> {
+        self.transport
+            .post_json(
+                "/v1/search",
+                &SearchRequest {
+                    query,
+                    category,
+                    detail,
+                },
+                None,
+            )
+            .await
     }
 
-    pub async fn execute(&self, endpoint_id: &str, params: &Value, options: &RequestOptions) -> Result<Response<Value>> {
-        self.transport.post_json("/v1/execute", &ExecuteRequest { endpoint_id, params }, Some(options)).await
+    pub async fn execute(
+        &self,
+        endpoint_id: &str,
+        params: &Value,
+        options: &RequestOptions,
+    ) -> Result<Response<Value>> {
+        self.transport
+            .post_json(
+                "/v1/execute",
+                &ExecuteRequest {
+                    endpoint_id,
+                    params,
+                },
+                Some(options),
+            )
+            .await
     }
 
     pub async fn get_supplier_order(&self, endpoint_id: &str) -> Result<Response<SupplierOrder>> {
-        self.transport.post_json("/v1/account/get-supplier-order", &SupplierOrderRequest { endpoint_id, supplier_order: None }, None).await
+        self.transport
+            .post_json(
+                "/v1/account/get-supplier-order",
+                &SupplierOrderRequest {
+                    endpoint_id,
+                    supplier_order: None,
+                },
+                None,
+            )
+            .await
     }
 
-    pub async fn set_supplier_order(&self, endpoint_id: &str, supplier_order: &[String]) -> Result<Response<SupplierOrder>> {
-        self.transport.post_json("/v1/account/set-supplier-order", &SupplierOrderRequest { endpoint_id, supplier_order: Some(supplier_order) }, None).await
+    pub async fn set_supplier_order(
+        &self,
+        endpoint_id: &str,
+        supplier_order: &[String],
+    ) -> Result<Response<SupplierOrder>> {
+        self.transport
+            .post_json(
+                "/v1/account/set-supplier-order",
+                &SupplierOrderRequest {
+                    endpoint_id,
+                    supplier_order: Some(supplier_order),
+                },
+                None,
+            )
+            .await
     }
 
-    pub async fn list_usage(&self, start_at: &str, end_at: &str, limit: Option<i64>, cursor: Option<&str>) -> Result<Response<Usage>> {
-        self.transport.post_json("/v1/account/usage", &UsageRequest { start_at, end_at, limit, cursor }, None).await
+    pub async fn list_usage(
+        &self,
+        start_at: &str,
+        end_at: &str,
+        limit: Option<i64>,
+        cursor: Option<&str>,
+    ) -> Result<Response<Usage>> {
+        self.transport
+            .post_json(
+                "/v1/account/usage",
+                &UsageRequest {
+                    start_at,
+                    end_at,
+                    limit,
+                    cursor,
+                },
+                None,
+            )
+            .await
     }
 }

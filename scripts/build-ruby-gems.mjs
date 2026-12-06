@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
 const distDir = join(root, ".tmp", "ruby-dist");
-const packages = ["core", "sending", "mailbox", "management", "sdk"];
+const packages = ["core", "sending", "mailbox", "management", "gateway", "sdk"];
 const gem = commandWithRbenv("gem");
 
 rmSync(distDir, { force: true, recursive: true });

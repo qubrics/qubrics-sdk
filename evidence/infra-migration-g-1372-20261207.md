@@ -32,3 +32,9 @@ The missing gateway manifest version came from the SDK guardrail test fixture, n
 - The release-guardrail fixture failed twice while adding the gateway surface. Root cause was the fixture's hard-coded core floor. The fixture now derives that floor from its manifest.
 - `pnpm check:fast` is absent from package scripts. The plan records `verify:core` as this session's composed gate.
 - Ruby and Go local tool limits remain documented above. No new repo rule was warranted.
+
+## CI root cause and recheck
+
+PR run `47671612918` initially passed 29 checks and failed 14. The failures shared three causes. The Chocolatey filtered TypeScript build omitted `@qubrics/gateway` at `.github/workflows/chocolatey.yml:159`, Python and Ruby artifact builders omitted gateway while consumer cohorts required it at `scripts/build-python-dists.mjs:8` and `scripts/build-ruby-gems.mjs:7`, and Rust formatting was stale in `rust/src/gateway.rs`. The package metadata gate also exposed missing gateway Python classifiers at `packages/python/gateway/pyproject.toml:12`.
+
+The fixes add gateway to build, consumer, CLI tarball, publication and release workflow paths, add Ruby dependency-floor coverage, add the Python classifiers, and apply `cargo fmt`. Focused consumer, Python and Ruby guardrail tests pass. `pnpm check:python` passes with 202 native tests, 10 LangChain tests and 69 mypy files. `cargo test --manifest-path rust/Cargo.toml` passes 41 tests. Ruby artifact building remains host-blocked by missing pinned Ruby `3.4.12`.

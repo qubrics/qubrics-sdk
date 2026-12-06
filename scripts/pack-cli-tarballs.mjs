@@ -92,7 +92,7 @@ function stagePackage(stagingDir) {
   const manifest = readJson(join(cliDir, "package.json"));
   const packs = join(stagingParent, "packs");
   mkdirSync(packs);
-  const candidates = ["core", "sending", "mailbox", "management", "sdk"].map((name) => {
+  const candidates = ["core", "sending", "mailbox", "management", "gateway", "sdk"].map((name) => {
     runCommand("pnpm", ["--filter", `@qubrics/${name}`, "pack", "--pack-destination", packs], {
       cwd: rootDir,
       stdio: "inherit",

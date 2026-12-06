@@ -62,6 +62,11 @@ export function checkRubyDependencyFloors({ root: fixtureRoot = root, changedPac
       dependencies: [["qubrics-core", manifest["packages/ruby/core"]]],
     },
     {
+      packageName: "gateway",
+      gemspecPath: "packages/ruby/gateway/qubrics-gateway.gemspec",
+      dependencies: [["qubrics-core", manifest["packages/ruby/core"]]],
+    },
+    {
       packageName: "sdk",
       gemspecPath: "packages/ruby/sdk/qubrics-sdk.gemspec",
       dependencies: [

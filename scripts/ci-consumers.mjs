@@ -360,7 +360,7 @@ export async function pythonArtifactConsumers({
     }
     for (const [kind, suffix] of artifactKinds) {
       const archives = readdirSync(distributions).filter((name) => name.endsWith(suffix));
-      assert.equal(archives.length, 7, `Expected seven ${kind} candidates`);
+      assert.equal(archives.length, 8, `Expected eight ${kind} candidates`);
       for (const cohort of pythonVerificationCohorts) {
         const cohortArchives = selectPythonArchives(archives, cohort.packages, distributions);
         const consumer = join(directory, `${kind}-${cohort.name}`);
@@ -402,7 +402,7 @@ export async function rubyConsumer() {
     delete env.BUNDLE_GEMFILE;
     const distributions = join(root, ".tmp/ruby-dist");
     const archives = readdirSync(distributions).filter((name) => name.endsWith(".gem"));
-    assert.equal(archives.length, 5);
+    assert.equal(archives.length, 6);
     for (const name of nativePackages) {
       const matches = archives.filter((file) => file.startsWith(`qubrics-${name}-`));
       assert.equal(matches.length, 1);
@@ -410,7 +410,7 @@ export async function rubyConsumer() {
     }
     await run("gem", ["install", "--no-document", "minitest", "-v", "5.27.0"], { cwd: directory, env });
     writeFileSync(join(directory, "provenance.rb"), `require 'json'
-%w[core sending mailbox management sdk].each { |name| require "qubrics/#{name}" }
+%w[core sending mailbox management gateway sdk].each { |name| require "qubrics/#{name}" }
 loaded = $LOADED_FEATURES.select { |file| file.include?('/qubrics/') }
 abort('No installed Qubrics modules loaded') if loaded.empty?
 loaded.each do |file|

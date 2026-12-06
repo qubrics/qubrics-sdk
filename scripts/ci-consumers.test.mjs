@@ -24,8 +24,9 @@ packages = [
     ("qubrics-sending", "qubrics.sending", "1.0.0", ["qubrics-core>=1,<2"], candidate_dir),
     ("qubrics-mailbox", "qubrics.mailbox", "2.0.0", ["qubrics-core>=1,<2"], candidate_dir),
     ("qubrics-management", "qubrics.management", "1.0.0", ["qubrics-core>=1,<2"], candidate_dir),
+    ("qubrics-gateway", "qubrics.gateway", "1.0.0", ["qubrics-core>=1,<2"], candidate_dir),
     ("qubrics-mcp", "qubrics.mcp", "2.0.0", ["qubrics-core>=1,<2"], candidate_dir),
-    ("qubrics-sdk", "qubrics.sdk", "2.0.0", ["qubrics-core>=1,<2", "qubrics-mailbox>=2,<3", "qubrics-management>=1,<2", "qubrics-sending>=1,<2"], candidate_dir),
+    ("qubrics-sdk", "qubrics.sdk", "2.0.0", ["qubrics-core>=1,<2", "qubrics-gateway>=1,<2", "qubrics-mailbox>=2,<3", "qubrics-management>=1,<2", "qubrics-sending>=1,<2"], candidate_dir),
     ("langchain-qubrics", "qubrics.langchain", "0.3.0", ["qubrics-mailbox>=1,<2", "qubrics-sending>=1,<2"], candidate_dir),
     ("qubrics-mailbox", "qubrics.mailbox", "1.5.1", ["qubrics-core>=1,<2"], dependency_dir),
 ]
@@ -40,7 +41,7 @@ for distribution, module, version, requirements, output in packages:
         f"{dist_info}/METADATA": "Metadata-Version: 2.1\n" + f"Name: {distribution}\nVersion: {version}\n" + "".join(f"Requires-Dist: {item}\n" for item in requirements),
     }
     if module == "qubrics.sdk":
-        files[f"{module_path}/__init__.py"] = "from importlib import import_module\n_MODULES={'core':'qubrics.core','mailbox':'qubrics.mailbox','management':'qubrics.management','sending':'qubrics.sending'}\ndef __getattr__(name):\n module=import_module(_MODULES[name]); globals()[name]=module; return module\n"
+        files[f"{module_path}/__init__.py"] = "from importlib import import_module\n_MODULES={'core':'qubrics.core','gateway':'qubrics.gateway','mailbox':'qubrics.mailbox','management':'qubrics.management','sending':'qubrics.sending'}\ndef __getattr__(name):\n module=import_module(_MODULES[name]); globals()[name]=module; return module\n"
     if module == "qubrics.mcp":
         files[f"{module_path}/contract.py"] = "def load_contract(): return {'package': {'identity': 'qubrics-mcp'}}\n"
     record = f"{dist_info}/RECORD"
@@ -70,7 +71,7 @@ for distribution, module, version, requirements, output in packages:
     try {
       await assert.rejects(
         pythonArtifactConsumers({ ...options, directory: join(directory, "missing-target") }),
-        /Expected seven wheel candidates/,
+        /Expected eight wheel candidates/,
       );
     } finally {
       renameSync(retainedArchive, sdkArchive);

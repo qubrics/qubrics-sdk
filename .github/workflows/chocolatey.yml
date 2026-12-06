@@ -160,6 +160,7 @@ jobs:
             --filter @qubrics/sending \
             --filter @qubrics/mailbox \
             --filter @qubrics/management \
+            --filter @qubrics/gateway \
             --filter @qubrics/sdk \
             --filter @qubrics/cli \
             build

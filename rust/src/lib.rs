@@ -1,8 +1,8 @@
 #![doc = include_str!("../README.crates.io.md")]
 
 pub mod core;
-pub mod generated;
 pub mod gateway;
+pub mod generated;
 pub mod mailbox;
 pub mod management;
 pub mod sending;
@@ -12,8 +12,8 @@ pub use crate::core::{
     ConnectionTeam, CredentialType, CursorPagination, Error, ErrorDetail, ErrorIssue,
     RequestOptions, Response, ResponseMeta, Result,
 };
-pub use crate::mailbox::MailboxClient;
 pub use crate::gateway::GatewayClient;
+pub use crate::mailbox::MailboxClient;
 pub use crate::management::ManagementClient;
 pub use crate::sending::SendingClient;
 

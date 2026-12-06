@@ -331,7 +331,7 @@ function checkGeneratedPackageVersions() {
 }
 
 function checkPythonPackageMetadata() {
-  const packages = ["core", "sending", "mailbox", "management", "sdk", "mcp"];
+  const packages = ["core", "sending", "mailbox", "management", "gateway", "sdk", "mcp"];
   const requiredSnippets = [
     'requires-python = ">=3.10"',
     'license = "MIT"',

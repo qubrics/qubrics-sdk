@@ -10,6 +10,7 @@ const packages = [
   { name: "sending", path: "packages/ruby/sending" },
   { name: "mailbox", path: "packages/ruby/mailbox" },
   { name: "management", path: "packages/ruby/management" },
+  { name: "gateway", path: "packages/ruby/gateway" },
   { name: "sdk", path: "packages/ruby/sdk" },
 ];
 
