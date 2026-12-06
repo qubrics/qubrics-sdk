@@ -33,9 +33,15 @@ assert.equal(plan.ok, true);
 assert.deepEqual(plan.adapters, ["typescript", "python", "go", "php", "ruby", "cli", "mcp"]);
 assert.equal(plan.summary.total, supportedOperationIds.length);
 const keyMutationsWithoutOwnedFixtures = [
+  "execute",
+  "getSupplierOrder",
+  "listUsage",
   "managementCreateApiKey",
   "managementRevokeApiKey",
   "managementUpdateApiKey",
+  "search",
+  "setSupplierOrder",
+  "validateEmail",
 ];
 assert.equal(plan.summary.executable, 63);
 assert.equal(plan.summary.gated, 60);

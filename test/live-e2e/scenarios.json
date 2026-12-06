@@ -1,5 +1,100 @@
 {
   "scenarios": {
+    "execute": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "json",
+        "headers": [
+          "Idempotency-Key"
+        ],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "mutation_fixture",
+      "risk": "mutation"
+    },
+    "getSupplierOrder": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "json",
+        "headers": [],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "mutation_fixture",
+      "risk": "mutation"
+    },
+    "listUsage": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "json",
+        "headers": [],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "mutation_fixture",
+      "risk": "mutation"
+    },
     "mailboxBatchDeleteMessages": {
       "adapters": {
         "cli": true,
@@ -3733,6 +3828,37 @@
       "mode": "mutation_fixture",
       "risk": "mutation"
     },
+    "search": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "json",
+        "headers": [],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "mutation_fixture",
+      "risk": "mutation"
+    },
     "sendingCompleteAttachmentUpload": {
       "adapters": {
         "cli": true,
@@ -3997,6 +4123,70 @@
       ],
       "mode": "binary_fixture",
       "risk": "binary"
+    },
+    "setSupplierOrder": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "json",
+        "headers": [],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "mutation_fixture",
+      "risk": "mutation"
+    },
+    "validateEmail": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "json",
+        "headers": [
+          "Idempotency-Key"
+        ],
+        "pathParams": [],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "mutation_fixture",
+      "risk": "mutation"
     }
   },
   "version": 1

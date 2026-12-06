@@ -266,6 +266,7 @@ try {
 
   writeFixture({
     manifest: {
+      "packages/python/core": "1.2.0",
       "packages/python/sending": "1.5.1",
       "packages/python/mailbox": "2.0.0",
     },
@@ -280,6 +281,7 @@ try {
 
   writeFixture({
     manifest: {
+      "packages/python/core": "1.2.0",
       "packages/python/sending": "1.5.1",
       "packages/python/mailbox": "2.0.0",
     },
@@ -298,6 +300,7 @@ try {
 
   writeFixture({
     manifest: {
+      "packages/python/core": "1.2.0",
       "packages/python/sending": "1.5.1",
       "packages/python/mailbox": "2.0.0",
     },
@@ -329,13 +332,13 @@ function writeFixture({ manifest, sdkDependencies = [], mcpDependencies = [], su
   mkdirSync(join(root, "packages", "python", "sdk"), { recursive: true });
   mkdirSync(join(root, "packages", "python", "mcp"), { recursive: true });
   mkdirSync(join(root, "packages", "python", "langchain"), { recursive: true });
-  const coreVersion = manifest["packages/python/core"] ?? "1.2.0";
+  const coreVersion = manifest["packages/python/core"];
   const gatewayCoreDependency = `"qubrics-core>=${coreVersion},<${Number(coreVersion.split(".")[0]) + 1}.0.0"`;
   for (const surface of ["sending", "mailbox", "management", "gateway"]) {
     mkdirSync(join(root, "packages", "python", surface), { recursive: true });
     writeFileSync(
       join(root, "packages", "python", surface, "pyproject.toml"),
-      `dependencies = [\n  ${surfaceCoreDependencies[surface] ?? (surface === "gateway" ? gatewayCoreDependency : '"qubrics-core>=1.2.0,<2.0.0"')}\n]\n`,
+      `dependencies = [\n  ${surfaceCoreDependencies[surface] ?? gatewayCoreDependency}\n]\n`,
     );
   }
   writeFileSync(

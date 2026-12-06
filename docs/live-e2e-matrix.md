@@ -32,21 +32,24 @@ Available successful CLI JSON records selective resource ownership even when int
 
 ## Summary
 
-- Operations: 126 total; 124 OpenAPI operations and 2 custom MCP operation.
-- OpenAPI operations by surface: management 63, mailbox 53, sending 8.
+- Operations: 132 total; 130 OpenAPI operations and 2 custom MCP operation.
+- OpenAPI operations by surface: gateway 6, management 63, mailbox 53, sending 8.
 - CLI adapters required per available OpenAPI operation.
 - Applicable MCP operation pairs: 66 (not a unique tool count).
 - Default executable live operations: 63.
-- Blocked behind safety gates: 63.
+- Blocked behind safety gates: 69.
 - Withheld operations (no applicable adapters): 0.
 - Fixture setup sources: mailboxSubmissionId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_STAGING_SEND=1; SENDMUX_LIVE_E2E_FIXTURE_SEND_TO allowlist), managementWebhookDeliveryId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_LIVE_E2E_WEBHOOK_URL allowlist), managementWebhookId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_LIVE_E2E_WEBHOOK_URL allowlist).
-- Risks: binary 11, destructive 10, mutation 34, read 65, send 5, stream 1.
-- Modes: binary_fixture 11, create_cleanup 9, destructive_cleanup_only 10, mutation_fixture 14, read 40, read_fixture 25, send 5, stream 1, update_restore 11.
+- Risks: binary 11, destructive 10, mutation 40, read 65, send 5, stream 1.
+- Modes: binary_fixture 11, create_cleanup 9, destructive_cleanup_only 10, mutation_fixture 20, read 40, read_fixture 25, send 5, stream 1, update_restore 11.
 
 ## Matrix
 
 | Surface | Operation | Method | Path | Mode | Risk | SDK | CLI | MCP | Gates | Fixture ownership |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gateway | `execute` | POST | `/v1/execute` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
+| gateway | `getSupplierOrder` | POST | `/v1/account/get-supplier-order` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
+| gateway | `listUsage` | POST | `/v1/account/usage` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | mailbox | `mailboxBatchDeleteMessages` | POST | `/mailbox/messages:batch-delete` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | mailbox_batch_delete_messages | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry; SENDMUX_STAGING_SEND=1 | fixture |
 | mailbox | `mailboxBatchGetMessages` | POST | `/mailbox/messages:batch-get` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | mailbox_batch_get_messages | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry; SENDMUX_STAGING_SEND=1 | fixture |
 | mailbox | `mailboxBatchUpdateMessages` | POST | `/mailbox/messages:batch-update` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | mailbox_batch_update_messages | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry; SENDMUX_STAGING_SEND=1 | fixture |
@@ -165,6 +168,7 @@ Available successful CLI JSON records selective resource ownership even when int
 | management | `managementUpdateProvider` | PATCH | `/providers/{public_id}` | update_restore | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |
 | management | `managementUpdateWebhook` | PATCH | `/webhooks/{public_id}` | update_restore | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |
 | management | `managementVerifyDomain` | POST | `/domains/{public_id}/verify` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | management_verify_domain | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
+| gateway | `search` | POST | `/v1/search` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | sending | `sendingCompleteAttachmentUpload` | PUT | `/emails/attachment-uploads/{upload_id}` | binary_fixture | binary | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_BINARY=1; E2E resource ownership registry | restore-original |
 | sending | `sendingCreateAttachmentUpload` | POST | `/emails/attachment-uploads` | binary_fixture | binary | typescript, python, go, php, ruby | yes | sending_create_attachment_upload | SENDMUX_LIVE_E2E_BINARY=1; E2E resource ownership registry | e2e-created |
 | sending | `sendingGetAttachment` | GET | `/emails/attachments/{attachment_id}` | binary_fixture | binary | typescript, python, go, php, ruby | yes | sending_get_attachment | SENDMUX_LIVE_E2E_BINARY=1; E2E resource ownership registry | fixture |
@@ -173,3 +177,5 @@ Available successful CLI JSON records selective resource ownership even when int
 | sending | `sendingSendEmail` | POST | `/emails/send` | send | send | typescript, python, go, php, ruby | yes | sending_send_email | SENDMUX_STAGING_SEND=1; SENDMUX_LIVE_E2E_FIXTURE_SEND_TO allowlist | fixture |
 | sending | `sendingSendEmailBatch` | POST | `/emails/send/batch` | send | send | typescript, python, go, php, ruby | yes | sending_send_email_batch | SENDMUX_STAGING_SEND=1; SENDMUX_LIVE_E2E_FIXTURE_SEND_TO allowlist | fixture |
 | sending | `sendingUploadAttachment` | POST | `/emails/attachments` | binary_fixture | binary | typescript, python, go, php, ruby | yes | sending_upload_attachment | SENDMUX_LIVE_E2E_BINARY=1; E2E resource ownership registry | e2e-created |
+| gateway | `setSupplierOrder` | POST | `/v1/account/set-supplier-order` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
+| gateway | `validateEmail` | POST | `/v1/enrichment/validate-email` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
