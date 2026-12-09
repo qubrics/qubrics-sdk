@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.1](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.1.0...python-mcp-v3.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **mcp:** regenerate the MCP contract for the released version ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([#460](https://github.com/qubrics/qubrics-sdk/issues/460)) ([43165da](https://github.com/qubrics/qubrics-sdk/commit/43165daea99f3bb92d6695cfde1d9c6a9b00f5ea))
+
 ## [3.1.0](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.0.1...python-mcp-v3.1.0) (2026-12-09)
 
 
