@@ -10,7 +10,8 @@
   "always-link-local": true,
   "plugins": [
     {
-      "type": "node-workspace"
+      "type": "node-workspace",
+      "merge": true
     }
   ],
   "group-pull-request-title-pattern": "chore: release ${branch}",
