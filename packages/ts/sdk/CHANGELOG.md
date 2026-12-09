@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.1.0](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.0.0...ts-sdk-v3.1.0) (2026-12-09)
+
+
+### Features
+
+* add gateway SDK surfaces ([9bec360](https://github.com/qubrics/qubrics-sdk/commit/9bec360c0aab56f0556a8129e4afa8ea2ae88bac))
+
+
+### Bug Fixes
+
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.1.1
+    * @qubrics/gateway bumped to 1.0.1
+    * @qubrics/mailbox bumped to 3.1.1
+    * @qubrics/management bumped to 3.1.1
+    * @qubrics/sending bumped to 2.0.2
+
 ## [3.0.0](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v2.0.2...ts-sdk-v3.0.0) (2026-11-09)
 
 
