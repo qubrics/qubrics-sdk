@@ -26,13 +26,16 @@ module Qubrics::Management::Generated
     # Scopes from the permission catalogue.
     attr_accessor :scopes
 
+    attr_accessor :spend_limit
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'expires_at' => :'expires_at',
         :'name' => :'name',
         :'resources' => :'resources',
-        :'scopes' => :'scopes'
+        :'scopes' => :'scopes',
+        :'spend_limit' => :'spend_limit'
       }
     end
 
@@ -52,7 +55,8 @@ module Qubrics::Management::Generated
         :'expires_at' => :'Time',
         :'name' => :'String',
         :'resources' => :'Array<TeamKeyResource>',
-        :'scopes' => :'Array<String>'
+        :'scopes' => :'Array<String>',
+        :'spend_limit' => :'CreateTeamKeyRequestSpendLimit'
       }
     end
 
@@ -60,6 +64,7 @@ module Qubrics::Management::Generated
     def self.openapi_nullable
       Set.new([
         :'expires_at',
+        :'spend_limit'
       ])
     end
 
@@ -97,6 +102,10 @@ module Qubrics::Management::Generated
         if (value = attributes[:'scopes']).is_a?(Array)
           self.scopes = value
         end
+      end
+
+      if attributes.key?(:'spend_limit')
+        self.spend_limit = attributes[:'spend_limit']
       end
     end
 
@@ -181,7 +190,8 @@ module Qubrics::Management::Generated
           expires_at == o.expires_at &&
           name == o.name &&
           resources == o.resources &&
-          scopes == o.scopes
+          scopes == o.scopes &&
+          spend_limit == o.spend_limit
     end
 
     # @see the `==` method
@@ -193,7 +203,7 @@ module Qubrics::Management::Generated
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [expires_at, name, resources, scopes].hash
+      [expires_at, name, resources, scopes, spend_limit].hash
     end
 
     # Builds the object from hash

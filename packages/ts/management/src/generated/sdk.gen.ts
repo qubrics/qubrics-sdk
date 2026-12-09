@@ -237,7 +237,7 @@ export const managementListApiKeys = <ThrowOnError extends boolean = false>(opti
 /**
  * Create an API key
  *
- * Creates a team API key and returns its secret once. The calling key limits the scopes, resources and expiry it can grant. A created key remains active if the key that created it is revoked.
+ * Creates a team API key and returns its secret once. The calling key limits the scopes, resources, expiry and spend limit it can grant. A created key remains active if the key that created it is revoked. Each key has its own spend limit. The team wallet is the overall cap.
  */
 export const managementCreateApiKey = <ThrowOnError extends boolean = false>(options: Options<ManagementCreateApiKeyData, ThrowOnError>) => (options.client ?? client).post<ManagementCreateApiKeyResponses, ManagementCreateApiKeyErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -274,7 +274,7 @@ export const managementGetApiKey = <ThrowOnError extends boolean = false>(option
 /**
  * Update an API key
  *
- * Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail password keys can be revoked only.
+ * Updates the supplied fields. A capped caller can grant only the same or a lower amount and the same or a shorter period. Use If-Match with an ETag from GET to reject changes to key settings since the last read. Mail password keys can be revoked only.
  */
 export const managementUpdateApiKey = <ThrowOnError extends boolean = false>(options: Options<ManagementUpdateApiKeyData, ThrowOnError>) => (options.client ?? client).patch<ManagementUpdateApiKeyResponses, ManagementUpdateApiKeyErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],

@@ -1254,6 +1254,8 @@ type CreateTeamKeyRequest struct {
 	Resources []TeamKeyResource `json:"resources"`
 	// Scopes from the permission catalogue.
 	Scopes []string `json:"scopes"`
+	// Set a spend limit and its period. Use null for a key with no limit.
+	SpendLimit OptNilCreateTeamKeyRequestSpendLimit `json:"spend_limit"`
 }
 
 // GetExpiresAt returns the value of ExpiresAt.
@@ -1276,6 +1278,11 @@ func (s *CreateTeamKeyRequest) GetScopes() []string {
 	return s.Scopes
 }
 
+// GetSpendLimit returns the value of SpendLimit.
+func (s *CreateTeamKeyRequest) GetSpendLimit() OptNilCreateTeamKeyRequestSpendLimit {
+	return s.SpendLimit
+}
+
 // SetExpiresAt sets the value of ExpiresAt.
 func (s *CreateTeamKeyRequest) SetExpiresAt(val OptNilDateTime) {
 	s.ExpiresAt = val
@@ -1296,6 +1303,81 @@ func (s *CreateTeamKeyRequest) SetScopes(val []string) {
 	s.Scopes = val
 }
 
+// SetSpendLimit sets the value of SpendLimit.
+func (s *CreateTeamKeyRequest) SetSpendLimit(val OptNilCreateTeamKeyRequestSpendLimit) {
+	s.SpendLimit = val
+}
+
+// Set a spend limit and its period. Use null for a key with no limit.
+type CreateTeamKeyRequestSpendLimit struct {
+	// Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.
+	LimitMicrodollars string `json:"limit_microdollars"`
+	// The spend limit resets at the start of each UTC day or month.
+	Period CreateTeamKeyRequestSpendLimitPeriod `json:"period"`
+}
+
+// GetLimitMicrodollars returns the value of LimitMicrodollars.
+func (s *CreateTeamKeyRequestSpendLimit) GetLimitMicrodollars() string {
+	return s.LimitMicrodollars
+}
+
+// GetPeriod returns the value of Period.
+func (s *CreateTeamKeyRequestSpendLimit) GetPeriod() CreateTeamKeyRequestSpendLimitPeriod {
+	return s.Period
+}
+
+// SetLimitMicrodollars sets the value of LimitMicrodollars.
+func (s *CreateTeamKeyRequestSpendLimit) SetLimitMicrodollars(val string) {
+	s.LimitMicrodollars = val
+}
+
+// SetPeriod sets the value of Period.
+func (s *CreateTeamKeyRequestSpendLimit) SetPeriod(val CreateTeamKeyRequestSpendLimitPeriod) {
+	s.Period = val
+}
+
+// The spend limit resets at the start of each UTC day or month.
+type CreateTeamKeyRequestSpendLimitPeriod string
+
+const (
+	CreateTeamKeyRequestSpendLimitPeriodDay   CreateTeamKeyRequestSpendLimitPeriod = "day"
+	CreateTeamKeyRequestSpendLimitPeriodMonth CreateTeamKeyRequestSpendLimitPeriod = "month"
+)
+
+// AllValues returns all CreateTeamKeyRequestSpendLimitPeriod values.
+func (CreateTeamKeyRequestSpendLimitPeriod) AllValues() []CreateTeamKeyRequestSpendLimitPeriod {
+	return []CreateTeamKeyRequestSpendLimitPeriod{
+		CreateTeamKeyRequestSpendLimitPeriodDay,
+		CreateTeamKeyRequestSpendLimitPeriodMonth,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreateTeamKeyRequestSpendLimitPeriod) MarshalText() ([]byte, error) {
+	switch s {
+	case CreateTeamKeyRequestSpendLimitPeriodDay:
+		return []byte(s), nil
+	case CreateTeamKeyRequestSpendLimitPeriodMonth:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreateTeamKeyRequestSpendLimitPeriod) UnmarshalText(data []byte) error {
+	switch CreateTeamKeyRequestSpendLimitPeriod(data) {
+	case CreateTeamKeyRequestSpendLimitPeriodDay:
+		*s = CreateTeamKeyRequestSpendLimitPeriodDay
+		return nil
+	case CreateTeamKeyRequestSpendLimitPeriodMonth:
+		*s = CreateTeamKeyRequestSpendLimitPeriodMonth
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/CreatedTeamKey
 type CreatedTeamKey struct {
 	CreatedAt NilDateTime `json:"created_at"`
@@ -1312,9 +1394,10 @@ type CreatedTeamKey struct {
 	RevokedAt               NilDateTime `json:"revoked_at"`
 	Scopes                  []string    `json:"scopes"`
 	// API key secret. Store it securely when you create it.
-	Secret string             `json:"secret"`
-	Suffix string             `json:"suffix"`
-	Type   CreatedTeamKeyType `json:"type"`
+	Secret     string                      `json:"secret"`
+	SpendLimit OptCreatedTeamKeySpendLimit `json:"spend_limit"`
+	Suffix     string                      `json:"suffix"`
+	Type       CreatedTeamKeyType          `json:"type"`
 }
 
 // GetCreatedAt returns the value of CreatedAt.
@@ -1370,6 +1453,11 @@ func (s *CreatedTeamKey) GetScopes() []string {
 // GetSecret returns the value of Secret.
 func (s *CreatedTeamKey) GetSecret() string {
 	return s.Secret
+}
+
+// GetSpendLimit returns the value of SpendLimit.
+func (s *CreatedTeamKey) GetSpendLimit() OptCreatedTeamKeySpendLimit {
+	return s.SpendLimit
 }
 
 // GetSuffix returns the value of Suffix.
@@ -1435,6 +1523,11 @@ func (s *CreatedTeamKey) SetScopes(val []string) {
 // SetSecret sets the value of Secret.
 func (s *CreatedTeamKey) SetSecret(val string) {
 	s.Secret = val
+}
+
+// SetSpendLimit sets the value of SpendLimit.
+func (s *CreatedTeamKey) SetSpendLimit(val OptCreatedTeamKeySpendLimit) {
+	s.SpendLimit = val
 }
 
 // SetSuffix sets the value of Suffix.
@@ -1561,6 +1654,112 @@ const (
 func (CreatedTeamKeyResponseOk) AllValues() []CreatedTeamKeyResponseOk {
 	return []CreatedTeamKeyResponseOk{
 		CreatedTeamKeyResponseOkTrue,
+	}
+}
+
+type CreatedTeamKeySpendLimit struct {
+	// Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.
+	LimitMicrodollars string `json:"limit_microdollars"`
+	// The spend limit resets at the start of each UTC day or month.
+	Period CreatedTeamKeySpendLimitPeriod `json:"period"`
+	// When the current spend period ends.
+	ResetsAt time.Time `json:"resets_at"`
+	// Whether current-period spend could be read.
+	SpendAvailable bool `json:"spend_available"`
+	// Settled spend in the current period, in microdollars as a decimal string. Present when spend is
+	// available.
+	SpentMicrodollars OptString `json:"spent_microdollars"`
+}
+
+// GetLimitMicrodollars returns the value of LimitMicrodollars.
+func (s *CreatedTeamKeySpendLimit) GetLimitMicrodollars() string {
+	return s.LimitMicrodollars
+}
+
+// GetPeriod returns the value of Period.
+func (s *CreatedTeamKeySpendLimit) GetPeriod() CreatedTeamKeySpendLimitPeriod {
+	return s.Period
+}
+
+// GetResetsAt returns the value of ResetsAt.
+func (s *CreatedTeamKeySpendLimit) GetResetsAt() time.Time {
+	return s.ResetsAt
+}
+
+// GetSpendAvailable returns the value of SpendAvailable.
+func (s *CreatedTeamKeySpendLimit) GetSpendAvailable() bool {
+	return s.SpendAvailable
+}
+
+// GetSpentMicrodollars returns the value of SpentMicrodollars.
+func (s *CreatedTeamKeySpendLimit) GetSpentMicrodollars() OptString {
+	return s.SpentMicrodollars
+}
+
+// SetLimitMicrodollars sets the value of LimitMicrodollars.
+func (s *CreatedTeamKeySpendLimit) SetLimitMicrodollars(val string) {
+	s.LimitMicrodollars = val
+}
+
+// SetPeriod sets the value of Period.
+func (s *CreatedTeamKeySpendLimit) SetPeriod(val CreatedTeamKeySpendLimitPeriod) {
+	s.Period = val
+}
+
+// SetResetsAt sets the value of ResetsAt.
+func (s *CreatedTeamKeySpendLimit) SetResetsAt(val time.Time) {
+	s.ResetsAt = val
+}
+
+// SetSpendAvailable sets the value of SpendAvailable.
+func (s *CreatedTeamKeySpendLimit) SetSpendAvailable(val bool) {
+	s.SpendAvailable = val
+}
+
+// SetSpentMicrodollars sets the value of SpentMicrodollars.
+func (s *CreatedTeamKeySpendLimit) SetSpentMicrodollars(val OptString) {
+	s.SpentMicrodollars = val
+}
+
+// The spend limit resets at the start of each UTC day or month.
+type CreatedTeamKeySpendLimitPeriod string
+
+const (
+	CreatedTeamKeySpendLimitPeriodDay   CreatedTeamKeySpendLimitPeriod = "day"
+	CreatedTeamKeySpendLimitPeriodMonth CreatedTeamKeySpendLimitPeriod = "month"
+)
+
+// AllValues returns all CreatedTeamKeySpendLimitPeriod values.
+func (CreatedTeamKeySpendLimitPeriod) AllValues() []CreatedTeamKeySpendLimitPeriod {
+	return []CreatedTeamKeySpendLimitPeriod{
+		CreatedTeamKeySpendLimitPeriodDay,
+		CreatedTeamKeySpendLimitPeriodMonth,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s CreatedTeamKeySpendLimitPeriod) MarshalText() ([]byte, error) {
+	switch s {
+	case CreatedTeamKeySpendLimitPeriodDay:
+		return []byte(s), nil
+	case CreatedTeamKeySpendLimitPeriodMonth:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *CreatedTeamKeySpendLimitPeriod) UnmarshalText(data []byte) error {
+	switch CreatedTeamKeySpendLimitPeriod(data) {
+	case CreatedTeamKeySpendLimitPeriodDay:
+		*s = CreatedTeamKeySpendLimitPeriodDay
+		return nil
+	case CreatedTeamKeySpendLimitPeriodMonth:
+		*s = CreatedTeamKeySpendLimitPeriodMonth
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
 	}
 }
 
@@ -9911,6 +10110,52 @@ func (o OptBool) Or(d bool) bool {
 	return d
 }
 
+// NewOptCreatedTeamKeySpendLimit returns new OptCreatedTeamKeySpendLimit with value set to v.
+func NewOptCreatedTeamKeySpendLimit(v CreatedTeamKeySpendLimit) OptCreatedTeamKeySpendLimit {
+	return OptCreatedTeamKeySpendLimit{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptCreatedTeamKeySpendLimit is optional CreatedTeamKeySpendLimit.
+type OptCreatedTeamKeySpendLimit struct {
+	Value CreatedTeamKeySpendLimit
+	Set   bool
+}
+
+// IsSet returns true if OptCreatedTeamKeySpendLimit was set.
+func (o OptCreatedTeamKeySpendLimit) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptCreatedTeamKeySpendLimit) Reset() {
+	var v CreatedTeamKeySpendLimit
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptCreatedTeamKeySpendLimit) SetTo(v CreatedTeamKeySpendLimit) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptCreatedTeamKeySpendLimit) Get() (v CreatedTeamKeySpendLimit, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptCreatedTeamKeySpendLimit) Or(d CreatedTeamKeySpendLimit) CreatedTeamKeySpendLimit {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptInt returns new OptInt with value set to v.
 func NewOptInt(v int) OptInt {
 	return OptInt{
@@ -10923,6 +11168,69 @@ func (o OptManagementUpdateDomainReq) Or(d ManagementUpdateDomainReq) Management
 	return d
 }
 
+// NewOptNilCreateTeamKeyRequestSpendLimit returns new OptNilCreateTeamKeyRequestSpendLimit with value set to v.
+func NewOptNilCreateTeamKeyRequestSpendLimit(v CreateTeamKeyRequestSpendLimit) OptNilCreateTeamKeyRequestSpendLimit {
+	return OptNilCreateTeamKeyRequestSpendLimit{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilCreateTeamKeyRequestSpendLimit is optional nullable CreateTeamKeyRequestSpendLimit.
+type OptNilCreateTeamKeyRequestSpendLimit struct {
+	Value CreateTeamKeyRequestSpendLimit
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilCreateTeamKeyRequestSpendLimit was set.
+func (o OptNilCreateTeamKeyRequestSpendLimit) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilCreateTeamKeyRequestSpendLimit) Reset() {
+	var v CreateTeamKeyRequestSpendLimit
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilCreateTeamKeyRequestSpendLimit) SetTo(v CreateTeamKeyRequestSpendLimit) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilCreateTeamKeyRequestSpendLimit) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilCreateTeamKeyRequestSpendLimit) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v CreateTeamKeyRequestSpendLimit
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilCreateTeamKeyRequestSpendLimit) Get() (v CreateTeamKeyRequestSpendLimit, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilCreateTeamKeyRequestSpendLimit) Or(d CreateTeamKeyRequestSpendLimit) CreateTeamKeyRequestSpendLimit {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptNilDateTime returns new OptNilDateTime with value set to v.
 func NewOptNilDateTime(v time.Time) OptNilDateTime {
 	return OptNilDateTime{
@@ -11169,6 +11477,69 @@ func (o OptNilString) Get() (v string, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptNilString) Or(d string) string {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilUpdateTeamKeyRequestSpendLimit returns new OptNilUpdateTeamKeyRequestSpendLimit with value set to v.
+func NewOptNilUpdateTeamKeyRequestSpendLimit(v UpdateTeamKeyRequestSpendLimit) OptNilUpdateTeamKeyRequestSpendLimit {
+	return OptNilUpdateTeamKeyRequestSpendLimit{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilUpdateTeamKeyRequestSpendLimit is optional nullable UpdateTeamKeyRequestSpendLimit.
+type OptNilUpdateTeamKeyRequestSpendLimit struct {
+	Value UpdateTeamKeyRequestSpendLimit
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilUpdateTeamKeyRequestSpendLimit was set.
+func (o OptNilUpdateTeamKeyRequestSpendLimit) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilUpdateTeamKeyRequestSpendLimit) Reset() {
+	var v UpdateTeamKeyRequestSpendLimit
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilUpdateTeamKeyRequestSpendLimit) SetTo(v UpdateTeamKeyRequestSpendLimit) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilUpdateTeamKeyRequestSpendLimit) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilUpdateTeamKeyRequestSpendLimit) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v UpdateTeamKeyRequestSpendLimit
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilUpdateTeamKeyRequestSpendLimit) Get() (v UpdateTeamKeyRequestSpendLimit, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilUpdateTeamKeyRequestSpendLimit) Or(d UpdateTeamKeyRequestSpendLimit) UpdateTeamKeyRequestSpendLimit {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -12089,6 +12460,52 @@ func (o OptString) Get() (v string, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptString) Or(d string) string {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptTeamKeySpendLimit returns new OptTeamKeySpendLimit with value set to v.
+func NewOptTeamKeySpendLimit(v TeamKeySpendLimit) OptTeamKeySpendLimit {
+	return OptTeamKeySpendLimit{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptTeamKeySpendLimit is optional TeamKeySpendLimit.
+type OptTeamKeySpendLimit struct {
+	Value TeamKeySpendLimit
+	Set   bool
+}
+
+// IsSet returns true if OptTeamKeySpendLimit was set.
+func (o OptTeamKeySpendLimit) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptTeamKeySpendLimit) Reset() {
+	var v TeamKeySpendLimit
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptTeamKeySpendLimit) SetTo(v TeamKeySpendLimit) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptTeamKeySpendLimit) Get() (v TeamKeySpendLimit, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptTeamKeySpendLimit) Or(d TeamKeySpendLimit) TeamKeySpendLimit {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -17769,11 +18186,12 @@ type TeamKey struct {
 	Resources      []TeamKeyResource `json:"resources"`
 	// Resource types with a restriction. A listed type with no entries in resources has no grant for
 	// that type.
-	RestrictedResourceTypes []string    `json:"restricted_resource_types"`
-	RevokedAt               NilDateTime `json:"revoked_at"`
-	Scopes                  []string    `json:"scopes"`
-	Suffix                  string      `json:"suffix"`
-	Type                    TeamKeyType `json:"type"`
+	RestrictedResourceTypes []string             `json:"restricted_resource_types"`
+	RevokedAt               NilDateTime          `json:"revoked_at"`
+	Scopes                  []string             `json:"scopes"`
+	SpendLimit              OptTeamKeySpendLimit `json:"spend_limit"`
+	Suffix                  string               `json:"suffix"`
+	Type                    TeamKeyType          `json:"type"`
 }
 
 // GetCreatedAt returns the value of CreatedAt.
@@ -17824,6 +18242,11 @@ func (s *TeamKey) GetRevokedAt() NilDateTime {
 // GetScopes returns the value of Scopes.
 func (s *TeamKey) GetScopes() []string {
 	return s.Scopes
+}
+
+// GetSpendLimit returns the value of SpendLimit.
+func (s *TeamKey) GetSpendLimit() OptTeamKeySpendLimit {
+	return s.SpendLimit
 }
 
 // GetSuffix returns the value of Suffix.
@@ -17884,6 +18307,11 @@ func (s *TeamKey) SetRevokedAt(val NilDateTime) {
 // SetScopes sets the value of Scopes.
 func (s *TeamKey) SetScopes(val []string) {
 	s.Scopes = val
+}
+
+// SetSpendLimit sets the value of SpendLimit.
+func (s *TeamKey) SetSpendLimit(val OptTeamKeySpendLimit) {
+	s.SpendLimit = val
 }
 
 // SetSuffix sets the value of Suffix.
@@ -18139,6 +18567,112 @@ const (
 func (TeamKeyResponseOk) AllValues() []TeamKeyResponseOk {
 	return []TeamKeyResponseOk{
 		TeamKeyResponseOkTrue,
+	}
+}
+
+type TeamKeySpendLimit struct {
+	// Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.
+	LimitMicrodollars string `json:"limit_microdollars"`
+	// The spend limit resets at the start of each UTC day or month.
+	Period TeamKeySpendLimitPeriod `json:"period"`
+	// When the current spend period ends.
+	ResetsAt time.Time `json:"resets_at"`
+	// Whether current-period spend could be read.
+	SpendAvailable bool `json:"spend_available"`
+	// Settled spend in the current period, in microdollars as a decimal string. Present when spend is
+	// available.
+	SpentMicrodollars OptString `json:"spent_microdollars"`
+}
+
+// GetLimitMicrodollars returns the value of LimitMicrodollars.
+func (s *TeamKeySpendLimit) GetLimitMicrodollars() string {
+	return s.LimitMicrodollars
+}
+
+// GetPeriod returns the value of Period.
+func (s *TeamKeySpendLimit) GetPeriod() TeamKeySpendLimitPeriod {
+	return s.Period
+}
+
+// GetResetsAt returns the value of ResetsAt.
+func (s *TeamKeySpendLimit) GetResetsAt() time.Time {
+	return s.ResetsAt
+}
+
+// GetSpendAvailable returns the value of SpendAvailable.
+func (s *TeamKeySpendLimit) GetSpendAvailable() bool {
+	return s.SpendAvailable
+}
+
+// GetSpentMicrodollars returns the value of SpentMicrodollars.
+func (s *TeamKeySpendLimit) GetSpentMicrodollars() OptString {
+	return s.SpentMicrodollars
+}
+
+// SetLimitMicrodollars sets the value of LimitMicrodollars.
+func (s *TeamKeySpendLimit) SetLimitMicrodollars(val string) {
+	s.LimitMicrodollars = val
+}
+
+// SetPeriod sets the value of Period.
+func (s *TeamKeySpendLimit) SetPeriod(val TeamKeySpendLimitPeriod) {
+	s.Period = val
+}
+
+// SetResetsAt sets the value of ResetsAt.
+func (s *TeamKeySpendLimit) SetResetsAt(val time.Time) {
+	s.ResetsAt = val
+}
+
+// SetSpendAvailable sets the value of SpendAvailable.
+func (s *TeamKeySpendLimit) SetSpendAvailable(val bool) {
+	s.SpendAvailable = val
+}
+
+// SetSpentMicrodollars sets the value of SpentMicrodollars.
+func (s *TeamKeySpendLimit) SetSpentMicrodollars(val OptString) {
+	s.SpentMicrodollars = val
+}
+
+// The spend limit resets at the start of each UTC day or month.
+type TeamKeySpendLimitPeriod string
+
+const (
+	TeamKeySpendLimitPeriodDay   TeamKeySpendLimitPeriod = "day"
+	TeamKeySpendLimitPeriodMonth TeamKeySpendLimitPeriod = "month"
+)
+
+// AllValues returns all TeamKeySpendLimitPeriod values.
+func (TeamKeySpendLimitPeriod) AllValues() []TeamKeySpendLimitPeriod {
+	return []TeamKeySpendLimitPeriod{
+		TeamKeySpendLimitPeriodDay,
+		TeamKeySpendLimitPeriodMonth,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s TeamKeySpendLimitPeriod) MarshalText() ([]byte, error) {
+	switch s {
+	case TeamKeySpendLimitPeriodDay:
+		return []byte(s), nil
+	case TeamKeySpendLimitPeriodMonth:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *TeamKeySpendLimitPeriod) UnmarshalText(data []byte) error {
+	switch TeamKeySpendLimitPeriod(data) {
+	case TeamKeySpendLimitPeriodDay:
+		*s = TeamKeySpendLimitPeriodDay
+		return nil
+	case TeamKeySpendLimitPeriodMonth:
+		*s = TeamKeySpendLimitPeriodMonth
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
 	}
 }
 
@@ -18591,6 +19125,8 @@ type UpdateTeamKeyRequest struct {
 	Resources []TeamKeyResource `json:"resources"`
 	// Scopes from the permission catalogue.
 	Scopes []string `json:"scopes"`
+	// Set a spend limit and its period. Use null for a key with no limit.
+	SpendLimit OptNilUpdateTeamKeyRequestSpendLimit `json:"spend_limit"`
 }
 
 // GetExpiresAt returns the value of ExpiresAt.
@@ -18613,6 +19149,11 @@ func (s *UpdateTeamKeyRequest) GetScopes() []string {
 	return s.Scopes
 }
 
+// GetSpendLimit returns the value of SpendLimit.
+func (s *UpdateTeamKeyRequest) GetSpendLimit() OptNilUpdateTeamKeyRequestSpendLimit {
+	return s.SpendLimit
+}
+
 // SetExpiresAt sets the value of ExpiresAt.
 func (s *UpdateTeamKeyRequest) SetExpiresAt(val OptNilDateTime) {
 	s.ExpiresAt = val
@@ -18631,6 +19172,81 @@ func (s *UpdateTeamKeyRequest) SetResources(val []TeamKeyResource) {
 // SetScopes sets the value of Scopes.
 func (s *UpdateTeamKeyRequest) SetScopes(val []string) {
 	s.Scopes = val
+}
+
+// SetSpendLimit sets the value of SpendLimit.
+func (s *UpdateTeamKeyRequest) SetSpendLimit(val OptNilUpdateTeamKeyRequestSpendLimit) {
+	s.SpendLimit = val
+}
+
+// Set a spend limit and its period. Use null for a key with no limit.
+type UpdateTeamKeyRequestSpendLimit struct {
+	// Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.
+	LimitMicrodollars string `json:"limit_microdollars"`
+	// The spend limit resets at the start of each UTC day or month.
+	Period UpdateTeamKeyRequestSpendLimitPeriod `json:"period"`
+}
+
+// GetLimitMicrodollars returns the value of LimitMicrodollars.
+func (s *UpdateTeamKeyRequestSpendLimit) GetLimitMicrodollars() string {
+	return s.LimitMicrodollars
+}
+
+// GetPeriod returns the value of Period.
+func (s *UpdateTeamKeyRequestSpendLimit) GetPeriod() UpdateTeamKeyRequestSpendLimitPeriod {
+	return s.Period
+}
+
+// SetLimitMicrodollars sets the value of LimitMicrodollars.
+func (s *UpdateTeamKeyRequestSpendLimit) SetLimitMicrodollars(val string) {
+	s.LimitMicrodollars = val
+}
+
+// SetPeriod sets the value of Period.
+func (s *UpdateTeamKeyRequestSpendLimit) SetPeriod(val UpdateTeamKeyRequestSpendLimitPeriod) {
+	s.Period = val
+}
+
+// The spend limit resets at the start of each UTC day or month.
+type UpdateTeamKeyRequestSpendLimitPeriod string
+
+const (
+	UpdateTeamKeyRequestSpendLimitPeriodDay   UpdateTeamKeyRequestSpendLimitPeriod = "day"
+	UpdateTeamKeyRequestSpendLimitPeriodMonth UpdateTeamKeyRequestSpendLimitPeriod = "month"
+)
+
+// AllValues returns all UpdateTeamKeyRequestSpendLimitPeriod values.
+func (UpdateTeamKeyRequestSpendLimitPeriod) AllValues() []UpdateTeamKeyRequestSpendLimitPeriod {
+	return []UpdateTeamKeyRequestSpendLimitPeriod{
+		UpdateTeamKeyRequestSpendLimitPeriodDay,
+		UpdateTeamKeyRequestSpendLimitPeriodMonth,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UpdateTeamKeyRequestSpendLimitPeriod) MarshalText() ([]byte, error) {
+	switch s {
+	case UpdateTeamKeyRequestSpendLimitPeriodDay:
+		return []byte(s), nil
+	case UpdateTeamKeyRequestSpendLimitPeriodMonth:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UpdateTeamKeyRequestSpendLimitPeriod) UnmarshalText(data []byte) error {
+	switch UpdateTeamKeyRequestSpendLimitPeriod(data) {
+	case UpdateTeamKeyRequestSpendLimitPeriodDay:
+		*s = UpdateTeamKeyRequestSpendLimitPeriodDay
+		return nil
+	case UpdateTeamKeyRequestSpendLimitPeriodMonth:
+		*s = UpdateTeamKeyRequestSpendLimitPeriodMonth
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Ref: #/components/schemas/WebhookCreateBody

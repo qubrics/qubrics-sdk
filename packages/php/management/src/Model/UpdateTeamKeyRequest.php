@@ -62,7 +62,8 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'expires_at' => '\DateTime',
         'name' => 'string',
         'resources' => '\Qubrics\Management\Model\TeamKeyResource[]',
-        'scopes' => 'string[]'
+        'scopes' => 'string[]',
+        'spend_limit' => '\Qubrics\Management\Model\CreateTeamKeyRequestSpendLimit'
     ];
 
     /**
@@ -74,7 +75,8 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'expires_at' => 'date-time',
         'name' => null,
         'resources' => null,
-        'scopes' => null
+        'scopes' => null,
+        'spend_limit' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'expires_at' => true,
         'name' => false,
         'resources' => false,
-        'scopes' => false
+        'scopes' => false,
+        'spend_limit' => true
     ];
 
     /**
@@ -168,7 +171,8 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'expires_at' => 'expires_at',
         'name' => 'name',
         'resources' => 'resources',
-        'scopes' => 'scopes'
+        'scopes' => 'scopes',
+        'spend_limit' => 'spend_limit'
     ];
 
     /**
@@ -180,7 +184,8 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'expires_at' => 'setExpiresAt',
         'name' => 'setName',
         'resources' => 'setResources',
-        'scopes' => 'setScopes'
+        'scopes' => 'setScopes',
+        'spend_limit' => 'setSpendLimit'
     ];
 
     /**
@@ -192,7 +197,8 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
         'expires_at' => 'getExpiresAt',
         'name' => 'getName',
         'resources' => 'getResources',
-        'scopes' => 'getScopes'
+        'scopes' => 'getScopes',
+        'spend_limit' => 'getSpendLimit'
     ];
 
     /**
@@ -246,6 +252,7 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('resources', $data ?? [], null);
         $this->setIfExists('scopes', $data ?? [], null);
+        $this->setIfExists('spend_limit', $data ?? [], null);
     }
 
     /**
@@ -426,6 +433,40 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
             throw new InvalidArgumentException('non-nullable scopes cannot be null');
         }
         $this->container['scopes'] = $scopes;
+
+        return $this;
+    }
+
+    /**
+     * Gets spend_limit
+     *
+     * @return \Qubrics\Management\Model\CreateTeamKeyRequestSpendLimit|null
+     */
+    public function getSpendLimit(): ?\Qubrics\Management\Model\CreateTeamKeyRequestSpendLimit
+    {
+        return $this->container['spend_limit'];
+    }
+
+    /**
+     * Sets spend_limit
+     *
+     * @param \Qubrics\Management\Model\CreateTeamKeyRequestSpendLimit|null $spend_limit spend_limit
+     *
+     * @return $this
+     */
+    public function setSpendLimit(?\Qubrics\Management\Model\CreateTeamKeyRequestSpendLimit $spend_limit): static
+    {
+        if (is_null($spend_limit)) {
+            array_push($this->openAPINullablesSetToNull, 'spend_limit');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('spend_limit', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['spend_limit'] = $spend_limit;
 
         return $this;
     }
