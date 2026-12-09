@@ -61,7 +61,7 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
     protected static array $openAPITypes = [
         'currency' => 'string',
         'microdollars' => 'float',
-        'suppliers' => '\Qubrics\Gateway\Model\SearchResponseDataInnerPriceOneOf1SuppliersInner[]'
+        'suppliers' => '\Qubrics\Gateway\Model\SearchResponseDataInnerPriceSuppliersInner[]'
     ];
 
     /**
@@ -82,8 +82,8 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
      */
     protected static array $openAPINullables = [
         'currency' => false,
-        'microdollars' => false,
-        'suppliers' => false
+        'microdollars' => true,
+        'suppliers' => true
     ];
 
     /**
@@ -286,7 +286,7 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -308,11 +308,8 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
             );
         }
 
-        if ($this->container['microdollars'] === null) {
-            $invalidProperties[] = "'microdollars' can't be null";
-        }
         $allowedValues = self::getMicrodollarsAllowableValues();
-        if (!is_null($this->container['microdollars']) && !in_array($this->container['microdollars'], $allowedValues, true)) {
+        if (!is_null($this->container['microdollars']) && !in_array($this->container['microdollars'], $allowedValues, false)) {
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'microdollars', must be one of '%s'",
                 $this->container['microdollars'],
@@ -320,9 +317,6 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
             );
         }
 
-        if ($this->container['suppliers'] === null) {
-            $invalidProperties[] = "'suppliers' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -369,9 +363,9 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets microdollars
      *
-     * @return float
+     * @return float|null
      */
-    public function getMicrodollars(): float
+    public function getMicrodollars(): ?float
     {
         return $this->container['microdollars'];
     }
@@ -379,17 +373,24 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets microdollars
      *
-     * @param float $microdollars microdollars
+     * @param float|null $microdollars microdollars
      *
      * @return $this
      */
-    public function setMicrodollars(float $microdollars): static
+    public function setMicrodollars(?float $microdollars): static
     {
         if (is_null($microdollars)) {
-            throw new InvalidArgumentException('non-nullable microdollars cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'microdollars');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('microdollars', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $allowedValues = self::getMicrodollarsAllowableValues();
-        if (!in_array($microdollars, $allowedValues, true)) {
+        if (!is_null($microdollars) && !in_array($microdollars, $allowedValues, false)) {
             $microdollars = self::MICRODOLLARS_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['microdollars'] = $microdollars;
@@ -400,9 +401,9 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets suppliers
      *
-     * @return \Qubrics\Gateway\Model\SearchResponseDataInnerPriceOneOf1SuppliersInner[]
+     * @return \Qubrics\Gateway\Model\SearchResponseDataInnerPriceSuppliersInner[]|null
      */
-    public function getSuppliers(): array
+    public function getSuppliers(): ?array
     {
         return $this->container['suppliers'];
     }
@@ -410,14 +411,21 @@ class SearchResponseDataInnerPrice implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets suppliers
      *
-     * @param \Qubrics\Gateway\Model\SearchResponseDataInnerPriceOneOf1SuppliersInner[] $suppliers suppliers
+     * @param \Qubrics\Gateway\Model\SearchResponseDataInnerPriceSuppliersInner[]|null $suppliers suppliers
      *
      * @return $this
      */
-    public function setSuppliers(array $suppliers): static
+    public function setSuppliers(?array $suppliers): static
     {
         if (is_null($suppliers)) {
-            throw new InvalidArgumentException('non-nullable suppliers cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'suppliers');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('suppliers', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['suppliers'] = $suppliers;
 

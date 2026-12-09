@@ -263,7 +263,7 @@ class AttachmentUploadIntentRequest implements ModelInterface, ArrayAccess, Json
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -288,7 +288,7 @@ class AttachmentUploadIntentRequest implements ModelInterface, ArrayAccess, Json
             $invalidProperties[] = "invalid value for 'filename', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['sha256']) && !preg_match("/^[a-f0-9]{64}$/", $this->container['sha256'])) {
+        if (!is_null($this->container['sha256']) && !preg_match("/^[a-f0-9]{64}$/u", $this->container['sha256'])) {
             $invalidProperties[] = "invalid value for 'sha256', must be conform to the pattern /^[a-f0-9]{64}$/.";
         }
 
@@ -399,7 +399,7 @@ class AttachmentUploadIntentRequest implements ModelInterface, ArrayAccess, Json
             throw new InvalidArgumentException('non-nullable sha256 cannot be null');
         }
 
-        if ((!preg_match("/^[a-f0-9]{64}$/", ObjectSerializer::toString($sha256)))) {
+        if ((!preg_match("/^[a-f0-9]{64}$/u", ObjectSerializer::toString($sha256)))) {
             throw new InvalidArgumentException("invalid value for \$sha256 when calling AttachmentUploadIntentRequest., must conform to the pattern /^[a-f0-9]{64}$/.");
         }
 

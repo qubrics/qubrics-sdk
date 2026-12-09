@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SearchResponseDataInnerPriceOneOf
+ * SearchResponseDataInnerPriceSuppliersInner
  *
  * PHP version 8.1
  *
@@ -35,14 +35,14 @@ use ReturnTypeWillChange;
 use Qubrics\Gateway\ObjectSerializer;
 
 /**
- * SearchResponseDataInnerPriceOneOf Class Doc Comment
+ * SearchResponseDataInnerPriceSuppliersInner Class Doc Comment
  *
  * @package  Qubrics\Gateway
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, JsonSerializable
+class SearchResponseDataInnerPriceSuppliersInner implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -51,7 +51,7 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'SearchResponse_data_inner_price_oneOf';
+    protected static string $openAPIModelName = 'SearchResponse_data_inner_price_suppliers_inner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -59,8 +59,8 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'currency' => 'string',
-        'microdollars' => 'float'
+        'microdollars' => 'int',
+        'supplier' => 'string'
     ];
 
     /**
@@ -69,8 +69,8 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
      * @var array<string, string|null>
      */
     protected static array $openAPIFormats = [
-        'currency' => null,
-        'microdollars' => null
+        'microdollars' => null,
+        'supplier' => null
     ];
 
     /**
@@ -79,8 +79,8 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
      * @var array<string, bool>
      */
     protected static array $openAPINullables = [
-        'currency' => false,
-        'microdollars' => false
+        'microdollars' => false,
+        'supplier' => false
     ];
 
     /**
@@ -159,8 +159,8 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
      * @var array<string, string>
      */
     protected static array $attributeMap = [
-        'currency' => 'currency',
-        'microdollars' => 'microdollars'
+        'microdollars' => 'microdollars',
+        'supplier' => 'supplier'
     ];
 
     /**
@@ -169,8 +169,8 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
      * @var array<string, string>
      */
     protected static array $setters = [
-        'currency' => 'setCurrency',
-        'microdollars' => 'setMicrodollars'
+        'microdollars' => 'setMicrodollars',
+        'supplier' => 'setSupplier'
     ];
 
     /**
@@ -179,8 +179,8 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
      * @var array<string, string>
      */
     protected static array $getters = [
-        'currency' => 'getCurrency',
-        'microdollars' => 'getMicrodollars'
+        'microdollars' => 'getMicrodollars',
+        'supplier' => 'getSupplier'
     ];
 
     /**
@@ -215,36 +215,6 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
         return self::$openAPIModelName;
     }
 
-    public const CURRENCY_USD = 'USD';
-    public const CURRENCY_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
-    public const MICRODOLLARS_NUMBER_0 = 0;
-    public const MICRODOLLARS_UNKNOWN_DEFAULT_OPEN_API = 11184809;
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getCurrencyAllowableValues()
-    {
-        return [
-            self::CURRENCY_USD,
-            self::CURRENCY_UNKNOWN_DEFAULT_OPEN_API,
-        ];
-    }
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public static function getMicrodollarsAllowableValues()
-    {
-        return [
-            self::MICRODOLLARS_NUMBER_0,
-            self::MICRODOLLARS_UNKNOWN_DEFAULT_OPEN_API,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -260,8 +230,8 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('microdollars', $data ?? [], null);
+        $this->setIfExists('supplier', $data ?? [], null);
     }
 
     /**
@@ -279,7 +249,7 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -289,30 +259,16 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
     {
         $invalidProperties = [];
 
-        if ($this->container['currency'] === null) {
-            $invalidProperties[] = "'currency' can't be null";
-        }
-        $allowedValues = self::getCurrencyAllowableValues();
-        if (!is_null($this->container['currency']) && !in_array($this->container['currency'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'currency', must be one of '%s'",
-                $this->container['currency'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['microdollars'] === null) {
             $invalidProperties[] = "'microdollars' can't be null";
         }
-        $allowedValues = self::getMicrodollarsAllowableValues();
-        if (!is_null($this->container['microdollars']) && !in_array($this->container['microdollars'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'microdollars', must be one of '%s'",
-                $this->container['microdollars'],
-                implode("', '", $allowedValues)
-            );
+        if (!is_null($this->container['microdollars']) && ($this->container['microdollars'] < 0)) {
+            $invalidProperties[] = "invalid value for 'microdollars', must be bigger than or equal to 0.";
         }
 
+        if ($this->container['supplier'] === null) {
+            $invalidProperties[] = "'supplier' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -326,42 +282,11 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
 
 
     /**
-     * Gets currency
-     *
-     * @return string
-     */
-    public function getCurrency(): string
-    {
-        return $this->container['currency'];
-    }
-
-    /**
-     * Sets currency
-     *
-     * @param string $currency currency
-     *
-     * @return $this
-     */
-    public function setCurrency(string $currency): static
-    {
-        if (is_null($currency)) {
-            throw new InvalidArgumentException('non-nullable currency cannot be null');
-        }
-        $allowedValues = self::getCurrencyAllowableValues();
-        if (!in_array($currency, $allowedValues, true)) {
-            $currency = self::CURRENCY_UNKNOWN_DEFAULT_OPEN_API;
-        }
-        $this->container['currency'] = $currency;
-
-        return $this;
-    }
-
-    /**
      * Gets microdollars
      *
-     * @return float
+     * @return int
      */
-    public function getMicrodollars(): float
+    public function getMicrodollars(): int
     {
         return $this->container['microdollars'];
     }
@@ -369,20 +294,48 @@ class SearchResponseDataInnerPriceOneOf implements ModelInterface, ArrayAccess, 
     /**
      * Sets microdollars
      *
-     * @param float $microdollars microdollars
+     * @param int $microdollars microdollars
      *
      * @return $this
      */
-    public function setMicrodollars(float $microdollars): static
+    public function setMicrodollars(int $microdollars): static
     {
         if (is_null($microdollars)) {
             throw new InvalidArgumentException('non-nullable microdollars cannot be null');
         }
-        $allowedValues = self::getMicrodollarsAllowableValues();
-        if (!in_array($microdollars, $allowedValues, true)) {
-            $microdollars = self::MICRODOLLARS_UNKNOWN_DEFAULT_OPEN_API;
+
+        if (($microdollars < 0)) {
+            throw new InvalidArgumentException('invalid value for $microdollars when calling SearchResponseDataInnerPriceSuppliersInner., must be bigger than or equal to 0.');
         }
+
         $this->container['microdollars'] = $microdollars;
+
+        return $this;
+    }
+
+    /**
+     * Gets supplier
+     *
+     * @return string
+     */
+    public function getSupplier(): string
+    {
+        return $this->container['supplier'];
+    }
+
+    /**
+     * Sets supplier
+     *
+     * @param string $supplier supplier
+     *
+     * @return $this
+     */
+    public function setSupplier(string $supplier): static
+    {
+        if (is_null($supplier)) {
+            throw new InvalidArgumentException('non-nullable supplier cannot be null');
+        }
+        $this->container['supplier'] = $supplier;
 
         return $this;
     }

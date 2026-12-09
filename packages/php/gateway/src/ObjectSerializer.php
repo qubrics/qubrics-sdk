@@ -44,7 +44,7 @@ use Qubrics\Gateway\Model\ModelInterface;
 class ObjectSerializer
 {
     /** @var string */
-    private static string $dateTimeFormat = DateTimeInterface::ATOM;
+    private static string $dateTimeFormat = DateTimeInterface::RFC3339_EXTENDED;
 
     /**
      * Change the date format
@@ -88,7 +88,7 @@ class ObjectSerializer
             foreach ($data as $property => $value) {
                 $data[$property] = self::sanitizeForSerialization($value);
             }
-            return $data;
+            return $type !== null && preg_match('/(?:\[\]$|^array<[^,>]+>)\z/', $type) ? array_values($data) : $data;
         }
 
         if (is_object($data)) {
@@ -397,6 +397,27 @@ class ObjectSerializer
             return null;
         }
 
+        if (str_contains($class, '|')) {
+            $fallback = null;
+            $lenient = null;
+            foreach (explode('|', $class) as $variant) {
+                try {
+                    $value = self::deserialize($data, $variant, $httpHeaders);
+                } catch (\InvalidArgumentException | \TypeError) {
+                    continue;
+                }
+                if (self::isValidModel($value, true)) {
+                    return $value;
+                }
+                if ($fallback === null && self::isValidModel($value, false)) {
+                    $fallback = $value;
+                }
+                $lenient ??= $value;
+            }
+            // An undeclared body still yields the first decodable variant, so callers keep status and headers.
+            return $fallback ?? $lenient ?? throw new \UnexpectedValueException("Response matches no declared model in $class");
+        }
+
         if (strcasecmp(substr($class, -2), '[]') === 0) {
             $data = is_string($data) ? json_decode($data) : $data;
 
@@ -606,5 +627,23 @@ class ObjectSerializer
         }
 
         return $qs ? substr($qs, 0, -1) : '';
+    }
+
+    // Strict mode rejects a variant whose enum setter rewrote an unknown value to the open default.
+    private static function isValidModel(mixed $value, bool $strict): bool
+    {
+        if (!$value instanceof ModelInterface || !$value->valid()) {
+            return false;
+        }
+        foreach (array_keys($value::openAPITypes()) as $property) {
+            $nested = $value[$property];
+            if ($strict && $nested === 'unknown_default_open_api') {
+                return false;
+            }
+            if ($nested instanceof ModelInterface && !self::isValidModel($nested, $strict)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

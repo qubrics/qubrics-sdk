@@ -59,10 +59,10 @@ class Execute200Response implements ModelInterface, ArrayAccess, JsonSerializabl
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\Qubrics\Gateway\Model\SupplierOrderResponseData',
+        'data' => 'array<string,mixed>',
         'meta' => '\Qubrics\Gateway\Model\RequestMeta',
         'ok' => 'bool',
-        'pagination' => '\Qubrics\Gateway\Model\UsageResponsePagination'
+        'pagination' => 'array<string,mixed>'
     ];
 
     /**
@@ -86,7 +86,7 @@ class Execute200Response implements ModelInterface, ArrayAccess, JsonSerializabl
         'data' => false,
         'meta' => false,
         'ok' => false,
-        'pagination' => false
+        'pagination' => true
     ];
 
     /**
@@ -263,7 +263,7 @@ class Execute200Response implements ModelInterface, ArrayAccess, JsonSerializabl
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -282,9 +282,6 @@ class Execute200Response implements ModelInterface, ArrayAccess, JsonSerializabl
         if ($this->container['ok'] === null) {
             $invalidProperties[] = "'ok' can't be null";
         }
-        if ($this->container['pagination'] === null) {
-            $invalidProperties[] = "'pagination' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -300,9 +297,9 @@ class Execute200Response implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets data
      *
-     * @return \Qubrics\Gateway\Model\SupplierOrderResponseData
+     * @return array<string,mixed>
      */
-    public function getData(): \Qubrics\Gateway\Model\SupplierOrderResponseData
+    public function getData(): array
     {
         return $this->container['data'];
     }
@@ -310,11 +307,11 @@ class Execute200Response implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets data
      *
-     * @param \Qubrics\Gateway\Model\SupplierOrderResponseData $data data
+     * @param array<string,mixed> $data data
      *
      * @return $this
      */
-    public function setData(\Qubrics\Gateway\Model\SupplierOrderResponseData $data): static
+    public function setData(array $data): static
     {
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');
@@ -381,9 +378,9 @@ class Execute200Response implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets pagination
      *
-     * @return \Qubrics\Gateway\Model\UsageResponsePagination
+     * @return array<string,mixed>|null
      */
-    public function getPagination(): \Qubrics\Gateway\Model\UsageResponsePagination
+    public function getPagination(): ?array
     {
         return $this->container['pagination'];
     }
@@ -391,14 +388,21 @@ class Execute200Response implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets pagination
      *
-     * @param \Qubrics\Gateway\Model\UsageResponsePagination $pagination pagination
+     * @param array<string,mixed>|null $pagination pagination
      *
      * @return $this
      */
-    public function setPagination(\Qubrics\Gateway\Model\UsageResponsePagination $pagination): static
+    public function setPagination(?array $pagination): static
     {
         if (is_null($pagination)) {
-            throw new InvalidArgumentException('non-nullable pagination cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'pagination');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('pagination', $nullablesSetToNull);
+            if ($index !== false) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['pagination'] = $pagination;
 

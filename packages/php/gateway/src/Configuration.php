@@ -285,7 +285,7 @@ class Configuration
      */
     public function setHost(string $host): static
     {
-        $this->host = $host;
+        $this->host = rtrim($host, '/');
         return $this;
     }
 

@@ -279,7 +279,7 @@ class SearchRequest implements ModelInterface, ArrayAccess, JsonSerializable
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -305,8 +305,8 @@ class SearchRequest implements ModelInterface, ArrayAccess, JsonSerializable
             $invalidProperties[] = "invalid value for 'query', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['query']) && !preg_match("/[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]/", $this->container['query'])) {
-            $invalidProperties[] = "invalid value for 'query', must be conform to the pattern /[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]/.";
+        if (!is_null($this->container['query']) && !preg_match("/[^\\x{0009}-\\x{000d}\\x{0020}\\x{0085}\\x{00a0}\\x{1680}\\x{2000}-\\x{200a}\\x{2028}\\x{2029}\\x{202f}\\x{205f}\\x{3000}]/u", $this->container['query'])) {
+            $invalidProperties[] = "invalid value for 'query', must be conform to the pattern /[^\\x{0009}-\\x{000d}\\x{0020}\\x{0085}\\x{00a0}\\x{1680}\\x{2000}-\\x{200a}\\x{2028}\\x{2029}\\x{202f}\\x{205f}\\x{3000}]/.";
         }
 
         return $invalidProperties;
@@ -412,8 +412,8 @@ class SearchRequest implements ModelInterface, ArrayAccess, JsonSerializable
         if ((mb_strlen($query) < 1)) {
             throw new InvalidArgumentException('invalid length for $query when calling SearchRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]/", ObjectSerializer::toString($query)))) {
-            throw new InvalidArgumentException("invalid value for \$query when calling SearchRequest., must conform to the pattern /[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]/.");
+        if ((!preg_match("/[^\\x{0009}-\\x{000d}\\x{0020}\\x{0085}\\x{00a0}\\x{1680}\\x{2000}-\\x{200a}\\x{2028}\\x{2029}\\x{202f}\\x{205f}\\x{3000}]/u", ObjectSerializer::toString($query)))) {
+            throw new InvalidArgumentException("invalid value for \$query when calling SearchRequest., must conform to the pattern /[^\\x{0009}-\\x{000d}\\x{0020}\\x{0085}\\x{00a0}\\x{1680}\\x{2000}-\\x{200a}\\x{2028}\\x{2029}\\x{202f}\\x{205f}\\x{3000}]/.");
         }
 
         $this->container['query'] = $query;

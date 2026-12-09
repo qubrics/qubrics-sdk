@@ -269,6 +269,7 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
         return self::$openAPIModelName;
     }
 
+    public const CODE_INSUFFICIENT_BALANCE = 'insufficient_balance';
     public const CODE_KEY_SPEND_LIMIT_EXCEEDED = 'key_spend_limit_exceeded';
     public const CODE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
@@ -280,6 +281,7 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     public static function getCodeAllowableValues()
     {
         return [
+            self::CODE_INSUFFICIENT_BALANCE,
             self::CODE_KEY_SPEND_LIMIT_EXCEEDED,
             self::CODE_UNKNOWN_DEFAULT_OPEN_API,
         ];
@@ -327,7 +329,7 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -337,16 +339,10 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     {
         $invalidProperties = [];
 
-        if ($this->container['amount_needed_microdollars'] === null) {
-            $invalidProperties[] = "'amount_needed_microdollars' can't be null";
-        }
         if (!is_null($this->container['amount_needed_microdollars']) && ($this->container['amount_needed_microdollars'] < 0)) {
             $invalidProperties[] = "invalid value for 'amount_needed_microdollars', must be bigger than or equal to 0.";
         }
 
-        if ($this->container['balance_microdollars'] === null) {
-            $invalidProperties[] = "'balance_microdollars' can't be null";
-        }
         if ($this->container['code'] === null) {
             $invalidProperties[] = "'code' can't be null";
         }
@@ -368,22 +364,10 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
         if ($this->container['retryable'] === null) {
             $invalidProperties[] = "'retryable' can't be null";
         }
-        if ($this->container['top_up_url'] === null) {
-            $invalidProperties[] = "'top_up_url' can't be null";
-        }
-        if ($this->container['limit_microdollars'] === null) {
-            $invalidProperties[] = "'limit_microdollars' can't be null";
-        }
         if (!is_null($this->container['limit_microdollars']) && ($this->container['limit_microdollars'] < 0)) {
             $invalidProperties[] = "invalid value for 'limit_microdollars', must be bigger than or equal to 0.";
         }
 
-        if ($this->container['resets_at'] === null) {
-            $invalidProperties[] = "'resets_at' can't be null";
-        }
-        if ($this->container['spent_microdollars'] === null) {
-            $invalidProperties[] = "'spent_microdollars' can't be null";
-        }
         if (!is_null($this->container['spent_microdollars']) && ($this->container['spent_microdollars'] < 0)) {
             $invalidProperties[] = "invalid value for 'spent_microdollars', must be bigger than or equal to 0.";
         }
@@ -403,9 +387,9 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets amount_needed_microdollars
      *
-     * @return int
+     * @return int|null
      */
-    public function getAmountNeededMicrodollars(): int
+    public function getAmountNeededMicrodollars(): ?int
     {
         return $this->container['amount_needed_microdollars'];
     }
@@ -413,11 +397,11 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets amount_needed_microdollars
      *
-     * @param int $amount_needed_microdollars amount_needed_microdollars
+     * @param int|null $amount_needed_microdollars amount_needed_microdollars
      *
      * @return $this
      */
-    public function setAmountNeededMicrodollars(int $amount_needed_microdollars): static
+    public function setAmountNeededMicrodollars(?int $amount_needed_microdollars): static
     {
         if (is_null($amount_needed_microdollars)) {
             throw new InvalidArgumentException('non-nullable amount_needed_microdollars cannot be null');
@@ -435,9 +419,9 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets balance_microdollars
      *
-     * @return int
+     * @return int|null
      */
-    public function getBalanceMicrodollars(): int
+    public function getBalanceMicrodollars(): ?int
     {
         return $this->container['balance_microdollars'];
     }
@@ -445,11 +429,11 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets balance_microdollars
      *
-     * @param int $balance_microdollars balance_microdollars
+     * @param int|null $balance_microdollars balance_microdollars
      *
      * @return $this
      */
-    public function setBalanceMicrodollars(int $balance_microdollars): static
+    public function setBalanceMicrodollars(?int $balance_microdollars): static
     {
         if (is_null($balance_microdollars)) {
             throw new InvalidArgumentException('non-nullable balance_microdollars cannot be null');
@@ -601,9 +585,9 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets top_up_url
      *
-     * @return string
+     * @return string|null
      */
-    public function getTopUpUrl(): string
+    public function getTopUpUrl(): ?string
     {
         return $this->container['top_up_url'];
     }
@@ -611,11 +595,11 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets top_up_url
      *
-     * @param string $top_up_url top_up_url
+     * @param string|null $top_up_url top_up_url
      *
      * @return $this
      */
-    public function setTopUpUrl(string $top_up_url): static
+    public function setTopUpUrl(?string $top_up_url): static
     {
         if (is_null($top_up_url)) {
             throw new InvalidArgumentException('non-nullable top_up_url cannot be null');
@@ -628,9 +612,9 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets limit_microdollars
      *
-     * @return int
+     * @return int|null
      */
-    public function getLimitMicrodollars(): int
+    public function getLimitMicrodollars(): ?int
     {
         return $this->container['limit_microdollars'];
     }
@@ -638,11 +622,11 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets limit_microdollars
      *
-     * @param int $limit_microdollars limit_microdollars
+     * @param int|null $limit_microdollars limit_microdollars
      *
      * @return $this
      */
-    public function setLimitMicrodollars(int $limit_microdollars): static
+    public function setLimitMicrodollars(?int $limit_microdollars): static
     {
         if (is_null($limit_microdollars)) {
             throw new InvalidArgumentException('non-nullable limit_microdollars cannot be null');
@@ -660,9 +644,9 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets resets_at
      *
-     * @return \DateTime
+     * @return \DateTime|null
      */
-    public function getResetsAt(): \DateTime
+    public function getResetsAt(): ?\DateTime
     {
         return $this->container['resets_at'];
     }
@@ -670,11 +654,11 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets resets_at
      *
-     * @param \DateTime $resets_at resets_at
+     * @param \DateTime|null $resets_at resets_at
      *
      * @return $this
      */
-    public function setResetsAt(\DateTime $resets_at): static
+    public function setResetsAt(?\DateTime $resets_at): static
     {
         if (is_null($resets_at)) {
             throw new InvalidArgumentException('non-nullable resets_at cannot be null');
@@ -687,9 +671,9 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets spent_microdollars
      *
-     * @return int
+     * @return int|null
      */
-    public function getSpentMicrodollars(): int
+    public function getSpentMicrodollars(): ?int
     {
         return $this->container['spent_microdollars'];
     }
@@ -697,11 +681,11 @@ class PaymentRequiredError implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets spent_microdollars
      *
-     * @param int $spent_microdollars spent_microdollars
+     * @param int|null $spent_microdollars spent_microdollars
      *
      * @return $this
      */
-    public function setSpentMicrodollars(int $spent_microdollars): static
+    public function setSpentMicrodollars(?int $spent_microdollars): static
     {
         if (is_null($spent_microdollars)) {
             throw new InvalidArgumentException('non-nullable spent_microdollars cannot be null');

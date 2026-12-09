@@ -212,7 +212,7 @@ class DefaultApi
             switch ($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Qubrics\Gateway\Model\Execute200Response',
+                        '\Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\UsageResponse|\Qubrics\Gateway\Model\SupplierOrderResponse',
                         $request,
                         $response,
                     );
@@ -254,7 +254,7 @@ class DefaultApi
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\Qubrics\Gateway\Model\ValidateEmail429Response',
+                        '\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited',
                         $request,
                         $response,
                     );
@@ -299,7 +299,7 @@ class DefaultApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Qubrics\Gateway\Model\Execute200Response',
+                '\Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\UsageResponse|\Qubrics\Gateway\Model\SupplierOrderResponse',
                 $request,
                 $response,
             );
@@ -308,7 +308,7 @@ class DefaultApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Qubrics\Gateway\Model\Execute200Response',
+                        '\Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\UsageResponse|\Qubrics\Gateway\Model\SupplierOrderResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -364,7 +364,7 @@ class DefaultApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Qubrics\Gateway\Model\ValidateEmail429Response',
+                        '\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -449,7 +449,7 @@ class DefaultApi
         ?string $idempotency_key = null,
         string $contentType = self::contentTypes['execute'][0]
     ): PromiseInterface {
-        $returnType = '\Qubrics\Gateway\Model\Execute200Response';
+        $returnType = '\Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\UsageResponse|\Qubrics\Gateway\Model\SupplierOrderResponse';
         $request = $this->executeRequest(
             $execute_request,
             $idempotency_key,
@@ -2276,7 +2276,7 @@ class DefaultApi
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\Qubrics\Gateway\Model\ValidateEmail429Response',
+                        '\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited',
                         $request,
                         $response,
                     );
@@ -2386,7 +2386,7 @@ class DefaultApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Qubrics\Gateway\Model\ValidateEmail429Response',
+                        '\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2672,6 +2672,20 @@ class DefaultApi
                     );
                 }
             }
+        }
+
+        if ($dataType === '\Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\UsageResponse|\Qubrics\Gateway\Model\SupplierOrderResponse') {
+            foreach (explode('|', $dataType) as $variant) {
+                try {
+                    $value = ObjectSerializer::deserialize($content, $variant, []);
+                    if ($value instanceof $variant && $value->valid() && $value->getData()->valid()) {
+                        return [$value, $response->getStatusCode(), $response->getHeaders()];
+                    }
+                } catch (\InvalidArgumentException | \TypeError $error) {
+                    // Try the next declared response model, never raw JSON.
+                }
+            }
+            throw new \UnexpectedValueException('execute response matches neither declared model');
         }
 
         return [

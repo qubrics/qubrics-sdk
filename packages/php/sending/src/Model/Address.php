@@ -250,7 +250,7 @@ class Address implements ModelInterface, ArrayAccess, JsonSerializable
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -271,7 +271,7 @@ class Address implements ModelInterface, ArrayAccess, JsonSerializable
             $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 100.";
         }
 
-        if (!is_null($this->container['name']) && !preg_match("/^[^\\r\\n]*$/", $this->container['name'])) {
+        if (!is_null($this->container['name']) && !preg_match("/^[^\\r\\n]*$/u", $this->container['name'])) {
             $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /^[^\\r\\n]*$/.";
         }
 
@@ -343,7 +343,7 @@ class Address implements ModelInterface, ArrayAccess, JsonSerializable
         if ((mb_strlen($name) > 100)) {
             throw new InvalidArgumentException('invalid length for $name when calling Address., must be smaller than or equal to 100.');
         }
-        if ((!preg_match("/^[^\\r\\n]*$/", ObjectSerializer::toString($name)))) {
+        if ((!preg_match("/^[^\\r\\n]*$/u", ObjectSerializer::toString($name)))) {
             throw new InvalidArgumentException("invalid value for \$name when calling Address., must conform to the pattern /^[^\\r\\n]*$/.");
         }
 
