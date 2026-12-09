@@ -26,6 +26,7 @@ from qubrics.management.models.connection_mailboxes_inner import ConnectionMailb
 from qubrics.management.models.connection_response import ConnectionResponse
 from qubrics.management.models.connection_team import ConnectionTeam
 from qubrics.management.models.create_team_key_request import CreateTeamKeyRequest
+from qubrics.management.models.create_team_key_request_spend_limit import CreateTeamKeyRequestSpendLimit
 from qubrics.management.models.created_team_key import CreatedTeamKey
 from qubrics.management.models.created_team_key_response import CreatedTeamKeyResponse
 from qubrics.management.models.cursor_pagination import CursorPagination
@@ -143,6 +144,7 @@ from qubrics.management.models.team_key import TeamKey
 from qubrics.management.models.team_key_page_response import TeamKeyPageResponse
 from qubrics.management.models.team_key_resource import TeamKeyResource
 from qubrics.management.models.team_key_response import TeamKeyResponse
+from qubrics.management.models.team_key_spend_limit import TeamKeySpendLimit
 from qubrics.management.models.transaction import Transaction
 from qubrics.management.models.transaction_cursor_list_response import TransactionCursorListResponse
 from qubrics.management.models.update_mailbox_body import UpdateMailboxBody

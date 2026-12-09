@@ -586,8 +586,9 @@ func (s *Server) handleManagementCheckMailboxAvailabilityRequest(args [0]string,
 
 // handleManagementCreateApiKeyRequest handles managementCreateApiKey operation.
 //
-// Creates a team API key and returns its secret once. The calling key limits the scopes, resources
-// and expiry it can grant. A created key remains active if the key that created it is revoked.
+// Creates a team API key and returns its secret once. The calling key limits the scopes, resources,
+// expiry and spend limit it can grant. A created key remains active if the key that created it is
+// revoked. Each key has its own spend limit. The team wallet is the overall cap.
 //
 // POST /keys
 func (s *Server) handleManagementCreateApiKeyRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -10833,8 +10834,9 @@ func (s *Server) handleManagementTestWebhookRequest(args [1]string, argsEscaped 
 
 // handleManagementUpdateApiKeyRequest handles managementUpdateApiKey operation.
 //
-// Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail
-// password keys can be revoked only.
+// Updates the supplied fields. A capped caller can grant only the same or a lower amount and the
+// same or a shorter period. Use If-Match with an ETag from GET to reject changes to key settings
+// since the last read. Mail password keys can be revoked only.
 //
 // PATCH /keys/{public_id}
 func (s *Server) handleManagementUpdateApiKeyRequest(args [1]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

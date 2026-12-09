@@ -20,6 +20,8 @@ var regexMap = map[string]ogenregex.Regexp{
 	"\\S": ogenregex.MustCompile("\\S"),
 	"^(?!-)[a-z0-9-]{1,63}(?<!-)(?:\\.(?!-)[a-z0-9-]{1,63}(?<!-))+$":                                                              ogenregex.MustCompile("^(?!-)[a-z0-9-]{1,63}(?<!-)(?:\\.(?!-)[a-z0-9-]{1,63}(?<!-))+$"),
 	"^(?![^\\r\\n]*[\\r\\n])(?![^@]*\\.\\.)[a-zA-Z0-9_%+-](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9_%+-])?@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,63}$": ogenregex.MustCompile("^(?![^\\r\\n]*[\\r\\n])(?![^@]*\\.\\.)[a-zA-Z0-9_%+-](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9_%+-])?@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,63}$"),
+	"^[0-9]+$":                  ogenregex.MustCompile("^[0-9]+$"),
+	"^[1-9][0-9]{0,18}$":        ogenregex.MustCompile("^[1-9][0-9]{0,18}$"),
 	"^[a-f0-9]{64}$":            ogenregex.MustCompile("^[a-f0-9]{64}$"),
 	"^[a-zA-Z][a-zA-Z0-9._-]*$": ogenregex.MustCompile("^[a-zA-Z][a-zA-Z0-9._-]*$"),
 	"^[a-z][a-z0-9-]*$":         ogenregex.MustCompile("^[a-z][a-z0-9-]*$"),

@@ -21,6 +21,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from qubrics.management.models.team_key_resource import TeamKeyResource
+from qubrics.management.models.team_key_spend_limit import TeamKeySpendLimit
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -40,9 +41,10 @@ class CreatedTeamKey(BaseModel):
     revoked_at: Optional[datetime]
     scopes: List[StrictStr]
     secret: StrictStr = Field(description="API key secret. Store it securely when you create it.")
+    spend_limit: Optional[TeamKeySpendLimit] = None
     suffix: StrictStr
     type: StrictStr
-    __properties: ClassVar[List[str]] = ["created_at", "expires_at", "id", "mailbox_api_only", "name", "prefix", "resources", "restricted_resource_types", "revoked_at", "scopes", "secret", "suffix", "type"]
+    __properties: ClassVar[List[str]] = ["created_at", "expires_at", "id", "mailbox_api_only", "name", "prefix", "resources", "restricted_resource_types", "revoked_at", "scopes", "secret", "spend_limit", "suffix", "type"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -97,6 +99,9 @@ class CreatedTeamKey(BaseModel):
                 if _item_resources:
                     _items.append(_item_resources.to_dict())
             _dict['resources'] = _items
+        # override the default output from pydantic by calling `to_dict()` of spend_limit
+        if self.spend_limit:
+            _dict['spend_limit'] = self.spend_limit.to_dict()
         # set to None if created_at (nullable) is None
         # and model_fields_set contains the field
         if self.created_at is None and "created_at" in self.model_fields_set:
@@ -135,6 +140,7 @@ class CreatedTeamKey(BaseModel):
             "revoked_at": obj.get("revoked_at"),
             "scopes": obj.get("scopes"),
             "secret": obj.get("secret"),
+            "spend_limit": TeamKeySpendLimit.from_dict(obj["spend_limit"]) if obj.get("spend_limit") is not None else None,
             "suffix": obj.get("suffix"),
             "type": obj.get("type")
         })

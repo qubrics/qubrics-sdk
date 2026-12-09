@@ -21,6 +21,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from qubrics.management.models.create_team_key_request_spend_limit import CreateTeamKeyRequestSpendLimit
 from qubrics.management.models.team_key_resource import TeamKeyResource
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,7 +35,8 @@ class CreateTeamKeyRequest(BaseModel):
     name: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
     resources: Optional[Annotated[List[TeamKeyResource], Field(max_length=300)]] = Field(default=None, description="Select mailbox, sending_account or delivery_group resources. An unlisted type is unrestricted. Choose sending accounts or delivery groups for a key.")
     scopes: List[Annotated[str, Field(min_length=1, strict=True, max_length=128)]] = Field(description="Scopes from the permission catalogue.")
-    __properties: ClassVar[List[str]] = ["expires_at", "name", "resources", "scopes"]
+    spend_limit: Optional[CreateTeamKeyRequestSpendLimit] = None
+    __properties: ClassVar[List[str]] = ["expires_at", "name", "resources", "scopes", "spend_limit"]
 
     @field_validator('name')
     def name_validate_regular_expression(cls, value):
@@ -92,10 +94,18 @@ class CreateTeamKeyRequest(BaseModel):
                 if _item_resources:
                     _items.append(_item_resources.to_dict())
             _dict['resources'] = _items
+        # override the default output from pydantic by calling `to_dict()` of spend_limit
+        if self.spend_limit:
+            _dict['spend_limit'] = self.spend_limit.to_dict()
         # set to None if expires_at (nullable) is None
         # and model_fields_set contains the field
         if self.expires_at is None and "expires_at" in self.model_fields_set:
             _dict['expires_at'] = None
+
+        # set to None if spend_limit (nullable) is None
+        # and model_fields_set contains the field
+        if self.spend_limit is None and "spend_limit" in self.model_fields_set:
+            _dict['spend_limit'] = None
 
         return _dict
 
@@ -112,6 +122,7 @@ class CreateTeamKeyRequest(BaseModel):
             "expires_at": obj.get("expires_at"),
             "name": obj.get("name"),
             "resources": [TeamKeyResource.from_dict(_item) for _item in obj["resources"]] if obj.get("resources") is not None else None,
-            "scopes": obj.get("scopes")
+            "scopes": obj.get("scopes"),
+            "spend_limit": CreateTeamKeyRequestSpendLimit.from_dict(obj["spend_limit"]) if obj.get("spend_limit") is not None else None
         })
         return _obj

@@ -1347,6 +1347,19 @@ export type UpdateTeamKeyRequest = {
      * Scopes from the permission catalogue.
      */
     scopes?: Array<string>;
+    /**
+     * Set a spend limit and its period. Use null for a key with no limit.
+     */
+    spend_limit?: {
+        /**
+         * Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.
+         */
+        limit_microdollars: string;
+        /**
+         * The spend limit resets at the start of each UTC day or month.
+         */
+        period: 'day' | 'month';
+    } | null;
 };
 
 export type TeamKeyResource = {
@@ -1376,6 +1389,28 @@ export type TeamKey = {
     restricted_resource_types: Array<string>;
     revoked_at: string | null;
     scopes: Array<string>;
+    spend_limit?: {
+        /**
+         * Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.
+         */
+        limit_microdollars: string;
+        /**
+         * The spend limit resets at the start of each UTC day or month.
+         */
+        period: 'day' | 'month';
+        /**
+         * When the current spend period ends.
+         */
+        resets_at: string;
+        /**
+         * Whether current-period spend could be read.
+         */
+        spend_available: boolean;
+        /**
+         * Settled spend in the current period, in microdollars as a decimal string. Present when spend is available.
+         */
+        spent_microdollars?: string;
+    };
     suffix: string;
     type: 'root' | 'integration' | 'mailbox';
 };
@@ -1402,6 +1437,19 @@ export type CreateTeamKeyRequest = {
      * Scopes from the permission catalogue.
      */
     scopes: Array<string>;
+    /**
+     * Set a spend limit and its period. Use null for a key with no limit.
+     */
+    spend_limit?: {
+        /**
+         * Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.
+         */
+        limit_microdollars: string;
+        /**
+         * The spend limit resets at the start of each UTC day or month.
+         */
+        period: 'day' | 'month';
+    } | null;
 };
 
 export type CreatedTeamKeyResponse = SuccessEnvelope & {
@@ -1430,6 +1478,28 @@ export type CreatedTeamKey = {
      * API key secret. Store it securely when you create it.
      */
     secret: string;
+    spend_limit?: {
+        /**
+         * Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.
+         */
+        limit_microdollars: string;
+        /**
+         * The spend limit resets at the start of each UTC day or month.
+         */
+        period: 'day' | 'month';
+        /**
+         * When the current spend period ends.
+         */
+        resets_at: string;
+        /**
+         * Whether current-period spend could be read.
+         */
+        spend_available: boolean;
+        /**
+         * Settled spend in the current period, in microdollars as a decimal string. Present when spend is available.
+         */
+        spent_microdollars?: string;
+    };
     suffix: string;
     type: 'root' | 'integration' | 'mailbox';
 };
@@ -4191,7 +4261,7 @@ export type ManagementRequestSendingAccountLimitIncreaseData = {
 
 export type ManagementRequestSendingAccountLimitIncreaseErrors = {
     /**
-     * Free plan limits are fixed; upgrade to Pro to add more sending accounts
+     * This team's sending account limit can't be raised by request
      */
     403: ApiError;
     /**
@@ -4246,7 +4316,7 @@ export type ManagementCreateSharedAmazonSesLimitRequestData = {
 
 export type ManagementCreateSharedAmazonSesLimitRequestErrors = {
     /**
-     * Free plan limits are fixed; upgrade to Pro to increase the managed sending limit
+     * This team's managed sending limit can't be raised by request
      */
     403: ApiError;
     /**

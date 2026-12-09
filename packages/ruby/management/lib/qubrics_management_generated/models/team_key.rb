@@ -37,6 +37,8 @@ module Qubrics::Management::Generated
 
     attr_accessor :scopes
 
+    attr_accessor :spend_limit
+
     attr_accessor :suffix
 
     attr_accessor :type
@@ -76,6 +78,7 @@ module Qubrics::Management::Generated
         :'restricted_resource_types' => :'restricted_resource_types',
         :'revoked_at' => :'revoked_at',
         :'scopes' => :'scopes',
+        :'spend_limit' => :'spend_limit',
         :'suffix' => :'suffix',
         :'type' => :'type'
       }
@@ -104,6 +107,7 @@ module Qubrics::Management::Generated
         :'restricted_resource_types' => :'Array<String>',
         :'revoked_at' => :'Time',
         :'scopes' => :'Array<String>',
+        :'spend_limit' => :'TeamKeySpendLimit',
         :'suffix' => :'String',
         :'type' => :'String'
       }
@@ -198,6 +202,10 @@ module Qubrics::Management::Generated
         end
       else
         self.scopes = nil
+      end
+
+      if attributes.key?(:'spend_limit')
+        self.spend_limit = attributes[:'spend_limit']
       end
 
       if attributes.key?(:'suffix')
@@ -380,6 +388,7 @@ module Qubrics::Management::Generated
           restricted_resource_types == o.restricted_resource_types &&
           revoked_at == o.revoked_at &&
           scopes == o.scopes &&
+          spend_limit == o.spend_limit &&
           suffix == o.suffix &&
           type == o.type
     end
@@ -393,7 +402,7 @@ module Qubrics::Management::Generated
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [created_at, expires_at, id, mailbox_api_only, name, prefix, resources, restricted_resource_types, revoked_at, scopes, suffix, type].hash
+      [created_at, expires_at, id, mailbox_api_only, name, prefix, resources, restricted_resource_types, revoked_at, scopes, spend_limit, suffix, type].hash
     end
 
     # Builds the object from hash

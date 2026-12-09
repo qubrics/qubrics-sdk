@@ -69,6 +69,7 @@ class TeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'restricted_resource_types' => 'string[]',
         'revoked_at' => '\DateTime',
         'scopes' => 'string[]',
+        'spend_limit' => '\Qubrics\Management\Model\TeamKeySpendLimit',
         'suffix' => 'string',
         'type' => 'string'
     ];
@@ -89,6 +90,7 @@ class TeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'restricted_resource_types' => null,
         'revoked_at' => 'date-time',
         'scopes' => null,
+        'spend_limit' => null,
         'suffix' => null,
         'type' => null
     ];
@@ -109,6 +111,7 @@ class TeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'restricted_resource_types' => false,
         'revoked_at' => true,
         'scopes' => false,
+        'spend_limit' => false,
         'suffix' => false,
         'type' => false
     ];
@@ -199,6 +202,7 @@ class TeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'restricted_resource_types' => 'restricted_resource_types',
         'revoked_at' => 'revoked_at',
         'scopes' => 'scopes',
+        'spend_limit' => 'spend_limit',
         'suffix' => 'suffix',
         'type' => 'type'
     ];
@@ -219,6 +223,7 @@ class TeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'restricted_resource_types' => 'setRestrictedResourceTypes',
         'revoked_at' => 'setRevokedAt',
         'scopes' => 'setScopes',
+        'spend_limit' => 'setSpendLimit',
         'suffix' => 'setSuffix',
         'type' => 'setType'
     ];
@@ -239,6 +244,7 @@ class TeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'restricted_resource_types' => 'getRestrictedResourceTypes',
         'revoked_at' => 'getRevokedAt',
         'scopes' => 'getScopes',
+        'spend_limit' => 'getSpendLimit',
         'suffix' => 'getSuffix',
         'type' => 'getType'
     ];
@@ -319,6 +325,7 @@ class TeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('restricted_resource_types', $data ?? [], null);
         $this->setIfExists('revoked_at', $data ?? [], null);
         $this->setIfExists('scopes', $data ?? [], null);
+        $this->setIfExists('spend_limit', $data ?? [], null);
         $this->setIfExists('suffix', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
     }
@@ -692,6 +699,33 @@ class TeamKey implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable scopes cannot be null');
         }
         $this->container['scopes'] = $scopes;
+
+        return $this;
+    }
+
+    /**
+     * Gets spend_limit
+     *
+     * @return \Qubrics\Management\Model\TeamKeySpendLimit|null
+     */
+    public function getSpendLimit(): ?\Qubrics\Management\Model\TeamKeySpendLimit
+    {
+        return $this->container['spend_limit'];
+    }
+
+    /**
+     * Sets spend_limit
+     *
+     * @param \Qubrics\Management\Model\TeamKeySpendLimit|null $spend_limit spend_limit
+     *
+     * @return $this
+     */
+    public function setSpendLimit(?\Qubrics\Management\Model\TeamKeySpendLimit $spend_limit): static
+    {
+        if (is_null($spend_limit)) {
+            throw new InvalidArgumentException('non-nullable spend_limit cannot be null');
+        }
+        $this->container['spend_limit'] = $spend_limit;
 
         return $this;
     }

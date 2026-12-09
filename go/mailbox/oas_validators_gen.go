@@ -2999,15 +2999,8 @@ func (s *MailboxDraft) Validate() error {
 		})
 	}
 	if err := func() error {
-		if value, ok := s.FailureCode.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
+		if err := s.FailureCode.Validate(); err != nil {
+			return err
 		}
 		return nil
 	}(); err != nil {
@@ -3597,6 +3590,20 @@ func (s MailboxDraftDeleteResponseOk) Validate() error {
 }
 
 func (s MailboxDraftFailureCode) Validate() error {
+	switch s.Type {
+	case NullMailboxDraftFailureCode:
+		return nil // no validation needed
+	case MailboxDraftFailureCode0MailboxDraftFailureCode:
+		if err := s.MailboxDraftFailureCode0.Validate(); err != nil {
+			return err
+		}
+		return nil
+	default:
+		return errors.Errorf("invalid type %q", s.Type)
+	}
+}
+
+func (s MailboxDraftFailureCode0) Validate() error {
 	switch s {
 	case "preparation_failed":
 		return nil
