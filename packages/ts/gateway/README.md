@@ -6,6 +6,8 @@
 
 TypeScript client for the Qubrics Gateway API at `https://api.qubrics.com`: email validation, endpoint search and execute, supplier order and usage.
 
+> The Gateway API is coming next and is not serving requests yet. This client is published ahead of it so the SDK, CLI and MCP tools share one release.
+
 ## Documentation
 
 - Gateway guide: [qubrics.com/docs/developer-tools/gateway](https://qubrics.com/docs/developer-tools/gateway)
