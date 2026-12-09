@@ -88,3 +88,28 @@ The pass also found three nits, now fixed:
 Parked: PCRE `$` accepting a trailing newline in every PHP pattern check, and the flattened price model serialising the absent variant key as `null`. The `--input-dir` fixture rule in `generate-cli.mjs` stays deliberate: production generation never passes that flag.
 
 No package was published, no tag or release was created, and no production call was made.
+
+## CI and main merges after the review round
+
+PR head `8dc10306` failed `verify` and `verify-languages (ruby)` on `bundle exec rubocop packages/ruby`. There were two causes:
+
+- The new supplier-retry case pushed `QubricsRubyCoreTest` to 104 lines, over `Metrics/ClassLength`.
+- The gateway gemspec listed its dependencies out of order, which `Gemspec/OrderedDependencies` rejects.
+
+`fbc9b100` moves the case to `packages/ruby/tests/test_supplier_rate_limit_retry.rb`, registers it in `scripts/check-ruby.mjs` and sorts the gemspec. Local RuboCop 1.87.0 then reported no offenses in 41 files, and all 45 PR checks passed on `fbc9b100` and `50c62125`.
+
+`main` moved four times during CI:
+
+- `ts-core` 2.1.0 and `ts-sending` 2.0.1 conflicted only in `.release-please-manifest.json`.
+- `python-core` 2.1.0 also raised the generated `qubrics-core>=2.1.0` floor in every Python surface, because the generator derives that floor from the manifest.
+- `d47a8927` (npm recovery) conflicted in `packages/python/sdk/pyproject.toml` and `scripts/publication-guard.mjs`. The resolution keeps `qubrics-gateway` and `python-gateway` beside main's new TypeScript recovery producers.
+
+Each merge was regenerated from sendmux-docs `origin/main` `a38fbdd`, exported to `.tmp/docs-main`, because the local docs checkout was three commits behind. `RBENV_VERSION=3.4.1 pnpm verify:core` exited 0 after each merge.
+
+Local tool limits: `scripts/publication-guard.test.mjs` needs a sibling `sendmux-skills` checkout, and unbundled Ruby runs pick up a global `Rails` constant. CI covers both.
+
+Parked:
+
+- `ts-gateway` is absent from main's npm recovery workflow and its producer list.
+- PCRE `$` accepts a trailing newline in PHP pattern checks.
+- The flattened PHP price model serialises the absent variant key as `null`.
