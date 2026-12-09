@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/python-langchain-v1.0.0...python-langchain-v4.0.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **python:** bump generated __version__ in release PRs ([#452](https://github.com/qubrics/qubrics-sdk/issues/452)) ([3347734](https://github.com/qubrics/qubrics-sdk/commit/3347734314891a83e2a72e55caf51d515a3c15b3))
+* **python:** require released Mailbox 4 and Sending 2.1.1 in dependents ([#454](https://github.com/qubrics/qubrics-sdk/issues/454)) ([4be036c](https://github.com/qubrics/qubrics-sdk/commit/4be036c4769853c13404539343215b56e44376df))
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+
+
+### Documentation
+
+* **python-mailbox:** add an upgrading-from-3.x note ([#455](https://github.com/qubrics/qubrics-sdk/issues/455)) ([c91d200](https://github.com/qubrics/qubrics-sdk/commit/c91d200fc3c0e2d2f565a13b29b53e1bed202247))
+
 ## [1.0.0](https://github.com/qubrics/qubrics-sdk/compare/python-langchain-v0.4.0...python-langchain-v1.0.0) (2026-11-22)
 
 
