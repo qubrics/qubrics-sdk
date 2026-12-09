@@ -413,6 +413,17 @@ await test("does not retry a server error marked retryable=false", async (t) => 
   assert.equal((await response.json()).error.retryable, false);
 });
 
+await test("returns supplier_rate_limited without replaying the idempotency key", async () => {
+  let calls = 0;
+  const fetch = createRetryingFetch({ maxAttempts: 2, baseDelayMs: 0, jitter: false }, async () => {
+    calls += 1;
+    return Response.json({ ok: false, error: { code: "supplier_rate_limited", message: "Supplier limit", retryable: true } }, { status: 429, headers: { "Retry-After": "0" } });
+  });
+  const response = await fetch("https://sdk.test/v1/execute", { method: "POST", headers: { "Idempotency-Key": "idem" }, body: "{}" });
+  assert.equal(calls, 1);
+  assert.equal(response.status, 429);
+});
+
 await test("returns the original retry response when its delay exceeds the retry budget", async (t) => {
   t.mock.timers.enable({ apis: ["Date", "setTimeout"], now: Date.UTC(2026, 8, 9) });
   let calls = 0;

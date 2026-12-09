@@ -38,5 +38,5 @@ export interface OperationDefinition {
   responseKind: "binary" | "json" | "text";
   requestBodyRequired: boolean;
   requiredKeyKind: RequiredApiKeyKind;
-  surface: "mailbox" | "management" | "sending";
+  surface: "gateway" | "mailbox" | "management" | "sending";
 }

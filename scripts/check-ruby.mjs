@@ -7,7 +7,7 @@ const root = process.cwd();
 const ruby = commandWithRbenv("ruby");
 const bundle = commandWithRbenv("bundle");
 const gem = commandWithRbenv("gem");
-const packages = ["core", "sending", "mailbox", "management", "sdk"];
+const packages = ["core", "sending", "mailbox", "management", "gateway", "sdk"];
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   run([process.execPath], ["scripts/test-ruby-release-guardrails.mjs"]);
@@ -29,6 +29,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_connection.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_environment.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_oauth_retry.rb"]);
+  run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_supplier_rate_limit_retry.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_delegated_upload.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_management_validation.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_datetime_contract.rb"]);
@@ -59,6 +60,11 @@ export function checkRubyDependencyFloors({ root: fixtureRoot = root, changedPac
     {
       packageName: "sending",
       gemspecPath: "packages/ruby/sending/qubrics-sending.gemspec",
+      dependencies: [["qubrics-core", manifest["packages/ruby/core"]]],
+    },
+    {
+      packageName: "gateway",
+      gemspecPath: "packages/ruby/gateway/qubrics-gateway.gemspec",
       dependencies: [["qubrics-core", manifest["packages/ruby/core"]]],
     },
     {

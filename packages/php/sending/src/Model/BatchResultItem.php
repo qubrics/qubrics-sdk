@@ -280,7 +280,7 @@ class BatchResultItem implements ModelInterface, ArrayAccess, JsonSerializable
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -296,7 +296,7 @@ class BatchResultItem implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['message_id'] === null && !$this->isNullableSetToNull('message_id')) {
             $invalidProperties[] = "'message_id' is required";
         }
-        if (!is_null($this->container['message_id']) && !preg_match("/^eml_[a-z0-9]{24}$/", $this->container['message_id'])) {
+        if (!is_null($this->container['message_id']) && !preg_match("/^eml_[a-z0-9]{24}$/u", $this->container['message_id'])) {
             $invalidProperties[] = "invalid value for 'message_id', must be conform to the pattern /^eml_[a-z0-9]{24}$/.";
         }
 
@@ -408,7 +408,7 @@ class BatchResultItem implements ModelInterface, ArrayAccess, JsonSerializable
             }
         }
 
-        if (!is_null($message_id) && (!preg_match("/^eml_[a-z0-9]{24}$/", ObjectSerializer::toString($message_id)))) {
+        if (!is_null($message_id) && (!preg_match("/^eml_[a-z0-9]{24}$/u", ObjectSerializer::toString($message_id)))) {
             throw new InvalidArgumentException("invalid value for \$message_id when calling BatchResultItem., must conform to the pattern /^eml_[a-z0-9]{24}$/.");
         }
 

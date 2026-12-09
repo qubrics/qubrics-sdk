@@ -330,7 +330,7 @@ class MailboxCostUsage implements ModelInterface, ArrayAccess, JsonSerializable
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -367,7 +367,7 @@ class MailboxCostUsage implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['posted_amount'] === null) {
             $invalidProperties[] = "'posted_amount' can't be null";
         }
-        if (!is_null($this->container['posted_amount']) && !preg_match("/^\\d+\\.\\d{6}$/", $this->container['posted_amount'])) {
+        if (!is_null($this->container['posted_amount']) && !preg_match("/^\\d+\\.\\d{6}$/u", $this->container['posted_amount'])) {
             $invalidProperties[] = "invalid value for 'posted_amount', must be conform to the pattern /^\\d+\\.\\d{6}$/.";
         }
 
@@ -563,7 +563,7 @@ class MailboxCostUsage implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable posted_amount cannot be null');
         }
 
-        if ((!preg_match("/^\\d+\\.\\d{6}$/", ObjectSerializer::toString($posted_amount)))) {
+        if ((!preg_match("/^\\d+\\.\\d{6}$/u", ObjectSerializer::toString($posted_amount)))) {
             throw new InvalidArgumentException("invalid value for \$posted_amount when calling MailboxCostUsage., must conform to the pattern /^\\d+\\.\\d{6}$/.");
         }
 

@@ -2,7 +2,9 @@ import { Converter } from "@apiture/openapi-down-convert";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 
-const specs = ["openapi-app.json", "openapi-sending.json"];
+const specs = ["openapi-app.json", "openapi-sending.json", "openapi-gateway.json"];
+const gatewaySpec = "openapi-gateway.json";
+const docsSpecs = ["openapi-app.json", "openapi-sending.json"];
 
 const options = parseArgs(process.argv.slice(2));
 const inputDir = resolve(options.inputDir ?? process.env.OPENAPI_INPUT_DIR ?? findDefaultInputDir());
@@ -11,7 +13,7 @@ const outputDir = resolve(options.outputDir ?? process.env.OPENAPI_OUTPUT_DIR ??
 mkdirSync(outputDir, { recursive: true });
 
 for (const spec of specs) {
-  const inputPath = join(inputDir, spec);
+  const inputPath = spec === gatewaySpec ? resolve(gatewaySpec) : join(inputDir, spec);
   if (!existsSync(inputPath)) {
     throw new Error(`Missing OpenAPI snapshot: ${inputPath}`);
   }
@@ -28,7 +30,10 @@ for (const spec of specs) {
   writeJson(join(outputDir, codegenName), openApi31Codegen);
 
   const converter = new Converter(stripped, {});
-  writeJson(join(outputDir, oagCodegenName), normalizeOpenApiGeneratorDocument(converter.convert()));
+  writeJson(
+    join(outputDir, oagCodegenName),
+    normalizeOpenApiGeneratorDocument(converter.convert(), spec === gatewaySpec),
+  );
 }
 
 console.log(`Wrote codegen OpenAPI artifacts to ${outputDir}`);
@@ -68,7 +73,7 @@ function requireValue({ args, index, arg }) {
 
 function findDefaultInputDir() {
   for (const candidate of ["sendmux-docs", "../sendmux-docs"]) {
-    if (specs.every((spec) => existsSync(join(candidate, spec)))) {
+    if (docsSpecs.every((spec) => existsSync(join(candidate, spec)))) {
       return candidate;
     }
   }
@@ -133,12 +138,24 @@ function preserveMailboxStreamParameterOrder(document) {
   operation.parameters.push(mailboxId);
 }
 
-function normalizeOpenApiGeneratorDocument(document) {
+function normalizeOpenApiGeneratorDocument(document, normalizeConstants) {
   return walkSchemaLikeObjects(document, (schema) => {
+    if (normalizeConstants) {
+      normalizeConst(schema);
+    }
     normalizeExclusiveBounds(schema);
     normalizeComposedNullBranches(schema, document);
     return schema;
   });
+}
+
+function normalizeConst(schema) {
+  if (!Object.hasOwn(schema, "const")) {
+    return;
+  }
+
+  schema.enum = [schema.const];
+  delete schema.const;
 }
 
 function normalizeOpenApi31Document(document) {
@@ -367,7 +384,13 @@ function walkSchemaLikeObjects(value, visitor) {
 
   const next = visitor({ ...value });
   for (const [key, child] of Object.entries(next)) {
-    next[key] = walkSchemaLikeObjects(child, visitor);
+    if (key === "properties" && child && typeof child === "object" && !Array.isArray(child)) {
+      next[key] = Object.fromEntries(
+        Object.entries(child).map(([name, schema]) => [name, walkSchemaLikeObjects(schema, visitor)]),
+      );
+    } else {
+      next[key] = walkSchemaLikeObjects(child, visitor);
+    }
   }
 
   return next;

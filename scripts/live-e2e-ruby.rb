@@ -6,6 +6,7 @@ require 'pathname'
 root = Pathname.new(__dir__).parent
 [
   'packages/ruby/core/lib',
+  'packages/ruby/gateway/lib',
   'packages/ruby/mailbox/lib',
   'packages/ruby/management/lib',
   'packages/ruby/sending/lib',

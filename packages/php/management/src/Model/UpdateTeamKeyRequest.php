@@ -270,7 +270,7 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -288,7 +288,7 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['name']) && !preg_match("/\\S/", $this->container['name'])) {
+        if (!is_null($this->container['name']) && !preg_match("/\\S/u", $this->container['name'])) {
             $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /\\S/.";
         }
 
@@ -370,7 +370,7 @@ class UpdateTeamKeyRequest implements ModelInterface, ArrayAccess, JsonSerializa
         if ((mb_strlen($name) < 1)) {
             throw new InvalidArgumentException('invalid length for $name when calling UpdateTeamKeyRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S/", ObjectSerializer::toString($name)))) {
+        if ((!preg_match("/\\S/u", ObjectSerializer::toString($name)))) {
             throw new InvalidArgumentException("invalid value for \$name when calling UpdateTeamKeyRequest., must conform to the pattern /\\S/.");
         }
 

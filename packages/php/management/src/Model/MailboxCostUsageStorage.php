@@ -280,7 +280,7 @@ class MailboxCostUsageStorage implements ModelInterface, ArrayAccess, JsonSerial
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -293,21 +293,21 @@ class MailboxCostUsageStorage implements ModelInterface, ArrayAccess, JsonSerial
         if ($this->container['allocated_amount'] === null) {
             $invalidProperties[] = "'allocated_amount' can't be null";
         }
-        if (!is_null($this->container['allocated_amount']) && !preg_match("/^\\d+\\.\\d{6}$/", $this->container['allocated_amount'])) {
+        if (!is_null($this->container['allocated_amount']) && !preg_match("/^\\d+\\.\\d{6}$/u", $this->container['allocated_amount'])) {
             $invalidProperties[] = "invalid value for 'allocated_amount', must be conform to the pattern /^\\d+\\.\\d{6}$/.";
         }
 
         if ($this->container['posted_amount'] === null) {
             $invalidProperties[] = "'posted_amount' can't be null";
         }
-        if (!is_null($this->container['posted_amount']) && !preg_match("/^\\d+\\.\\d{6}$/", $this->container['posted_amount'])) {
+        if (!is_null($this->container['posted_amount']) && !preg_match("/^\\d+\\.\\d{6}$/u", $this->container['posted_amount'])) {
             $invalidProperties[] = "invalid value for 'posted_amount', must be conform to the pattern /^\\d+\\.\\d{6}$/.";
         }
 
         if ($this->container['raw_amount'] === null) {
             $invalidProperties[] = "'raw_amount' can't be null";
         }
-        if (!is_null($this->container['raw_amount']) && !preg_match("/^\\d+\\.\\d{18}$/", $this->container['raw_amount'])) {
+        if (!is_null($this->container['raw_amount']) && !preg_match("/^\\d+\\.\\d{18}$/u", $this->container['raw_amount'])) {
             $invalidProperties[] = "invalid value for 'raw_amount', must be conform to the pattern /^\\d+\\.\\d{18}$/.";
         }
 
@@ -358,7 +358,7 @@ class MailboxCostUsageStorage implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable allocated_amount cannot be null');
         }
 
-        if ((!preg_match("/^\\d+\\.\\d{6}$/", ObjectSerializer::toString($allocated_amount)))) {
+        if ((!preg_match("/^\\d+\\.\\d{6}$/u", ObjectSerializer::toString($allocated_amount)))) {
             throw new InvalidArgumentException("invalid value for \$allocated_amount when calling MailboxCostUsageStorage., must conform to the pattern /^\\d+\\.\\d{6}$/.");
         }
 
@@ -390,7 +390,7 @@ class MailboxCostUsageStorage implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable posted_amount cannot be null');
         }
 
-        if ((!preg_match("/^\\d+\\.\\d{6}$/", ObjectSerializer::toString($posted_amount)))) {
+        if ((!preg_match("/^\\d+\\.\\d{6}$/u", ObjectSerializer::toString($posted_amount)))) {
             throw new InvalidArgumentException("invalid value for \$posted_amount when calling MailboxCostUsageStorage., must conform to the pattern /^\\d+\\.\\d{6}$/.");
         }
 
@@ -422,7 +422,7 @@ class MailboxCostUsageStorage implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable raw_amount cannot be null');
         }
 
-        if ((!preg_match("/^\\d+\\.\\d{18}$/", ObjectSerializer::toString($raw_amount)))) {
+        if ((!preg_match("/^\\d+\\.\\d{18}$/u", ObjectSerializer::toString($raw_amount)))) {
             throw new InvalidArgumentException("invalid value for \$raw_amount when calling MailboxCostUsageStorage., must conform to the pattern /^\\d+\\.\\d{18}$/.");
         }
 

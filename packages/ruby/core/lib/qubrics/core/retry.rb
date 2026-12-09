@@ -24,7 +24,8 @@ module Qubrics
       def self.explicitly_non_retryable?(body)
         payload = ErrorMapper.payload_from(body)
         detail = ErrorMapper.hash_at(payload, 'error')
-        payload.is_a?(Hash) && payload['ok'] == false && detail && detail['retryable'] == false
+        payload.is_a?(Hash) && payload['ok'] == false && detail &&
+          (detail['retryable'] == false || detail['code'] == 'supplier_rate_limited')
       end
 
       def self.header(headers, name)

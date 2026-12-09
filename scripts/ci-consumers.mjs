@@ -9,18 +9,19 @@ import { setTimeout as delay } from "node:timers/promises";
 import { startWindowsConsumer } from "./windows-consumer-owner.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const nativePackages = ["core", "sending", "mailbox", "management", "sdk"];
+const nativePackages = ["core", "sending", "mailbox", "management", "gateway", "sdk"];
 export const pythonPackages = [
   { name: "core", distribution: "qubrics-core", module: "qubrics.core" },
   { name: "sending", distribution: "qubrics-sending", module: "qubrics.sending" },
   { name: "mailbox", distribution: "qubrics-mailbox", module: "qubrics.mailbox" },
   { name: "management", distribution: "qubrics-management", module: "qubrics.management" },
+  { name: "gateway", distribution: "qubrics-gateway", module: "qubrics.gateway" },
   { name: "sdk", distribution: "qubrics-sdk", module: "qubrics.sdk" },
   { name: "mcp", distribution: "qubrics-mcp", module: "qubrics.mcp" },
   { name: "langchain", distribution: "langchain-qubrics", module: "qubrics.langchain" },
 ];
 export const pythonVerificationCohorts = [
-  { name: "native", packages: pythonPackages.filter(({ name }) => ["core", "sending", "mailbox", "management", "mcp"].includes(name)) },
+  { name: "native", packages: pythonPackages.filter(({ name }) => ["core", "sending", "mailbox", "management", "gateway", "mcp"].includes(name)) },
   { name: "sdk", packages: pythonPackages.filter(({ name }) => name === "sdk") },
   { name: "langchain", packages: pythonPackages.filter(({ name }) => ["sending", "langchain"].includes(name)) },
 ];
@@ -304,8 +305,8 @@ for target in targets:
 
 target_names = {target['name'] for target in targets}
 if 'sdk' in target_names:
-    from qubrics.sdk import core, mailbox, management, sending
-    assert all(module.__name__.startswith('qubrics.') for module in [core, mailbox, management, sending])
+    from qubrics.sdk import core, gateway, mailbox, management, sending
+    assert all(module.__name__.startswith('qubrics.') for module in [core, gateway, mailbox, management, sending])
 if 'mcp' in target_names:
     from qubrics.mcp.contract import load_contract
     assert load_contract()['package']['identity'] == 'qubrics-mcp'
@@ -359,7 +360,7 @@ export async function pythonArtifactConsumers({
     }
     for (const [kind, suffix] of artifactKinds) {
       const archives = readdirSync(distributions).filter((name) => name.endsWith(suffix));
-      assert.equal(archives.length, 7, `Expected seven ${kind} candidates`);
+      assert.equal(archives.length, 8, `Expected eight ${kind} candidates`);
       for (const cohort of pythonVerificationCohorts) {
         const cohortArchives = selectPythonArchives(archives, cohort.packages, distributions);
         const consumer = join(directory, `${kind}-${cohort.name}`);
@@ -401,7 +402,7 @@ export async function rubyConsumer() {
     delete env.BUNDLE_GEMFILE;
     const distributions = join(root, ".tmp/ruby-dist");
     const archives = readdirSync(distributions).filter((name) => name.endsWith(".gem"));
-    assert.equal(archives.length, 5);
+    assert.equal(archives.length, 6);
     for (const name of nativePackages) {
       const matches = archives.filter((file) => file.startsWith(`qubrics-${name}-`));
       assert.equal(matches.length, 1);
@@ -409,7 +410,7 @@ export async function rubyConsumer() {
     }
     await run("gem", ["install", "--no-document", "minitest", "-v", "5.27.0"], { cwd: directory, env });
     writeFileSync(join(directory, "provenance.rb"), `require 'json'
-%w[core sending mailbox management sdk].each { |name| require "qubrics/#{name}" }
+%w[core sending mailbox management gateway sdk].each { |name| require "qubrics/#{name}" }
 loaded = $LOADED_FEATURES.select { |file| file.include?('/qubrics/') }
 abort('No installed Qubrics modules loaded') if loaded.empty?
 loaded.each do |file|

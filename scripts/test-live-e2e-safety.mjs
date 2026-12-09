@@ -273,9 +273,15 @@ test("all-gates default selects custom MCP operations with mailbox credential re
   await withEnv({ SENDMUX_STAGING_SEND: "1", SENDMUX_LIVE_E2E_MUTATIONS: "1", SENDMUX_LIVE_E2E_BINARY: "1", SENDMUX_LIVE_E2E_STREAM: "1", SENDMUX_LIVE_E2E_DRAFT_ID: "draft_existing", SENDMUX_LIVE_E2E_USAGE_START: "2026-10-01T00:00:00.000Z", SENDMUX_LIVE_E2E_USAGE_END: "2026-10-02T00:00:00.000Z" }, () => {
     const selected = selectOperations(buildOperationPlan(operations, scenarios, fixtures), []);
     const keyMutationsWithoutOwnedFixtures = new Set([
+      "execute",
+      "getSupplierOrder",
+      "listUsage",
       "managementCreateApiKey",
       "managementRevokeApiKey",
       "managementUpdateApiKey",
+      "search",
+      "setSupplierOrder",
+      "validateEmail",
     ]);
     assert.deepEqual(selected.map(operation => operation.operationId),
       operations.map(operation => operation.operationId).filter(id => !keyMutationsWithoutOwnedFixtures.has(id)));

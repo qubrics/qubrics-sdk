@@ -1,0 +1,17 @@
+{
+  "name": "qubrics/gateway",
+  "description": "Generated PHP client for the Qubrics Gateway API.",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.2",
+    "ext-mbstring": "*",
+    "guzzlehttp/guzzle": "^7.0",
+    "qubrics/core": "^3.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Qubrics\\Gateway\\": "src/"
+    }
+  }
+}

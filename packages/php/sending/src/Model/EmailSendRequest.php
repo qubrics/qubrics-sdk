@@ -323,7 +323,7 @@ class EmailSendRequest implements ModelInterface, ArrayAccess, JsonSerializable
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -374,7 +374,7 @@ class EmailSendRequest implements ModelInterface, ArrayAccess, JsonSerializable
             $invalidProperties[] = "invalid value for 'subject', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['subject']) && !preg_match("/^[^\\r\\n]*$/", $this->container['subject'])) {
+        if (!is_null($this->container['subject']) && !preg_match("/^[^\\r\\n]*$/u", $this->container['subject'])) {
             $invalidProperties[] = "invalid value for 'subject', must be conform to the pattern /^[^\\r\\n]*$/.";
         }
 
@@ -689,7 +689,7 @@ class EmailSendRequest implements ModelInterface, ArrayAccess, JsonSerializable
         if ((mb_strlen($subject) < 1)) {
             throw new InvalidArgumentException('invalid length for $subject when calling EmailSendRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/^[^\\r\\n]*$/", ObjectSerializer::toString($subject)))) {
+        if ((!preg_match("/^[^\\r\\n]*$/u", ObjectSerializer::toString($subject)))) {
             throw new InvalidArgumentException("invalid value for \$subject when calling EmailSendRequest., must conform to the pattern /^[^\\r\\n]*$/.");
         }
 

@@ -2,11 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-export const pythonPackages = ["core", "sending", "mailbox", "management", "sdk", "mcp", "langchain"];
+export const pythonPackages = ["core", "sending", "mailbox", "management", "gateway", "sdk", "mcp", "langchain"];
 
 export function checkPythonSurfaceDependencyFloors({ root, changedPackages = readChangedPythonPackages({ root }) }) {
   const manifest = readManifest(root);
-  for (const surface of ["sending", "mailbox", "management"]) {
+  for (const surface of ["sending", "mailbox", "management", "gateway"]) {
     const pyprojectPath = join(root, "packages", "python", surface, "pyproject.toml");
     const pyproject = readFileSync(pyprojectPath, "utf8");
     checkDependencyFloors({
@@ -24,6 +24,7 @@ export function checkPythonSdkDependencyFloors({ root, changedPackages = readCha
   const pyproject = readFileSync(pyprojectPath, "utf8");
   const dependencies = [
     ["qubrics-core", manifest["packages/python/core"]],
+    ["qubrics-gateway", manifest["packages/python/gateway"]],
     ["qubrics-mailbox", manifest["packages/python/mailbox"]],
     ["qubrics-management", manifest["packages/python/management"]],
     ["qubrics-sending", manifest["packages/python/sending"]],

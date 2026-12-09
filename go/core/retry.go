@@ -195,11 +195,15 @@ func responseAllowsRetry(response *http.Response) bool {
 	var envelope struct {
 		OK    *bool `json:"ok"`
 		Error struct {
-			Retryable *bool `json:"retryable"`
+			Code      string `json:"code"`
+			Retryable *bool  `json:"retryable"`
 		} `json:"error"`
 	}
 	if json.Unmarshal(prefix, &envelope) != nil {
 		return true
+	}
+	if envelope.OK != nil && !*envelope.OK && envelope.Error.Code == "supplier_rate_limited" {
+		return false
 	}
 	return envelope.OK == nil || *envelope.OK || envelope.Error.Retryable == nil || *envelope.Error.Retryable
 }

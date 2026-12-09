@@ -3,10 +3,11 @@ from __future__ import annotations
 from importlib import import_module
 from types import ModuleType
 
-__all__ = ["core", "mailbox", "management", "sending"]
+__all__ = ["core", "gateway", "mailbox", "management", "sending"]
 
 _MODULES = {
     "core": "qubrics.core",
+    "gateway": "qubrics.gateway",
     "mailbox": "qubrics.mailbox",
     "management": "qubrics.management",
     "sending": "qubrics.sending",

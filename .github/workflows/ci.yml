@@ -387,5 +387,5 @@ jobs:
       # The single verify build owns Bundler/static checks on Ruby 3.4.12.
       - run: node scripts/build-ruby-gems.mjs
       - run: find packages/ruby -name '*.rb' -exec ruby -c {} \;
-      - name: Five installed local gems and public runtime tests
+      - name: Six installed local gems and public runtime tests
         run: node scripts/ci-consumers.mjs ruby

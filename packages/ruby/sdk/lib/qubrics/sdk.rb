@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'qubrics/core'
+require 'qubrics/gateway'
 require 'qubrics/mailbox'
 require 'qubrics/management'
 require 'qubrics/sending'

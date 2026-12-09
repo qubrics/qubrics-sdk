@@ -7,6 +7,7 @@ const defaultPackages = [
   "packages/ts/sending",
   "packages/ts/mailbox",
   "packages/ts/management",
+  "packages/ts/gateway",
   "packages/ts/sdk",
   "packages/ts/ai-sdk",
   "packages/ts/cli",

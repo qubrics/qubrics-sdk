@@ -109,9 +109,12 @@ def _nonretryable_error(response: Any) -> bool:
             payload = json.loads(buffered.data)
     except (ValueError, TypeError):
         return False
+    error = payload.get("error") if isinstance(payload, dict) else None
     return (
-        isinstance(payload, dict) and payload.get("ok") is False
-        and isinstance(payload.get("error"), dict) and payload["error"].get("retryable") is False
+        isinstance(payload, dict)
+        and payload.get("ok") is False
+        and isinstance(error, dict)
+        and (error.get("retryable") is False or error.get("code") == "supplier_rate_limited")
     )
 
 

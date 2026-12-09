@@ -85,7 +85,10 @@ const customMcpScenarios = {
   },
 };
 
-const openApiOperations = loadOperations(inputDir);
+const openApiOperations = [
+  ...loadOperations(inputDir),
+  ...loadOperations(".", [{ file: "openapi-gateway.json" }]),
+];
 const operations = [...openApiOperations, ...customMcpOperations].sort((left, right) =>
   left.operationId.localeCompare(right.operationId),
 );
@@ -152,11 +155,11 @@ function readFixtureRegistry() {
   return readJson(fixtureRegistryPath);
 }
 
-function loadOperations(dir) {
+function loadOperations(dir, specFiles = specs) {
   const out = [];
   const seen = new Set();
 
-  for (const { file } of specs) {
+  for (const { file } of specFiles) {
     const spec = readJson(join(dir, file));
     for (const [path, pathItem] of Object.entries(spec.paths ?? {})) {
       const pathParameters = normaliseParameters(spec, pathItem.parameters);
@@ -346,6 +349,9 @@ function surfaceForOperationId(operationId) {
   }
   if (operationId.startsWith("sending")) {
     return "sending";
+  }
+  if (["execute", "getSupplierOrder", "listUsage", "search", "setSupplierOrder", "validateEmail"].includes(operationId)) {
+    return "gateway";
   }
   throw new Error(`Operation ${operationId} does not use a known Sendmux surface prefix`);
 }
@@ -683,7 +689,7 @@ function renderMatrix({ curatedMcp, fixtures, operations, scenarios }) {
     "## Summary",
     "",
     `- Operations: ${operations.length} total; ${openApiOperations.length} OpenAPI operations and ${operations.filter((operation) => operation.customMcpOnly).length} custom MCP operation.`,
-    `- OpenAPI operations by surface: management ${bySurface.management ?? 0}, mailbox ${
+    `- OpenAPI operations by surface: gateway ${bySurface.gateway ?? 0}, management ${bySurface.management ?? 0}, mailbox ${
       bySurface.mailbox ?? 0
     }, sending ${bySurface.sending ?? 0}.`,
     "- CLI adapters required per available OpenAPI operation.",

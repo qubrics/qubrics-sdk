@@ -10,6 +10,13 @@ const templateDir = join(root, "codegen", "templates", "python");
 
 const surfaces = [
   {
+    name: "gateway",
+    projectName: "qubrics-gateway",
+    packageName: "qubrics.gateway",
+    spec: "openapi-gateway.json",
+    tags: null,
+  },
+  {
     name: "sending",
     projectName: "qubrics-sending",
     packageName: "qubrics.sending",
@@ -118,6 +125,8 @@ for (const surface of surfaces) {
   correctPrimitiveUnionAnnotations(surface, packageDir);
   correctManagementCostUsageTimestamps(surface, packageDir);
   correctManagementWebhookMessageId(surface, packageDir);
+  correctGatewayGeneratedModels(surface, packageDir);
+  correctGeneratedHeaderPrecedence(surface, packageDir);
   writeSurfaceClient(surface);
   writeDeprecatedModelAliases(surface, packageDir);
   linkGeneratedRuntimeVersion(surface, packageDir);
@@ -138,6 +147,49 @@ function correctManagementWebhookMessageId(surface, packageDir) {
     filePath: modelPath,
     from: '            "qubrics_message_id": obj.get("qubrics_message_id"),',
     to: '            **({"qubrics_message_id": obj["qubrics_message_id"]} if "qubrics_message_id" in obj else {}),',
+  }));
+}
+
+function correctGatewayGeneratedModels(surface, packageDir) {
+  if (surface.name !== "gateway") return;
+
+  const modelDir = join(packageDir, ...surface.packageName.split("."), "models");
+  for (const filename of readdirSync(modelDir).filter((name) => name.endsWith(".py"))) {
+    const filePath = join(modelDir, filename);
+    let source = readFileSync(filePath, "utf8");
+    source = source.replaceAll("if value not in set(['true']):", "if value is not True:");
+    source = source.replaceAll("if value not in set(['false']):", "if value is not False:");
+    if (filename === "search_response_data_inner_price_one_of.py") {
+      source = replaceOnce({
+        source,
+        filePath,
+        from: "        if not isinstance(obj, dict):\n            return cls.model_validate(obj)\n\n        _obj = cls.model_validate({",
+        to: "        if not isinstance(obj, dict):\n            return cls.model_validate(obj)\n        if \"microdollars\" not in obj:\n            raise ValueError(\"microdollars is required for the fixed-price variant\")\n\n        _obj = cls.model_validate({",
+      });
+      source = replaceOnce({
+        source,
+        filePath,
+        from: '            "microdollars": obj.get("microdollars")',
+        to: '            "microdollars": obj["microdollars"] if "microdollars" in obj else None',
+      });
+    }
+    if (filename === "search_response_data_inner_price.py") {
+      source = source.replaceAll("except (ValidationError, ValueError) as e:", "except (KeyError, ValidationError, ValueError) as e:");
+    }
+    writeFileSync(filePath, source);
+  }
+}
+
+function correctGeneratedHeaderPrecedence(surface, packageDir) {
+  if (surface.name !== "gateway") return;
+
+  const filePath = join(packageDir, ...surface.packageName.split("."), "api_client.py");
+  const source = readFileSync(filePath, "utf8");
+  writeFileSync(filePath, replaceOnce({
+    source,
+    filePath,
+    from: "        header_params = header_params or {}\n        header_params.update(self.default_headers)",
+    to: "        header_params = header_params or {}\n        merged_headers = {name.lower(): (name, value) for name, value in self.default_headers.items()}\n        merged_headers.update({name.lower(): (name, value) for name, value in header_params.items()})\n        header_params = {name: value for name, value in merged_headers.values()}",
   }));
 }
 
@@ -223,8 +275,8 @@ function writeFilteredSpec(surface) {
   if (surface.name === "management") preserveWebhookHistory(source);
   source.info.title = source.info.title.replaceAll("Sendmux", "Qubrics");
   source.info.description = source.info.description?.replaceAll("Sendmux", "Qubrics");
-  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : "https://app.qubrics.com/api/v1" }];
-  const allowed = new Set(surface.tags);
+  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://app.qubrics.com/api/v1" }];
+  const allowed = new Set(surface.tags ?? []);
   const paths = {};
 
   for (const [path, pathItem] of Object.entries(source.paths ?? {})) {
@@ -235,7 +287,7 @@ function writeFilteredSpec(surface) {
         continue;
       }
 
-      if ((operation.tags ?? []).some((tag) => allowed.has(tag))) {
+      if (!surface.tags || (operation.tags ?? []).some((tag) => allowed.has(tag))) {
         nextPathItem[method] = operation;
       }
     }
@@ -368,9 +420,9 @@ function normalizePythonFiles(directory) {
 function writeSurfaceClient(surface) {
   const packageDir = join(root, "packages", "python", surface.name, ...surface.packageName.split("."));
   const className = toPascal(surface.name);
-  const keySurface = surface.name === "management" ? "root" : surface.name === "sending" ? "sending" : "mailbox";
+  const keySurface = surface.name === "management" || surface.name === "gateway" ? "root" : surface.name === "sending" ? "sending" : "mailbox";
   const defaultBaseUrl =
-    surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : "https://app.qubrics.com/api/v1";
+    surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://app.qubrics.com/api/v1";
 
   writeFileSync(
     join(packageDir, "client.py"),

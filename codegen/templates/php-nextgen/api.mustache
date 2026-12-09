@@ -344,7 +344,7 @@ use {{invokerPackage}}\ObjectSerializer;
                 {{^isRange}}{{^isWildcard}}case {{code}}:{{/isWildcard}}{{#isWildcard}}default:{{/isWildcard}}
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '{{{dataType}}}',
+                        '{{#vendorExtensions.x-sendmux-response-union-type}}{{{.}}}{{/vendorExtensions.x-sendmux-response-union-type}}{{^vendorExtensions.x-sendmux-response-union-type}}{{{dataType}}}{{/vendorExtensions.x-sendmux-response-union-type}}',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -954,7 +954,7 @@ use {{invokerPackage}}\ObjectSerializer;
                     // Try the next declared response model, never raw JSON.
                 }
             }
-            throw new \UnexpectedValueException('mailboxGetChanges response matches neither declared model');
+            throw new \UnexpectedValueException('{{operationId}} response matches neither declared model');
         }
 
         {{/vendorExtensions.x-sendmux-response-union-type}}

@@ -100,6 +100,12 @@ importers:
 
   packages/ts/core: {}
 
+  packages/ts/gateway:
+    dependencies:
+      '@qubrics/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/ts/mailbox:
     dependencies:
       '@qubrics/core':
@@ -133,6 +139,9 @@ importers:
       '@qubrics/core':
         specifier: workspace:*
         version: link:../core
+      '@qubrics/gateway':
+        specifier: workspace:*
+        version: link:../gateway
       '@qubrics/mailbox':
         specifier: workspace:*
         version: link:../mailbox

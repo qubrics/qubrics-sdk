@@ -7,14 +7,16 @@ import { checkRubyDependencyFloors } from "./check-ruby.mjs";
 const root = mkdtempSync(join(tmpdir(), "qubrics-ruby-release-"));
 
 try {
-  for (const name of ["sending", "sdk"]) mkdirSync(join(root, "packages/ruby", name), { recursive: true });
+  for (const name of ["sending", "gateway", "sdk"]) mkdirSync(join(root, "packages/ruby", name), { recursive: true });
   writeFileSync(join(root, ".release-please-manifest.json"), JSON.stringify({
     "packages/ruby/core": "1.3.0",
     "packages/ruby/mailbox": "1.4.0",
     "packages/ruby/management": "2.0.0",
     "packages/ruby/sending": "1.4.0",
+    "packages/ruby/gateway": "1.0.0",
   }));
   writeFileSync(join(root, "packages/ruby/sending/qubrics-sending.gemspec"), "spec.add_dependency 'qubrics-core', '>= 1.3.0', '< 2.0'\n");
+  writeFileSync(join(root, "packages/ruby/gateway/qubrics-gateway.gemspec"), "spec.add_dependency 'qubrics-core', '>= 1.3.0', '< 2.0'\n");
 
   writeSdk(">= 2.0.0', '< 3.0");
   assert.doesNotThrow(() => checkRubyDependencyFloors({ root, changedPackages: new Set(["sdk"]) }));
@@ -40,6 +42,7 @@ try {
 function writeSdk(managementRange) {
   writeFileSync(join(root, "packages/ruby/sdk/qubrics-sdk.gemspec"), [
     "spec.add_dependency 'qubrics-core', '>= 1.3.0', '< 2.0'",
+    "spec.add_dependency 'qubrics-gateway', '>= 1.0.0', '< 2.0'",
     "spec.add_dependency 'qubrics-mailbox', '>= 1.4.0', '< 2.0'",
     `spec.add_dependency 'qubrics-management', '${managementRange}'`,
     "spec.add_dependency 'qubrics-sending', '>= 1.4.0', '< 2.0'",

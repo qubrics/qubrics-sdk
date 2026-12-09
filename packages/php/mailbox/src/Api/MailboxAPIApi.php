@@ -6165,7 +6165,7 @@ class MailboxAPIApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Qubrics\Mailbox\Model\MailboxGetChanges200Response',
+                        '\Qubrics\Mailbox\Model\MailboxChangesResponse|\Qubrics\Mailbox\Model\MailboxTypedChangesResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

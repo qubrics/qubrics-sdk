@@ -11,6 +11,7 @@ const packages = [
   { name: "sending", composer: "qubrics/sending", repo: "qubrics-php-sending", fixtureVersion: "3.0.0" },
   { name: "mailbox", composer: "qubrics/mailbox", repo: "qubrics-php-mailbox", fixtureVersion: "3.0.0" },
   { name: "management", composer: "qubrics/management", repo: "qubrics-php-management", fixtureVersion: "3.0.0" },
+  { name: "gateway", composer: "qubrics/gateway", repo: "qubrics-php-gateway", fixtureVersion: "1.0.0" },
   { name: "sdk", composer: "qubrics/sdk", repo: "qubrics-php-sdk", fixtureVersion: "3.0.0" },
 ];
 

@@ -3,6 +3,62 @@
 import type { OperationDefinition } from "../operation-types.js";
 
 export const operations = {
+  execute: {
+    "bodyKind": "json",
+    "command": "gateway:execute",
+    "description": "Call an endpoint by its ID. The response and charges match the direct call.",
+    "headerParams": [
+      {
+        "name": "Idempotency-Key",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        }
+      }
+    ],
+    "method": "post",
+    "operationId": "execute",
+    "path": "/v1/execute",
+    "pathParams": [],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": true,
+    "requiredKeyKind": "root",
+    "surface": "gateway"
+  },
+  getSupplierOrder: {
+    "bodyKind": "json",
+    "command": "gateway:get-supplier-order",
+    "description": "Read the supplier order for an endpoint.",
+    "headerParams": [],
+    "method": "post",
+    "operationId": "getSupplierOrder",
+    "path": "/v1/account/get-supplier-order",
+    "pathParams": [],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": true,
+    "requiredKeyKind": "root",
+    "surface": "gateway"
+  },
+  listUsage: {
+    "bodyKind": "json",
+    "command": "gateway:list-usage",
+    "description": "List your team's paid calls and daily totals by endpoint.",
+    "headerParams": [],
+    "method": "post",
+    "operationId": "listUsage",
+    "path": "/v1/account/usage",
+    "pathParams": [],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": true,
+    "requiredKeyKind": "root",
+    "surface": "gateway"
+  },
   mailboxBatchDeleteMessages: {
     "bodyKind": "json",
     "command": "mailbox:batch-delete-messages",
@@ -5014,6 +5070,21 @@ export const operations = {
     "requiredKeyKind": "root",
     "surface": "management"
   },
+  search: {
+    "bodyKind": "json",
+    "command": "gateway:search",
+    "description": "Find endpoints your API key can call.",
+    "headerParams": [],
+    "method": "post",
+    "operationId": "search",
+    "path": "/v1/search",
+    "pathParams": [],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": true,
+    "requiredKeyKind": "root",
+    "surface": "gateway"
+  },
   sendingCompleteAttachmentUpload: {
     "bodyKind": "binary",
     "command": "sending:complete-attachment-upload",
@@ -5252,6 +5323,47 @@ export const operations = {
     "requestBodyRequired": true,
     "requiredKeyKind": "sending",
     "surface": "sending"
+  },
+  setSupplierOrder: {
+    "bodyKind": "json",
+    "command": "gateway:set-supplier-order",
+    "description": "Replace the supplier order for an endpoint.",
+    "headerParams": [],
+    "method": "post",
+    "operationId": "setSupplierOrder",
+    "path": "/v1/account/set-supplier-order",
+    "pathParams": [],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": true,
+    "requiredKeyKind": "root",
+    "surface": "gateway"
+  },
+  validateEmail: {
+    "bodyKind": "json",
+    "command": "gateway:validate-email",
+    "description": "Check whether an email address can receive mail.",
+    "headerParams": [
+      {
+        "name": "Idempotency-Key",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        }
+      }
+    ],
+    "method": "post",
+    "operationId": "validateEmail",
+    "path": "/v1/enrichment/validate-email",
+    "pathParams": [],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": true,
+    "requiredKeyKind": "root",
+    "surface": "gateway"
   },
 } as const satisfies Record<string, OperationDefinition>;
 

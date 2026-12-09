@@ -30,13 +30,14 @@ function fixture({ from, target = address }) {
   };
 }
 
-function normalize(directory, label, document) {
+function normalize(directory, label, document, gatewayDocument = document) {
   const inputDir = join(directory, label, "input");
   const outputDir = join(directory, label, "output");
   mkdirSync(inputDir, { recursive: true });
-  for (const filename of ["openapi-app.json", "openapi-sending.json"]) {
+  for (const filename of ["openapi-app.json", "openapi-sending.json", "openapi-gateway.json"]) {
     writeFileSync(join(inputDir, filename), `${JSON.stringify(document)}\n`);
   }
+  writeFileSync(join(directory, "openapi-gateway.json"), `${JSON.stringify(gatewayDocument)}\n`);
   const child = spawnSync(process.execPath, [normalizer, "--input-dir", inputDir, "--output-dir", outputDir], {
     cwd: directory, encoding: "utf8", timeout: 30000, killSignal: "SIGKILL", maxBuffer: 4 * 1024 * 1024,
   });
@@ -50,6 +51,8 @@ function normalize(directory, label, document) {
     stderr: child.stderr,
     openApi31Text: read("openapi-app.codegen.json"),
     openApiGeneratorText: read("openapi-app.openapi-generator.codegen.json"),
+    gatewayOpenApiGeneratorText: read("openapi-gateway.openapi-generator.codegen.json"),
+    gatewayOpenApi31Text: read("openapi-gateway.codegen.json"),
   };
 }
 
@@ -114,5 +117,53 @@ await test("a nullable reference to a null-only component fails naming the refer
     assert.notEqual(result.status, 0, "a null-only target has no OAS 3.0 type and must not normalise silently");
     assert.match(result.stderr, /#\/components\/schemas\/Address/);
     assert.match(result.stderr, /OAS 3\.0 type/);
+  });
+});
+
+await test("OpenAPI 3.1 const values become singleton enums in the OAS 3.0 output", async () => {
+  await workspace("normalize-const", async (directory) => {
+    const result = normalize(directory, "const", fixture({
+      from: {
+        additionalProperties: false,
+        properties: { ok: { const: false, type: "boolean" } },
+        required: ["ok"],
+        type: "object",
+      },
+    }));
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(fromSchema(result, "openApi31Text"), {
+      additionalProperties: false,
+      properties: { ok: { const: false, type: "boolean" } },
+      required: ["ok"],
+      type: "object",
+    });
+    assert.deepEqual(fromSchema(result, "openApiGeneratorText"), {
+      additionalProperties: false,
+      properties: { ok: { const: false, type: "boolean" } },
+      required: ["ok"],
+      type: "object",
+    });
+    assert.deepEqual(fromSchema(result, "gatewayOpenApiGeneratorText"), {
+      additionalProperties: false,
+      properties: { ok: { enum: [false], type: "boolean" } },
+      required: ["ok"],
+      type: "object",
+    });
+    assert.deepEqual(fromSchema(result, "gatewayOpenApi31Text"), {
+      additionalProperties: false,
+      properties: { ok: { const: false, type: "boolean" } },
+      required: ["ok"],
+      type: "object",
+    });
+  });
+});
+
+await test("gateway normalisation uses the repository snapshot when the input directory has another copy", async () => {
+  await workspace("normalize-gateway-canonical-source", async (directory) => {
+    const inputDocument = fixture({ from: { type: "string" } });
+    const gatewayDocument = fixture({ from: { type: "integer" } });
+    const result = normalize(directory, "gateway-source", inputDocument, gatewayDocument);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(fromSchema(result, "gatewayOpenApiGeneratorText"), { type: "integer" });
   });
 });

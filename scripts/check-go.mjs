@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
-const surfaces = ["sending", "mailbox", "management"];
+const surfaces = ["sending", "mailbox", "management", "gateway"];
 const failures = [];
 
 for (const surface of surfaces) {

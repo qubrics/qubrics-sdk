@@ -115,6 +115,7 @@ jobs:
           contains(needs.release-please.outputs.paths_released, 'packages/ts/sending') ||
           contains(needs.release-please.outputs.paths_released, 'packages/ts/mailbox') ||
           contains(needs.release-please.outputs.paths_released, 'packages/ts/management') ||
+          contains(needs.release-please.outputs.paths_released, 'packages/ts/gateway') ||
           contains(needs.release-please.outputs.paths_released, 'packages/ts/sdk') ||
           contains(needs.release-please.outputs.paths_released, 'packages/ts/ai-sdk') ||
           contains(needs.release-please.outputs.paths_released, 'packages/ts/cli') ||
@@ -909,6 +910,7 @@ jobs:
             contains(needs.release-please.outputs.paths_released, 'packages/python/sending') ||
             contains(needs.release-please.outputs.paths_released, 'packages/python/mailbox') ||
             contains(needs.release-please.outputs.paths_released, 'packages/python/management') ||
+            contains(needs.release-please.outputs.paths_released, 'packages/python/gateway') ||
             contains(needs.release-please.outputs.paths_released, 'packages/python/sdk') ||
             contains(needs.release-please.outputs.paths_released, 'packages/python/mcp') ||
             contains(needs.release-please.outputs.paths_released, 'packages/python/langchain')
@@ -1194,6 +1196,7 @@ jobs:
           contains(needs.release-please.outputs.paths_released, 'packages/ruby/sending') ||
           contains(needs.release-please.outputs.paths_released, 'packages/ruby/mailbox') ||
           contains(needs.release-please.outputs.paths_released, 'packages/ruby/management') ||
+          contains(needs.release-please.outputs.paths_released, 'packages/ruby/gateway') ||
           contains(needs.release-please.outputs.paths_released, 'packages/ruby/sdk')
         )
       }}

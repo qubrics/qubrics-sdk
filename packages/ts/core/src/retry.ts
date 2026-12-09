@@ -42,7 +42,8 @@ async function shouldRetryResponse(response: Response, request: Request): Promis
       if (
         body && typeof body === "object" && "ok" in body && body.ok === false &&
         "error" in body && body.error && typeof body.error === "object" &&
-        "retryable" in body.error && body.error.retryable === false
+        (("retryable" in body.error && body.error.retryable === false) ||
+          ("code" in body.error && body.error.code === "supplier_rate_limited"))
       ) {
         return false;
       }

@@ -18,6 +18,7 @@ const sharedTests = [
   "test_core.py",
   "test_datetime_contract.py",
   "test_environment.py",
+  "test_gateway_models.py",
   "test_generated_runtime_versions.py",
   "test_langchain.py",
   "test_mailbox_deprecated_aliases.py",
@@ -159,8 +160,8 @@ for package in packages:
     print(json.dumps({'source_distribution': package['distribution'], 'version': distribution.version, 'module': package['module'], 'location': str(location)}))
 names = {package['name'] for package in packages}
 if 'sdk' in names:
-    from qubrics.sdk import core, mailbox, management, sending
-    assert all(module.__name__.startswith('qubrics.') for module in [core, mailbox, management, sending])
+    from qubrics.sdk import core, gateway, mailbox, management, sending
+    assert all(module.__name__.startswith('qubrics.') for module in [core, gateway, mailbox, management, sending])
 `, "utf8");
 }
 
@@ -331,7 +332,7 @@ function checkGeneratedPackageVersions() {
 }
 
 function checkPythonPackageMetadata() {
-  const packages = ["core", "sending", "mailbox", "management", "sdk", "mcp"];
+  const packages = ["core", "sending", "mailbox", "management", "gateway", "sdk", "mcp"];
   const requiredSnippets = [
     'requires-python = ">=3.10"',
     'license = "MIT"',

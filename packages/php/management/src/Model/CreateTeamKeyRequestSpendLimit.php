@@ -267,7 +267,7 @@ class CreateTeamKeyRequestSpendLimit implements ModelInterface, ArrayAccess, Jso
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -280,7 +280,7 @@ class CreateTeamKeyRequestSpendLimit implements ModelInterface, ArrayAccess, Jso
         if ($this->container['limit_microdollars'] === null) {
             $invalidProperties[] = "'limit_microdollars' can't be null";
         }
-        if (!is_null($this->container['limit_microdollars']) && !preg_match("/^[1-9][0-9]{0,18}$/", $this->container['limit_microdollars'])) {
+        if (!is_null($this->container['limit_microdollars']) && !preg_match("/^[1-9][0-9]{0,18}$/u", $this->container['limit_microdollars'])) {
             $invalidProperties[] = "invalid value for 'limit_microdollars', must be conform to the pattern /^[1-9][0-9]{0,18}$/.";
         }
 
@@ -331,7 +331,7 @@ class CreateTeamKeyRequestSpendLimit implements ModelInterface, ArrayAccess, Jso
             throw new InvalidArgumentException('non-nullable limit_microdollars cannot be null');
         }
 
-        if ((!preg_match("/^[1-9][0-9]{0,18}$/", ObjectSerializer::toString($limit_microdollars)))) {
+        if ((!preg_match("/^[1-9][0-9]{0,18}$/u", ObjectSerializer::toString($limit_microdollars)))) {
             throw new InvalidArgumentException("invalid value for \$limit_microdollars when calling CreateTeamKeyRequestSpendLimit., must conform to the pattern /^[1-9][0-9]{0,18}$/.");
         }
 

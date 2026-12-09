@@ -249,7 +249,7 @@ class MailboxSendPolicySnapshot implements ModelInterface, ArrayAccess, JsonSeri
             $this->openAPINullablesSetToNull[] = $variableName;
         }
 
-        $this->container[$variableName] = $fields[$variableName] ?? $defaultValue;
+        $this->container[$variableName] = array_key_exists($variableName, $fields) && ($fields[$variableName] !== null || self::isNullable($variableName)) ? $fields[$variableName] : $defaultValue;
     }
 
     /**
@@ -265,7 +265,7 @@ class MailboxSendPolicySnapshot implements ModelInterface, ArrayAccess, JsonSeri
         if ($this->container['version'] === null) {
             $invalidProperties[] = "'version' can't be null";
         }
-        if (!is_null($this->container['version']) && !preg_match("/^[a-f0-9]{64}$/", $this->container['version'])) {
+        if (!is_null($this->container['version']) && !preg_match("/^[a-f0-9]{64}$/u", $this->container['version'])) {
             $invalidProperties[] = "invalid value for 'version', must be conform to the pattern /^[a-f0-9]{64}$/.";
         }
 
@@ -331,7 +331,7 @@ class MailboxSendPolicySnapshot implements ModelInterface, ArrayAccess, JsonSeri
             throw new InvalidArgumentException('non-nullable version cannot be null');
         }
 
-        if ((!preg_match("/^[a-f0-9]{64}$/", ObjectSerializer::toString($version)))) {
+        if ((!preg_match("/^[a-f0-9]{64}$/u", ObjectSerializer::toString($version)))) {
             throw new InvalidArgumentException("invalid value for \$version when calling MailboxSendPolicySnapshot., must conform to the pattern /^[a-f0-9]{64}$/.");
         }
 

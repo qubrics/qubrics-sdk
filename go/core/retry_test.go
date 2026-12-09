@@ -136,6 +136,33 @@ func TestRetryingTransportRetriesIdempotentPost(t *testing.T) {
 	}
 }
 
+func TestRetryingTransportReturnsSupplierRateLimitWithoutReplayingKey(t *testing.T) {
+	t.Parallel()
+
+	var attempts int
+	transport := NewRetryingTransport(roundTripFunc(func(req *http.Request) (*http.Response, error) {
+		attempts++
+		resp := response(http.StatusTooManyRequests, "0")
+		resp.Header.Set("Content-Type", "application/json")
+		resp.Body = io.NopCloser(strings.NewReader(`{"ok":false,"error":{"code":"supplier_rate_limited","retryable":true}}`))
+		return resp, nil
+	}), RetryOptions{MaxAttempts: 2, BaseDelay: time.Nanosecond})
+
+	req, err := http.NewRequest(http.MethodPost, "https://example.test", strings.NewReader(`{}`))
+	if err != nil {
+		t.Fatalf("request: %v", err)
+	}
+	req.Header.Set("Idempotency-Key", "idem_test")
+
+	resp, err := transport.RoundTrip(req)
+	if err != nil {
+		t.Fatalf("round trip: %v", err)
+	}
+	if resp.StatusCode != http.StatusTooManyRequests || attempts != 1 {
+		t.Fatalf("status = %d attempts = %d", resp.StatusCode, attempts)
+	}
+}
+
 func TestRetryingTransportDoesNotRetryUnsafePostWithoutIdempotency(t *testing.T) {
 	t.Parallel()
 

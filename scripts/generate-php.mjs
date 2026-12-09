@@ -7,11 +7,20 @@ import { preserveWebhookHistory, retainedManagementSchemaRefs } from "./webhook-
 const root = process.cwd();
 const outputRoot = join(root, ".tmp", "php-codegen");
 const templateDir = join(root, "codegen", "templates", "php-nextgen");
-const generatedSourceDirs = ["mailbox", "management", "sending"].map((name) =>
+const generatedSourceDirs = ["mailbox", "management", "sending", "gateway"].map((name) =>
   join("packages", "php", name, "src"),
 );
 
 const surfaces = [
+  {
+    name: "gateway",
+    artifactVersion: "1.0.0",
+    composerName: "qubrics/gateway",
+    namespace: "Qubrics\\Gateway",
+    spec: ".codegen/openapi-gateway.openapi-generator.codegen.json",
+    tags: null,
+    keySurface: "Root",
+  },
   {
     name: "sending",
     artifactVersion: "3.0.0",
@@ -85,6 +94,7 @@ for (const surface of surfaces) {
     generatedRoot,
     "-t",
     templateDir,
+    ...(surface.name === "gateway" ? ["--skip-validate-spec"] : []),
     ...(surface.name === "management" ? ["--openapi-normalizer=SIMPLIFY_ONEOF_ANYOF=false"] : []),
     `--additional-properties=${[
       `composerPackageName=${surface.composerName}`,
@@ -101,9 +111,110 @@ for (const surface of surfaces) {
   rmSync(join(packageDir, "src"), { force: true, recursive: true });
   cpSync(join(generatedRoot, "src"), join(packageDir, "src"), { recursive: true });
   patchSerializer(surface, packageDir);
+  if (surface.name === "gateway") {
+    patchGatewayGeneratedModels(packageDir);
+    patchGatewayConfiguration(packageDir);
+  }
   if (surface.name === "sending") patchSendingUploadArguments(packageDir);
   writeDeprecatedModelAliases(surface, packageDir);
   writeClientFactory(surface, packageDir);
+}
+
+function patchGatewayGeneratedModels(packageDir) {
+  const filePath = join(packageDir, "src", "Model", "SearchResponseDataInnerPrice.php");
+  const source = readFileSync(filePath, "utf8");
+  writeFileSync(
+    filePath,
+    replaceOnce(
+      replaceOnce(
+        source,
+        "!in_array($microdollars, $allowedValues, true)",
+        "!in_array($microdollars, $allowedValues, false)",
+        filePath,
+      ),
+      "!in_array($this->container['microdollars'], $allowedValues, true)",
+      "!in_array($this->container['microdollars'], $allowedValues, false)",
+      filePath,
+    ),
+  );
+
+  const serializerPath = join(packageDir, "src", "ObjectSerializer.php");
+  const serializer = readFileSync(serializerPath, "utf8");
+  const withDateFormat = replaceOnce(
+    serializer,
+    "private static string $dateTimeFormat = DateTimeInterface::ATOM;",
+    "private static string $dateTimeFormat = DateTimeInterface::RFC3339_EXTENDED;",
+    serializerPath,
+  );
+  // Gateway error statuses declare model unions (Team|Supplier 429); pick the first variant that validates.
+  writeFileSync(
+    serializerPath,
+    replaceOnce(
+      withDateFormat,
+      `        if (null === $data) {
+            return null;
+        }
+`,
+      `        if (null === $data) {
+            return null;
+        }
+
+        if (str_contains($class, '|')) {
+            $fallback = null;
+            $lenient = null;
+            foreach (explode('|', $class) as $variant) {
+                try {
+                    $value = self::deserialize($data, $variant, $httpHeaders);
+                } catch (\\InvalidArgumentException|\\TypeError) {
+                    continue;
+                }
+                if (self::isValidModel($value, true)) {
+                    return $value;
+                }
+                if ($fallback === null && self::isValidModel($value, false)) {
+                    $fallback = $value;
+                }
+                $lenient ??= $value;
+            }
+            // An undeclared body still yields the first decodable variant, so callers keep status and headers.
+            return $fallback ?? $lenient ?? throw new \\UnexpectedValueException("Response matches no declared model in $class");
+        }
+`,
+      serializerPath,
+    ).replace(
+      /\n}\s*$/,
+      `
+
+    // Strict mode rejects a variant whose enum setter rewrote an unknown value to the open default.
+    private static function isValidModel(mixed $value, bool $strict): bool
+    {
+        if (!$value instanceof ModelInterface || !$value->valid()) {
+            return false;
+        }
+        foreach (array_keys($value::openAPITypes()) as $property) {
+            $nested = $value[$property];
+            if ($strict && $nested === 'unknown_default_open_api') {
+                return false;
+            }
+            if ($nested instanceof ModelInterface && !self::isValidModel($nested, $strict)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+`,
+    ),
+  );
+}
+
+function patchGatewayConfiguration(packageDir) {
+  const filePath = join(packageDir, "src", "Configuration.php");
+  const source = readFileSync(filePath, "utf8");
+  writeFileSync(
+    filePath,
+    replaceOnce(source, "        $this->host = $host;", "        $this->host = rtrim($host, '/');", filePath),
+  );
 }
 
 formatGeneratedPhp();
@@ -114,11 +225,12 @@ function writeFilteredSpec(surface) {
   if (surface.name === "management") preserveWebhookHistory(source, { exposeKnownLabels: true });
   source.info.title = source.info.title.replaceAll("Sendmux", "Qubrics");
   source.info.description = source.info.description?.replaceAll("Sendmux", "Qubrics");
-  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : "https://app.qubrics.com/api/v1" }];
+  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://app.qubrics.com/api/v1" }];
+  if (surface.name === "gateway") prepareGatewayContract(source);
   prepareAttachmentUnion(source);
   prepareDeliveryGroupPrimitiveUnion(source, surface);
   prepareDiscriminatorPropertyTypes(source, surface);
-  const allowed = new Set(surface.tags);
+  const allowed = new Set(surface.tags ?? []);
   const paths = {};
 
   for (const [path, pathItem] of Object.entries(source.paths ?? {})) {
@@ -129,7 +241,7 @@ function writeFilteredSpec(surface) {
         continue;
       }
 
-      if ((operation.tags ?? []).some((tag) => allowed.has(tag))) {
+      if (!surface.tags || (operation.tags ?? []).some((tag) => allowed.has(tag))) {
         nextPathItem[method] = markMailboxChangesResponseUnion(markBodylessSuccessResponses(operation), surface);
       }
     }
@@ -158,6 +270,77 @@ function markMailboxChangesResponseUnion(operation, surface) {
     "x-sendmux-response-return-type": returnType,
     responses: { ...operation.responses, "200": { ...operation.responses["200"], "x-sendmux-response-union-type": type } },
   };
+}
+
+function prepareGatewayContract(document) {
+  convertPatternsToPcre(document);
+  const schemas = document.components?.schemas ?? {};
+  const paymentError = schemas.PaymentRequired?.properties?.error;
+  if (paymentError?.oneOf) {
+    schemas.PaymentRequired.properties.error = flattenVariantSchema(paymentError, schemas);
+  }
+  const priceSchema = schemas.SearchResponse?.properties?.data?.items?.properties?.price;
+  if (priceSchema?.oneOf) {
+    const price = flattenVariantSchema(priceSchema, schemas);
+    for (const name of ["microdollars", "suppliers"]) {
+      if (price.properties[name]) price.properties[name] = { ...price.properties[name], nullable: true };
+    }
+    document.components.schemas.SearchResponse.properties.data.items.properties.price = price;
+  }
+
+  const execute = document.paths?.["/v1/execute"]?.post;
+  if (execute) {
+    execute.responses["200"].content["application/json"].schema = {
+      additionalProperties: false,
+      properties: {
+        data: { type: "object", additionalProperties: true },
+        meta: { $ref: "#/components/schemas/RequestMeta" },
+        ok: { type: "boolean", enum: [true] },
+        pagination: { type: "object", nullable: true, additionalProperties: true },
+      },
+      required: ["data", "meta", "ok"],
+      type: "object",
+    };
+    markResponseUnion(execute, "200", ["ValidationResponse", "UsageResponse", "SupplierOrderResponse"], "Gateway execute response");
+  }
+  for (const operation of Object.values(document.paths ?? {}).flatMap((item) => Object.values(item))) {
+    if (operation?.responses?.["429"]?.content?.["application/json"]?.schema?.oneOf) {
+      const models = operation.responses["429"].content["application/json"].schema.oneOf.map((item) => item.$ref.split("/").at(-1));
+      markResponseUnion(operation, "429", models, `${operation.operationId} rate-limit response`);
+    }
+  }
+}
+
+// PCRE has no \uXXXX escape; the generated preg_match runs in /u mode, which accepts \x{XXXX}.
+function convertPatternsToPcre(node) {
+  if (!node || typeof node !== "object") return;
+  if (typeof node.pattern === "string") node.pattern = node.pattern.replace(/\\u([0-9a-fA-F]{4})/g, "\\x{$1}");
+  for (const value of Object.values(node)) convertPatternsToPcre(value);
+}
+
+function flattenVariantSchema(schema, schemas) {
+  const variants = schema.oneOf.map((item) => item.$ref ? schemas[item.$ref.split("/").at(-1)] : item);
+  const properties = Object.assign({}, ...variants.map((variant) => variant.properties ?? {}));
+  for (const name of ["code", "currency"]) {
+    if (!properties[name]) continue;
+    const values = [...new Set(variants.map((variant) => {
+      const property = variant.properties?.[name];
+      return property?.const ?? (property?.enum?.length === 1 ? property.enum[0] : undefined);
+    }))];
+    if (values.includes(undefined)) throw new Error(`Every variant must declare a const ${name}`);
+    properties[name] = { type: "string", enum: values };
+  }
+  const requiredSets = variants.map((variant) => new Set(variant.required ?? []));
+  const required = [...requiredSets[0]].filter((name) => requiredSets.every((set) => set.has(name)));
+  return { type: "object", additionalProperties: false, properties, required };
+}
+
+function markResponseUnion(operation, status, models, label) {
+  const response = operation.responses?.[status];
+  if (!response || models.length === 0 || models.some((model) => !model)) throw new Error(`Unexpected ${label}`);
+  const type = models.map((model) => `\\Qubrics\\Gateway\\Model\\${model}`).join("|");
+  response["x-sendmux-response-union-type"] = type;
+  if (status === "200") operation["x-sendmux-response-union-type"] = type;
 }
 
 function prepareAttachmentUnion(document) {
@@ -348,6 +531,18 @@ function patchSerializer(surface, packageDir) {
     String.raw`                $mapping = defined($class . '::DISCRIMINATOR_MAPPING') ? $class::DISCRIMINATOR_MAPPING : [];
                 $subclass = $mapping[$data->{$discriminator}] ?? $subclass;
                 if (isset($mapping[$data->{$discriminator}]) || is_subclass_of($subclass, $class)) {`,
+    serializerPath,
+  );
+  serializer = replaceOnce(
+    serializer,
+    `            return $data;
+        }
+
+        if (is_object($data)) {`,
+    `            return $type !== null && preg_match('/(?:\\[\\]$|^array<[^,>]+>)\\z/', $type) ? array_values($data) : $data;
+        }
+
+        if (is_object($data)) {`,
     serializerPath,
   );
   serializer = replaceOnce(

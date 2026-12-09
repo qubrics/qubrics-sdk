@@ -293,9 +293,9 @@ async function preflight({ repo, sha, receipt }) {
 
 async function resolveProducer(tag) {
   const producers = { "ts-cli": "packages/ts/cli", "ts-management": "packages/ts/management", "ts-mcp": "packages/ts/mcp" };
-  for (const component of ["core", "sending", "mailbox", "management", "sdk", "mcp", "langchain"]) producers[`python-${component}`] = `packages/python/${component}`;
+  for (const component of ["core", "sending", "mailbox", "management", "gateway", "sdk", "mcp", "langchain"]) producers[`python-${component}`] = `packages/python/${component}`;
   for (const component of ["core", "sending", "mailbox", "sdk", "ai-sdk", "mcp-compat"]) producers[`ts-${component}`] = `packages/ts/${component}`;
-  const match = /^(ts-(?:cli|management|mcp|core|sending|mailbox|sdk|ai-sdk|mcp-compat)|python-(?:core|sending|mailbox|management|sdk|mcp|langchain))-v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/.exec(tag ?? "");
+  const match = /^(ts-(?:cli|management|mcp|core|sending|mailbox|sdk|ai-sdk|mcp-compat)|python-(?:core|sending|mailbox|management|gateway|sdk|mcp|langchain))-v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/.exec(tag ?? "");
   if (!match) throw new Error("Expected an immutable TypeScript, MCP or Python package release tag");
   const sha = await resolveTag(tag);
   if (!sha) throw new Error(`Missing producer release tag: ${tag}`);

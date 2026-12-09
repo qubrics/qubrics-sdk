@@ -92,7 +92,7 @@ class ObjectSerializer
             foreach ($data as $property => $value) {
                 $data[$property] = self::sanitizeForSerialization($value);
             }
-            return $data;
+            return $type !== null && preg_match('/(?:\[\]$|^array<[^,>]+>)\z/', $type) ? array_values($data) : $data;
         }
 
         if (is_object($data)) {

@@ -11,6 +11,7 @@ mypy_path = [
   "$MYPY_CONFIG_FILE_DIR/packages/python/sending",
   "$MYPY_CONFIG_FILE_DIR/packages/python/mailbox",
   "$MYPY_CONFIG_FILE_DIR/packages/python/management",
+  "$MYPY_CONFIG_FILE_DIR/packages/python/gateway",
   "$MYPY_CONFIG_FILE_DIR/packages/python/sdk",
   "$MYPY_CONFIG_FILE_DIR/packages/python/mcp",
   "$MYPY_CONFIG_FILE_DIR/packages/python/langchain",

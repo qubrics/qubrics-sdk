@@ -5,10 +5,11 @@
   <exclude-pattern>*/vendor/*</exclude-pattern>
   <rule ref="PSR12"/>
   <rule ref="Generic.Files.LineLength">
-    <exclude-pattern>*/packages/php/(mailbox|management|sending)/src/(Api|Model)/*</exclude-pattern>
-    <exclude-pattern>*/packages/php/(mailbox|management|sending)/src/(ApiException|Configuration|FormDataProcessor|HeaderSelector|ObjectSerializer)\.php$</exclude-pattern>
+    <exclude-pattern>*/packages/php/(gateway|mailbox|management|sending)/src/(Api|Model)/*</exclude-pattern>
+    <exclude-pattern>*/packages/php/(gateway|mailbox|management|sending)/src/(ApiException|Configuration|FormDataProcessor|HeaderSelector|ObjectSerializer)\.php$</exclude-pattern>
+    <exclude-pattern>*/packages/php/gateway/tests/*</exclude-pattern>
   </rule>
   <rule ref="Generic.NamingConventions.UpperCaseConstantName.ClassConstantNotUpperCase">
-    <exclude-pattern>*/packages/php/(mailbox|management|sending)/src/Api/*</exclude-pattern>
+    <exclude-pattern>*/packages/php/(gateway|mailbox|management|sending)/src/Api/*</exclude-pattern>
   </rule>
 </ruleset>
