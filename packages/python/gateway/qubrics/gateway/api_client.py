@@ -198,7 +198,9 @@ class ApiClient:
 
         # header parameters
         header_params = header_params or {}
-        header_params.update(self.default_headers)
+        merged_headers = {name.lower(): (name, value) for name, value in self.default_headers.items()}
+        merged_headers.update({name.lower(): (name, value) for name, value in header_params.items()})
+        header_params = {name: value for name, value in merged_headers.values()}
         if self.cookie:
             header_params['Cookie'] = self.cookie
         if header_params:

@@ -91,13 +91,13 @@ class SearchResponseDataInnerPrice(BaseModel):
         try:
             instance.actual_instance = SearchResponseDataInnerPriceOneOf.from_json(json_str)
             match += 1
-        except (ValidationError, ValueError) as e:
+        except (KeyError, ValidationError, ValueError) as e:
             error_messages.append(str(e))
         # deserialize data into SearchResponseDataInnerPriceOneOf1
         try:
             instance.actual_instance = SearchResponseDataInnerPriceOneOf1.from_json(json_str)
             match += 1
-        except (ValidationError, ValueError) as e:
+        except (KeyError, ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:

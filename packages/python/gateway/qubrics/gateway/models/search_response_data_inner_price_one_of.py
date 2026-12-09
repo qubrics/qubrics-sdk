@@ -90,9 +90,11 @@ class SearchResponseDataInnerPriceOneOf(BaseModel):
 
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
+        if "microdollars" not in obj:
+            raise ValueError("microdollars is required for the fixed-price variant")
 
         _obj = cls.model_validate({
             "currency": obj.get("currency"),
-            "microdollars": obj.get("microdollars")
+            "microdollars": obj["microdollars"] if "microdollars" in obj else None
         })
         return _obj

@@ -38,7 +38,7 @@ class TeamRateLimited(BaseModel):
     @field_validator('ok')
     def ok_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['false']):
+        if value is not False:
             raise ValueError("must be one of enum values ('false')")
         return value
 

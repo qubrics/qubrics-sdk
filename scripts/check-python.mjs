@@ -18,6 +18,7 @@ const sharedTests = [
   "test_core.py",
   "test_datetime_contract.py",
   "test_environment.py",
+  "test_gateway_models.py",
   "test_generated_runtime_versions.py",
   "test_langchain.py",
   "test_mailbox_deprecated_aliases.py",

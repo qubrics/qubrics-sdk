@@ -133,6 +133,7 @@ for (const surface of surfaces) {
   });
   patchGeneratedApiClientHeaders(join(packageDir, "lib", surface.generatedGemName, "api_client.rb"));
   patchGeneratedModelTimestamps(join(packageDir, "lib", surface.generatedGemName, "api_model_base.rb"));
+  if (surface.name === "gateway") patchGeneratedGatewayModelBase(join(packageDir, "lib", surface.generatedGemName, "api_model_base.rb"));
   if (surface.name === "sending") {
     patchGeneratedSendingUploadArguments(
       join(packageDir, "lib", surface.generatedGemName, "api", "attachments_api.rb"),
@@ -150,6 +151,13 @@ for (const surface of surfaces) {
   stripTrailingWhitespace(join(packageDir, "lib", `${surface.generatedGemName}.rb`));
   stripTrailingWhitespace(join(packageDir, "lib", surface.generatedGemName));
   writeSurfaceClient(surface, packageDir);
+}
+
+function patchGeneratedGatewayModelBase(modelPath) {
+  const source = readFileSync(modelPath, "utf8");
+  const expected = "value.compact.map { |v| _to_hash(v) }";
+  if (!source.includes(expected)) throw new Error(`Missing generated array serializer in ${modelPath}`);
+  writeFileSync(modelPath, source.replace(expected, "value.map { |v| _to_hash(v) }"));
 }
 
 console.log("Generated Ruby SDK packages");

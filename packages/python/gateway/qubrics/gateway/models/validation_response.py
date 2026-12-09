@@ -38,7 +38,7 @@ class ValidationResponse(BaseModel):
     @field_validator('ok')
     def ok_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['true']):
+        if value is not True:
             raise ValueError("must be one of enum values ('true')")
         return value
 
