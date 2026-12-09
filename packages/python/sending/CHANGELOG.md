@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [2.1.1](https://github.com/qubrics/qubrics-sdk/compare/python-sending-v2.1.0...python-sending-v2.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **python:** bump generated __version__ in release PRs ([#452](https://github.com/qubrics/qubrics-sdk/issues/452)) ([3347734](https://github.com/qubrics/qubrics-sdk/commit/3347734314891a83e2a72e55caf51d515a3c15b3))
+
 ## [2.1.0](https://github.com/qubrics/qubrics-sdk/compare/python-sending-v2.0.0...python-sending-v2.1.0) (2026-12-09)
 
 
