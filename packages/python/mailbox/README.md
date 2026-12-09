@@ -172,6 +172,10 @@ for message in iter_cursor_pages(lambda cursor: api.mailbox_list_messages(cursor
     print(message.id)
 ```
 
+## Upgrading from 3.x
+
+Version 4 changes the thread-message result model and renames `MailboxRealtimeMessageAllOfBody` to `MailboxRealtimeMessageBody`. The next section covers both. Install 4.0.1 or later: 4.0.0 was tagged but not published.
+
 ## Thread message model migration
 
 If you annotate or construct thread-message list results (fixtures, mocks, or wrappers typed with the operation's result model), add the thread identity. `mailbox_list_thread_messages` returns `MailboxThreadMessageSummaryCursorListResponse` instead of `MailboxMessageSummaryCursorListResponse`: its `meta` is `MailboxThreadMessagesMeta`, whose `thread_id` is required and whose `sync_state` is an optional string. Code that only reads thread-message results keeps working.
