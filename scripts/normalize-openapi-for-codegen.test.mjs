@@ -30,13 +30,14 @@ function fixture({ from, target = address }) {
   };
 }
 
-function normalize(directory, label, document) {
+function normalize(directory, label, document, gatewayDocument = document) {
   const inputDir = join(directory, label, "input");
   const outputDir = join(directory, label, "output");
   mkdirSync(inputDir, { recursive: true });
   for (const filename of ["openapi-app.json", "openapi-sending.json", "openapi-gateway.json"]) {
     writeFileSync(join(inputDir, filename), `${JSON.stringify(document)}\n`);
   }
+  writeFileSync(join(directory, "openapi-gateway.json"), `${JSON.stringify(gatewayDocument)}\n`);
   const child = spawnSync(process.execPath, [normalizer, "--input-dir", inputDir, "--output-dir", outputDir], {
     cwd: directory, encoding: "utf8", timeout: 30000, killSignal: "SIGKILL", maxBuffer: 4 * 1024 * 1024,
   });
@@ -51,6 +52,7 @@ function normalize(directory, label, document) {
     openApi31Text: read("openapi-app.codegen.json"),
     openApiGeneratorText: read("openapi-app.openapi-generator.codegen.json"),
     gatewayOpenApiGeneratorText: read("openapi-gateway.openapi-generator.codegen.json"),
+    gatewayOpenApi31Text: read("openapi-gateway.codegen.json"),
   };
 }
 
@@ -147,5 +149,21 @@ await test("OpenAPI 3.1 const values become singleton enums in the OAS 3.0 outpu
       required: ["ok"],
       type: "object",
     });
+    assert.deepEqual(fromSchema(result, "gatewayOpenApi31Text"), {
+      additionalProperties: false,
+      properties: { ok: { const: false, type: "boolean" } },
+      required: ["ok"],
+      type: "object",
+    });
+  });
+});
+
+await test("gateway normalisation uses the repository snapshot when the input directory has another copy", async () => {
+  await workspace("normalize-gateway-canonical-source", async (directory) => {
+    const inputDocument = fixture({ from: { type: "string" } });
+    const gatewayDocument = fixture({ from: { type: "integer" } });
+    const result = normalize(directory, "gateway-source", inputDocument, gatewayDocument);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(fromSchema(result, "gatewayOpenApiGeneratorText"), { type: "integer" });
   });
 });

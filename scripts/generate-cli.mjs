@@ -24,7 +24,8 @@ const binaryResponseOperationIds = new Set(["mailboxGetMessageAttachment"]);
 
 const options = parseArgs(process.argv.slice(2));
 const inputDir = resolve(options.inputDir ?? process.env.OPENAPI_INPUT_DIR ?? findDefaultInputDir());
-const gatewaySpecPath = resolve(options.gatewayInput ?? process.env.OPENAPI_GATEWAY_INPUT ?? (options.inputDir ? join(inputDir, "openapi-gateway.json") : "openapi-gateway.json"));
+// The repository snapshot is the gateway contract; an explicit --input-dir is a self-contained fixture.
+const gatewaySpecPath = options.inputDir ? join(inputDir, "openapi-gateway.json") : resolve("openapi-gateway.json");
 const outputPath = resolve(options.output ?? "packages/ts/cli/src/generated/operations.ts");
 const cliSourceDir = resolve(options.cliSourceDir ?? "packages/ts/cli/src");
 const commandsDir = resolve(options.commandsDir ?? join(cliSourceDir, "commands"));
@@ -89,12 +90,6 @@ function parseArgs(args) {
 
     if (arg === "--output") {
       parsed.output = requireValue({ args, index, arg });
-      index += 1;
-      continue;
-    }
-
-    if (arg === "--gateway-input") {
-      parsed.gatewayInput = requireValue({ args, index, arg });
       index += 1;
       continue;
     }

@@ -21,6 +21,8 @@ test("gateway OpenAPI and TypeScript surface expose the six A48 operations", asy
   assert.deepEqual(operationIds, expectedOperations);
 
   const source = await readFile(new URL("../packages/ts/gateway/src/generated/sdk.gen.ts", import.meta.url), "utf8");
+  const entrypoint = await readFile(new URL("../packages/ts/gateway/src/index.ts", import.meta.url), "utf8");
+  assert.match(entrypoint, /export \* from "\.\/generated\/sdk\.gen\.js"/);
   for (const operationId of expectedOperations) {
     assert.match(source, new RegExp(`\\b${operationId}\\b`));
   }
@@ -44,4 +46,15 @@ test("gateway 402 schema retains typed balance and top-up fields", () => {
       "top_up_url",
     ].sort(),
   );
+  assert.deepEqual(insufficientBalance.required.sort(), [
+    "amount_needed_microdollars",
+    "balance_microdollars",
+    "code",
+    "doc_url",
+    "message",
+    "retryable",
+    "top_up_url",
+  ].sort());
+  assert.equal(insufficientBalance.properties.amount_needed_microdollars.type, "integer");
+  assert.equal(insufficientBalance.properties.top_up_url.format, "uri");
 });

@@ -5,6 +5,7 @@ import { preserveWebhookHistory } from "./scripts/webhook-history-codegen.mjs";
 const appSpec = JSON.parse(readFileSync(".codegen/openapi-app.codegen.json", "utf8"));
 preserveWebhookHistory(appSpec);
 const sendingSpec = ".codegen/openapi-sending.codegen.json";
+const gatewaySpec = "openapi-gateway.json";
 
 const baseOutput = {
   fileName: {
@@ -78,7 +79,7 @@ export default defineConfig([
     plugins: ["@hey-api/typescript", { auth: true, name: "@hey-api/sdk" }],
   },
   {
-    input: "openapi-gateway.json",
+    input: gatewaySpec,
     output: {
       ...baseOutput,
       path: "packages/ts/gateway/src/generated",

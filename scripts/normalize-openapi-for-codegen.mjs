@@ -3,6 +3,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 
 const specs = ["openapi-app.json", "openapi-sending.json", "openapi-gateway.json"];
+const gatewaySpec = "openapi-gateway.json";
+const docsSpecs = ["openapi-app.json", "openapi-sending.json"];
 
 const options = parseArgs(process.argv.slice(2));
 const inputDir = resolve(options.inputDir ?? process.env.OPENAPI_INPUT_DIR ?? findDefaultInputDir());
@@ -11,9 +13,7 @@ const outputDir = resolve(options.outputDir ?? process.env.OPENAPI_OUTPUT_DIR ??
 mkdirSync(outputDir, { recursive: true });
 
 for (const spec of specs) {
-  const inputPath = spec === "openapi-gateway.json" && !existsSync(join(inputDir, spec))
-    ? resolve(process.env.OPENAPI_GATEWAY_INPUT ?? spec)
-    : join(inputDir, spec);
+  const inputPath = spec === gatewaySpec ? resolve(gatewaySpec) : join(inputDir, spec);
   if (!existsSync(inputPath)) {
     throw new Error(`Missing OpenAPI snapshot: ${inputPath}`);
   }
@@ -32,7 +32,7 @@ for (const spec of specs) {
   const converter = new Converter(stripped, {});
   writeJson(
     join(outputDir, oagCodegenName),
-    normalizeOpenApiGeneratorDocument(converter.convert(), spec === "openapi-gateway.json"),
+    normalizeOpenApiGeneratorDocument(converter.convert(), spec === gatewaySpec),
   );
 }
 
@@ -73,7 +73,7 @@ function requireValue({ args, index, arg }) {
 
 function findDefaultInputDir() {
   for (const candidate of ["sendmux-docs", "../sendmux-docs"]) {
-    if (specs.every((spec) => existsSync(join(candidate, spec)))) {
+    if (docsSpecs.every((spec) => existsSync(join(candidate, spec)))) {
       return candidate;
     }
   }
@@ -384,7 +384,13 @@ function walkSchemaLikeObjects(value, visitor) {
 
   const next = visitor({ ...value });
   for (const [key, child] of Object.entries(next)) {
-    next[key] = walkSchemaLikeObjects(child, visitor);
+    if (key === "properties" && child && typeof child === "object" && !Array.isArray(child)) {
+      next[key] = Object.fromEntries(
+        Object.entries(child).map(([name, schema]) => [name, walkSchemaLikeObjects(schema, visitor)]),
+      );
+    } else {
+      next[key] = walkSchemaLikeObjects(child, visitor);
+    }
   }
 
   return next;
