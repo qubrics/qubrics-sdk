@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/qubrics/qubrics-sdk/compare/ruby-core/v3.0.0...ruby-core/v3.0.1) (2026-12-09)
+
+
+### Documentation
+
+* **ruby-core:** install Core 3 ([#463](https://github.com/qubrics/qubrics-sdk/issues/463)) ([018952b](https://github.com/qubrics/qubrics-sdk/commit/018952b41aab949ec42ee906701840d98aadb0f3))
+
 ## [3.0.0](https://github.com/qubrics/qubrics-sdk/compare/ruby-core-v2.0.0...ruby-core/v3.0.0) (2026-12-09)
 
 
