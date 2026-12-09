@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v2.1.0...ts-core-v2.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* return supplier_rate_limited without same-key retry in all SDKs ([5ee1661](https://github.com/qubrics/qubrics-sdk/commit/5ee1661e5b18aebcb691e4f05798b3081295f13a))
+
 ## [2.1.0](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v2.0.0...ts-core-v2.1.0) (2026-12-09)
 
 
