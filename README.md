@@ -12,18 +12,19 @@
 
 Qubrics is building a gateway to bring **Marketing APIs for AI** together. The three parts of the gateway are designed to share one API key, one prepaid wallet and the same SDKs, CLI and Model Context Protocol (MCP) tools.
 
-- **Gateway** will route requests to partner APIs at the partner's list price, starting with enrichment and validation (next).
+- **Gateway** routes requests to partner APIs at the partner's list price, starting with email validation; more enrichment comes next.
 - **Hosted** covers services Qubrics runs, starting with agent mailboxes (live).
 - **Connectors** lets teams connect their own accounts once and share access, starting with sending through Gmail, Outlook and SMTP (live).
 
 Email is live today; more categories ship on the roadmap.
 
-Use the packages below to send email, read a mailbox or manage your team's email setup.
+Use the packages below to send email, read a mailbox, manage your team's email setup or validate email addresses.
 
 - Product documentation: [qubrics.com/docs](https://qubrics.com/docs)
 - Management API reference: [qubrics.com/docs/api/introduction](https://qubrics.com/docs/api/introduction)
 - Mailbox API reference: [qubrics.com/docs/mailbox-api/introduction](https://qubrics.com/docs/mailbox-api/introduction)
 - Sending API reference: [qubrics.com/docs/sending-api/introduction](https://qubrics.com/docs/sending-api/introduction)
+- Gateway API reference: [qubrics.com/docs/gateway-api/introduction](https://qubrics.com/docs/gateway-api/introduction)
 - MCP guide: [qubrics.com/docs/ai-integrations/mcp](https://qubrics.com/docs/ai-integrations/mcp)
 
 ## Packages
@@ -34,6 +35,7 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | npm | `@qubrics/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `npm install @qubrics/sending` | [`packages/ts/sending`](packages/ts/sending) |
 | npm | `@qubrics/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `npm install @qubrics/mailbox` | [`packages/ts/mailbox`](packages/ts/mailbox) |
 | npm | `@qubrics/management` | Management API | `smx_root_*` | `npm install @qubrics/management` | [`packages/ts/management`](packages/ts/management) |
+| npm | `@qubrics/gateway` | Gateway API | `smx_root_*` | `npm install @qubrics/gateway` | [`packages/ts/gateway`](packages/ts/gateway) |
 | npm | `@qubrics/sdk` | TypeScript umbrella package | surface-specific | `npm install @qubrics/sdk` | [`packages/ts/sdk`](packages/ts/sdk) |
 | npm | `@qubrics/cli` | `qubrics` CLI | command/profile-specific | `npm install -g @qubrics/cli` | [`packages/ts/cli`](packages/ts/cli) |
 | npm | `@qubrics/ai-sdk` | Vercel AI SDK tools (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `npm install @qubrics/ai-sdk ai zod` | [`packages/ts/ai-sdk`](packages/ts/ai-sdk) |
