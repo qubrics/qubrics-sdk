@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.1.0](https://github.com/qubrics/qubrics-sdk/compare/go/v4.0.0...go/v4.1.0) (2026-12-09)
+
+
+### Features
+
+* add gateway SDK surfaces ([9bec360](https://github.com/qubrics/qubrics-sdk/commit/9bec360c0aab56f0556a8129e4afa8ea2ae88bac))
+* generate API key management SDK and CLI operations ([a4dff19](https://github.com/qubrics/qubrics-sdk/commit/a4dff19ac8381b9f489e26e44de3768c554821a5))
+* **sdk:** add per-key spend limits and drop retired Free/Pro wording ([5cc7682](https://github.com/qubrics/qubrics-sdk/commit/5cc7682af3cd03fa18db01726084ea1a7123a90c))
+* **sdk:** add per-key spend limits and drop retired Free/Pro wording ([8a42086](https://github.com/qubrics/qubrics-sdk/commit/8a4208667d3aa62f0fd1dcd62566f08a4b8f8fe8))
+
+
+### Bug Fixes
+
+* return supplier_rate_limited without same-key retry in all SDKs ([5ee1661](https://github.com/qubrics/qubrics-sdk/commit/5ee1661e5b18aebcb691e4f05798b3081295f13a))
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+* **sdk:** remove retired calendar bindings and filters ([3d646e8](https://github.com/qubrics/qubrics-sdk/commit/3d646e88198cc6166c36d0f165dd68d8a84c536b))
+* **sdk:** remove retired calendar bindings and filters ([27a8145](https://github.com/qubrics/qubrics-sdk/commit/27a8145e83afc82a8528cf48977fab0463eb3ca2))
+
 ## [4.0.0](https://github.com/qubrics/qubrics-sdk/compare/go/v3.0.0...go/v4.0.0) (2026-11-22)
 
 
