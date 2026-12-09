@@ -7,7 +7,7 @@ Shared runtime helpers used by the Qubrics Go surface packages.
 ## Install
 
 ```sh
-go get qubrics.com/go/v4@v4.0.0
+go get qubrics.com/go/v4@v4.1.0
 ```
 
 ## Import

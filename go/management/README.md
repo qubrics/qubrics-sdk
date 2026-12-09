@@ -7,7 +7,7 @@ Go client for managing domains, mailboxes, sending accounts, billing, logs, and 
 ## Install
 
 ```sh
-go get qubrics.com/go/v4@v4.0.0
+go get qubrics.com/go/v4@v4.1.0
 ```
 
 ## Import
