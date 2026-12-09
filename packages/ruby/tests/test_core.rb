@@ -111,6 +111,10 @@ class QubricsRubyCoreTest < Minitest::Test
       { method: :post, request_headers: { 'Idempotency-Key' => 'idem' }, body: StringIO.new('body') }
     )
     refute Qubrics::Core::Retry.retryable_request?({ method: :post, request_headers: {}, body: 'body' })
+    refute Qubrics::Core::Retry.retryable_request?(
+      { method: :post, request_headers: { 'Idempotency-Key' => 'idem' },
+        body: '{"ok":false,"error":{"code":"supplier_rate_limited","retryable":true}}' }
+    )
   end
 
   def test_surface_clients_configure_auth_and_generated_apis

@@ -94,7 +94,9 @@ final class RetryMiddleware
         }
 
         return !(is_array($payload) && is_array($payload['error'] ?? null)
-            && ($payload['error']['retryable'] ?? null) === false);
+            && (($payload['error']['retryable'] ?? null) === false
+                || (($payload['ok'] ?? null) === false
+                    && ($payload['error']['code'] ?? null) === 'supplier_rate_limited')));
     }
 
     public static function delayMilliseconds(

@@ -4,9 +4,11 @@ import asyncio
 import json
 from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass
+from io import BytesIO
 from typing import Any, AsyncIterator, Iterator, cast
 
 import pytest
+from urllib3 import HTTPResponse
 
 from qubrics.core import RetryOptions, QubricsApiError, configure_auth, iter_cursor_pages, validate_api_key
 from qubrics.core.errors import map_api_exception
@@ -225,6 +227,35 @@ def test_retry_honours_retry_after_for_idempotent_post() -> None:
     assert response.status == 200
     assert inner.calls == 2
     assert sleeps == [1.0]
+
+
+def test_retry_returns_supplier_rate_limit_without_replaying_key() -> None:
+    headers = {"Retry-After": "1", "Content-Type": "application/json"}
+
+    class Response:
+        status = 429
+
+        def __init__(self) -> None:
+            self.headers = headers
+            self.response = HTTPResponse(
+                body=BytesIO(json.dumps({"ok": False, "error": {"code": "supplier_rate_limited", "retryable": True}}).encode()),
+                headers=headers, status=429, preload_content=False,
+            )
+
+    class Inner:
+        calls = 0
+
+        def request(self, _method: str, _url: str, **_kwargs: Any) -> Response:
+            self.calls += 1
+            return Response()
+
+    inner = Inner()
+    response = RetryingRestClient(inner, retry_options=RetryOptions(max_attempts=2, sleep=lambda _: None)).request(
+        "POST", "https://example.test", headers={"Idempotency-Key": "idem"}
+    )
+
+    assert response.status == 429
+    assert inner.calls == 1
 
 
 def test_retry_does_not_retry_non_idempotent_post() -> None:
