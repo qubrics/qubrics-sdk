@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = '>= 3.1'
   spec.files = Dir.chdir(__dir__) { Dir['lib/**/*.rb', 'README.md', 'CHANGELOG.md', 'LICENSE'] }
   spec.require_paths = ['lib']
-  spec.add_dependency 'qubrics-core', '>= 2.0.0', '< 3.0'
   spec.add_dependency 'faraday-multipart', '~> 1.0'
   spec.add_dependency 'marcel', '~> 1.0'
+  spec.add_dependency 'qubrics-core', '>= 2.0.0', '< 3.0'
 end
