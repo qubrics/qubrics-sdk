@@ -44,3 +44,47 @@ The fixes add gateway to build, consumer, CLI tarball, publication and release w
 PR #435's `verify` job then failed in the existing live-E2E safety subprocess. All four failures shared the Ruby child startup error `cannot load such file -- qubrics/gateway`, because `scripts/live-e2e-ruby.rb` did not include `packages/ruby/gateway/lib` in its load path after the SDK umbrella began requiring the gateway loader. Adding that path fixes the origin. The focused safety cases for created-ID recovery, substantive adapter assertions, expected negatives, and child classification pass under Ruby 3.4.1. CI's next PR run must recheck the full gate.
 
 The next `verify` run cleared the safety subprocess and exposed two stale PyPI publication fixtures. `scripts/prepare-pypi-publish.test.mjs:89-93` still listed only the pre-gateway released surfaces and SDK dependencies, so the guardrail correctly failed on missing `packages/python/gateway/pyproject.toml` and an absent `qubrics-gateway` SDK floor. The fixture now includes gateway in both matrices. Focused publication tests must pass before the next push.
+
+Code review also identified independent package and source-selection defects. Gateway normalization now reads the repository's generated `openapi-gateway.json` directly, npm publication selects `packages/ts/gateway`, PHP Gateway declares `ext-mbstring`, and Ruby Gateway declares `faraday-multipart` and `marcel`. Focused syntax, Composer, and normalization checks pass. The CodeRabbit mailbox response-shape finding is rejected because the generated contract exposes the `mailbox` category enum but no mailbox response types, while Row G A56 at `specs/infra-migration-g/spec.md:88` and D16 at `specs/infra-migration-g/spec.md:142` defer the mailbox move until row 1c. The generated gateway spec therefore remains authoritative, with no hand-added mailbox response types.
+
+## CodeRabbit round on PR #435 (Opus fallback, 2026-12-09)
+
+Sol stalled on capacity. Its uncommitted work (108 paths) moved to the Opus worktree before any edit. The porcelain count, the `git diff --binary HEAD` SHA and the untracked-file checksums all matched.
+
+The retry finding has one root cause. `openapi-gateway.json:1736` says a `supplier_rate_limited` 429 must be retried with a new `Idempotency-Key`, because the old key replays the same 429. Every SDK core with automatic retries replayed the same key. Python `retry.py`, PHP `RetryMiddleware.php`, TypeScript `packages/ts/core/src/retry.ts`, Go `go/core/retry.go` and Ruby `packages/ruby/core/lib/qubrics/core/retry.rb` now return that response to the caller. Rust has no automatic retry loop, so it had no instance. The TS and Go tests failed before the fix. The Ruby case runs in CI because the host lacks Ruby 3.4.12.
+
+Finding dispositions:
+
+- Fixed in generators or templates, with regenerated output: single gateway spec source (`--input-dir` stays fixture-only in `generate-cli.mjs`), npm gateway selection, PHP `ext-mbstring`, Ruby gem dependencies, team versus supplier 429 decoding (the generated `ObjectSerializer` decodes declared model unions and prefers the variant whose enums match exactly), 402 code retention, execute response union, search price variants, the PCRE query pattern (`\uXXXX` becomes `\x{XXXX}` under `/u`), JSON-array encoding of filtered lists, Python idempotency-key precedence, Python price-variant matching, Python boolean constants, Ruby null array entries.
+- Rejected as pre-existing in every surface: PHP async status-aware handling is the stock generator template in the sending, management and mailbox packages too. Go server-side body limits come from ogen server handlers present in every Go surface. Both are parked for a cross-surface change.
+- Rejected by spec: mailbox `execute` response types stay deferred under A56:88 and D16:142.
+
+The shared PHP template change (`array_key_exists` for explicit nulls) regenerates every PHP surface. The model churn in mailbox, management and sending is therefore generated output.
+
+Tests added: `packages/php/gateway/tests/public-contract.php` covers team and supplier 429s, the 402 code, the execute union, the query pattern and array encoding. `packages/python/tests/test_gateway_models.py` is new. Retry cases were added to `scripts/test-ts-helpers.mjs`, `go/core/retry_test.go` and `packages/ruby/tests/test_core.rb`.
+
+Local gates:
+
+- `RBENV_VERSION=3.4.1 OPENAPI_INPUT_DIR=/Users/rj/Desktop/GIT-REPOS/sendmux-docs pnpm verify:core` exited 0.
+- `pnpm check:php` exited 0.
+- `pnpm check:python` exited 0, with 205 native and 10 LangChain tests.
+- `pnpm check:cli` exited 0.
+- `cargo test --manifest-path rust/Cargo.toml` exited 0.
+- `go test ./...` exited 0.
+
+Host limits: Ruby 3.4.12 and golangci-lint on Go 1.26 run in CI only.
+
+The local `/code-review high` pass found two important defects, both now fixed and covered by the PHP contract:
+
+- A zero fixed price failed `valid()`, because `listInvalidProperties` still compared strictly.
+- A 429 body matching neither declared model threw `UnexpectedValueException`, which lost the status and headers. It now falls back to the first decodable variant.
+
+The pass also found three nits, now fixed:
+
+- An explicit `null` replaced a non-nullable default.
+- The PHP flattened enums were hard-coded; they now come from each variant's constant.
+- The PHP `supplier_rate_limited` check ignored `ok === false`.
+
+Parked: PCRE `$` accepting a trailing newline in every PHP pattern check, and the flattened price model serialising the absent variant key as `null`. The `--input-dir` fixture rule in `generate-cli.mjs` stays deliberate: production generation never passes that flag.
+
+No package was published, no tag or release was created, and no production call was made.
