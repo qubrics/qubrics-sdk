@@ -10,13 +10,15 @@
   "always-link-local": true,
   "plugins": [
     {
-      "type": "node-workspace"
+      "type": "node-workspace",
+      "merge": true
     }
   ],
   "group-pull-request-title-pattern": "chore: release ${branch}",
   "packages": {
     "packages/ts/core": {
       "component": "ts-core",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/core",
       "initial-version": "1.0.0",
       "exclude-paths": [
@@ -25,6 +27,7 @@
     },
     "packages/ts/sending": {
       "component": "ts-sending",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/sending",
       "initial-version": "1.0.0",
       "exclude-paths": [
@@ -33,6 +36,7 @@
     },
     "packages/ts/gateway": {
       "component": "ts-gateway",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/gateway",
       "initial-version": "1.0.0",
       "exclude-paths": [
@@ -41,6 +45,7 @@
     },
     "packages/ts/mailbox": {
       "component": "ts-mailbox",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/mailbox",
       "initial-version": "1.0.0",
       "exclude-paths": [
@@ -49,6 +54,7 @@
     },
     "packages/ts/management": {
       "component": "ts-management",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/management",
       "initial-version": "1.0.0",
       "exclude-paths": [
@@ -57,6 +63,7 @@
     },
     "packages/ts/sdk": {
       "component": "ts-sdk",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/sdk",
       "initial-version": "1.0.0",
       "exclude-paths": [
@@ -65,6 +72,7 @@
     },
     "packages/ts/cli": {
       "component": "ts-cli",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/cli",
       "initial-version": "1.0.0",
       "exclude-paths": [
@@ -73,6 +81,7 @@
     },
     "packages/ts/ai-sdk": {
       "component": "ts-ai-sdk",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/ai-sdk",
       "initial-version": "0.1.0",
       "exclude-paths": [
@@ -245,6 +254,7 @@
     },
     "packages/ts/mcp": {
       "component": "ts-mcp",
+      "separate-pull-requests": false,
       "package-name": "@qubrics/mcp",
       "initial-version": "1.0.0",
       "extra-files": [
@@ -260,6 +270,7 @@
     },
     "packages/ts/mcp-compat": {
       "component": "ts-mcp-compat",
+      "separate-pull-requests": false,
       "package-name": "sendmux-mcp",
       "initial-version": "1.0.3",
       "exclude-paths": [
