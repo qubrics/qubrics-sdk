@@ -14,7 +14,9 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.0"
+# x-release-please-start-version
+__version__ = "2.1.0"
+# x-release-please-end
 
 # Define package exports
 __all__ = [
