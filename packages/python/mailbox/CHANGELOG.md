@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/python-mailbox-v4.0.0...python-mailbox-v4.0.1) (2026-12-09)
+
+
+### Documentation
+
+* **python-mailbox:** add an upgrading-from-3.x note ([#455](https://github.com/qubrics/qubrics-sdk/issues/455)) ([c91d200](https://github.com/qubrics/qubrics-sdk/commit/c91d200fc3c0e2d2f565a13b29b53e1bed202247))
+
 ## [4.0.0](https://github.com/qubrics/qubrics-sdk/compare/python-mailbox-v3.0.0...python-mailbox-v4.0.0) (2026-12-09)
 
 
