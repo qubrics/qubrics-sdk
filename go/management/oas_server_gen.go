@@ -32,8 +32,9 @@ type Handler interface {
 	ManagementCheckMailboxAvailability(ctx context.Context, params ManagementCheckMailboxAvailabilityParams) (ManagementCheckMailboxAvailabilityRes, error)
 	// ManagementCreateApiKey implements managementCreateApiKey operation.
 	//
-	// Creates a team API key and returns its secret once. The calling key limits the scopes, resources
-	// and expiry it can grant. A created key remains active if the key that created it is revoked.
+	// Creates a team API key and returns its secret once. The calling key limits the scopes, resources,
+	// expiry and spend limit it can grant. A created key remains active if the key that created it is
+	// revoked. Each key has its own spend limit. The team wallet is the overall cap.
 	//
 	// POST /keys
 	ManagementCreateApiKey(ctx context.Context, req *CreateTeamKeyRequest, params ManagementCreateApiKeyParams) (ManagementCreateApiKeyRes, error)
@@ -458,8 +459,9 @@ type Handler interface {
 	ManagementTestWebhook(ctx context.Context, params ManagementTestWebhookParams) (ManagementTestWebhookRes, error)
 	// ManagementUpdateApiKey implements managementUpdateApiKey operation.
 	//
-	// Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail
-	// password keys can be revoked only.
+	// Updates the supplied fields. A capped caller can grant only the same or a lower amount and the
+	// same or a shorter period. Use If-Match with an ETag from GET to reject changes to key settings
+	// since the last read. Mail password keys can be revoked only.
 	//
 	// PATCH /keys/{public_id}
 	ManagementUpdateApiKey(ctx context.Context, req *UpdateTeamKeyRequest, params ManagementUpdateApiKeyParams) (ManagementUpdateApiKeyRes, error)

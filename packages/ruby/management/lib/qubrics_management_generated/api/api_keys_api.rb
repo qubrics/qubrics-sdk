@@ -20,7 +20,7 @@ module Qubrics::Management::Generated
       @api_client = api_client
     end
     # Create an API key
-    # Creates a team API key and returns its secret once. The calling key limits the scopes, resources and expiry it can grant. A created key remains active if the key that created it is revoked.
+    # Creates a team API key and returns its secret once. The calling key limits the scopes, resources, expiry and spend limit it can grant. A created key remains active if the key that created it is revoked. Each key has its own spend limit. The team wallet is the overall cap.
     # @param create_team_key_request [CreateTeamKeyRequest]
     # @param [Hash] opts the optional parameters
     # @option opts [String] :idempotency_key
@@ -31,7 +31,7 @@ module Qubrics::Management::Generated
     end
 
     # Create an API key
-    # Creates a team API key and returns its secret once. The calling key limits the scopes, resources and expiry it can grant. A created key remains active if the key that created it is revoked.
+    # Creates a team API key and returns its secret once. The calling key limits the scopes, resources, expiry and spend limit it can grant. A created key remains active if the key that created it is revoked. Each key has its own spend limit. The team wallet is the overall cap.
     # @param create_team_key_request [CreateTeamKeyRequest]
     # @param [Hash] opts the optional parameters
     # @option opts [String] :idempotency_key
@@ -295,7 +295,7 @@ module Qubrics::Management::Generated
     end
 
     # Update an API key
-    # Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail password keys can be revoked only.
+    # Updates the supplied fields. A capped caller can grant only the same or a lower amount and the same or a shorter period. Use If-Match with an ETag from GET to reject changes to key settings since the last read. Mail password keys can be revoked only.
     # @param public_id [String]
     # @param update_team_key_request [UpdateTeamKeyRequest]
     # @param [Hash] opts the optional parameters
@@ -307,7 +307,7 @@ module Qubrics::Management::Generated
     end
 
     # Update an API key
-    # Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail password keys can be revoked only.
+    # Updates the supplied fields. A capped caller can grant only the same or a lower amount and the same or a shorter period. Use If-Match with an ETag from GET to reject changes to key settings since the last read. Mail password keys can be revoked only.
     # @param public_id [String]
     # @param update_team_key_request [UpdateTeamKeyRequest]
     # @param [Hash] opts the optional parameters

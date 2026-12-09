@@ -70,6 +70,7 @@ class CreatedTeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'revoked_at' => '\DateTime',
         'scopes' => 'string[]',
         'secret' => 'string',
+        'spend_limit' => '\Qubrics\Management\Model\TeamKeySpendLimit',
         'suffix' => 'string',
         'type' => 'string'
     ];
@@ -91,6 +92,7 @@ class CreatedTeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'revoked_at' => 'date-time',
         'scopes' => null,
         'secret' => null,
+        'spend_limit' => null,
         'suffix' => null,
         'type' => null
     ];
@@ -112,6 +114,7 @@ class CreatedTeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'revoked_at' => true,
         'scopes' => false,
         'secret' => false,
+        'spend_limit' => false,
         'suffix' => false,
         'type' => false
     ];
@@ -203,6 +206,7 @@ class CreatedTeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'revoked_at' => 'revoked_at',
         'scopes' => 'scopes',
         'secret' => 'secret',
+        'spend_limit' => 'spend_limit',
         'suffix' => 'suffix',
         'type' => 'type'
     ];
@@ -224,6 +228,7 @@ class CreatedTeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'revoked_at' => 'setRevokedAt',
         'scopes' => 'setScopes',
         'secret' => 'setSecret',
+        'spend_limit' => 'setSpendLimit',
         'suffix' => 'setSuffix',
         'type' => 'setType'
     ];
@@ -245,6 +250,7 @@ class CreatedTeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         'revoked_at' => 'getRevokedAt',
         'scopes' => 'getScopes',
         'secret' => 'getSecret',
+        'spend_limit' => 'getSpendLimit',
         'suffix' => 'getSuffix',
         'type' => 'getType'
     ];
@@ -326,6 +332,7 @@ class CreatedTeamKey implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('revoked_at', $data ?? [], null);
         $this->setIfExists('scopes', $data ?? [], null);
         $this->setIfExists('secret', $data ?? [], null);
+        $this->setIfExists('spend_limit', $data ?? [], null);
         $this->setIfExists('suffix', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
     }
@@ -729,6 +736,33 @@ class CreatedTeamKey implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable secret cannot be null');
         }
         $this->container['secret'] = $secret;
+
+        return $this;
+    }
+
+    /**
+     * Gets spend_limit
+     *
+     * @return \Qubrics\Management\Model\TeamKeySpendLimit|null
+     */
+    public function getSpendLimit(): ?\Qubrics\Management\Model\TeamKeySpendLimit
+    {
+        return $this->container['spend_limit'];
+    }
+
+    /**
+     * Sets spend_limit
+     *
+     * @param \Qubrics\Management\Model\TeamKeySpendLimit|null $spend_limit spend_limit
+     *
+     * @return $this
+     */
+    public function setSpendLimit(?\Qubrics\Management\Model\TeamKeySpendLimit $spend_limit): static
+    {
+        if (is_null($spend_limit)) {
+            throw new InvalidArgumentException('non-nullable spend_limit cannot be null');
+        }
+        $this->container['spend_limit'] = $spend_limit;
 
         return $this;
     }

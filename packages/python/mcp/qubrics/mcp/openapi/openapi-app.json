@@ -476,6 +476,45 @@
             "description": "API key secret. Store it securely when you create it.",
             "type": "string"
           },
+          "spend_limit": {
+            "additionalProperties": false,
+            "properties": {
+              "limit_microdollars": {
+                "description": "Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.",
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              "period": {
+                "description": "The spend limit resets at the start of each UTC day or month.",
+                "enum": [
+                  "day",
+                  "month"
+                ],
+                "type": "string"
+              },
+              "resets_at": {
+                "description": "When the current spend period ends.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "spend_available": {
+                "description": "Whether current-period spend could be read.",
+                "type": "boolean"
+              },
+              "spent_microdollars": {
+                "description": "Settled spend in the current period, in microdollars as a decimal string. Present when spend is available.",
+                "pattern": "^[0-9]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "limit_microdollars",
+              "period",
+              "resets_at",
+              "spend_available"
+            ],
+            "type": "object"
+          },
           "suffix": {
             "type": "string"
           },
@@ -833,6 +872,33 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "spend_limit": {
+            "additionalProperties": false,
+            "description": "Set a spend limit and its period. Use null for a key with no limit.",
+            "properties": {
+              "limit_microdollars": {
+                "description": "Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.",
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              "period": {
+                "description": "The spend limit resets at the start of each UTC day or month.",
+                "enum": [
+                  "day",
+                  "month"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "limit_microdollars",
+              "period"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
           }
         },
         "required": [
@@ -3706,16 +3772,20 @@
             "type": "object"
           },
           "failure_code": {
-            "description": "Safe failure reason. Correct failed draft content or current permissions before retrying. Never retry an uncertain send as a new message.",
-            "enum": [
-              "preparation_failed",
-              "authorisation_revoked",
-              "send_rejected"
+            "anyOf": [
+              {
+                "enum": [
+                  "preparation_failed",
+                  "authorisation_revoked",
+                  "send_rejected"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
             ],
-            "type": [
-              "string",
-              "null"
-            ]
+            "description": "Safe failure reason. Correct failed draft content or current permissions before retrying. Never retry an uncertain send as a new message."
           },
           "from": {
             "additionalProperties": false,
@@ -9646,6 +9716,45 @@
             },
             "type": "array"
           },
+          "spend_limit": {
+            "additionalProperties": false,
+            "properties": {
+              "limit_microdollars": {
+                "description": "Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.",
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              "period": {
+                "description": "The spend limit resets at the start of each UTC day or month.",
+                "enum": [
+                  "day",
+                  "month"
+                ],
+                "type": "string"
+              },
+              "resets_at": {
+                "description": "When the current spend period ends.",
+                "format": "date-time",
+                "type": "string"
+              },
+              "spend_available": {
+                "description": "Whether current-period spend could be read.",
+                "type": "boolean"
+              },
+              "spent_microdollars": {
+                "description": "Settled spend in the current period, in microdollars as a decimal string. Present when spend is available.",
+                "pattern": "^[0-9]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "limit_microdollars",
+              "period",
+              "resets_at",
+              "spend_available"
+            ],
+            "type": "object"
+          },
           "suffix": {
             "type": "string"
           },
@@ -10185,6 +10294,33 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "spend_limit": {
+            "additionalProperties": false,
+            "description": "Set a spend limit and its period. Use null for a key with no limit.",
+            "properties": {
+              "limit_microdollars": {
+                "description": "Positive spend limit in microdollars, as a decimal string up to 9223372036854775807.",
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              "period": {
+                "description": "The spend limit resets at the start of each UTC day or month.",
+                "enum": [
+                  "day",
+                  "month"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "limit_microdollars",
+              "period"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
           }
         },
         "type": "object"
@@ -12880,7 +13016,7 @@
         "x-qubrics-suspension-exempt": true
       },
       "post": {
-        "description": "Creates a team API key and returns its secret once. The calling key limits the scopes, resources and expiry it can grant. A created key remains active if the key that created it is revoked.",
+        "description": "Creates a team API key and returns its secret once. The calling key limits the scopes, resources, expiry and spend limit it can grant. A created key remains active if the key that created it is revoked. Each key has its own spend limit. The team wallet is the overall cap.",
         "operationId": "managementCreateApiKey",
         "parameters": [
           {
@@ -13266,7 +13402,7 @@
         "x-qubrics-suspension-exempt": true
       },
       "patch": {
-        "description": "Updates the supplied fields. Use If-Match with an ETag from GET to reject concurrent changes. Mail password keys can be revoked only.",
+        "description": "Updates the supplied fields. A capped caller can grant only the same or a lower amount and the same or a shorter period. Use If-Match with an ETag from GET to reject changes to key settings since the last read. Mail password keys can be revoked only.",
         "operationId": "managementUpdateApiKey",
         "parameters": [
           {
@@ -23056,7 +23192,7 @@
                 }
               }
             },
-            "description": "Free plan limits are fixed; upgrade to Pro to add more sending accounts"
+            "description": "This team's sending account limit can't be raised by request"
           },
           "409": {
             "content": {
@@ -23161,7 +23297,7 @@
                 }
               }
             },
-            "description": "Free plan limits are fixed; upgrade to Pro to increase the managed sending limit"
+            "description": "This team's managed sending limit can't be raised by request"
           },
           "404": {
             "content": {

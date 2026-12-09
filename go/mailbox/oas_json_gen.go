@@ -13756,7 +13756,13 @@ func (s *MailboxDraftDeleteResponseOk) UnmarshalJSON(data []byte) error {
 
 // Encode encodes MailboxDraftFailureCode as json.
 func (s MailboxDraftFailureCode) Encode(e *jx.Encoder) {
-	e.Str(string(s))
+	switch s.Type {
+	case NullMailboxDraftFailureCode:
+		_ = s.Null
+		e.Null()
+	case MailboxDraftFailureCode0MailboxDraftFailureCode:
+		s.MailboxDraftFailureCode0.Encode(e)
+	}
 }
 
 // Decode decodes MailboxDraftFailureCode from json.
@@ -13764,22 +13770,21 @@ func (s *MailboxDraftFailureCode) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode MailboxDraftFailureCode to nil")
 	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch MailboxDraftFailureCode(v) {
-	case MailboxDraftFailureCodePreparationFailed:
-		*s = MailboxDraftFailureCodePreparationFailed
-	case MailboxDraftFailureCodeAuthorisationRevoked:
-		*s = MailboxDraftFailureCodeAuthorisationRevoked
-	case MailboxDraftFailureCodeSendRejected:
-		*s = MailboxDraftFailureCodeSendRejected
+	// Sum type type_discriminator.
+	switch t := d.Next(); t {
+	case jx.Null:
+		if err := d.Null(); err != nil {
+			return err
+		}
+		s.Type = NullMailboxDraftFailureCode
+	case jx.String:
+		if err := s.MailboxDraftFailureCode0.Decode(d); err != nil {
+			return err
+		}
+		s.Type = MailboxDraftFailureCode0MailboxDraftFailureCode
 	default:
-		*s = MailboxDraftFailureCode(v)
+		return errors.Errorf("unexpected json type %q", t)
 	}
-
 	return nil
 }
 
@@ -13792,6 +13797,48 @@ func (s MailboxDraftFailureCode) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *MailboxDraftFailureCode) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes MailboxDraftFailureCode0 as json.
+func (s MailboxDraftFailureCode0) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes MailboxDraftFailureCode0 from json.
+func (s *MailboxDraftFailureCode0) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode MailboxDraftFailureCode0 to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch MailboxDraftFailureCode0(v) {
+	case MailboxDraftFailureCode0PreparationFailed:
+		*s = MailboxDraftFailureCode0PreparationFailed
+	case MailboxDraftFailureCode0AuthorisationRevoked:
+		*s = MailboxDraftFailureCode0AuthorisationRevoked
+	case MailboxDraftFailureCode0SendRejected:
+		*s = MailboxDraftFailureCode0SendRejected
+	default:
+		*s = MailboxDraftFailureCode0(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s MailboxDraftFailureCode0) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *MailboxDraftFailureCode0) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -39492,50 +39539,6 @@ func (s NilMailboxContentHeadersSelected) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *NilMailboxContentHeadersSelected) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes MailboxDraftFailureCode as json.
-func (o NilMailboxDraftFailureCode) Encode(e *jx.Encoder) {
-	if o.Null {
-		e.Null()
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes MailboxDraftFailureCode from json.
-func (o *NilMailboxDraftFailureCode) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode NilMailboxDraftFailureCode to nil")
-	}
-	if d.Next() == jx.Null {
-		if err := d.Null(); err != nil {
-			return err
-		}
-
-		var v MailboxDraftFailureCode
-		o.Value = v
-		o.Null = true
-		return nil
-	}
-	o.Null = false
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s NilMailboxDraftFailureCode) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *NilMailboxDraftFailureCode) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

@@ -2779,13 +2779,20 @@ func (s *CreateTeamKeyRequest) encodeFields(e *jx.Encoder) {
 		}
 		e.ArrEnd()
 	}
+	{
+		if s.SpendLimit.Set {
+			e.FieldStart("spend_limit")
+			s.SpendLimit.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfCreateTeamKeyRequest = [4]string{
+var jsonFieldsNameOfCreateTeamKeyRequest = [5]string{
 	0: "expires_at",
 	1: "name",
 	2: "resources",
 	3: "scopes",
+	4: "spend_limit",
 }
 
 // Decode decodes CreateTeamKeyRequest from json.
@@ -2856,6 +2863,16 @@ func (s *CreateTeamKeyRequest) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"scopes\"")
 			}
+		case "spend_limit":
+			if err := func() error {
+				s.SpendLimit.Reset()
+				if err := s.SpendLimit.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spend_limit\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -2908,6 +2925,157 @@ func (s *CreateTeamKeyRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *CreateTeamKeyRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreateTeamKeyRequestSpendLimit) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreateTeamKeyRequestSpendLimit) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("limit_microdollars")
+		e.Str(s.LimitMicrodollars)
+	}
+	{
+		e.FieldStart("period")
+		s.Period.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfCreateTeamKeyRequestSpendLimit = [2]string{
+	0: "limit_microdollars",
+	1: "period",
+}
+
+// Decode decodes CreateTeamKeyRequestSpendLimit from json.
+func (s *CreateTeamKeyRequestSpendLimit) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateTeamKeyRequestSpendLimit to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "limit_microdollars":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.LimitMicrodollars = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"limit_microdollars\"")
+			}
+		case "period":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Period.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"period\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreateTeamKeyRequestSpendLimit")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreateTeamKeyRequestSpendLimit) {
+					name = jsonFieldsNameOfCreateTeamKeyRequestSpendLimit[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreateTeamKeyRequestSpendLimit) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateTeamKeyRequestSpendLimit) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreateTeamKeyRequestSpendLimitPeriod as json.
+func (s CreateTeamKeyRequestSpendLimitPeriod) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes CreateTeamKeyRequestSpendLimitPeriod from json.
+func (s *CreateTeamKeyRequestSpendLimitPeriod) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreateTeamKeyRequestSpendLimitPeriod to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch CreateTeamKeyRequestSpendLimitPeriod(v) {
+	case CreateTeamKeyRequestSpendLimitPeriodDay:
+		*s = CreateTeamKeyRequestSpendLimitPeriodDay
+	case CreateTeamKeyRequestSpendLimitPeriodMonth:
+		*s = CreateTeamKeyRequestSpendLimitPeriodMonth
+	default:
+		*s = CreateTeamKeyRequestSpendLimitPeriod(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s CreateTeamKeyRequestSpendLimitPeriod) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreateTeamKeyRequestSpendLimitPeriod) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -2978,6 +3146,12 @@ func (s *CreatedTeamKey) encodeFields(e *jx.Encoder) {
 		e.Str(s.Secret)
 	}
 	{
+		if s.SpendLimit.Set {
+			e.FieldStart("spend_limit")
+			s.SpendLimit.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("suffix")
 		e.Str(s.Suffix)
 	}
@@ -2987,7 +3161,7 @@ func (s *CreatedTeamKey) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfCreatedTeamKey = [13]string{
+var jsonFieldsNameOfCreatedTeamKey = [14]string{
 	0:  "created_at",
 	1:  "expires_at",
 	2:  "id",
@@ -2999,8 +3173,9 @@ var jsonFieldsNameOfCreatedTeamKey = [13]string{
 	8:  "revoked_at",
 	9:  "scopes",
 	10: "secret",
-	11: "suffix",
-	12: "type",
+	11: "spend_limit",
+	12: "suffix",
+	13: "type",
 }
 
 // Decode decodes CreatedTeamKey from json.
@@ -3160,8 +3335,18 @@ func (s *CreatedTeamKey) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"secret\"")
 			}
+		case "spend_limit":
+			if err := func() error {
+				s.SpendLimit.Reset()
+				if err := s.SpendLimit.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spend_limit\"")
+			}
 		case "suffix":
-			requiredBitSet[1] |= 1 << 3
+			requiredBitSet[1] |= 1 << 4
 			if err := func() error {
 				v, err := d.Str()
 				s.Suffix = string(v)
@@ -3173,7 +3358,7 @@ func (s *CreatedTeamKey) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"suffix\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 4
+			requiredBitSet[1] |= 1 << 5
 			if err := func() error {
 				if err := s.Type.Decode(d); err != nil {
 					return err
@@ -3193,7 +3378,7 @@ func (s *CreatedTeamKey) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b11111111,
-		0b00011111,
+		0b00110111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -3562,6 +3747,208 @@ func (s CreatedTeamKeyResponseOk) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *CreatedTeamKeyResponseOk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CreatedTeamKeySpendLimit) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CreatedTeamKeySpendLimit) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("limit_microdollars")
+		e.Str(s.LimitMicrodollars)
+	}
+	{
+		e.FieldStart("period")
+		s.Period.Encode(e)
+	}
+	{
+		e.FieldStart("resets_at")
+		json.EncodeDateTime(e, s.ResetsAt)
+	}
+	{
+		e.FieldStart("spend_available")
+		e.Bool(s.SpendAvailable)
+	}
+	{
+		if s.SpentMicrodollars.Set {
+			e.FieldStart("spent_microdollars")
+			s.SpentMicrodollars.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfCreatedTeamKeySpendLimit = [5]string{
+	0: "limit_microdollars",
+	1: "period",
+	2: "resets_at",
+	3: "spend_available",
+	4: "spent_microdollars",
+}
+
+// Decode decodes CreatedTeamKeySpendLimit from json.
+func (s *CreatedTeamKeySpendLimit) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreatedTeamKeySpendLimit to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "limit_microdollars":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.LimitMicrodollars = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"limit_microdollars\"")
+			}
+		case "period":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Period.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"period\"")
+			}
+		case "resets_at":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.ResetsAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"resets_at\"")
+			}
+		case "spend_available":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SpendAvailable = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spend_available\"")
+			}
+		case "spent_microdollars":
+			if err := func() error {
+				s.SpentMicrodollars.Reset()
+				if err := s.SpentMicrodollars.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spent_microdollars\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CreatedTeamKeySpendLimit")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCreatedTeamKeySpendLimit) {
+					name = jsonFieldsNameOfCreatedTeamKeySpendLimit[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CreatedTeamKeySpendLimit) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreatedTeamKeySpendLimit) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CreatedTeamKeySpendLimitPeriod as json.
+func (s CreatedTeamKeySpendLimitPeriod) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes CreatedTeamKeySpendLimitPeriod from json.
+func (s *CreatedTeamKeySpendLimitPeriod) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CreatedTeamKeySpendLimitPeriod to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch CreatedTeamKeySpendLimitPeriod(v) {
+	case CreatedTeamKeySpendLimitPeriodDay:
+		*s = CreatedTeamKeySpendLimitPeriodDay
+	case CreatedTeamKeySpendLimitPeriodMonth:
+		*s = CreatedTeamKeySpendLimitPeriodMonth
+	default:
+		*s = CreatedTeamKeySpendLimitPeriod(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s CreatedTeamKeySpendLimitPeriod) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CreatedTeamKeySpendLimitPeriod) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19690,6 +20077,39 @@ func (s *OptBool) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes CreatedTeamKeySpendLimit as json.
+func (o OptCreatedTeamKeySpendLimit) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CreatedTeamKeySpendLimit from json.
+func (o *OptCreatedTeamKeySpendLimit) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptCreatedTeamKeySpendLimit to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptCreatedTeamKeySpendLimit) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptCreatedTeamKeySpendLimit) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes int as json.
 func (o OptInt) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -20055,6 +20475,55 @@ func (s *OptManagementUpdateDomainReq) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes CreateTeamKeyRequestSpendLimit as json.
+func (o OptNilCreateTeamKeyRequestSpendLimit) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CreateTeamKeyRequestSpendLimit from json.
+func (o *OptNilCreateTeamKeyRequestSpendLimit) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilCreateTeamKeyRequestSpendLimit to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v CreateTeamKeyRequestSpendLimit
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilCreateTeamKeyRequestSpendLimit) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilCreateTeamKeyRequestSpendLimit) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes time.Time as json.
 func (o OptNilDateTime) Encode(e *jx.Encoder, format func(*jx.Encoder, time.Time)) {
 	if !o.Set {
@@ -20251,6 +20720,55 @@ func (s OptNilString) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptNilString) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateTeamKeyRequestSpendLimit as json.
+func (o OptNilUpdateTeamKeyRequestSpendLimit) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes UpdateTeamKeyRequestSpendLimit from json.
+func (o *OptNilUpdateTeamKeyRequestSpendLimit) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilUpdateTeamKeyRequestSpendLimit to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v UpdateTeamKeyRequestSpendLimit
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilUpdateTeamKeyRequestSpendLimit) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilUpdateTeamKeyRequestSpendLimit) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -20914,6 +21432,39 @@ func (s OptString) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptString) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes TeamKeySpendLimit as json.
+func (o OptTeamKeySpendLimit) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes TeamKeySpendLimit from json.
+func (o *OptTeamKeySpendLimit) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptTeamKeySpendLimit to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptTeamKeySpendLimit) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptTeamKeySpendLimit) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -32883,6 +33434,12 @@ func (s *TeamKey) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
+		if s.SpendLimit.Set {
+			e.FieldStart("spend_limit")
+			s.SpendLimit.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("suffix")
 		e.Str(s.Suffix)
 	}
@@ -32892,7 +33449,7 @@ func (s *TeamKey) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfTeamKey = [12]string{
+var jsonFieldsNameOfTeamKey = [13]string{
 	0:  "created_at",
 	1:  "expires_at",
 	2:  "id",
@@ -32903,8 +33460,9 @@ var jsonFieldsNameOfTeamKey = [12]string{
 	7:  "restricted_resource_types",
 	8:  "revoked_at",
 	9:  "scopes",
-	10: "suffix",
-	11: "type",
+	10: "spend_limit",
+	11: "suffix",
+	12: "type",
 }
 
 // Decode decodes TeamKey from json.
@@ -33052,8 +33610,18 @@ func (s *TeamKey) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"scopes\"")
 			}
+		case "spend_limit":
+			if err := func() error {
+				s.SpendLimit.Reset()
+				if err := s.SpendLimit.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spend_limit\"")
+			}
 		case "suffix":
-			requiredBitSet[1] |= 1 << 2
+			requiredBitSet[1] |= 1 << 3
 			if err := func() error {
 				v, err := d.Str()
 				s.Suffix = string(v)
@@ -33065,7 +33633,7 @@ func (s *TeamKey) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"suffix\"")
 			}
 		case "type":
-			requiredBitSet[1] |= 1 << 3
+			requiredBitSet[1] |= 1 << 4
 			if err := func() error {
 				if err := s.Type.Decode(d); err != nil {
 					return err
@@ -33085,7 +33653,7 @@ func (s *TeamKey) Decode(d *jx.Decoder) error {
 	var failures []validate.FieldError
 	for i, mask := range [2]uint8{
 		0b11111111,
-		0b00001111,
+		0b00011011,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -33921,6 +34489,208 @@ func (s TeamKeyResponseOk) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *TeamKeyResponseOk) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *TeamKeySpendLimit) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *TeamKeySpendLimit) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("limit_microdollars")
+		e.Str(s.LimitMicrodollars)
+	}
+	{
+		e.FieldStart("period")
+		s.Period.Encode(e)
+	}
+	{
+		e.FieldStart("resets_at")
+		json.EncodeDateTime(e, s.ResetsAt)
+	}
+	{
+		e.FieldStart("spend_available")
+		e.Bool(s.SpendAvailable)
+	}
+	{
+		if s.SpentMicrodollars.Set {
+			e.FieldStart("spent_microdollars")
+			s.SpentMicrodollars.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfTeamKeySpendLimit = [5]string{
+	0: "limit_microdollars",
+	1: "period",
+	2: "resets_at",
+	3: "spend_available",
+	4: "spent_microdollars",
+}
+
+// Decode decodes TeamKeySpendLimit from json.
+func (s *TeamKeySpendLimit) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode TeamKeySpendLimit to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "limit_microdollars":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.LimitMicrodollars = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"limit_microdollars\"")
+			}
+		case "period":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Period.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"period\"")
+			}
+		case "resets_at":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := json.DecodeDateTime(d)
+				s.ResetsAt = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"resets_at\"")
+			}
+		case "spend_available":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Bool()
+				s.SpendAvailable = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spend_available\"")
+			}
+		case "spent_microdollars":
+			if err := func() error {
+				s.SpentMicrodollars.Reset()
+				if err := s.SpentMicrodollars.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spent_microdollars\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode TeamKeySpendLimit")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfTeamKeySpendLimit) {
+					name = jsonFieldsNameOfTeamKeySpendLimit[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *TeamKeySpendLimit) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *TeamKeySpendLimit) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes TeamKeySpendLimitPeriod as json.
+func (s TeamKeySpendLimitPeriod) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes TeamKeySpendLimitPeriod from json.
+func (s *TeamKeySpendLimitPeriod) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode TeamKeySpendLimitPeriod to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch TeamKeySpendLimitPeriod(v) {
+	case TeamKeySpendLimitPeriodDay:
+		*s = TeamKeySpendLimitPeriodDay
+	case TeamKeySpendLimitPeriodMonth:
+		*s = TeamKeySpendLimitPeriodMonth
+	default:
+		*s = TeamKeySpendLimitPeriod(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s TeamKeySpendLimitPeriod) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *TeamKeySpendLimitPeriod) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -34908,13 +35678,20 @@ func (s *UpdateTeamKeyRequest) encodeFields(e *jx.Encoder) {
 			e.ArrEnd()
 		}
 	}
+	{
+		if s.SpendLimit.Set {
+			e.FieldStart("spend_limit")
+			s.SpendLimit.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfUpdateTeamKeyRequest = [4]string{
+var jsonFieldsNameOfUpdateTeamKeyRequest = [5]string{
 	0: "expires_at",
 	1: "name",
 	2: "resources",
 	3: "scopes",
+	4: "spend_limit",
 }
 
 // Decode decodes UpdateTeamKeyRequest from json.
@@ -34983,6 +35760,16 @@ func (s *UpdateTeamKeyRequest) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"scopes\"")
 			}
+		case "spend_limit":
+			if err := func() error {
+				s.SpendLimit.Reset()
+				if err := s.SpendLimit.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"spend_limit\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -35012,6 +35799,157 @@ func (s *UpdateTeamKeyRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *UpdateTeamKeyRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UpdateTeamKeyRequestSpendLimit) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UpdateTeamKeyRequestSpendLimit) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("limit_microdollars")
+		e.Str(s.LimitMicrodollars)
+	}
+	{
+		e.FieldStart("period")
+		s.Period.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfUpdateTeamKeyRequestSpendLimit = [2]string{
+	0: "limit_microdollars",
+	1: "period",
+}
+
+// Decode decodes UpdateTeamKeyRequestSpendLimit from json.
+func (s *UpdateTeamKeyRequestSpendLimit) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateTeamKeyRequestSpendLimit to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "limit_microdollars":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.LimitMicrodollars = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"limit_microdollars\"")
+			}
+		case "period":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Period.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"period\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UpdateTeamKeyRequestSpendLimit")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUpdateTeamKeyRequestSpendLimit) {
+					name = jsonFieldsNameOfUpdateTeamKeyRequestSpendLimit[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UpdateTeamKeyRequestSpendLimit) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateTeamKeyRequestSpendLimit) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UpdateTeamKeyRequestSpendLimitPeriod as json.
+func (s UpdateTeamKeyRequestSpendLimitPeriod) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes UpdateTeamKeyRequestSpendLimitPeriod from json.
+func (s *UpdateTeamKeyRequestSpendLimitPeriod) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UpdateTeamKeyRequestSpendLimitPeriod to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch UpdateTeamKeyRequestSpendLimitPeriod(v) {
+	case UpdateTeamKeyRequestSpendLimitPeriodDay:
+		*s = UpdateTeamKeyRequestSpendLimitPeriodDay
+	case UpdateTeamKeyRequestSpendLimitPeriodMonth:
+		*s = UpdateTeamKeyRequestSpendLimitPeriodMonth
+	default:
+		*s = UpdateTeamKeyRequestSpendLimitPeriod(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s UpdateTeamKeyRequestSpendLimitPeriod) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UpdateTeamKeyRequestSpendLimitPeriod) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

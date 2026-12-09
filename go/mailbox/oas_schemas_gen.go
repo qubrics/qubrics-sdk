@@ -4278,7 +4278,7 @@ type MailboxDraft struct {
 	CustomHeaders OptMailboxDraftCustomHeaders `json:"custom_headers"`
 	// Safe failure reason. Correct failed draft content or current permissions before retrying. Never
 	// retry an uncertain send as a new message.
-	FailureCode NilMailboxDraftFailureCode `json:"failure_code"`
+	FailureCode MailboxDraftFailureCode `json:"failure_code"`
 	// Authorised sender; defaults to this inbox.
 	From OptMailboxDraftFrom `json:"from"`
 	// HTML body, preserved when saved.
@@ -4332,7 +4332,7 @@ func (s *MailboxDraft) GetCustomHeaders() OptMailboxDraftCustomHeaders {
 }
 
 // GetFailureCode returns the value of FailureCode.
-func (s *MailboxDraft) GetFailureCode() NilMailboxDraftFailureCode {
+func (s *MailboxDraft) GetFailureCode() MailboxDraftFailureCode {
 	return s.FailureCode
 }
 
@@ -4432,7 +4432,7 @@ func (s *MailboxDraft) SetCustomHeaders(val OptMailboxDraftCustomHeaders) {
 }
 
 // SetFailureCode sets the value of FailureCode.
-func (s *MailboxDraft) SetFailureCode(val NilMailboxDraftFailureCode) {
+func (s *MailboxDraft) SetFailureCode(val MailboxDraftFailureCode) {
 	s.FailureCode = val
 }
 
@@ -4826,31 +4826,97 @@ func (MailboxDraftDeleteResponseOk) AllValues() []MailboxDraftDeleteResponseOk {
 
 // Safe failure reason. Correct failed draft content or current permissions before retrying. Never
 // retry an uncertain send as a new message.
-type MailboxDraftFailureCode string
+// MailboxDraftFailureCode represents sum type.
+type MailboxDraftFailureCode struct {
+	Type                     MailboxDraftFailureCodeType // switch on this field
+	Null                     struct{}
+	MailboxDraftFailureCode0 MailboxDraftFailureCode0
+}
 
+// MailboxDraftFailureCodeType is oneOf type of MailboxDraftFailureCode.
+type MailboxDraftFailureCodeType string
+
+// Possible values for MailboxDraftFailureCodeType.
 const (
-	MailboxDraftFailureCodePreparationFailed    MailboxDraftFailureCode = "preparation_failed"
-	MailboxDraftFailureCodeAuthorisationRevoked MailboxDraftFailureCode = "authorisation_revoked"
-	MailboxDraftFailureCodeSendRejected         MailboxDraftFailureCode = "send_rejected"
+	NullMailboxDraftFailureCode                     MailboxDraftFailureCodeType = "struct{}"
+	MailboxDraftFailureCode0MailboxDraftFailureCode MailboxDraftFailureCodeType = "MailboxDraftFailureCode0"
 )
 
-// AllValues returns all MailboxDraftFailureCode values.
-func (MailboxDraftFailureCode) AllValues() []MailboxDraftFailureCode {
-	return []MailboxDraftFailureCode{
-		MailboxDraftFailureCodePreparationFailed,
-		MailboxDraftFailureCodeAuthorisationRevoked,
-		MailboxDraftFailureCodeSendRejected,
+// IsNull reports whether MailboxDraftFailureCode is struct{}.
+func (s MailboxDraftFailureCode) IsNull() bool { return s.Type == NullMailboxDraftFailureCode }
+
+// IsMailboxDraftFailureCode0 reports whether MailboxDraftFailureCode is MailboxDraftFailureCode0.
+func (s MailboxDraftFailureCode) IsMailboxDraftFailureCode0() bool {
+	return s.Type == MailboxDraftFailureCode0MailboxDraftFailureCode
+}
+
+// SetNull sets MailboxDraftFailureCode to struct{}.
+func (s *MailboxDraftFailureCode) SetNull(v struct{}) {
+	s.Type = NullMailboxDraftFailureCode
+	s.Null = v
+}
+
+// GetNull returns struct{} and true boolean if MailboxDraftFailureCode is struct{}.
+func (s MailboxDraftFailureCode) GetNull() (v struct{}, ok bool) {
+	if !s.IsNull() {
+		return v, false
+	}
+	return s.Null, true
+}
+
+// NewNullMailboxDraftFailureCode returns new MailboxDraftFailureCode from struct{}.
+func NewNullMailboxDraftFailureCode(v struct{}) MailboxDraftFailureCode {
+	var s MailboxDraftFailureCode
+	s.SetNull(v)
+	return s
+}
+
+// SetMailboxDraftFailureCode0 sets MailboxDraftFailureCode to MailboxDraftFailureCode0.
+func (s *MailboxDraftFailureCode) SetMailboxDraftFailureCode0(v MailboxDraftFailureCode0) {
+	s.Type = MailboxDraftFailureCode0MailboxDraftFailureCode
+	s.MailboxDraftFailureCode0 = v
+}
+
+// GetMailboxDraftFailureCode0 returns MailboxDraftFailureCode0 and true boolean if MailboxDraftFailureCode is MailboxDraftFailureCode0.
+func (s MailboxDraftFailureCode) GetMailboxDraftFailureCode0() (v MailboxDraftFailureCode0, ok bool) {
+	if !s.IsMailboxDraftFailureCode0() {
+		return v, false
+	}
+	return s.MailboxDraftFailureCode0, true
+}
+
+// NewMailboxDraftFailureCode0MailboxDraftFailureCode returns new MailboxDraftFailureCode from MailboxDraftFailureCode0.
+func NewMailboxDraftFailureCode0MailboxDraftFailureCode(v MailboxDraftFailureCode0) MailboxDraftFailureCode {
+	var s MailboxDraftFailureCode
+	s.SetMailboxDraftFailureCode0(v)
+	return s
+}
+
+type MailboxDraftFailureCode0 string
+
+const (
+	MailboxDraftFailureCode0PreparationFailed    MailboxDraftFailureCode0 = "preparation_failed"
+	MailboxDraftFailureCode0AuthorisationRevoked MailboxDraftFailureCode0 = "authorisation_revoked"
+	MailboxDraftFailureCode0SendRejected         MailboxDraftFailureCode0 = "send_rejected"
+)
+
+// AllValues returns all MailboxDraftFailureCode0 values.
+func (MailboxDraftFailureCode0) AllValues() []MailboxDraftFailureCode0 {
+	return []MailboxDraftFailureCode0{
+		MailboxDraftFailureCode0PreparationFailed,
+		MailboxDraftFailureCode0AuthorisationRevoked,
+		MailboxDraftFailureCode0SendRejected,
 	}
 }
 
 // MarshalText implements encoding.TextMarshaler.
-func (s MailboxDraftFailureCode) MarshalText() ([]byte, error) {
+func (s MailboxDraftFailureCode0) MarshalText() ([]byte, error) {
 	switch s {
-	case MailboxDraftFailureCodePreparationFailed:
+	case MailboxDraftFailureCode0PreparationFailed:
 		return []byte(s), nil
-	case MailboxDraftFailureCodeAuthorisationRevoked:
+	case MailboxDraftFailureCode0AuthorisationRevoked:
 		return []byte(s), nil
-	case MailboxDraftFailureCodeSendRejected:
+	case MailboxDraftFailureCode0SendRejected:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -4858,16 +4924,16 @@ func (s MailboxDraftFailureCode) MarshalText() ([]byte, error) {
 }
 
 // UnmarshalText implements encoding.TextUnmarshaler.
-func (s *MailboxDraftFailureCode) UnmarshalText(data []byte) error {
-	switch MailboxDraftFailureCode(data) {
-	case MailboxDraftFailureCodePreparationFailed:
-		*s = MailboxDraftFailureCodePreparationFailed
+func (s *MailboxDraftFailureCode0) UnmarshalText(data []byte) error {
+	switch MailboxDraftFailureCode0(data) {
+	case MailboxDraftFailureCode0PreparationFailed:
+		*s = MailboxDraftFailureCode0PreparationFailed
 		return nil
-	case MailboxDraftFailureCodeAuthorisationRevoked:
-		*s = MailboxDraftFailureCodeAuthorisationRevoked
+	case MailboxDraftFailureCode0AuthorisationRevoked:
+		*s = MailboxDraftFailureCode0AuthorisationRevoked
 		return nil
-	case MailboxDraftFailureCodeSendRejected:
-		*s = MailboxDraftFailureCodeSendRejected
+	case MailboxDraftFailureCode0SendRejected:
+		*s = MailboxDraftFailureCode0SendRejected
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -14017,51 +14083,6 @@ func (o NilMailboxContentHeadersSelected) Get() (v MailboxContentHeadersSelected
 
 // Or returns value if set, or given parameter if does not.
 func (o NilMailboxContentHeadersSelected) Or(d MailboxContentHeadersSelected) MailboxContentHeadersSelected {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewNilMailboxDraftFailureCode returns new NilMailboxDraftFailureCode with value set to v.
-func NewNilMailboxDraftFailureCode(v MailboxDraftFailureCode) NilMailboxDraftFailureCode {
-	return NilMailboxDraftFailureCode{
-		Value: v,
-	}
-}
-
-// NilMailboxDraftFailureCode is nullable MailboxDraftFailureCode.
-type NilMailboxDraftFailureCode struct {
-	Value MailboxDraftFailureCode
-	Null  bool
-}
-
-// SetTo sets value to v.
-func (o *NilMailboxDraftFailureCode) SetTo(v MailboxDraftFailureCode) {
-	o.Null = false
-	o.Value = v
-}
-
-// IsNull returns true if value is Null.
-func (o NilMailboxDraftFailureCode) IsNull() bool { return o.Null }
-
-// SetToNull sets value to null.
-func (o *NilMailboxDraftFailureCode) SetToNull() {
-	o.Null = true
-	var v MailboxDraftFailureCode
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o NilMailboxDraftFailureCode) Get() (v MailboxDraftFailureCode, ok bool) {
-	if o.Null {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o NilMailboxDraftFailureCode) Or(d MailboxDraftFailureCode) MailboxDraftFailureCode {
 	if v, ok := o.Get(); ok {
 		return v
 	}
