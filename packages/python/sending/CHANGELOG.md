@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## [2.1.0](https://github.com/qubrics/qubrics-sdk/compare/python-sending-v2.0.0...python-sending-v2.1.0) (2026-12-09)
+
+
+### Features
+
+* generate API key management SDK and CLI operations ([a4dff19](https://github.com/qubrics/qubrics-sdk/commit/a4dff19ac8381b9f489e26e44de3768c554821a5))
+
+
+### Bug Fixes
+
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+
 ## [2.0.0](https://github.com/qubrics/qubrics-sdk/compare/python-sending-v1.6.0...python-sending-v2.0.0) (2026-11-11)
 
 
