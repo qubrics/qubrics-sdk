@@ -111,6 +111,12 @@
       "package-name": "qubrics-sending",
       "release-type": "python",
       "initial-version": "1.0.0",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "qubrics/sending/__init__.py"
+        }
+      ],
       "exclude-paths": [
         "evidence"
       ]
@@ -120,6 +126,12 @@
       "package-name": "qubrics-mailbox",
       "release-type": "python",
       "initial-version": "1.0.0",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "qubrics/mailbox/__init__.py"
+        }
+      ],
       "exclude-paths": [
         "evidence"
       ]
@@ -129,6 +141,12 @@
       "package-name": "qubrics-management",
       "release-type": "python",
       "initial-version": "1.0.0",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "qubrics/management/__init__.py"
+        }
+      ],
       "exclude-paths": [
         "evidence"
       ]
@@ -138,6 +156,12 @@
       "package-name": "qubrics-gateway",
       "release-type": "python",
       "initial-version": "1.0.0",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "qubrics/gateway/__init__.py"
+        }
+      ],
       "exclude-paths": [
         "evidence"
       ]

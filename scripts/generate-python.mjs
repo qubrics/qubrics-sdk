@@ -519,7 +519,11 @@ configure_${surface.name} = create_${surface.name}_client
   );
 
   const initPath = join(packageDir, "__init__.py");
-  const existing = readFileSync(initPath, "utf8");
+  // release-please's python strategy cannot find namespaced __init__.py files; its generic extra-files updater bumps this block.
+  const existing = readFileSync(initPath, "utf8").replace(
+    /^(__version__ = "[^"]+")$/m,
+    "# x-release-please-start-version\n$1\n# x-release-please-end",
+  );
   writeFileSync(
     initPath,
     `${existing}
