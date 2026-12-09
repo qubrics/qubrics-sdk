@@ -26,8 +26,10 @@ gem install qubrics-core
 Or add it to your Gemfile:
 
 ```ruby
-gem "qubrics-core", "~> 2.0"
+gem "qubrics-core", "~> 3.0"
 ```
+
+Install 3.0.1 or later: 3.0.0 was tagged but not published.
 
 ## Usage
 
