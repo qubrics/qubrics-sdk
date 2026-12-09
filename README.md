@@ -39,7 +39,8 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | npm | `@qubrics/sdk` | TypeScript umbrella package | surface-specific | `npm install @qubrics/sdk` | [`packages/ts/sdk`](packages/ts/sdk) |
 | npm | `@qubrics/cli` | `qubrics` CLI | command/profile-specific | `npm install -g @qubrics/cli` | [`packages/ts/cli`](packages/ts/cli) |
 | npm | `@qubrics/ai-sdk` | Vercel AI SDK tools (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `npm install @qubrics/ai-sdk ai zod` | [`packages/ts/ai-sdk`](packages/ts/ai-sdk) |
-| npm | `sendmux-mcp` | Published stdio bridge to hosted MCP | OAuth | `npx -y sendmux-mcp` | [`packages/ts/mcp-compat`](packages/ts/mcp-compat) |
+| npm | `@qubrics/mcp` | Stdio bridge to hosted MCP | OAuth | `npx -y @qubrics/mcp` | [`packages/ts/mcp`](packages/ts/mcp) |
+| npm | `sendmux-mcp` | Previous name of the stdio bridge, kept for existing configs | OAuth | `npx -y sendmux-mcp` | [`packages/ts/mcp-compat`](packages/ts/mcp-compat) |
 | Homebrew | `qubrics` | `qubrics` CLI | command/profile-specific | `brew install qubrics/tap/qubrics` | [`qubrics/homebrew-tap`](https://github.com/qubrics/homebrew-tap) |
 | PyPI | `qubrics-core` | Shared Python helpers | n/a | `pip install qubrics-core` | [`packages/python/core`](packages/python/core) |
 | PyPI | `qubrics-sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `pip install qubrics-sending` | [`packages/python/sending`](packages/python/sending) |
@@ -48,11 +49,11 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | PyPI | `qubrics-sdk` | Python umbrella package | surface-specific | `pip install qubrics-sdk` | [`packages/python/sdk`](packages/python/sdk) |
 | PyPI | `qubrics-mcp` | Local MCP plus hosted MCP and A2A servers | OAuth for hosted; surface-specific keys for local | `pip install qubrics-mcp` | [`packages/python/mcp`](packages/python/mcp) |
 | PyPI | `langchain-qubrics` | LangChain toolkit (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `pip install langchain-qubrics` | [`packages/python/langchain`](packages/python/langchain) |
-| Go | `qubrics.com/go/v4/core` | Shared Go helpers | n/a | `go get qubrics.com/go/v4@v4.0.0` | [`go/core`](go/core) |
-| Go | `qubrics.com/go/v4/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `go get qubrics.com/go/v4@v4.0.0` | [`go/sending`](go/sending) |
-| Go | `qubrics.com/go/v4/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `go get qubrics.com/go/v4@v4.0.0` | [`go/mailbox`](go/mailbox) |
-| Go | `qubrics.com/go/v4/management` | Management API | `smx_root_*` | `go get qubrics.com/go/v4@v4.0.0` | [`go/management`](go/management) |
-| Go | `qubrics.com/go/v4/sdk` | Module anchor | n/a | `go get qubrics.com/go/v4@v4.0.0` | [`go/sdk`](go/sdk) |
+| Go | `qubrics.com/go/v4/core` | Shared Go helpers | n/a | `go get qubrics.com/go/v4@v4.1.0` | [`go/core`](go/core) |
+| Go | `qubrics.com/go/v4/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `go get qubrics.com/go/v4@v4.1.0` | [`go/sending`](go/sending) |
+| Go | `qubrics.com/go/v4/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `go get qubrics.com/go/v4@v4.1.0` | [`go/mailbox`](go/mailbox) |
+| Go | `qubrics.com/go/v4/management` | Management API | `smx_root_*` | `go get qubrics.com/go/v4@v4.1.0` | [`go/management`](go/management) |
+| Go | `qubrics.com/go/v4/sdk` | Module anchor | n/a | `go get qubrics.com/go/v4@v4.1.0` | [`go/sdk`](go/sdk) |
 | crates.io | `qubrics` 1.0.0 | Rust umbrella crate | surface-specific | `cargo add qubrics@=1.0.0` | [`rust`](rust) |
 | Packagist | `qubrics/core` | Shared PHP helpers | n/a | `composer require qubrics/core:^3.0` | [`packages/php/core`](packages/php/core) |
 | Packagist | `qubrics/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `composer require qubrics/sending:^3.0` | [`packages/php/sending`](packages/php/sending) |
@@ -90,7 +91,7 @@ Install the Sending client for your language.
 ```sh
 npm install @qubrics/sending
 pip install qubrics-sending
-go get qubrics.com/go/v4@v4.0.0
+go get qubrics.com/go/v4@v4.1.0
 cargo add qubrics@=1.0.0
 composer require qubrics/sending:^3.0
 gem install qubrics-sending
@@ -145,7 +146,7 @@ Agent registration does not require an existing account or API key. It creates a
 
 Connect your MCP client to `https://mcp.qubrics.com/mcp` and complete the browser sign-in on the first connection. See the [hosted MCP setup guide](https://qubrics.com/docs/ai-integrations/mcp).
 
-For a stdio-only client, the `@qubrics/mcp` npm bridge is pending publication. Run the published bridge with `npx -y sendmux-mcp` and Node.js 22 or later. To run a local server with API keys, install the Python package and check the Mailbox command.
+For a stdio-only client, run the npm bridge with `npx -y @qubrics/mcp` and Node.js 22 or later. Existing configs that use `sendmux-mcp` keep working. To run a local server with API keys, install the Python package and check the Mailbox command.
 
 ```sh
 pip install qubrics-mcp

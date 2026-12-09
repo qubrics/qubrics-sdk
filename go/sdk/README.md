@@ -7,7 +7,7 @@ Package `sdk` anchors the Qubrics Go module. It does not re-export the surface c
 ## Install
 
 ```sh
-go get qubrics.com/go/v4@v4.0.0
+go get qubrics.com/go/v4@v4.1.0
 ```
 
 ## Use the surface packages

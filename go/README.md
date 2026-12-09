@@ -11,7 +11,7 @@ Version 4.0.0 is published. `sendmux.ai/go/v3@v3.0.0` remains available.
 Requires Go 1.23 or newer.
 
 ```sh
-go get qubrics.com/go/v4@v4.0.0
+go get qubrics.com/go/v4@v4.1.0
 ```
 
 ## Packages
