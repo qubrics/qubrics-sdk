@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.1](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.1.0...ts-mailbox-v3.1.1) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.1.1
+
 ## [3.1.0](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.0.0...ts-mailbox-v3.1.0) (2026-12-09)
 
 
