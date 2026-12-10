@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"os"
 
-	"qubrics.com/go/v4/core"
+	"qubrics.com/go/v5/core"
 )
 
 type securitySource struct {

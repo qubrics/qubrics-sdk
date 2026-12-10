@@ -1,6 +1,6 @@
 package management
 
-import "qubrics.com/go/v4/core"
+import "qubrics.com/go/v5/core"
 
 // APIError maps ManagementActivateProviderConflict into the shared typed API error.
 func (r *ManagementActivateProviderConflict) APIError() *core.APIError {

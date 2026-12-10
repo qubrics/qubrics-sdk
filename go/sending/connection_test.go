@@ -6,9 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"qubrics.com/go/v4/core"
-	"qubrics.com/go/v4/mailbox"
-	"qubrics.com/go/v4/sending"
+	"qubrics.com/go/v5/core"
+	"qubrics.com/go/v5/mailbox"
+	"qubrics.com/go/v5/sending"
 )
 
 func TestConnectionAdditionPreservesExistingErrorLiterals(t *testing.T) {

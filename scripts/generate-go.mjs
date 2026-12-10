@@ -7,7 +7,7 @@ import { preserveWebhookHistory, retainedManagementSchemaRefs } from "./webhook-
 const root = process.cwd();
 const outputRoot = join(root, ".tmp", "go-codegen");
 const ogenVersion = "v1.14.0";
-const goModulePath = "qubrics.com/go/v4";
+const goModulePath = "qubrics.com/go/v5";
 
 const surfaces = [
   {
@@ -1387,7 +1387,7 @@ function replaceInFile(filePath, pattern, replacement, label) {
 function buildErrorMethods(packageName, packageDir) {
   const generatedSchemas = readFileSync(join(packageDir, "oas_schemas_gen.go"), "utf8");
   const entries = [
-    ...generatedSchemas.matchAll(/^type ([A-Z]\w+) ((?:ApiError|ErrorResponse|ConnectionErrorResponse)(?:Headers)?)$/gm),
+    ...generatedSchemas.matchAll(/^type ([A-Z]\w+) ((?:ApiErrorResponse|ApiError|ErrorResponse|ConnectionErrorResponse)(?:Headers)?)$/gm),
   ].map((match) => {
     return {
       response: match[2].endsWith("Headers") ? "&r.Response" : "r",

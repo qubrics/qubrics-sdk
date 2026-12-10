@@ -1,19 +1,19 @@
 # Qubrics Go management client
 
-[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v4/management.svg)](https://pkg.go.dev/qubrics.com/go/v4/management)
+[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v5/management.svg)](https://pkg.go.dev/qubrics.com/go/v5/management)
 
 Go client for managing domains, mailboxes, sending accounts, billing, logs, and webhooks.
 
 ## Install
 
 ```sh
-go get qubrics.com/go/v4@v4.1.0
+go get qubrics.com/go/v5@v5.0.0
 ```
 
 ## Import
 
 ```go
-import "qubrics.com/go/v4/management"
+import "qubrics.com/go/v5/management"
 ```
 
 ## Authentication
@@ -44,7 +44,7 @@ import (
 	"fmt"
 	"os"
 
-	"qubrics.com/go/v4/management"
+	"qubrics.com/go/v5/management"
 )
 
 func main() {
@@ -86,4 +86,4 @@ func main() {
 
 - Management API: <https://qubrics.com/docs/api/introduction>
 - Domain guide: <https://qubrics.com/docs/guides/domain-management>
-- Go reference: <https://pkg.go.dev/qubrics.com/go/v4/management>
+- Go reference: <https://pkg.go.dev/qubrics.com/go/v5/management>

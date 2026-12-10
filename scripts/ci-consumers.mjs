@@ -386,11 +386,11 @@ export async function goConsumer() {
   await workspace("go-consumer", async (directory) => {
     const env = { ...process.env, GOTOOLCHAIN: "local" };
     await run("go", ["mod", "init", "example.invalid/sendmux-runtime-ci"], { cwd: directory, env });
-    await run("go", ["mod", "edit", `-replace=qubrics.com/go/v4=${join(root, "go")}`], { cwd: directory, env });
-    await run("go", ["get", ...nativePackages.map((name) => `qubrics.com/go/v4/${name}@v4.0.0`)], { cwd: directory, env });
-    await run("go", ["list", "-deps", ...nativePackages.map((name) => `qubrics.com/go/v4/${name}`)], { cwd: directory, env });
-    await run("go", ["list", "-m", "-json", "qubrics.com/go/v4"], { cwd: directory, env });
-    assert(readFileSync(join(directory, "go.mod"), "utf8").includes(`replace qubrics.com/go/v4 => ${join(root, "go")}`));
+    await run("go", ["mod", "edit", `-replace=qubrics.com/go/v5=${join(root, "go")}`], { cwd: directory, env });
+    await run("go", ["get", ...nativePackages.map((name) => `qubrics.com/go/v5/${name}@v5.0.0`)], { cwd: directory, env });
+    await run("go", ["list", "-deps", ...nativePackages.map((name) => `qubrics.com/go/v5/${name}`)], { cwd: directory, env });
+    await run("go", ["list", "-m", "-json", "qubrics.com/go/v5"], { cwd: directory, env });
+    assert(readFileSync(join(directory, "go.mod"), "utf8").includes(`replace qubrics.com/go/v5 => ${join(root, "go")}`));
   });
 }
 
