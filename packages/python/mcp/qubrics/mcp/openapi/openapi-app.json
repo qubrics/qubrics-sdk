@@ -11265,7 +11265,7 @@
     "securitySchemes": {
       "bearerAuth": {
         "bearerFormat": "API Key",
-        "description": "Qubrics API key. Use a root API key for Management API routes, or a mailbox credential for Mailbox API routes. Obtain keys from the dashboard under API Keys.",
+        "description": "Qubrics API key. A team API key's permissions and resources decide which Management and Mailbox API routes it can call. An older root API key reaches Management API routes only, and a mailbox credential reaches its one mailbox through the Mailbox API. Create and manage keys under API Keys in the dashboard or through the keys endpoints.",
         "scheme": "bearer",
         "type": "http"
       },
