@@ -90,9 +90,9 @@ def test_all_tools_resolve_current_oauth_token(monkeypatch: Any) -> None:
         "to": "reader@example.com", "subject": "Test", "text": "Test",
     }).status == "queued"
     assert requests == [
-        ("/api/v1/mailbox/messages", "Bearer oauth-first"),
-        ("/api/v1/emails/send", "Bearer oauth-second"),
-        ("/api/v1/mailbox/messages/send", "Bearer oauth-third"),
+        ("/v1/mailbox/messages", "Bearer oauth-first"),
+        ("/v1/emails/send", "Bearer oauth-second"),
+        ("/v1/mailbox/messages/send", "Bearer oauth-third"),
     ]
 
 
