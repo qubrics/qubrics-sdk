@@ -1,19 +1,19 @@
 # Qubrics Go mailbox client
 
-[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v4/mailbox.svg)](https://pkg.go.dev/qubrics.com/go/v4/mailbox)
+[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v5/mailbox.svg)](https://pkg.go.dev/qubrics.com/go/v5/mailbox)
 
 Go client for reading and managing granted mailbox data.
 
 ## Install
 
 ```sh
-go get qubrics.com/go/v4@v4.1.0
+go get qubrics.com/go/v5@v5.0.0
 ```
 
 ## Import
 
 ```go
-import "qubrics.com/go/v4/mailbox"
+import "qubrics.com/go/v5/mailbox"
 ```
 
 ## Authentication
@@ -44,7 +44,7 @@ import (
 	"fmt"
 	"os"
 
-	"qubrics.com/go/v4/mailbox"
+	"qubrics.com/go/v5/mailbox"
 )
 
 func main() {
@@ -116,4 +116,4 @@ Use `MailboxUploadAttachment` to upload bytes and pass the returned `blob_id` in
 
 - Mailbox guide: <https://qubrics.com/docs/guides/mailboxes>
 - Mailbox API: <https://qubrics.com/docs/mailbox-api/introduction>
-- Go reference: <https://pkg.go.dev/qubrics.com/go/v4/mailbox>
+- Go reference: <https://pkg.go.dev/qubrics.com/go/v5/mailbox>

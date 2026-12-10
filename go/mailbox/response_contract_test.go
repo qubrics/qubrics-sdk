@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"qubrics.com/go/v4/mailbox"
+	"qubrics.com/go/v5/mailbox"
 )
 
 func TestListResponseMetadataContracts(t *testing.T) {

@@ -193,7 +193,8 @@
     },
     "go": {
       "component": "go",
-      "package-name": "qubrics.com/go/v4",
+      "package-name": "qubrics.com/go/v5",
+      "release-as": "5.0.0",
       "release-type": "go",
       "include-component-in-tag": true,
       "include-v-in-tag": true,

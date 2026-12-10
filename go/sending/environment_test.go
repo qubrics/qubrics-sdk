@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"qubrics.com/go/v4/sending"
+	"qubrics.com/go/v5/sending"
 )
 
 func TestEnvironmentDefaultsPreferQubricsAndPreserveExplicitConfiguration(t *testing.T) {

@@ -12,7 +12,7 @@ import (
 
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
-	"qubrics.com/go/v4/sending"
+	"qubrics.com/go/v5/sending"
 )
 
 type optionalUploadTokens struct{ legacySendingSecurity }

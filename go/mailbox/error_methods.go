@@ -1,6 +1,6 @@
 package mailbox
 
-import "qubrics.com/go/v4/core"
+import "qubrics.com/go/v5/core"
 
 // APIError maps MailboxBatchDeleteMessagesBadRequest into the shared typed API error.
 func (r *MailboxBatchDeleteMessagesBadRequest) APIError() *core.APIError {

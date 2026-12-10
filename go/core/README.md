@@ -1,19 +1,19 @@
 # Qubrics Go core helpers
 
-[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v4/core.svg)](https://pkg.go.dev/qubrics.com/go/v4/core)
+[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v5/core.svg)](https://pkg.go.dev/qubrics.com/go/v5/core)
 
 Shared runtime helpers used by the Qubrics Go surface packages.
 
 ## Install
 
 ```sh
-go get qubrics.com/go/v4@v4.1.0
+go get qubrics.com/go/v5@v5.0.0
 ```
 
 ## Import
 
 ```go
-import "qubrics.com/go/v4/core"
+import "qubrics.com/go/v5/core"
 ```
 
 ## What it provides
@@ -34,7 +34,7 @@ import (
 	"os"
 	"time"
 
-	"qubrics.com/go/v4/core"
+	"qubrics.com/go/v5/core"
 )
 
 func newHTTPClient() *http.Client {
@@ -52,9 +52,9 @@ func newHTTPClient() *http.Client {
 
 Use `KeySurfaceSending` for send-capable `smx_mbx_` keys or owner-approved Sending-resource `smx_agent_` tokens, `KeySurfaceMailbox` for `smx_mbx_` keys or scoped `smx_agent_` tokens, and `KeySurfaceRoot` for `smx_root_` keys.
 
-Most applications should import `qubrics.com/go/v4/sending`, `qubrics.com/go/v4/mailbox`, or `qubrics.com/go/v4/management` directly. Those packages apply the core helpers for you.
+Most applications should import `qubrics.com/go/v5/sending`, `qubrics.com/go/v5/mailbox`, or `qubrics.com/go/v5/management` directly. Those packages apply the core helpers for you.
 
 ## Documentation
 
 - Guides: <https://qubrics.com/docs>
-- Go reference: <https://pkg.go.dev/qubrics.com/go/v4/core>
+- Go reference: <https://pkg.go.dev/qubrics.com/go/v5/core>
