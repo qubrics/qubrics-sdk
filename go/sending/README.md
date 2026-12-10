@@ -1,19 +1,19 @@
 # Qubrics Go sending client
 
-[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v4/sending.svg)](https://pkg.go.dev/qubrics.com/go/v4/sending)
+[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v5/sending.svg)](https://pkg.go.dev/qubrics.com/go/v5/sending)
 
 Go client for Qubrics email sending.
 
 ## Install
 
 ```sh
-go get qubrics.com/go/v4@v4.1.0
+go get qubrics.com/go/v5@v5.0.0
 ```
 
 ## Import
 
 ```go
-import "qubrics.com/go/v4/sending"
+import "qubrics.com/go/v5/sending"
 ```
 
 ## Authentication
@@ -44,7 +44,7 @@ import (
 	"fmt"
 	"os"
 
-	"qubrics.com/go/v4/sending"
+	"qubrics.com/go/v5/sending"
 )
 
 func main() {
@@ -95,4 +95,4 @@ func main() {
 
 - Sending guide: <https://qubrics.com/docs/guides/sending-via-http>
 - Sending API: <https://qubrics.com/docs/sending-api/introduction>
-- Go reference: <https://pkg.go.dev/qubrics.com/go/v4/sending>
+- Go reference: <https://pkg.go.dev/qubrics.com/go/v5/sending>

@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.1.1](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.1.0...python-mcp-v3.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **mcp:** regenerate the MCP contract for the released version ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([#460](https://github.com/qubrics/qubrics-sdk/issues/460)) ([43165da](https://github.com/qubrics/qubrics-sdk/commit/43165daea99f3bb92d6695cfde1d9c6a9b00f5ea))
+
+## [3.1.0](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.0.1...python-mcp-v3.1.0) (2026-12-09)
+
+
+### Features
+
+* generate API key management SDK and CLI operations ([a4dff19](https://github.com/qubrics/qubrics-sdk/commit/a4dff19ac8381b9f489e26e44de3768c554821a5))
+* **sdk:** add per-key spend limits and drop retired Free/Pro wording ([5cc7682](https://github.com/qubrics/qubrics-sdk/commit/5cc7682af3cd03fa18db01726084ea1a7123a90c))
+* **sdk:** add per-key spend limits and drop retired Free/Pro wording ([8a42086](https://github.com/qubrics/qubrics-sdk/commit/8a4208667d3aa62f0fd1dcd62566f08a4b8f8fe8))
+
+
+### Bug Fixes
+
+* **sdk:** align README positioning and Python MCP metadata ([468f77d](https://github.com/qubrics/qubrics-sdk/commit/468f77d7b28e9444a7ce59b2d307480559c05b31))
+* **sdk:** finish Qubrics-first SDK source rebrand ([496b6a7](https://github.com/qubrics/qubrics-sdk/commit/496b6a7763e4320da049d4ec4fe185dbe41c93b1))
+* **sdk:** remove retired calendar bindings and filters ([3d646e8](https://github.com/qubrics/qubrics-sdk/commit/3d646e88198cc6166c36d0f165dd68d8a84c536b))
+* **sdk:** remove retired calendar bindings and filters ([27a8145](https://github.com/qubrics/qubrics-sdk/commit/27a8145e83afc82a8528cf48977fab0463eb3ca2))
+
 ## 3.0.0
 
 - Exclude calendar tools, paths and schemas from the distribution.

@@ -18519,6 +18519,7 @@ class MailboxAPIApi:
             '200': "MailboxAttachmentUploadResultResponse",
             '400': "ApiError",
             '413': "ApiError",
+            '429': "ApiError",
             '503': "ApiError",
         }
         response_data = self.api_client.call_api(
@@ -18597,6 +18598,7 @@ class MailboxAPIApi:
             '200': "MailboxAttachmentUploadResultResponse",
             '400': "ApiError",
             '413': "ApiError",
+            '429': "ApiError",
             '503': "ApiError",
         }
         response_data = self.api_client.call_api(
@@ -18675,6 +18677,7 @@ class MailboxAPIApi:
             '200': "MailboxAttachmentUploadResultResponse",
             '400': "ApiError",
             '413': "ApiError",
+            '429': "ApiError",
             '503': "ApiError",
         }
         response_data = self.api_client.call_api(

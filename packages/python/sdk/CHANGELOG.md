@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.2](https://github.com/qubrics/qubrics-sdk/compare/python-sdk-v4.0.1...python-sdk-v4.0.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **python:** require released Gateway 1.0.1 in qubrics-sdk ([#457](https://github.com/qubrics/qubrics-sdk/issues/457)) ([70721a9](https://github.com/qubrics/qubrics-sdk/commit/70721a9d5450b0311e684ba73a524d72c362e03e))
+
 ## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/python-sdk-v4.0.0...python-sdk-v4.0.1) (2026-12-09)
 
 

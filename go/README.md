@@ -1,6 +1,6 @@
 # Qubrics Go SDK
 
-[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v4.svg)](https://pkg.go.dev/qubrics.com/go/v4)
+[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v5.svg)](https://pkg.go.dev/qubrics.com/go/v5)
 
 Official Qubrics Go module for the Sending, Mailbox, and Management APIs.
 
@@ -11,18 +11,18 @@ Version 4.0.0 is published. `sendmux.ai/go/v3@v3.0.0` remains available.
 Requires Go 1.23 or newer.
 
 ```sh
-go get qubrics.com/go/v4@v4.1.0
+go get qubrics.com/go/v5@v5.0.0
 ```
 
 ## Packages
 
 | Package | Import path | API key |
 | --- | --- | --- |
-| Core helpers | `qubrics.com/go/v4/core` | n/a |
-| Sending client | `qubrics.com/go/v4/sending` | `smx_mbx_*` or owner-approved `smx_agent_*` |
-| Mailbox client | `qubrics.com/go/v4/mailbox` | `smx_mbx_*` or `smx_agent_*` |
-| Management client | `qubrics.com/go/v4/management` | `smx_root_*` |
-| Module anchor | `qubrics.com/go/v4/sdk` | n/a |
+| Core helpers | `qubrics.com/go/v5/core` | n/a |
+| Sending client | `qubrics.com/go/v5/sending` | `smx_mbx_*` or owner-approved `smx_agent_*` |
+| Mailbox client | `qubrics.com/go/v5/mailbox` | `smx_mbx_*` or `smx_agent_*` |
+| Management client | `qubrics.com/go/v5/management` | `smx_root_*` |
+| Module anchor | `qubrics.com/go/v5/sdk` | n/a |
 
 ## Connection checks
 
@@ -36,7 +36,7 @@ import (
 	"fmt"
 	"os"
 
-	"qubrics.com/go/v4/management"
+	"qubrics.com/go/v5/management"
 )
 
 func main() {
@@ -71,7 +71,7 @@ import (
 	"fmt"
 	"os"
 
-	"qubrics.com/go/v4/sending"
+	"qubrics.com/go/v5/sending"
 )
 
 func main() {
@@ -120,7 +120,7 @@ import (
 	"fmt"
 	"os"
 
-	"qubrics.com/go/v4/mailbox"
+	"qubrics.com/go/v5/mailbox"
 )
 
 func main() {
@@ -159,7 +159,7 @@ import (
 	"fmt"
 	"os"
 
-	"qubrics.com/go/v4/management"
+	"qubrics.com/go/v5/management"
 )
 
 func main() {
@@ -196,7 +196,7 @@ Use a bare REST access token with the operation's required scopes and mailbox ac
 
 ## Version 4 migration
 
-Change the module requirement and every import from `sendmux.ai/go/v3` to `qubrics.com/go/v4` together. Sending defaults to `https://smtp.qubrics.com/api/v1`, while Mailbox and Management use `https://app.qubrics.com/api/v1`. Explicit base-URL overrides still work.
+Change the module requirement and every import from `sendmux.ai/go/v3` to `qubrics.com/go/v5` together. Sending defaults to `https://smtp.qubrics.com/api/v1`, while Mailbox and Management use `https://app.qubrics.com/api/v1`. Explicit base-URL overrides still work.
 
 The v1, v2 and v3 tags remain available under their existing paths. Existing `SENDMUX_*` environment names and `SendmuxOption` remain supported. Use `QUBRICS_*` in new configuration.
 

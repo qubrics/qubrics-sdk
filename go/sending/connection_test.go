@@ -6,9 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"qubrics.com/go/v4/core"
-	"qubrics.com/go/v4/mailbox"
-	"qubrics.com/go/v4/sending"
+	"qubrics.com/go/v5/core"
+	"qubrics.com/go/v5/mailbox"
+	"qubrics.com/go/v5/sending"
 )
 
 func TestConnectionAdditionPreservesExistingErrorLiterals(t *testing.T) {
@@ -16,10 +16,10 @@ func TestConnectionAdditionPreservesExistingErrorLiterals(t *testing.T) {
 		Error: sending.ErrorDetail{Code: "invalid_api_key", Message: "Invalid credential"},
 		Meta:  sending.Meta{RequestID: "req_sending"},
 	}
-	mailboxError := mailbox.MailboxGetMeUnauthorized{
+	mailboxError := mailbox.MailboxGetMeUnauthorized{Response: mailbox.ApiError{
 		Error: mailbox.ApiErrorError{Code: "invalid_api_key", Message: "Invalid credential"},
 		Meta:  mailbox.ApiErrorMeta{RequestID: "req_mailbox"},
-	}
+	}}
 	for name, apiError := range map[string]*core.APIError{
 		"sending": sendError.APIError(), "mailbox": mailboxError.APIError(),
 	} {

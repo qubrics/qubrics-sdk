@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"qubrics.com/go/v4/management"
+	"qubrics.com/go/v5/management"
 )
 
 func TestAPIErrorExtractsHeaderWrappedManagementResponse(t *testing.T) {

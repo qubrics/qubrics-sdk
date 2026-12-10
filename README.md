@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@qubrics/sdk?label=npm)](https://www.npmjs.com/package/@qubrics/sdk)
 [![PyPI version](https://img.shields.io/pypi/v/qubrics-sdk?label=pypi)](https://pypi.org/project/qubrics-sdk/)
-[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v4.svg)](https://pkg.go.dev/qubrics.com/go/v4)
+[![Go Reference](https://pkg.go.dev/badge/qubrics.com/go/v5.svg)](https://pkg.go.dev/qubrics.com/go/v5)
 [![crates.io version](https://img.shields.io/crates/v/qubrics?label=crates.io)](https://crates.io/crates/qubrics)
 [![CI](https://github.com/qubrics/qubrics-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/qubrics/qubrics-sdk/actions/workflows/ci.yml)
 [![npm downloads](https://img.shields.io/npm/dm/@qubrics/sdk?label=npm%20downloads)](https://www.npmjs.com/package/@qubrics/sdk)
@@ -50,11 +50,11 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | PyPI | `qubrics-sdk` | Python umbrella package | surface-specific | `pip install qubrics-sdk` | [`packages/python/sdk`](packages/python/sdk) |
 | PyPI | `qubrics-mcp` | Local MCP plus hosted MCP and A2A servers | OAuth for hosted; surface-specific keys for local | `pip install qubrics-mcp` | [`packages/python/mcp`](packages/python/mcp) |
 | PyPI | `langchain-qubrics` | LangChain toolkit (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `pip install langchain-qubrics` | [`packages/python/langchain`](packages/python/langchain) |
-| Go | `qubrics.com/go/v4/core` | Shared Go helpers | n/a | `go get qubrics.com/go/v4@v4.1.0` | [`go/core`](go/core) |
-| Go | `qubrics.com/go/v4/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `go get qubrics.com/go/v4@v4.1.0` | [`go/sending`](go/sending) |
-| Go | `qubrics.com/go/v4/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `go get qubrics.com/go/v4@v4.1.0` | [`go/mailbox`](go/mailbox) |
-| Go | `qubrics.com/go/v4/management` | Management API | `smx_root_*` | `go get qubrics.com/go/v4@v4.1.0` | [`go/management`](go/management) |
-| Go | `qubrics.com/go/v4/sdk` | Module anchor | n/a | `go get qubrics.com/go/v4@v4.1.0` | [`go/sdk`](go/sdk) |
+| Go | `qubrics.com/go/v5/core` | Shared Go helpers | n/a | `go get qubrics.com/go/v5@v5.0.0` | [`go/core`](go/core) |
+| Go | `qubrics.com/go/v5/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/sending`](go/sending) |
+| Go | `qubrics.com/go/v5/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/mailbox`](go/mailbox) |
+| Go | `qubrics.com/go/v5/management` | Management API | `smx_root_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/management`](go/management) |
+| Go | `qubrics.com/go/v5/sdk` | Module anchor | n/a | `go get qubrics.com/go/v5@v5.0.0` | [`go/sdk`](go/sdk) |
 | crates.io | `qubrics` 1.0.0 | Rust umbrella crate | surface-specific | `cargo add qubrics@=1.0.0` | [`rust`](rust) |
 | Packagist | `qubrics/core` | Shared PHP helpers | n/a | `composer require qubrics/core:^3.0` | [`packages/php/core`](packages/php/core) |
 | Packagist | `qubrics/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `composer require qubrics/sending:^3.0` | [`packages/php/sending`](packages/php/sending) |
@@ -92,7 +92,7 @@ Install the Sending client for your language.
 ```sh
 npm install @qubrics/sending
 pip install qubrics-sending
-go get qubrics.com/go/v4@v4.1.0
+go get qubrics.com/go/v5@v5.0.0
 cargo add qubrics@=1.0.0
 composer require qubrics/sending:^3.0
 gem install qubrics-sending
@@ -225,7 +225,7 @@ Maintainers: use the [protected live E2E matrix](docs/live-e2e-matrix.md) for cr
 | --- | --- |
 | [`packages/ts`](packages/ts) | TypeScript SDK packages and the `qubrics` CLI. |
 | [`packages/python`](packages/python) | Python SDK packages and `qubrics-mcp`. |
-| [`go`](go) | Go module `qubrics.com/go/v4` and subpackages. |
+| [`go`](go) | Go module `qubrics.com/go/v5` and subpackages. |
 | [`rust`](rust) | Source for the `qubrics` crate. |
 | [`packages/php`](packages/php) | PHP package sources used for Packagist packages and public split repositories. |
 | [`packages/ruby`](packages/ruby) | RubyGem package sources. |

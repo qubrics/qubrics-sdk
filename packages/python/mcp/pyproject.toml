@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "qubrics-mcp"
-version = "3.0.1"
+version = "3.1.1"
 description = "MCP and A2A servers for Qubrics, with agent mailboxes, email sending and account management."
 readme = "README.md"
 requires-python = ">=3.10"
