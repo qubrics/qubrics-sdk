@@ -46,6 +46,7 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | PyPI | `qubrics-sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `pip install qubrics-sending` | [`packages/python/sending`](packages/python/sending) |
 | PyPI | `qubrics-mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `pip install qubrics-mailbox` | [`packages/python/mailbox`](packages/python/mailbox) |
 | PyPI | `qubrics-management` | Management API | `smx_root_*` | `pip install qubrics-management` | [`packages/python/management`](packages/python/management) |
+| PyPI | `qubrics-gateway` | Gateway API (next; client published ahead of the API) | `smx_root_*` | `pip install qubrics-gateway` | [`packages/python/gateway`](packages/python/gateway) |
 | PyPI | `qubrics-sdk` | Python umbrella package | surface-specific | `pip install qubrics-sdk` | [`packages/python/sdk`](packages/python/sdk) |
 | PyPI | `qubrics-mcp` | Local MCP plus hosted MCP and A2A servers | OAuth for hosted; surface-specific keys for local | `pip install qubrics-mcp` | [`packages/python/mcp`](packages/python/mcp) |
 | PyPI | `langchain-qubrics` | LangChain toolkit (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `pip install langchain-qubrics` | [`packages/python/langchain`](packages/python/langchain) |
@@ -54,7 +55,7 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | Go | `qubrics.com/go/v5/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/mailbox`](go/mailbox) |
 | Go | `qubrics.com/go/v5/management` | Management API | `smx_root_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/management`](go/management) |
 | Go | `qubrics.com/go/v5/sdk` | Module anchor | n/a | `go get qubrics.com/go/v5@v5.0.0` | [`go/sdk`](go/sdk) |
-| crates.io | `qubrics` 1.0.0 | Rust umbrella crate | surface-specific | `cargo add qubrics@=1.0.0` | [`rust`](rust) |
+| crates.io | `qubrics` 1.1.0 | Rust umbrella crate | surface-specific | `cargo add qubrics@=1.1.0` | [`rust`](rust) |
 | Packagist | `qubrics/core` | Shared PHP helpers | n/a | `composer require qubrics/core:^3.0` | [`packages/php/core`](packages/php/core) |
 | Packagist | `qubrics/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `composer require qubrics/sending:^3.0` | [`packages/php/sending`](packages/php/sending) |
 | Packagist | `qubrics/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `composer require qubrics/mailbox:^3.0` | [`packages/php/mailbox`](packages/php/mailbox) |
@@ -92,7 +93,7 @@ Install the Sending client for your language.
 npm install @qubrics/sending
 pip install qubrics-sending
 go get qubrics.com/go/v5@v5.0.0
-cargo add qubrics@=1.0.0
+cargo add qubrics@=1.1.0
 composer require qubrics/sending:^3.0
 gem install qubrics-sending
 ```
