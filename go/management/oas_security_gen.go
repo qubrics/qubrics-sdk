@@ -15,8 +15,10 @@ import (
 // SecurityHandler is handler for security parameters.
 type SecurityHandler interface {
 	// HandleBearerAuth handles bearerAuth security.
-	// Qubrics API key. Use a root API key for Management API routes, or a mailbox credential for Mailbox
-	// API routes. Obtain keys from the dashboard under API Keys.
+	// Qubrics API key. A team API key's permissions and resources decide which Management and Mailbox
+	// API routes it can call. An older root API key reaches Management API routes only, and a mailbox
+	// credential reaches its one mailbox through the Mailbox API. Create and manage keys under API Keys
+	// in the dashboard or through the keys endpoints.
 	HandleBearerAuth(ctx context.Context, operationName OperationName, t BearerAuth) (context.Context, error)
 }
 
@@ -121,8 +123,10 @@ func (s *Server) securityBearerAuth(ctx context.Context, operationName Operation
 // SecuritySource is provider of security values (tokens, passwords, etc.).
 type SecuritySource interface {
 	// BearerAuth provides bearerAuth security value.
-	// Qubrics API key. Use a root API key for Management API routes, or a mailbox credential for Mailbox
-	// API routes. Obtain keys from the dashboard under API Keys.
+	// Qubrics API key. A team API key's permissions and resources decide which Management and Mailbox
+	// API routes it can call. An older root API key reaches Management API routes only, and a mailbox
+	// credential reaches its one mailbox through the Mailbox API. Create and manage keys under API Keys
+	// in the dashboard or through the keys endpoints.
 	BearerAuth(ctx context.Context, operationName OperationName) (BearerAuth, error)
 }
 
