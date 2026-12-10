@@ -1,6 +1,6 @@
 package management
 
-import "qubrics.com/go/v4/core"
+import "qubrics.com/go/v5/core"
 
 // APIError maps ManagementActivateProviderConflict into the shared typed API error.
 func (r *ManagementActivateProviderConflict) APIError() *core.APIError {
@@ -443,6 +443,12 @@ func (r *ManagementGetEmailLogUnauthorized) APIError() *core.APIError {
 // APIError maps ManagementGetEmailMetricsForbidden into the shared typed API error.
 func (r *ManagementGetEmailMetricsForbidden) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 403)
+	return err
+}
+
+// APIError maps ManagementGetEmailMetricsServiceUnavailable into the shared typed API error.
+func (r *ManagementGetEmailMetricsServiceUnavailable) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 503)
 	return err
 }
 

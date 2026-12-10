@@ -2631,6 +2631,10 @@ export type ManagementGetEmailMetricsErrors = {
      * Insufficient permissions
      */
     403: ApiError;
+    /**
+     * Email metrics temporarily unavailable
+     */
+    503: ApiError;
 };
 
 export type ManagementGetEmailMetricsError = ManagementGetEmailMetricsErrors[keyof ManagementGetEmailMetricsErrors];

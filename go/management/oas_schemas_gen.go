@@ -8137,6 +8137,10 @@ func (s *ManagementGetEmailMetricsGranularity) UnmarshalText(data []byte) error 
 	}
 }
 
+type ManagementGetEmailMetricsServiceUnavailable ApiErrorHeaders
+
+func (*ManagementGetEmailMetricsServiceUnavailable) managementGetEmailMetricsRes() {}
+
 type ManagementGetEmailMetricsUnauthorized ApiErrorHeaders
 
 func (*ManagementGetEmailMetricsUnauthorized) managementGetEmailMetricsRes() {}

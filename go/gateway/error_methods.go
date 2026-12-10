@@ -1,6 +1,6 @@
 package gateway
 
-import "qubrics.com/go/v4/core"
+import "qubrics.com/go/v5/core"
 
 // APIError maps ExecuteBadGateway into the shared typed API error.
 func (r *ExecuteBadGateway) APIError() *core.APIError {

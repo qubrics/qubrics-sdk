@@ -1805,6 +1805,10 @@ export type MailboxUploadAttachmentErrors = {
      */
     413: ApiError;
     /**
+     * Hourly attachment upload limit or request rate limit reached. Wait the number of seconds in the `Retry-After` header.
+     */
+    429: ApiError;
+    /**
      * Mailbox service unavailable
      */
     503: ApiError;

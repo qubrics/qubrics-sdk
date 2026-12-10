@@ -5474,6 +5474,14 @@ func (s ManagementGetEmailMetricsGranularity) Validate() error {
 	}
 }
 
+func (s *ManagementGetEmailMetricsServiceUnavailable) Validate() error {
+	alias := (*ApiErrorHeaders)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (s *ManagementGetEmailMetricsUnauthorized) Validate() error {
 	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {

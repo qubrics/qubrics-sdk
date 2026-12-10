@@ -24069,7 +24069,7 @@ class MailboxAPIApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Qubrics\Mailbox\Model\MailboxAttachmentUploadResultResponse|\Qubrics\Mailbox\Model\ApiError|\Qubrics\Mailbox\Model\ApiError|\Qubrics\Mailbox\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Qubrics\Mailbox\Model\MailboxAttachmentUploadResultResponse|\Qubrics\Mailbox\Model\ApiError|\Qubrics\Mailbox\Model\ApiError|\Qubrics\Mailbox\Model\ApiError|\Qubrics\Mailbox\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function mailboxUploadAttachmentWithHttpInfo(
         string $filename,
@@ -24125,6 +24125,12 @@ class MailboxAPIApi
                         $request,
                         $response,
                     );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Qubrics\Mailbox\Model\ApiError',
+                        $request,
+                        $response,
+                    );
                 case 503:
                     return $this->handleResponseWithDataType(
                         '\Qubrics\Mailbox\Model\ApiError',
@@ -24171,6 +24177,14 @@ class MailboxAPIApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Qubrics\Mailbox\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Qubrics\Mailbox\Model\ApiError',

@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"qubrics.com/go/v4/mailbox"
-	"qubrics.com/go/v4/management"
-	"qubrics.com/go/v4/sending"
+	"qubrics.com/go/v5/mailbox"
+	"qubrics.com/go/v5/management"
+	"qubrics.com/go/v5/sending"
 )
 
 const oauthConnection = `{"ok":true,"data":{"team":{"id":"team_test","name":"Test"},"credential":{"id":"grant_test","type":"oauth","name":null},"label":"Test","permissions":[],"mailboxes":[]},"meta":{"request_id":"req_test"}}`

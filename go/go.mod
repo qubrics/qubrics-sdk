@@ -1,4 +1,4 @@
-module qubrics.com/go/v4
+module qubrics.com/go/v5
 
 go 1.23.0
 

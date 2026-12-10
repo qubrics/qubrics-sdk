@@ -7,7 +7,7 @@ import { preserveWebhookHistory, retainedManagementSchemaRefs } from "./webhook-
 const root = process.cwd();
 const outputRoot = join(root, ".tmp", "go-codegen");
 const ogenVersion = "v1.14.0";
-const goModulePath = "qubrics.com/go/v4";
+const goModulePath = "qubrics.com/go/v5";
 
 const surfaces = [
   {

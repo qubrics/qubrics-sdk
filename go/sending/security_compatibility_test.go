@@ -3,9 +3,9 @@ package sending_test
 import (
 	"context"
 
-	"qubrics.com/go/v4/mailbox"
-	"qubrics.com/go/v4/management"
-	"qubrics.com/go/v4/sending"
+	"qubrics.com/go/v5/mailbox"
+	"qubrics.com/go/v5/management"
+	"qubrics.com/go/v5/sending"
 )
 
 type legacySendingSecurity struct{}

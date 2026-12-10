@@ -102,6 +102,29 @@ func (s ApiErrorErrorCode) Validate() error {
 	}
 }
 
+func (s *ApiErrorHeaders) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Response.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "Response",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
 func (s ApiErrorOk) Validate() error {
 	switch s {
 	case false:
@@ -1746,7 +1769,7 @@ func (s MailboxAttachmentUploadResultResponseOk) Validate() error {
 }
 
 func (s *MailboxBatchDeleteMessagesBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -1754,7 +1777,7 @@ func (s *MailboxBatchDeleteMessagesBadRequest) Validate() error {
 }
 
 func (s *MailboxBatchDeleteMessagesConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -1762,7 +1785,7 @@ func (s *MailboxBatchDeleteMessagesConflict) Validate() error {
 }
 
 func (s *MailboxBatchDeleteMessagesRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2099,7 +2122,7 @@ func (s *MailboxBatchGetItem) Validate() error {
 }
 
 func (s *MailboxBatchGetMessagesBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2107,7 +2130,7 @@ func (s *MailboxBatchGetMessagesBadRequest) Validate() error {
 }
 
 func (s *MailboxBatchGetMessagesNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2115,7 +2138,7 @@ func (s *MailboxBatchGetMessagesNotFound) Validate() error {
 }
 
 func (s *MailboxBatchGetMessagesRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2217,7 +2240,7 @@ func (s MailboxBatchGetResultResponseOk) Validate() error {
 }
 
 func (s *MailboxBatchUpdateMessagesBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2225,7 +2248,7 @@ func (s *MailboxBatchUpdateMessagesBadRequest) Validate() error {
 }
 
 func (s *MailboxBatchUpdateMessagesConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2233,7 +2256,7 @@ func (s *MailboxBatchUpdateMessagesConflict) Validate() error {
 }
 
 func (s *MailboxBatchUpdateMessagesRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2533,7 +2556,7 @@ func (s *MailboxContentHeadersSelected) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2541,7 +2564,7 @@ func (s *MailboxControlDraftScheduleBadRequest) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2549,7 +2572,7 @@ func (s *MailboxControlDraftScheduleConflict) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2557,7 +2580,7 @@ func (s *MailboxControlDraftScheduleForbidden) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2565,7 +2588,7 @@ func (s *MailboxControlDraftScheduleInternalServerError) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2573,7 +2596,7 @@ func (s *MailboxControlDraftScheduleNotFound) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2581,7 +2604,7 @@ func (s *MailboxControlDraftScheduleRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2589,7 +2612,7 @@ func (s *MailboxControlDraftScheduleServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2597,7 +2620,7 @@ func (s *MailboxControlDraftScheduleTooManyRequests) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2605,7 +2628,7 @@ func (s *MailboxControlDraftScheduleUnauthorized) Validate() error {
 }
 
 func (s *MailboxControlDraftScheduleUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2613,7 +2636,7 @@ func (s *MailboxControlDraftScheduleUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxCreateAttachmentUploadBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2621,7 +2644,7 @@ func (s *MailboxCreateAttachmentUploadBadRequest) Validate() error {
 }
 
 func (s *MailboxCreateAttachmentUploadRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2629,7 +2652,7 @@ func (s *MailboxCreateAttachmentUploadRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxCreateAttachmentUploadServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2637,7 +2660,7 @@ func (s *MailboxCreateAttachmentUploadServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxCreateDraftBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2645,7 +2668,7 @@ func (s *MailboxCreateDraftBadRequest) Validate() error {
 }
 
 func (s *MailboxCreateDraftConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2653,7 +2676,7 @@ func (s *MailboxCreateDraftConflict) Validate() error {
 }
 
 func (s *MailboxCreateDraftForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2661,7 +2684,7 @@ func (s *MailboxCreateDraftForbidden) Validate() error {
 }
 
 func (s *MailboxCreateDraftInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2669,7 +2692,7 @@ func (s *MailboxCreateDraftInternalServerError) Validate() error {
 }
 
 func (s *MailboxCreateDraftNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2677,7 +2700,7 @@ func (s *MailboxCreateDraftNotFound) Validate() error {
 }
 
 func (s *MailboxCreateDraftRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2685,7 +2708,7 @@ func (s *MailboxCreateDraftRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxCreateDraftServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2693,7 +2716,7 @@ func (s *MailboxCreateDraftServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxCreateDraftTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2701,7 +2724,7 @@ func (s *MailboxCreateDraftTooManyRequests) Validate() error {
 }
 
 func (s *MailboxCreateDraftUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2709,7 +2732,7 @@ func (s *MailboxCreateDraftUnauthorized) Validate() error {
 }
 
 func (s *MailboxCreateDraftUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2717,7 +2740,7 @@ func (s *MailboxCreateDraftUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxCreateFolderBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2725,7 +2748,7 @@ func (s *MailboxCreateFolderBadRequest) Validate() error {
 }
 
 func (s *MailboxCreateFolderRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2733,7 +2756,7 @@ func (s *MailboxCreateFolderRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxCreateFolderUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2741,7 +2764,7 @@ func (s *MailboxCreateFolderUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxDeleteDraftBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2749,7 +2772,7 @@ func (s *MailboxDeleteDraftBadRequest) Validate() error {
 }
 
 func (s *MailboxDeleteDraftConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2757,7 +2780,7 @@ func (s *MailboxDeleteDraftConflict) Validate() error {
 }
 
 func (s *MailboxDeleteDraftForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2765,7 +2788,7 @@ func (s *MailboxDeleteDraftForbidden) Validate() error {
 }
 
 func (s *MailboxDeleteDraftInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2773,7 +2796,7 @@ func (s *MailboxDeleteDraftInternalServerError) Validate() error {
 }
 
 func (s *MailboxDeleteDraftNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2781,7 +2804,7 @@ func (s *MailboxDeleteDraftNotFound) Validate() error {
 }
 
 func (s *MailboxDeleteDraftRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2789,7 +2812,7 @@ func (s *MailboxDeleteDraftRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxDeleteDraftServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2797,7 +2820,7 @@ func (s *MailboxDeleteDraftServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxDeleteDraftTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2805,7 +2828,7 @@ func (s *MailboxDeleteDraftTooManyRequests) Validate() error {
 }
 
 func (s *MailboxDeleteDraftUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2813,7 +2836,7 @@ func (s *MailboxDeleteDraftUnauthorized) Validate() error {
 }
 
 func (s *MailboxDeleteDraftUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2821,7 +2844,7 @@ func (s *MailboxDeleteDraftUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxDeleteMessageConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2829,7 +2852,7 @@ func (s *MailboxDeleteMessageConflict) Validate() error {
 }
 
 func (s *MailboxDeleteMessageNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2837,7 +2860,7 @@ func (s *MailboxDeleteMessageNotFound) Validate() error {
 }
 
 func (s *MailboxDownloadRawMessageForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2845,7 +2868,7 @@ func (s *MailboxDownloadRawMessageForbidden) Validate() error {
 }
 
 func (s *MailboxDownloadRawMessageInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2853,7 +2876,7 @@ func (s *MailboxDownloadRawMessageInternalServerError) Validate() error {
 }
 
 func (s *MailboxDownloadRawMessageNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2861,7 +2884,7 @@ func (s *MailboxDownloadRawMessageNotFound) Validate() error {
 }
 
 func (s *MailboxDownloadRawMessageServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2869,7 +2892,7 @@ func (s *MailboxDownloadRawMessageServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxDownloadRawMessageTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -2877,7 +2900,7 @@ func (s *MailboxDownloadRawMessageTooManyRequests) Validate() error {
 }
 
 func (s *MailboxDownloadRawMessageUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4172,7 +4195,7 @@ func (s *MailboxGetAttachmentTextAccepted) Validate() error {
 }
 
 func (s *MailboxGetAttachmentTextBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4180,7 +4203,7 @@ func (s *MailboxGetAttachmentTextBadRequest) Validate() error {
 }
 
 func (s *MailboxGetAttachmentTextForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4188,7 +4211,7 @@ func (s *MailboxGetAttachmentTextForbidden) Validate() error {
 }
 
 func (s *MailboxGetAttachmentTextInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4196,7 +4219,7 @@ func (s *MailboxGetAttachmentTextInternalServerError) Validate() error {
 }
 
 func (s *MailboxGetAttachmentTextNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4212,7 +4235,7 @@ func (s *MailboxGetAttachmentTextOK) Validate() error {
 }
 
 func (s *MailboxGetAttachmentTextServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4220,7 +4243,7 @@ func (s *MailboxGetAttachmentTextServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxGetAttachmentTextTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4228,7 +4251,7 @@ func (s *MailboxGetAttachmentTextTooManyRequests) Validate() error {
 }
 
 func (s *MailboxGetAttachmentTextUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4308,7 +4331,7 @@ func (s *MailboxGetConnectionUnauthorized) Validate() error {
 }
 
 func (s *MailboxGetDraftBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4316,7 +4339,7 @@ func (s *MailboxGetDraftBadRequest) Validate() error {
 }
 
 func (s *MailboxGetDraftConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4324,7 +4347,7 @@ func (s *MailboxGetDraftConflict) Validate() error {
 }
 
 func (s *MailboxGetDraftForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4332,7 +4355,7 @@ func (s *MailboxGetDraftForbidden) Validate() error {
 }
 
 func (s *MailboxGetDraftInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4340,7 +4363,7 @@ func (s *MailboxGetDraftInternalServerError) Validate() error {
 }
 
 func (s *MailboxGetDraftNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4348,7 +4371,7 @@ func (s *MailboxGetDraftNotFound) Validate() error {
 }
 
 func (s *MailboxGetDraftRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4356,7 +4379,7 @@ func (s *MailboxGetDraftRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxGetDraftServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4364,7 +4387,7 @@ func (s *MailboxGetDraftServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxGetDraftTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4372,7 +4395,7 @@ func (s *MailboxGetDraftTooManyRequests) Validate() error {
 }
 
 func (s *MailboxGetDraftUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4380,7 +4403,7 @@ func (s *MailboxGetDraftUnauthorized) Validate() error {
 }
 
 func (s *MailboxGetDraftUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4388,7 +4411,7 @@ func (s *MailboxGetDraftUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxGetIdentityForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4396,7 +4419,7 @@ func (s *MailboxGetIdentityForbidden) Validate() error {
 }
 
 func (s *MailboxGetIdentityServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4404,7 +4427,7 @@ func (s *MailboxGetIdentityServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxGetIdentityUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4412,7 +4435,7 @@ func (s *MailboxGetIdentityUnauthorized) Validate() error {
 }
 
 func (s *MailboxGetMeForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4420,7 +4443,7 @@ func (s *MailboxGetMeForbidden) Validate() error {
 }
 
 func (s *MailboxGetMeNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4428,7 +4451,7 @@ func (s *MailboxGetMeNotFound) Validate() error {
 }
 
 func (s *MailboxGetMeUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4436,7 +4459,7 @@ func (s *MailboxGetMeUnauthorized) Validate() error {
 }
 
 func (s *MailboxGetMessageAttachmentBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4444,7 +4467,7 @@ func (s *MailboxGetMessageAttachmentBadRequest) Validate() error {
 }
 
 func (s *MailboxGetMessageAttachmentNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4452,7 +4475,7 @@ func (s *MailboxGetMessageAttachmentNotFound) Validate() error {
 }
 
 func (s *MailboxGetSenderChoicesBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4460,7 +4483,7 @@ func (s *MailboxGetSenderChoicesBadRequest) Validate() error {
 }
 
 func (s *MailboxGetSenderChoicesForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4468,7 +4491,7 @@ func (s *MailboxGetSenderChoicesForbidden) Validate() error {
 }
 
 func (s *MailboxGetSenderChoicesInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4476,7 +4499,7 @@ func (s *MailboxGetSenderChoicesInternalServerError) Validate() error {
 }
 
 func (s *MailboxGetSenderChoicesNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4484,7 +4507,7 @@ func (s *MailboxGetSenderChoicesNotFound) Validate() error {
 }
 
 func (s *MailboxGetSenderChoicesServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4492,7 +4515,7 @@ func (s *MailboxGetSenderChoicesServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxGetSenderChoicesTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4500,7 +4523,7 @@ func (s *MailboxGetSenderChoicesTooManyRequests) Validate() error {
 }
 
 func (s *MailboxGetSenderChoicesUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4508,7 +4531,7 @@ func (s *MailboxGetSenderChoicesUnauthorized) Validate() error {
 }
 
 func (s *MailboxGetSessionForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4516,7 +4539,7 @@ func (s *MailboxGetSessionForbidden) Validate() error {
 }
 
 func (s *MailboxGetSessionServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4524,7 +4547,7 @@ func (s *MailboxGetSessionServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxGetSessionUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4532,7 +4555,7 @@ func (s *MailboxGetSessionUnauthorized) Validate() error {
 }
 
 func (s *MailboxGetThreadContentBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4564,7 +4587,7 @@ func (s MailboxGetThreadContentIncludeHeaders) Validate() error {
 }
 
 func (s *MailboxGetThreadContentNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4786,7 +4809,7 @@ func (s MailboxIdentityResponseOk) Validate() error {
 }
 
 func (s *MailboxListBodyBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4794,7 +4817,7 @@ func (s *MailboxListBodyBadRequest) Validate() error {
 }
 
 func (s *MailboxListBodyNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4815,7 +4838,7 @@ func (s MailboxListBodyPart) Validate() error {
 }
 
 func (s *MailboxListContentBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4847,7 +4870,7 @@ func (s MailboxListContentIncludeHeaders) Validate() error {
 }
 
 func (s *MailboxListContentNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4868,7 +4891,7 @@ func (s MailboxListContentPart) Validate() error {
 }
 
 func (s *MailboxListDraftsBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4876,7 +4899,7 @@ func (s *MailboxListDraftsBadRequest) Validate() error {
 }
 
 func (s *MailboxListDraftsConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4884,7 +4907,7 @@ func (s *MailboxListDraftsConflict) Validate() error {
 }
 
 func (s *MailboxListDraftsForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4892,7 +4915,7 @@ func (s *MailboxListDraftsForbidden) Validate() error {
 }
 
 func (s *MailboxListDraftsInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4900,7 +4923,7 @@ func (s *MailboxListDraftsInternalServerError) Validate() error {
 }
 
 func (s *MailboxListDraftsNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4908,7 +4931,7 @@ func (s *MailboxListDraftsNotFound) Validate() error {
 }
 
 func (s *MailboxListDraftsRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4916,7 +4939,7 @@ func (s *MailboxListDraftsRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxListDraftsServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4924,7 +4947,7 @@ func (s *MailboxListDraftsServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxListDraftsTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4932,7 +4955,7 @@ func (s *MailboxListDraftsTooManyRequests) Validate() error {
 }
 
 func (s *MailboxListDraftsUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4940,7 +4963,7 @@ func (s *MailboxListDraftsUnauthorized) Validate() error {
 }
 
 func (s *MailboxListDraftsUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4948,7 +4971,7 @@ func (s *MailboxListDraftsUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxListGrantedMailboxesForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4956,7 +4979,7 @@ func (s *MailboxListGrantedMailboxesForbidden) Validate() error {
 }
 
 func (s *MailboxListGrantedMailboxesUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4964,7 +4987,7 @@ func (s *MailboxListGrantedMailboxesUnauthorized) Validate() error {
 }
 
 func (s *MailboxListIdentitiesBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4972,7 +4995,7 @@ func (s *MailboxListIdentitiesBadRequest) Validate() error {
 }
 
 func (s *MailboxListIdentitiesForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4980,7 +5003,7 @@ func (s *MailboxListIdentitiesForbidden) Validate() error {
 }
 
 func (s *MailboxListIdentitiesUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4988,7 +5011,7 @@ func (s *MailboxListIdentitiesUnauthorized) Validate() error {
 }
 
 func (s *MailboxListMessagesBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -4996,7 +5019,7 @@ func (s *MailboxListMessagesBadRequest) Validate() error {
 }
 
 func (s *MailboxListMessagesForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -5034,7 +5057,7 @@ func (s MailboxListMessagesSortDirection) Validate() error {
 }
 
 func (s *MailboxListMessagesUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -5125,7 +5148,7 @@ func (s MailboxListSubmissionsUndoStatus) Validate() error {
 }
 
 func (s *MailboxListThreadMessagesBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -5133,7 +5156,7 @@ func (s *MailboxListThreadMessagesBadRequest) Validate() error {
 }
 
 func (s *MailboxListThreadMessagesNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -5152,7 +5175,7 @@ func (s MailboxListThreadMessagesSort) Validate() error {
 }
 
 func (s *MailboxListThreadsBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -5160,7 +5183,7 @@ func (s *MailboxListThreadsBadRequest) Validate() error {
 }
 
 func (s *MailboxListThreadsForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -5179,7 +5202,7 @@ func (s MailboxListThreadsSortDirection) Validate() error {
 }
 
 func (s *MailboxListThreadsUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6450,7 +6473,7 @@ func (s *MailboxRequestAttachmentTextAccepted) Validate() error {
 }
 
 func (s *MailboxRequestAttachmentTextBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6458,7 +6481,7 @@ func (s *MailboxRequestAttachmentTextBadRequest) Validate() error {
 }
 
 func (s *MailboxRequestAttachmentTextForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6466,7 +6489,7 @@ func (s *MailboxRequestAttachmentTextForbidden) Validate() error {
 }
 
 func (s *MailboxRequestAttachmentTextInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6474,7 +6497,7 @@ func (s *MailboxRequestAttachmentTextInternalServerError) Validate() error {
 }
 
 func (s *MailboxRequestAttachmentTextNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6490,7 +6513,7 @@ func (s *MailboxRequestAttachmentTextOK) Validate() error {
 }
 
 func (s *MailboxRequestAttachmentTextServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6498,7 +6521,7 @@ func (s *MailboxRequestAttachmentTextServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxRequestAttachmentTextTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6506,7 +6529,7 @@ func (s *MailboxRequestAttachmentTextTooManyRequests) Validate() error {
 }
 
 func (s *MailboxRequestAttachmentTextUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6591,7 +6614,7 @@ func (s MailboxSearchSnippetsResultResponseOk) Validate() error {
 }
 
 func (s *MailboxSendDraftBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6599,7 +6622,7 @@ func (s *MailboxSendDraftBadRequest) Validate() error {
 }
 
 func (s *MailboxSendDraftConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6607,7 +6630,7 @@ func (s *MailboxSendDraftConflict) Validate() error {
 }
 
 func (s *MailboxSendDraftForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6615,7 +6638,7 @@ func (s *MailboxSendDraftForbidden) Validate() error {
 }
 
 func (s *MailboxSendDraftInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6623,7 +6646,7 @@ func (s *MailboxSendDraftInternalServerError) Validate() error {
 }
 
 func (s *MailboxSendDraftNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6631,7 +6654,7 @@ func (s *MailboxSendDraftNotFound) Validate() error {
 }
 
 func (s *MailboxSendDraftRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6639,7 +6662,7 @@ func (s *MailboxSendDraftRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxSendDraftServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6647,7 +6670,7 @@ func (s *MailboxSendDraftServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxSendDraftTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6655,7 +6678,7 @@ func (s *MailboxSendDraftTooManyRequests) Validate() error {
 }
 
 func (s *MailboxSendDraftUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6663,7 +6686,7 @@ func (s *MailboxSendDraftUnauthorized) Validate() error {
 }
 
 func (s *MailboxSendDraftUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6671,7 +6694,7 @@ func (s *MailboxSendDraftUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxSendMessageBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6679,7 +6702,7 @@ func (s *MailboxSendMessageBadRequest) Validate() error {
 }
 
 func (s *MailboxSendMessageConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6687,7 +6710,7 @@ func (s *MailboxSendMessageConflict) Validate() error {
 }
 
 func (s *MailboxSendMessageRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6695,7 +6718,7 @@ func (s *MailboxSendMessageRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxSendMessageServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -6703,7 +6726,7 @@ func (s *MailboxSendMessageServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxSendMessageUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -7545,7 +7568,7 @@ func (s MailboxSessionResponseOk) Validate() error {
 }
 
 func (s *MailboxStreamEventsBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -7553,7 +7576,7 @@ func (s *MailboxStreamEventsBadRequest) Validate() error {
 }
 
 func (s *MailboxStreamEventsForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -7561,7 +7584,7 @@ func (s *MailboxStreamEventsForbidden) Validate() error {
 }
 
 func (s *MailboxStreamEventsServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -7569,7 +7592,7 @@ func (s *MailboxStreamEventsServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxStreamEventsTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -7577,7 +7600,7 @@ func (s *MailboxStreamEventsTooManyRequests) Validate() error {
 }
 
 func (s *MailboxStreamEventsUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8311,7 +8334,7 @@ func (s MailboxThreadSummaryCursorListResponseOk) Validate() error {
 }
 
 func (s *MailboxUpdateDraftBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8319,7 +8342,7 @@ func (s *MailboxUpdateDraftBadRequest) Validate() error {
 }
 
 func (s *MailboxUpdateDraftConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8327,7 +8350,7 @@ func (s *MailboxUpdateDraftConflict) Validate() error {
 }
 
 func (s *MailboxUpdateDraftForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8335,7 +8358,7 @@ func (s *MailboxUpdateDraftForbidden) Validate() error {
 }
 
 func (s *MailboxUpdateDraftInternalServerError) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8343,7 +8366,7 @@ func (s *MailboxUpdateDraftInternalServerError) Validate() error {
 }
 
 func (s *MailboxUpdateDraftNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8351,7 +8374,7 @@ func (s *MailboxUpdateDraftNotFound) Validate() error {
 }
 
 func (s *MailboxUpdateDraftRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8359,7 +8382,7 @@ func (s *MailboxUpdateDraftRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxUpdateDraftServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8367,7 +8390,7 @@ func (s *MailboxUpdateDraftServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxUpdateDraftTooManyRequests) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8375,7 +8398,7 @@ func (s *MailboxUpdateDraftTooManyRequests) Validate() error {
 }
 
 func (s *MailboxUpdateDraftUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8383,7 +8406,7 @@ func (s *MailboxUpdateDraftUnauthorized) Validate() error {
 }
 
 func (s *MailboxUpdateDraftUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8391,7 +8414,7 @@ func (s *MailboxUpdateDraftUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxUpdateFolderBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8399,7 +8422,7 @@ func (s *MailboxUpdateFolderBadRequest) Validate() error {
 }
 
 func (s *MailboxUpdateFolderConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8407,7 +8430,7 @@ func (s *MailboxUpdateFolderConflict) Validate() error {
 }
 
 func (s *MailboxUpdateFolderNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8415,7 +8438,7 @@ func (s *MailboxUpdateFolderNotFound) Validate() error {
 }
 
 func (s *MailboxUpdateFolderRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8423,7 +8446,7 @@ func (s *MailboxUpdateFolderRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxUpdateIdentityBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8431,7 +8454,7 @@ func (s *MailboxUpdateIdentityBadRequest) Validate() error {
 }
 
 func (s *MailboxUpdateIdentityForbidden) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8439,7 +8462,7 @@ func (s *MailboxUpdateIdentityForbidden) Validate() error {
 }
 
 func (s *MailboxUpdateIdentityRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8447,7 +8470,7 @@ func (s *MailboxUpdateIdentityRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxUpdateIdentityServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8455,7 +8478,7 @@ func (s *MailboxUpdateIdentityServiceUnavailable) Validate() error {
 }
 
 func (s *MailboxUpdateIdentityUnauthorized) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8463,7 +8486,7 @@ func (s *MailboxUpdateIdentityUnauthorized) Validate() error {
 }
 
 func (s *MailboxUpdateIdentityUnprocessableEntity) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8471,7 +8494,7 @@ func (s *MailboxUpdateIdentityUnprocessableEntity) Validate() error {
 }
 
 func (s *MailboxUpdateMessageBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8479,7 +8502,7 @@ func (s *MailboxUpdateMessageBadRequest) Validate() error {
 }
 
 func (s *MailboxUpdateMessageConflict) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8487,7 +8510,7 @@ func (s *MailboxUpdateMessageConflict) Validate() error {
 }
 
 func (s *MailboxUpdateMessageNotFound) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8495,7 +8518,7 @@ func (s *MailboxUpdateMessageNotFound) Validate() error {
 }
 
 func (s *MailboxUpdateMessageRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8503,7 +8526,7 @@ func (s *MailboxUpdateMessageRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxUploadAttachmentBadRequest) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8511,7 +8534,7 @@ func (s *MailboxUploadAttachmentBadRequest) Validate() error {
 }
 
 func (s *MailboxUploadAttachmentRequestEntityTooLarge) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}
@@ -8519,7 +8542,15 @@ func (s *MailboxUploadAttachmentRequestEntityTooLarge) Validate() error {
 }
 
 func (s *MailboxUploadAttachmentServiceUnavailable) Validate() error {
-	alias := (*ApiError)(s)
+	alias := (*ApiErrorHeaders)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *MailboxUploadAttachmentTooManyRequests) Validate() error {
+	alias := (*ApiErrorHeaders)(s)
 	if err := alias.Validate(); err != nil {
 		return err
 	}

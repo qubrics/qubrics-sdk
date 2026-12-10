@@ -1,6 +1,6 @@
 package sending
 
-import "qubrics.com/go/v4/core"
+import "qubrics.com/go/v5/core"
 
 // APIError maps SendingCompleteAttachmentUploadBadRequest into the shared typed API error.
 func (r *SendingCompleteAttachmentUploadBadRequest) APIError() *core.APIError {

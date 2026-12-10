@@ -47,22 +47,6 @@ func (s *ApiError) SetOk(val ApiErrorOk) {
 	s.Ok = val
 }
 
-func (*ApiError) mailboxCountMessagesRes()         {}
-func (*ApiError) mailboxDeleteFolderRes()          {}
-func (*ApiError) mailboxGetChangesRes()            {}
-func (*ApiError) mailboxGetFolderChangesRes()      {}
-func (*ApiError) mailboxGetFolderRes()             {}
-func (*ApiError) mailboxGetMessageRes()            {}
-func (*ApiError) mailboxGetQuotaChangesRes()       {}
-func (*ApiError) mailboxGetSubmissionChangesRes()  {}
-func (*ApiError) mailboxGetSubmissionRes()         {}
-func (*ApiError) mailboxGetThreadRes()             {}
-func (*ApiError) mailboxListQuotasRes()            {}
-func (*ApiError) mailboxListSubmissionsRes()       {}
-func (*ApiError) mailboxQueryFolderChangesRes()    {}
-func (*ApiError) mailboxQueryMessageChangesRes()   {}
-func (*ApiError) mailboxSearchMessageSnippetsRes() {}
-
 // Ref: #/components/schemas/ApiErrorDetail
 type ApiErrorDetail struct {
 	// Machine-readable issue code from the validator (e.g. zod issue code).
@@ -304,6 +288,48 @@ func (s *ApiErrorErrorCode) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
+
+// ApiErrorHeaders wraps ApiError with response headers.
+type ApiErrorHeaders struct {
+	RetryAfter OptInt
+	Response   ApiError
+}
+
+// GetRetryAfter returns the value of RetryAfter.
+func (s *ApiErrorHeaders) GetRetryAfter() OptInt {
+	return s.RetryAfter
+}
+
+// GetResponse returns the value of Response.
+func (s *ApiErrorHeaders) GetResponse() ApiError {
+	return s.Response
+}
+
+// SetRetryAfter sets the value of RetryAfter.
+func (s *ApiErrorHeaders) SetRetryAfter(val OptInt) {
+	s.RetryAfter = val
+}
+
+// SetResponse sets the value of Response.
+func (s *ApiErrorHeaders) SetResponse(val ApiError) {
+	s.Response = val
+}
+
+func (*ApiErrorHeaders) mailboxCountMessagesRes()         {}
+func (*ApiErrorHeaders) mailboxDeleteFolderRes()          {}
+func (*ApiErrorHeaders) mailboxGetChangesRes()            {}
+func (*ApiErrorHeaders) mailboxGetFolderChangesRes()      {}
+func (*ApiErrorHeaders) mailboxGetFolderRes()             {}
+func (*ApiErrorHeaders) mailboxGetMessageRes()            {}
+func (*ApiErrorHeaders) mailboxGetQuotaChangesRes()       {}
+func (*ApiErrorHeaders) mailboxGetSubmissionChangesRes()  {}
+func (*ApiErrorHeaders) mailboxGetSubmissionRes()         {}
+func (*ApiErrorHeaders) mailboxGetThreadRes()             {}
+func (*ApiErrorHeaders) mailboxListQuotasRes()            {}
+func (*ApiErrorHeaders) mailboxListSubmissionsRes()       {}
+func (*ApiErrorHeaders) mailboxQueryFolderChangesRes()    {}
+func (*ApiErrorHeaders) mailboxQueryMessageChangesRes()   {}
+func (*ApiErrorHeaders) mailboxSearchMessageSnippetsRes() {}
 
 type ApiErrorMeta struct {
 	RequestID string `json:"request_id"`
@@ -2801,15 +2827,15 @@ func (MailboxAttachmentUploadResultResponseOk) AllValues() []MailboxAttachmentUp
 	}
 }
 
-type MailboxBatchDeleteMessagesBadRequest ApiError
+type MailboxBatchDeleteMessagesBadRequest ApiErrorHeaders
 
 func (*MailboxBatchDeleteMessagesBadRequest) mailboxBatchDeleteMessagesRes() {}
 
-type MailboxBatchDeleteMessagesConflict ApiError
+type MailboxBatchDeleteMessagesConflict ApiErrorHeaders
 
 func (*MailboxBatchDeleteMessagesConflict) mailboxBatchDeleteMessagesRes() {}
 
-type MailboxBatchDeleteMessagesRequestEntityTooLarge ApiError
+type MailboxBatchDeleteMessagesRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxBatchDeleteMessagesRequestEntityTooLarge) mailboxBatchDeleteMessagesRes() {}
 
@@ -3309,15 +3335,15 @@ func (s *MailboxBatchGetItem) SetRawBody(val NilMailboxRawBody) {
 	s.RawBody = val
 }
 
-type MailboxBatchGetMessagesBadRequest ApiError
+type MailboxBatchGetMessagesBadRequest ApiErrorHeaders
 
 func (*MailboxBatchGetMessagesBadRequest) mailboxBatchGetMessagesRes() {}
 
-type MailboxBatchGetMessagesNotFound ApiError
+type MailboxBatchGetMessagesNotFound ApiErrorHeaders
 
 func (*MailboxBatchGetMessagesNotFound) mailboxBatchGetMessagesRes() {}
 
-type MailboxBatchGetMessagesRequestEntityTooLarge ApiError
+type MailboxBatchGetMessagesRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxBatchGetMessagesRequestEntityTooLarge) mailboxBatchGetMessagesRes() {}
 
@@ -3526,15 +3552,15 @@ func (s *MailboxBatchMessageStates) SetOldState(val NilString) {
 	s.OldState = val
 }
 
-type MailboxBatchUpdateMessagesBadRequest ApiError
+type MailboxBatchUpdateMessagesBadRequest ApiErrorHeaders
 
 func (*MailboxBatchUpdateMessagesBadRequest) mailboxBatchUpdateMessagesRes() {}
 
-type MailboxBatchUpdateMessagesConflict ApiError
+type MailboxBatchUpdateMessagesConflict ApiErrorHeaders
 
 func (*MailboxBatchUpdateMessagesConflict) mailboxBatchUpdateMessagesRes() {}
 
-type MailboxBatchUpdateMessagesRequestEntityTooLarge ApiError
+type MailboxBatchUpdateMessagesRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxBatchUpdateMessagesRequestEntityTooLarge) mailboxBatchUpdateMessagesRes() {}
 
@@ -4020,167 +4046,167 @@ func (s *MailboxContentHeadersSelected) SetReplyTo(val []MailboxAddress) {
 	s.ReplyTo = val
 }
 
-type MailboxControlDraftScheduleBadRequest ApiError
+type MailboxControlDraftScheduleBadRequest ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleBadRequest) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleConflict ApiError
+type MailboxControlDraftScheduleConflict ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleConflict) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleForbidden ApiError
+type MailboxControlDraftScheduleForbidden ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleForbidden) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleInternalServerError ApiError
+type MailboxControlDraftScheduleInternalServerError ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleInternalServerError) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleNotFound ApiError
+type MailboxControlDraftScheduleNotFound ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleNotFound) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleRequestEntityTooLarge ApiError
+type MailboxControlDraftScheduleRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleRequestEntityTooLarge) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleServiceUnavailable ApiError
+type MailboxControlDraftScheduleServiceUnavailable ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleServiceUnavailable) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleTooManyRequests ApiError
+type MailboxControlDraftScheduleTooManyRequests ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleTooManyRequests) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleUnauthorized ApiError
+type MailboxControlDraftScheduleUnauthorized ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleUnauthorized) mailboxControlDraftScheduleRes() {}
 
-type MailboxControlDraftScheduleUnprocessableEntity ApiError
+type MailboxControlDraftScheduleUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxControlDraftScheduleUnprocessableEntity) mailboxControlDraftScheduleRes() {}
 
-type MailboxCreateAttachmentUploadBadRequest ApiError
+type MailboxCreateAttachmentUploadBadRequest ApiErrorHeaders
 
 func (*MailboxCreateAttachmentUploadBadRequest) mailboxCreateAttachmentUploadRes() {}
 
-type MailboxCreateAttachmentUploadRequestEntityTooLarge ApiError
+type MailboxCreateAttachmentUploadRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxCreateAttachmentUploadRequestEntityTooLarge) mailboxCreateAttachmentUploadRes() {}
 
-type MailboxCreateAttachmentUploadServiceUnavailable ApiError
+type MailboxCreateAttachmentUploadServiceUnavailable ApiErrorHeaders
 
 func (*MailboxCreateAttachmentUploadServiceUnavailable) mailboxCreateAttachmentUploadRes() {}
 
-type MailboxCreateDraftBadRequest ApiError
+type MailboxCreateDraftBadRequest ApiErrorHeaders
 
 func (*MailboxCreateDraftBadRequest) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftConflict ApiError
+type MailboxCreateDraftConflict ApiErrorHeaders
 
 func (*MailboxCreateDraftConflict) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftForbidden ApiError
+type MailboxCreateDraftForbidden ApiErrorHeaders
 
 func (*MailboxCreateDraftForbidden) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftInternalServerError ApiError
+type MailboxCreateDraftInternalServerError ApiErrorHeaders
 
 func (*MailboxCreateDraftInternalServerError) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftNotFound ApiError
+type MailboxCreateDraftNotFound ApiErrorHeaders
 
 func (*MailboxCreateDraftNotFound) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftRequestEntityTooLarge ApiError
+type MailboxCreateDraftRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxCreateDraftRequestEntityTooLarge) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftServiceUnavailable ApiError
+type MailboxCreateDraftServiceUnavailable ApiErrorHeaders
 
 func (*MailboxCreateDraftServiceUnavailable) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftTooManyRequests ApiError
+type MailboxCreateDraftTooManyRequests ApiErrorHeaders
 
 func (*MailboxCreateDraftTooManyRequests) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftUnauthorized ApiError
+type MailboxCreateDraftUnauthorized ApiErrorHeaders
 
 func (*MailboxCreateDraftUnauthorized) mailboxCreateDraftRes() {}
 
-type MailboxCreateDraftUnprocessableEntity ApiError
+type MailboxCreateDraftUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxCreateDraftUnprocessableEntity) mailboxCreateDraftRes() {}
 
-type MailboxCreateFolderBadRequest ApiError
+type MailboxCreateFolderBadRequest ApiErrorHeaders
 
 func (*MailboxCreateFolderBadRequest) mailboxCreateFolderRes() {}
 
-type MailboxCreateFolderRequestEntityTooLarge ApiError
+type MailboxCreateFolderRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxCreateFolderRequestEntityTooLarge) mailboxCreateFolderRes() {}
 
-type MailboxCreateFolderUnprocessableEntity ApiError
+type MailboxCreateFolderUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxCreateFolderUnprocessableEntity) mailboxCreateFolderRes() {}
 
-type MailboxDeleteDraftBadRequest ApiError
+type MailboxDeleteDraftBadRequest ApiErrorHeaders
 
 func (*MailboxDeleteDraftBadRequest) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftConflict ApiError
+type MailboxDeleteDraftConflict ApiErrorHeaders
 
 func (*MailboxDeleteDraftConflict) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftForbidden ApiError
+type MailboxDeleteDraftForbidden ApiErrorHeaders
 
 func (*MailboxDeleteDraftForbidden) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftInternalServerError ApiError
+type MailboxDeleteDraftInternalServerError ApiErrorHeaders
 
 func (*MailboxDeleteDraftInternalServerError) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftNotFound ApiError
+type MailboxDeleteDraftNotFound ApiErrorHeaders
 
 func (*MailboxDeleteDraftNotFound) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftRequestEntityTooLarge ApiError
+type MailboxDeleteDraftRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxDeleteDraftRequestEntityTooLarge) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftServiceUnavailable ApiError
+type MailboxDeleteDraftServiceUnavailable ApiErrorHeaders
 
 func (*MailboxDeleteDraftServiceUnavailable) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftTooManyRequests ApiError
+type MailboxDeleteDraftTooManyRequests ApiErrorHeaders
 
 func (*MailboxDeleteDraftTooManyRequests) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftUnauthorized ApiError
+type MailboxDeleteDraftUnauthorized ApiErrorHeaders
 
 func (*MailboxDeleteDraftUnauthorized) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteDraftUnprocessableEntity ApiError
+type MailboxDeleteDraftUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxDeleteDraftUnprocessableEntity) mailboxDeleteDraftRes() {}
 
-type MailboxDeleteMessageConflict ApiError
+type MailboxDeleteMessageConflict ApiErrorHeaders
 
 func (*MailboxDeleteMessageConflict) mailboxDeleteMessageRes() {}
 
-type MailboxDeleteMessageNotFound ApiError
+type MailboxDeleteMessageNotFound ApiErrorHeaders
 
 func (*MailboxDeleteMessageNotFound) mailboxDeleteMessageRes() {}
 
-type MailboxDownloadRawMessageForbidden ApiError
+type MailboxDownloadRawMessageForbidden ApiErrorHeaders
 
 func (*MailboxDownloadRawMessageForbidden) mailboxDownloadRawMessageRes() {}
 
-type MailboxDownloadRawMessageInternalServerError ApiError
+type MailboxDownloadRawMessageInternalServerError ApiErrorHeaders
 
 func (*MailboxDownloadRawMessageInternalServerError) mailboxDownloadRawMessageRes() {}
 
-type MailboxDownloadRawMessageNotFound ApiError
+type MailboxDownloadRawMessageNotFound ApiErrorHeaders
 
 func (*MailboxDownloadRawMessageNotFound) mailboxDownloadRawMessageRes() {}
 
@@ -4253,15 +4279,15 @@ func (s *MailboxDownloadRawMessageOKHeaders) SetResponse(val MailboxDownloadRawM
 
 func (*MailboxDownloadRawMessageOKHeaders) mailboxDownloadRawMessageRes() {}
 
-type MailboxDownloadRawMessageServiceUnavailable ApiError
+type MailboxDownloadRawMessageServiceUnavailable ApiErrorHeaders
 
 func (*MailboxDownloadRawMessageServiceUnavailable) mailboxDownloadRawMessageRes() {}
 
-type MailboxDownloadRawMessageTooManyRequests ApiError
+type MailboxDownloadRawMessageTooManyRequests ApiErrorHeaders
 
 func (*MailboxDownloadRawMessageTooManyRequests) mailboxDownloadRawMessageRes() {}
 
-type MailboxDownloadRawMessageUnauthorized ApiError
+type MailboxDownloadRawMessageUnauthorized ApiErrorHeaders
 
 func (*MailboxDownloadRawMessageUnauthorized) mailboxDownloadRawMessageRes() {}
 
@@ -5936,19 +5962,19 @@ type MailboxGetAttachmentTextAccepted MailboxAttachmentTextResponseHeaders
 
 func (*MailboxGetAttachmentTextAccepted) mailboxGetAttachmentTextRes() {}
 
-type MailboxGetAttachmentTextBadRequest ApiError
+type MailboxGetAttachmentTextBadRequest ApiErrorHeaders
 
 func (*MailboxGetAttachmentTextBadRequest) mailboxGetAttachmentTextRes() {}
 
-type MailboxGetAttachmentTextForbidden ApiError
+type MailboxGetAttachmentTextForbidden ApiErrorHeaders
 
 func (*MailboxGetAttachmentTextForbidden) mailboxGetAttachmentTextRes() {}
 
-type MailboxGetAttachmentTextInternalServerError ApiError
+type MailboxGetAttachmentTextInternalServerError ApiErrorHeaders
 
 func (*MailboxGetAttachmentTextInternalServerError) mailboxGetAttachmentTextRes() {}
 
-type MailboxGetAttachmentTextNotFound ApiError
+type MailboxGetAttachmentTextNotFound ApiErrorHeaders
 
 func (*MailboxGetAttachmentTextNotFound) mailboxGetAttachmentTextRes() {}
 
@@ -5973,15 +5999,15 @@ type MailboxGetAttachmentTextOK MailboxAttachmentTextResponseHeaders
 
 func (*MailboxGetAttachmentTextOK) mailboxGetAttachmentTextRes() {}
 
-type MailboxGetAttachmentTextServiceUnavailable ApiError
+type MailboxGetAttachmentTextServiceUnavailable ApiErrorHeaders
 
 func (*MailboxGetAttachmentTextServiceUnavailable) mailboxGetAttachmentTextRes() {}
 
-type MailboxGetAttachmentTextTooManyRequests ApiError
+type MailboxGetAttachmentTextTooManyRequests ApiErrorHeaders
 
 func (*MailboxGetAttachmentTextTooManyRequests) mailboxGetAttachmentTextRes() {}
 
-type MailboxGetAttachmentTextUnauthorized ApiError
+type MailboxGetAttachmentTextUnauthorized ApiErrorHeaders
 
 func (*MailboxGetAttachmentTextUnauthorized) mailboxGetAttachmentTextRes() {}
 
@@ -6123,23 +6149,23 @@ type MailboxGetConnectionUnauthorized ConnectionErrorResponseHeaders
 
 func (*MailboxGetConnectionUnauthorized) mailboxGetConnectionRes() {}
 
-type MailboxGetDraftBadRequest ApiError
+type MailboxGetDraftBadRequest ApiErrorHeaders
 
 func (*MailboxGetDraftBadRequest) mailboxGetDraftRes() {}
 
-type MailboxGetDraftConflict ApiError
+type MailboxGetDraftConflict ApiErrorHeaders
 
 func (*MailboxGetDraftConflict) mailboxGetDraftRes() {}
 
-type MailboxGetDraftForbidden ApiError
+type MailboxGetDraftForbidden ApiErrorHeaders
 
 func (*MailboxGetDraftForbidden) mailboxGetDraftRes() {}
 
-type MailboxGetDraftInternalServerError ApiError
+type MailboxGetDraftInternalServerError ApiErrorHeaders
 
 func (*MailboxGetDraftInternalServerError) mailboxGetDraftRes() {}
 
-type MailboxGetDraftNotFound ApiError
+type MailboxGetDraftNotFound ApiErrorHeaders
 
 func (*MailboxGetDraftNotFound) mailboxGetDraftRes() {}
 
@@ -6148,23 +6174,23 @@ type MailboxGetDraftNotModified struct{}
 
 func (*MailboxGetDraftNotModified) mailboxGetDraftRes() {}
 
-type MailboxGetDraftRequestEntityTooLarge ApiError
+type MailboxGetDraftRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxGetDraftRequestEntityTooLarge) mailboxGetDraftRes() {}
 
-type MailboxGetDraftServiceUnavailable ApiError
+type MailboxGetDraftServiceUnavailable ApiErrorHeaders
 
 func (*MailboxGetDraftServiceUnavailable) mailboxGetDraftRes() {}
 
-type MailboxGetDraftTooManyRequests ApiError
+type MailboxGetDraftTooManyRequests ApiErrorHeaders
 
 func (*MailboxGetDraftTooManyRequests) mailboxGetDraftRes() {}
 
-type MailboxGetDraftUnauthorized ApiError
+type MailboxGetDraftUnauthorized ApiErrorHeaders
 
 func (*MailboxGetDraftUnauthorized) mailboxGetDraftRes() {}
 
-type MailboxGetDraftUnprocessableEntity ApiError
+type MailboxGetDraftUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxGetDraftUnprocessableEntity) mailboxGetDraftRes() {}
 
@@ -6173,23 +6199,23 @@ type MailboxGetFolderNotModified struct{}
 
 func (*MailboxGetFolderNotModified) mailboxGetFolderRes() {}
 
-type MailboxGetIdentityForbidden ApiError
+type MailboxGetIdentityForbidden ApiErrorHeaders
 
 func (*MailboxGetIdentityForbidden) mailboxGetIdentityRes() {}
 
-type MailboxGetIdentityServiceUnavailable ApiError
+type MailboxGetIdentityServiceUnavailable ApiErrorHeaders
 
 func (*MailboxGetIdentityServiceUnavailable) mailboxGetIdentityRes() {}
 
-type MailboxGetIdentityUnauthorized ApiError
+type MailboxGetIdentityUnauthorized ApiErrorHeaders
 
 func (*MailboxGetIdentityUnauthorized) mailboxGetIdentityRes() {}
 
-type MailboxGetMeForbidden ApiError
+type MailboxGetMeForbidden ApiErrorHeaders
 
 func (*MailboxGetMeForbidden) mailboxGetMeRes() {}
 
-type MailboxGetMeNotFound ApiError
+type MailboxGetMeNotFound ApiErrorHeaders
 
 func (*MailboxGetMeNotFound) mailboxGetMeRes() {}
 
@@ -6210,15 +6236,15 @@ func (s *MailboxGetMeNotModified) SetETag(val OptString) {
 
 func (*MailboxGetMeNotModified) mailboxGetMeRes() {}
 
-type MailboxGetMeUnauthorized ApiError
+type MailboxGetMeUnauthorized ApiErrorHeaders
 
 func (*MailboxGetMeUnauthorized) mailboxGetMeRes() {}
 
-type MailboxGetMessageAttachmentBadRequest ApiError
+type MailboxGetMessageAttachmentBadRequest ApiErrorHeaders
 
 func (*MailboxGetMessageAttachmentBadRequest) mailboxGetMessageAttachmentRes() {}
 
-type MailboxGetMessageAttachmentNotFound ApiError
+type MailboxGetMessageAttachmentNotFound ApiErrorHeaders
 
 func (*MailboxGetMessageAttachmentNotFound) mailboxGetMessageAttachmentRes() {}
 
@@ -6237,19 +6263,19 @@ type MailboxGetMessageNotModified struct{}
 
 func (*MailboxGetMessageNotModified) mailboxGetMessageRes() {}
 
-type MailboxGetSenderChoicesBadRequest ApiError
+type MailboxGetSenderChoicesBadRequest ApiErrorHeaders
 
 func (*MailboxGetSenderChoicesBadRequest) mailboxGetSenderChoicesRes() {}
 
-type MailboxGetSenderChoicesForbidden ApiError
+type MailboxGetSenderChoicesForbidden ApiErrorHeaders
 
 func (*MailboxGetSenderChoicesForbidden) mailboxGetSenderChoicesRes() {}
 
-type MailboxGetSenderChoicesInternalServerError ApiError
+type MailboxGetSenderChoicesInternalServerError ApiErrorHeaders
 
 func (*MailboxGetSenderChoicesInternalServerError) mailboxGetSenderChoicesRes() {}
 
-type MailboxGetSenderChoicesNotFound ApiError
+type MailboxGetSenderChoicesNotFound ApiErrorHeaders
 
 func (*MailboxGetSenderChoicesNotFound) mailboxGetSenderChoicesRes() {}
 
@@ -6270,19 +6296,19 @@ func (s *MailboxGetSenderChoicesNotModified) SetETag(val OptString) {
 
 func (*MailboxGetSenderChoicesNotModified) mailboxGetSenderChoicesRes() {}
 
-type MailboxGetSenderChoicesServiceUnavailable ApiError
+type MailboxGetSenderChoicesServiceUnavailable ApiErrorHeaders
 
 func (*MailboxGetSenderChoicesServiceUnavailable) mailboxGetSenderChoicesRes() {}
 
-type MailboxGetSenderChoicesTooManyRequests ApiError
+type MailboxGetSenderChoicesTooManyRequests ApiErrorHeaders
 
 func (*MailboxGetSenderChoicesTooManyRequests) mailboxGetSenderChoicesRes() {}
 
-type MailboxGetSenderChoicesUnauthorized ApiError
+type MailboxGetSenderChoicesUnauthorized ApiErrorHeaders
 
 func (*MailboxGetSenderChoicesUnauthorized) mailboxGetSenderChoicesRes() {}
 
-type MailboxGetSessionForbidden ApiError
+type MailboxGetSessionForbidden ApiErrorHeaders
 
 func (*MailboxGetSessionForbidden) mailboxGetSessionRes() {}
 
@@ -6291,11 +6317,11 @@ type MailboxGetSessionNotModified struct{}
 
 func (*MailboxGetSessionNotModified) mailboxGetSessionRes() {}
 
-type MailboxGetSessionServiceUnavailable ApiError
+type MailboxGetSessionServiceUnavailable ApiErrorHeaders
 
 func (*MailboxGetSessionServiceUnavailable) mailboxGetSessionRes() {}
 
-type MailboxGetSessionUnauthorized ApiError
+type MailboxGetSessionUnauthorized ApiErrorHeaders
 
 func (*MailboxGetSessionUnauthorized) mailboxGetSessionRes() {}
 
@@ -6304,7 +6330,7 @@ type MailboxGetSubmissionNotModified struct{}
 
 func (*MailboxGetSubmissionNotModified) mailboxGetSubmissionRes() {}
 
-type MailboxGetThreadContentBadRequest ApiError
+type MailboxGetThreadContentBadRequest ApiErrorHeaders
 
 func (*MailboxGetThreadContentBadRequest) mailboxGetThreadContentRes() {}
 
@@ -6399,7 +6425,7 @@ func (s *MailboxGetThreadContentIncludeHeaders) UnmarshalText(data []byte) error
 	}
 }
 
-type MailboxGetThreadContentNotFound ApiError
+type MailboxGetThreadContentNotFound ApiErrorHeaders
 
 func (*MailboxGetThreadContentNotFound) mailboxGetThreadContentRes() {}
 
@@ -6802,11 +6828,11 @@ func (MailboxIdentityResponseOk) AllValues() []MailboxIdentityResponseOk {
 	}
 }
 
-type MailboxListBodyBadRequest ApiError
+type MailboxListBodyBadRequest ApiErrorHeaders
 
 func (*MailboxListBodyBadRequest) mailboxListBodyRes() {}
 
-type MailboxListBodyNotFound ApiError
+type MailboxListBodyNotFound ApiErrorHeaders
 
 func (*MailboxListBodyNotFound) mailboxListBodyRes() {}
 
@@ -6864,7 +6890,7 @@ func (s *MailboxListBodyPart) UnmarshalText(data []byte) error {
 	}
 }
 
-type MailboxListContentBadRequest ApiError
+type MailboxListContentBadRequest ApiErrorHeaders
 
 func (*MailboxListContentBadRequest) mailboxListContentRes() {}
 
@@ -6959,7 +6985,7 @@ func (s *MailboxListContentIncludeHeaders) UnmarshalText(data []byte) error {
 	}
 }
 
-type MailboxListContentNotFound ApiError
+type MailboxListContentNotFound ApiErrorHeaders
 
 func (*MailboxListContentNotFound) mailboxListContentRes() {}
 
@@ -7017,71 +7043,71 @@ func (s *MailboxListContentPart) UnmarshalText(data []byte) error {
 	}
 }
 
-type MailboxListDraftsBadRequest ApiError
+type MailboxListDraftsBadRequest ApiErrorHeaders
 
 func (*MailboxListDraftsBadRequest) mailboxListDraftsRes() {}
 
-type MailboxListDraftsConflict ApiError
+type MailboxListDraftsConflict ApiErrorHeaders
 
 func (*MailboxListDraftsConflict) mailboxListDraftsRes() {}
 
-type MailboxListDraftsForbidden ApiError
+type MailboxListDraftsForbidden ApiErrorHeaders
 
 func (*MailboxListDraftsForbidden) mailboxListDraftsRes() {}
 
-type MailboxListDraftsInternalServerError ApiError
+type MailboxListDraftsInternalServerError ApiErrorHeaders
 
 func (*MailboxListDraftsInternalServerError) mailboxListDraftsRes() {}
 
-type MailboxListDraftsNotFound ApiError
+type MailboxListDraftsNotFound ApiErrorHeaders
 
 func (*MailboxListDraftsNotFound) mailboxListDraftsRes() {}
 
-type MailboxListDraftsRequestEntityTooLarge ApiError
+type MailboxListDraftsRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxListDraftsRequestEntityTooLarge) mailboxListDraftsRes() {}
 
-type MailboxListDraftsServiceUnavailable ApiError
+type MailboxListDraftsServiceUnavailable ApiErrorHeaders
 
 func (*MailboxListDraftsServiceUnavailable) mailboxListDraftsRes() {}
 
-type MailboxListDraftsTooManyRequests ApiError
+type MailboxListDraftsTooManyRequests ApiErrorHeaders
 
 func (*MailboxListDraftsTooManyRequests) mailboxListDraftsRes() {}
 
-type MailboxListDraftsUnauthorized ApiError
+type MailboxListDraftsUnauthorized ApiErrorHeaders
 
 func (*MailboxListDraftsUnauthorized) mailboxListDraftsRes() {}
 
-type MailboxListDraftsUnprocessableEntity ApiError
+type MailboxListDraftsUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxListDraftsUnprocessableEntity) mailboxListDraftsRes() {}
 
-type MailboxListGrantedMailboxesForbidden ApiError
+type MailboxListGrantedMailboxesForbidden ApiErrorHeaders
 
 func (*MailboxListGrantedMailboxesForbidden) mailboxListGrantedMailboxesRes() {}
 
-type MailboxListGrantedMailboxesUnauthorized ApiError
+type MailboxListGrantedMailboxesUnauthorized ApiErrorHeaders
 
 func (*MailboxListGrantedMailboxesUnauthorized) mailboxListGrantedMailboxesRes() {}
 
-type MailboxListIdentitiesBadRequest ApiError
+type MailboxListIdentitiesBadRequest ApiErrorHeaders
 
 func (*MailboxListIdentitiesBadRequest) mailboxListIdentitiesRes() {}
 
-type MailboxListIdentitiesForbidden ApiError
+type MailboxListIdentitiesForbidden ApiErrorHeaders
 
 func (*MailboxListIdentitiesForbidden) mailboxListIdentitiesRes() {}
 
-type MailboxListIdentitiesUnauthorized ApiError
+type MailboxListIdentitiesUnauthorized ApiErrorHeaders
 
 func (*MailboxListIdentitiesUnauthorized) mailboxListIdentitiesRes() {}
 
-type MailboxListMessagesBadRequest ApiError
+type MailboxListMessagesBadRequest ApiErrorHeaders
 
 func (*MailboxListMessagesBadRequest) mailboxListMessagesRes() {}
 
-type MailboxListMessagesForbidden ApiError
+type MailboxListMessagesForbidden ApiErrorHeaders
 
 func (*MailboxListMessagesForbidden) mailboxListMessagesRes() {}
 
@@ -7197,7 +7223,7 @@ func (s *MailboxListMessagesSortDirection) UnmarshalText(data []byte) error {
 	}
 }
 
-type MailboxListMessagesUnauthorized ApiError
+type MailboxListMessagesUnauthorized ApiErrorHeaders
 
 func (*MailboxListMessagesUnauthorized) mailboxListMessagesRes() {}
 
@@ -7509,11 +7535,11 @@ func (s *MailboxListSubmissionsUndoStatus) UnmarshalText(data []byte) error {
 	}
 }
 
-type MailboxListThreadMessagesBadRequest ApiError
+type MailboxListThreadMessagesBadRequest ApiErrorHeaders
 
 func (*MailboxListThreadMessagesBadRequest) mailboxListThreadMessagesRes() {}
 
-type MailboxListThreadMessagesNotFound ApiError
+type MailboxListThreadMessagesNotFound ApiErrorHeaders
 
 func (*MailboxListThreadMessagesNotFound) mailboxListThreadMessagesRes() {}
 
@@ -7559,11 +7585,11 @@ func (s *MailboxListThreadMessagesSort) UnmarshalText(data []byte) error {
 	}
 }
 
-type MailboxListThreadsBadRequest ApiError
+type MailboxListThreadsBadRequest ApiErrorHeaders
 
 func (*MailboxListThreadsBadRequest) mailboxListThreadsRes() {}
 
-type MailboxListThreadsForbidden ApiError
+type MailboxListThreadsForbidden ApiErrorHeaders
 
 func (*MailboxListThreadsForbidden) mailboxListThreadsRes() {}
 
@@ -7609,7 +7635,7 @@ func (s *MailboxListThreadsSortDirection) UnmarshalText(data []byte) error {
 	}
 }
 
-type MailboxListThreadsUnauthorized ApiError
+type MailboxListThreadsUnauthorized ApiErrorHeaders
 
 func (*MailboxListThreadsUnauthorized) mailboxListThreadsRes() {}
 
@@ -10113,19 +10139,19 @@ type MailboxRequestAttachmentTextAccepted MailboxAttachmentTextResponseHeaders
 
 func (*MailboxRequestAttachmentTextAccepted) mailboxRequestAttachmentTextRes() {}
 
-type MailboxRequestAttachmentTextBadRequest ApiError
+type MailboxRequestAttachmentTextBadRequest ApiErrorHeaders
 
 func (*MailboxRequestAttachmentTextBadRequest) mailboxRequestAttachmentTextRes() {}
 
-type MailboxRequestAttachmentTextForbidden ApiError
+type MailboxRequestAttachmentTextForbidden ApiErrorHeaders
 
 func (*MailboxRequestAttachmentTextForbidden) mailboxRequestAttachmentTextRes() {}
 
-type MailboxRequestAttachmentTextInternalServerError ApiError
+type MailboxRequestAttachmentTextInternalServerError ApiErrorHeaders
 
 func (*MailboxRequestAttachmentTextInternalServerError) mailboxRequestAttachmentTextRes() {}
 
-type MailboxRequestAttachmentTextNotFound ApiError
+type MailboxRequestAttachmentTextNotFound ApiErrorHeaders
 
 func (*MailboxRequestAttachmentTextNotFound) mailboxRequestAttachmentTextRes() {}
 
@@ -10133,15 +10159,15 @@ type MailboxRequestAttachmentTextOK MailboxAttachmentTextResponseHeaders
 
 func (*MailboxRequestAttachmentTextOK) mailboxRequestAttachmentTextRes() {}
 
-type MailboxRequestAttachmentTextServiceUnavailable ApiError
+type MailboxRequestAttachmentTextServiceUnavailable ApiErrorHeaders
 
 func (*MailboxRequestAttachmentTextServiceUnavailable) mailboxRequestAttachmentTextRes() {}
 
-type MailboxRequestAttachmentTextTooManyRequests ApiError
+type MailboxRequestAttachmentTextTooManyRequests ApiErrorHeaders
 
 func (*MailboxRequestAttachmentTextTooManyRequests) mailboxRequestAttachmentTextRes() {}
 
-type MailboxRequestAttachmentTextUnauthorized ApiError
+type MailboxRequestAttachmentTextUnauthorized ApiErrorHeaders
 
 func (*MailboxRequestAttachmentTextUnauthorized) mailboxRequestAttachmentTextRes() {}
 
@@ -10312,63 +10338,63 @@ func (MailboxSearchSnippetsResultResponseOk) AllValues() []MailboxSearchSnippets
 	}
 }
 
-type MailboxSendDraftBadRequest ApiError
+type MailboxSendDraftBadRequest ApiErrorHeaders
 
 func (*MailboxSendDraftBadRequest) mailboxSendDraftRes() {}
 
-type MailboxSendDraftConflict ApiError
+type MailboxSendDraftConflict ApiErrorHeaders
 
 func (*MailboxSendDraftConflict) mailboxSendDraftRes() {}
 
-type MailboxSendDraftForbidden ApiError
+type MailboxSendDraftForbidden ApiErrorHeaders
 
 func (*MailboxSendDraftForbidden) mailboxSendDraftRes() {}
 
-type MailboxSendDraftInternalServerError ApiError
+type MailboxSendDraftInternalServerError ApiErrorHeaders
 
 func (*MailboxSendDraftInternalServerError) mailboxSendDraftRes() {}
 
-type MailboxSendDraftNotFound ApiError
+type MailboxSendDraftNotFound ApiErrorHeaders
 
 func (*MailboxSendDraftNotFound) mailboxSendDraftRes() {}
 
-type MailboxSendDraftRequestEntityTooLarge ApiError
+type MailboxSendDraftRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxSendDraftRequestEntityTooLarge) mailboxSendDraftRes() {}
 
-type MailboxSendDraftServiceUnavailable ApiError
+type MailboxSendDraftServiceUnavailable ApiErrorHeaders
 
 func (*MailboxSendDraftServiceUnavailable) mailboxSendDraftRes() {}
 
-type MailboxSendDraftTooManyRequests ApiError
+type MailboxSendDraftTooManyRequests ApiErrorHeaders
 
 func (*MailboxSendDraftTooManyRequests) mailboxSendDraftRes() {}
 
-type MailboxSendDraftUnauthorized ApiError
+type MailboxSendDraftUnauthorized ApiErrorHeaders
 
 func (*MailboxSendDraftUnauthorized) mailboxSendDraftRes() {}
 
-type MailboxSendDraftUnprocessableEntity ApiError
+type MailboxSendDraftUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxSendDraftUnprocessableEntity) mailboxSendDraftRes() {}
 
-type MailboxSendMessageBadRequest ApiError
+type MailboxSendMessageBadRequest ApiErrorHeaders
 
 func (*MailboxSendMessageBadRequest) mailboxSendMessageRes() {}
 
-type MailboxSendMessageConflict ApiError
+type MailboxSendMessageConflict ApiErrorHeaders
 
 func (*MailboxSendMessageConflict) mailboxSendMessageRes() {}
 
-type MailboxSendMessageRequestEntityTooLarge ApiError
+type MailboxSendMessageRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxSendMessageRequestEntityTooLarge) mailboxSendMessageRes() {}
 
-type MailboxSendMessageServiceUnavailable ApiError
+type MailboxSendMessageServiceUnavailable ApiErrorHeaders
 
 func (*MailboxSendMessageServiceUnavailable) mailboxSendMessageRes() {}
 
-type MailboxSendMessageUnprocessableEntity ApiError
+type MailboxSendMessageUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxSendMessageUnprocessableEntity) mailboxSendMessageRes() {}
 
@@ -12189,11 +12215,11 @@ func (s *MailboxSessionStates) SetThreads(val string) {
 	s.Threads = val
 }
 
-type MailboxStreamEventsBadRequest ApiError
+type MailboxStreamEventsBadRequest ApiErrorHeaders
 
 func (*MailboxStreamEventsBadRequest) mailboxStreamEventsRes() {}
 
-type MailboxStreamEventsForbidden ApiError
+type MailboxStreamEventsForbidden ApiErrorHeaders
 
 func (*MailboxStreamEventsForbidden) mailboxStreamEventsRes() {}
 
@@ -12213,15 +12239,15 @@ func (s MailboxStreamEventsOK) Read(p []byte) (n int, err error) {
 
 func (*MailboxStreamEventsOK) mailboxStreamEventsRes() {}
 
-type MailboxStreamEventsServiceUnavailable ApiError
+type MailboxStreamEventsServiceUnavailable ApiErrorHeaders
 
 func (*MailboxStreamEventsServiceUnavailable) mailboxStreamEventsRes() {}
 
-type MailboxStreamEventsTooManyRequests ApiError
+type MailboxStreamEventsTooManyRequests ApiErrorHeaders
 
 func (*MailboxStreamEventsTooManyRequests) mailboxStreamEventsRes() {}
 
-type MailboxStreamEventsUnauthorized ApiError
+type MailboxStreamEventsUnauthorized ApiErrorHeaders
 
 func (*MailboxStreamEventsUnauthorized) mailboxStreamEventsRes() {}
 
@@ -13423,103 +13449,103 @@ func (s *MailboxThreadSummaryStates) SetThreadState(val NilString) {
 	s.ThreadState = val
 }
 
-type MailboxUpdateDraftBadRequest ApiError
+type MailboxUpdateDraftBadRequest ApiErrorHeaders
 
 func (*MailboxUpdateDraftBadRequest) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftConflict ApiError
+type MailboxUpdateDraftConflict ApiErrorHeaders
 
 func (*MailboxUpdateDraftConflict) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftForbidden ApiError
+type MailboxUpdateDraftForbidden ApiErrorHeaders
 
 func (*MailboxUpdateDraftForbidden) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftInternalServerError ApiError
+type MailboxUpdateDraftInternalServerError ApiErrorHeaders
 
 func (*MailboxUpdateDraftInternalServerError) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftNotFound ApiError
+type MailboxUpdateDraftNotFound ApiErrorHeaders
 
 func (*MailboxUpdateDraftNotFound) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftRequestEntityTooLarge ApiError
+type MailboxUpdateDraftRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxUpdateDraftRequestEntityTooLarge) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftServiceUnavailable ApiError
+type MailboxUpdateDraftServiceUnavailable ApiErrorHeaders
 
 func (*MailboxUpdateDraftServiceUnavailable) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftTooManyRequests ApiError
+type MailboxUpdateDraftTooManyRequests ApiErrorHeaders
 
 func (*MailboxUpdateDraftTooManyRequests) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftUnauthorized ApiError
+type MailboxUpdateDraftUnauthorized ApiErrorHeaders
 
 func (*MailboxUpdateDraftUnauthorized) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateDraftUnprocessableEntity ApiError
+type MailboxUpdateDraftUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxUpdateDraftUnprocessableEntity) mailboxUpdateDraftRes() {}
 
-type MailboxUpdateFolderBadRequest ApiError
+type MailboxUpdateFolderBadRequest ApiErrorHeaders
 
 func (*MailboxUpdateFolderBadRequest) mailboxUpdateFolderRes() {}
 
-type MailboxUpdateFolderConflict ApiError
+type MailboxUpdateFolderConflict ApiErrorHeaders
 
 func (*MailboxUpdateFolderConflict) mailboxUpdateFolderRes() {}
 
-type MailboxUpdateFolderNotFound ApiError
+type MailboxUpdateFolderNotFound ApiErrorHeaders
 
 func (*MailboxUpdateFolderNotFound) mailboxUpdateFolderRes() {}
 
-type MailboxUpdateFolderRequestEntityTooLarge ApiError
+type MailboxUpdateFolderRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxUpdateFolderRequestEntityTooLarge) mailboxUpdateFolderRes() {}
 
-type MailboxUpdateIdentityBadRequest ApiError
+type MailboxUpdateIdentityBadRequest ApiErrorHeaders
 
 func (*MailboxUpdateIdentityBadRequest) mailboxUpdateIdentityRes() {}
 
-type MailboxUpdateIdentityForbidden ApiError
+type MailboxUpdateIdentityForbidden ApiErrorHeaders
 
 func (*MailboxUpdateIdentityForbidden) mailboxUpdateIdentityRes() {}
 
-type MailboxUpdateIdentityRequestEntityTooLarge ApiError
+type MailboxUpdateIdentityRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxUpdateIdentityRequestEntityTooLarge) mailboxUpdateIdentityRes() {}
 
-type MailboxUpdateIdentityServiceUnavailable ApiError
+type MailboxUpdateIdentityServiceUnavailable ApiErrorHeaders
 
 func (*MailboxUpdateIdentityServiceUnavailable) mailboxUpdateIdentityRes() {}
 
-type MailboxUpdateIdentityUnauthorized ApiError
+type MailboxUpdateIdentityUnauthorized ApiErrorHeaders
 
 func (*MailboxUpdateIdentityUnauthorized) mailboxUpdateIdentityRes() {}
 
-type MailboxUpdateIdentityUnprocessableEntity ApiError
+type MailboxUpdateIdentityUnprocessableEntity ApiErrorHeaders
 
 func (*MailboxUpdateIdentityUnprocessableEntity) mailboxUpdateIdentityRes() {}
 
-type MailboxUpdateMessageBadRequest ApiError
+type MailboxUpdateMessageBadRequest ApiErrorHeaders
 
 func (*MailboxUpdateMessageBadRequest) mailboxUpdateMessageRes() {}
 
-type MailboxUpdateMessageConflict ApiError
+type MailboxUpdateMessageConflict ApiErrorHeaders
 
 func (*MailboxUpdateMessageConflict) mailboxUpdateMessageRes() {}
 
-type MailboxUpdateMessageNotFound ApiError
+type MailboxUpdateMessageNotFound ApiErrorHeaders
 
 func (*MailboxUpdateMessageNotFound) mailboxUpdateMessageRes() {}
 
-type MailboxUpdateMessageRequestEntityTooLarge ApiError
+type MailboxUpdateMessageRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxUpdateMessageRequestEntityTooLarge) mailboxUpdateMessageRes() {}
 
-type MailboxUploadAttachmentBadRequest ApiError
+type MailboxUploadAttachmentBadRequest ApiErrorHeaders
 
 func (*MailboxUploadAttachmentBadRequest) mailboxUploadAttachmentRes() {}
 
@@ -13538,13 +13564,17 @@ func (s MailboxUploadAttachmentReq) Read(p []byte) (n int, err error) {
 	return s.Data.Read(p)
 }
 
-type MailboxUploadAttachmentRequestEntityTooLarge ApiError
+type MailboxUploadAttachmentRequestEntityTooLarge ApiErrorHeaders
 
 func (*MailboxUploadAttachmentRequestEntityTooLarge) mailboxUploadAttachmentRes() {}
 
-type MailboxUploadAttachmentServiceUnavailable ApiError
+type MailboxUploadAttachmentServiceUnavailable ApiErrorHeaders
 
 func (*MailboxUploadAttachmentServiceUnavailable) mailboxUploadAttachmentRes() {}
+
+type MailboxUploadAttachmentTooManyRequests ApiErrorHeaders
+
+func (*MailboxUploadAttachmentTooManyRequests) mailboxUploadAttachmentRes() {}
 
 // Ref: #/components/schemas/MailboxUsage
 type MailboxUsage struct {
