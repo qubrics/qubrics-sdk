@@ -1,13 +1,13 @@
-Goal:      Issue #1372 complete: every published SDK and the CLI expose the gateway validation, search, execute, supplier-order and usage calls with typed 402 errors, tests pass and PR #435 is merged; no tag, release or publish (the consolidated release belongs to the pricing cutover lane).
-In scope:  qubrics-sdk gateway code generation, package exports and metadata, CLI commands, generator/staleness/layout tests, release manifest review, evidence file, PR and CI.
-OUT:       Publishing or release creation, production writes, unrelated SDK changes, and qubrics/qubrics application code.
-Success:   All supported language package checks and repository CI pass; generated surfaces match openapi-gateway.json; PR is merged; production smoke proof and rollback note are recorded in the required evidence PR.
-Spec:      /Users/rj/Desktop/GIT-REPOS/sendmux/specs/infra-migration-g/spec.md, Accepts A48 and issue #1372; A56:88 and D16:142 defer mailbox moves until row 1c.
-Slices:    [1: audit and finish all language SDK and CLI gateway surfaces] [2: focused tests and repository gates] [3: review, evidence, PR and merge]
-Budget:    one shared code-generation run and pooled package checks; bounded generated trees and CI artifacts; no per-language service or durable runtime state.
-Stack:     none, no workload row applies to published client packages; existing TypeScript, Python, Go, PHP, Ruby and Rust package tooling stays in place.
-Precedent: existing generated surfaces in `packages/ts/sending`, `packages/python/sending`, `go/sending`, `packages/php/sending`, `packages/ruby/sending` and `rust/src/generated`.
-Tier:      reversible, except production smoke/publish steps which remain operator-gated and are not executed here.
-Skills:    implement, protocol-session-start, protocol-tooling, protocol-delivery, protocol-gates, protocol-root-cause, protocol-tests, protocol-ship, tdd; no database, UI or infrastructure skill applies.
-Approvals: operator approval required for any package publish or release; merge follows repository rules and standing Ops Watch coordination.
-Parked:    production publication and any release-version bump unless the spec or release automation requires it; docs-repo evidence PR details until SDK PR exists; repository has no `check:fast` script, so `verify:core` is the composed local gate for this session; CodeRabbit mailbox response-shape finding rejected because A56:88 and D16:142 defer mailbox behind the gateway until row 1c and the generated contract has no mailbox response types; explicit gateway-spec override rejected because the repository snapshot is the single canonical gateway document; PHP async status-aware error handling (stock template, all PHP surfaces); Go server-side request body limit (ogen server handlers, all Go surfaces).
+Goal:      Issue qubrics/qubrics#1392 (Row G 51): TS, Python, Go, Ruby, PHP and Rust SDKs and the `qubrics` CLI default to `https://api.qubrics.com/v1` for the management, mailbox and sending APIs, old hosts still honoured as explicit base URLs; ready-for-review PR against `main` with CI green. No merge, tag, release or publish.
+In scope:  SDK generators and the codegen normalisation step, regenerated default-URL files, hand-written TS/Rust defaults, CLI agent API base URL, default-URL tests per language, README default-host mentions, PR and CI.
+OUT:       OAuth resource identifiers and the sign-in/issuer origin (`https://app.qubrics.com`); live E2E harness defaults; OpenAPI canary live spec URLs; `packages/python/mcp/` (#1391); gateway client (already on `https://api.qubrics.com`); CHANGELOGs, evidence/, release-pointers/; dependencies and lockfiles.
+Success:   Per language a default-URL test seen RED then GREEN; `pnpm drift:check` consistent; local gates green; CI green on the PR.
+Spec:      qubrics `specs/infra-migration-g/spec.md` D28:154 (one API home) and D4:130 (old hosts stay aliases); gateway `/v1/<path>` forwards to app `/api/v1/<path>`.
+Slices:    1: single slice, default base URL across every SDK and the CLI.
+Budget:    none: no repeated path; client default constants only.
+Stack:     none, no workload row applies to published client packages.
+Precedent: none: no new structure.
+Tier:      reversible.
+Skills:    rust-guardrails (before `.rs` edits); tdd method applied inline; no other routing row matches.
+Approvals: none on the path to the PR; merge and release are the operator's.
+Parked:    live E2E harness defaults still target the old hosts; OpenAPI canary still fetches live specs from the old hosts; root `Gemfile.lock` is stale against the path gems (`bundle install` rewrites it); rust crate lacks the rust-guardrails workspace lints; sending `GET /me` collides with the app's `GET /me` at `api.qubrics.com/v1/me` until #1388.

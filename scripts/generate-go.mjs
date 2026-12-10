@@ -29,7 +29,7 @@ const surfaces = [
     name: "sending",
     spec: ".codegen/openapi-sending.openapi-generator.codegen.json",
     tags: ["Attachments", "Emails", "Meta"],
-    defaultBaseUrl: "https://smtp.qubrics.com/api/v1",
+    defaultBaseUrl: "https://api.qubrics.com/v1",
     keySurface: "sending",
     description: "Sending API",
     packageDoc: [
@@ -45,7 +45,7 @@ const surfaces = [
     name: "mailbox",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
     tags: ["Mailbox API"],
-    defaultBaseUrl: "https://app.qubrics.com/api/v1",
+    defaultBaseUrl: "https://api.qubrics.com/v1",
     keySurface: "mailbox",
     description: "Mailbox API",
     packageDoc: [
@@ -106,7 +106,7 @@ const surfaces = [
       "Sending accounts",
       "Webhooks",
     ],
-    defaultBaseUrl: "https://app.qubrics.com/api/v1",
+    defaultBaseUrl: "https://api.qubrics.com/v1",
     keySurface: "root",
     description: "Management API",
     packageDoc: [

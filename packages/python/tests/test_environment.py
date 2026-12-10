@@ -23,17 +23,15 @@ def test_mailbox_exposes_mail_clients() -> None:
         assert callable(getattr(MailboxAPIApi, name))
 
 
-@pytest.mark.parametrize(("factory", "origin"), [
-    (create_mailbox_client, "https://app.qubrics.com/api/v1"),
-    (create_management_client, "https://app.qubrics.com/api/v1"),
-    (create_sending_client, "https://smtp.qubrics.com/api/v1"),
-])
-def test_clients_default_to_qubrics_hosts(monkeypatch: pytest.MonkeyPatch, factory: Callable[..., Any], origin: str) -> None:
+@pytest.mark.parametrize("factory", [create_mailbox_client, create_management_client, create_sending_client])
+def test_clients_default_to_qubrics_hosts(monkeypatch: pytest.MonkeyPatch, factory: Callable[..., Any]) -> None:
     for family in ("QUBRICS", "SENDMUX"):
         monkeypatch.delenv(f"{family}_BASE_URL", raising=False)
     key = "smx_root_test" if factory is create_management_client else "smx_mbx_test"
     with factory(api_key=key) as client:
-        assert client.configuration.host == origin
+        assert client.configuration.host == "https://api.qubrics.com/v1"
+    with factory(api_key=key, base_url="https://app.qubrics.com/api/v1") as client:
+        assert client.configuration.host == "https://app.qubrics.com/api/v1"
 
 
 @pytest.mark.parametrize("create,key", [(create_mailbox_client, "smx_mbx_"), (create_management_client, "smx_root_"), (create_sending_client, "smx_mbx_")])

@@ -8,4 +8,4 @@
 package management
 
 // DefaultBaseURL is the production Qubrics Management API base URL.
-const DefaultBaseURL = "https://app.qubrics.com/api/v1"
+const DefaultBaseURL = "https://api.qubrics.com/v1"

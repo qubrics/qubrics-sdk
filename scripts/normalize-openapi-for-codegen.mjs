@@ -22,6 +22,10 @@ for (const spec of specs) {
   assertOpenApi31({ document: source, file: inputPath });
 
   const stripped = stripUnevaluatedProperties(source);
+  if (spec !== gatewaySpec) {
+    // The API gateway serves the app and sending APIs at one home; the docs snapshot still lists the old hosts.
+    stripped.servers = [{ url: "https://api.qubrics.com/v1" }];
+  }
   preserveMailboxStreamParameterOrder(stripped);
   const openApi31Codegen = normalizeOpenApi31Document(stripped);
   const codegenName = spec.replace(/\.json$/, ".codegen.json");

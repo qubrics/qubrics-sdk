@@ -92,7 +92,7 @@ final class DelegatedUploadArgumentsTest extends TestCase
         }
 
         self::assertSame('PUT', $request->getMethod());
-        self::assertSame('/api/v1/emails/attachment-uploads/' . $uploadId, $request->getUri()->getPath());
+        self::assertSame('/v1/emails/attachment-uploads/' . $uploadId, $request->getUri()->getPath());
         self::assertSame('4', $request->getHeaderLine('Content-Length'));
         self::assertSame($contentType, $request->getHeaderLine('Content-Type'));
         self::assertSame('test', $request->getBody()->getContents());

@@ -60,16 +60,16 @@ for (const [surface, createClient, getConnection] of [
         else process.env[name] = original[name];
       }
     });
-    let requestedOrigin;
-    const client = createClient({
-      apiKey: surface === "management" ? "smx_root_test" : "smx_mbx_test",
-      fetch: async (request) => {
-        requestedOrigin = new URL(request.url).origin;
-        return Response.json({});
-      },
-    });
-    await getConnection({ client });
-    assert.equal(requestedOrigin, surface === "sending" ? "https://smtp.qubrics.com" : "https://app.qubrics.com");
+    const requestedUrls = [];
+    const apiKey = surface === "management" ? "smx_root_test" : "smx_mbx_test";
+    const fetch = async (request) => {
+      requestedUrls.push(request.url);
+      return Response.json({});
+    };
+    await getConnection({ client: createClient({ apiKey, fetch }) });
+    await getConnection({ client: createClient({ apiKey, baseUrl: "https://app.qubrics.com/api/v1", fetch }) });
+    const path = surface === "mailbox" ? "/mailbox/connection" : "/me";
+    assert.deepEqual(requestedUrls, [`https://api.qubrics.com/v1${path}`, `https://app.qubrics.com/api/v1${path}`]);
   });
 
   await test(`${surface} resolves Qubrics environment configuration before legacy names`, async (t) => {
