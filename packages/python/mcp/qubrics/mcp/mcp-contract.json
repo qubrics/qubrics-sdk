@@ -58,7 +58,7 @@
       "response_ownership.py": "eff042d51d3d158438e05fd131e0e993fa76706a2895838e84114fb0c488ef83",
       "retry.py": "14654bdc36c4e11c2ccd66f92388937a4422809288edf8331e9a86d081432fb8",
       "runtime_openapi/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "runtime_openapi/openapi-app.json": "5303361c70f6d96ec0c853be83f343c93320af884218ee402fcd5ab3edba39ca",
+      "runtime_openapi/openapi-app.json": "6fd1e282b8788341e4c799a1977bd9e84ffa0972d24576186c05e93efbe2d726",
       "runtime_openapi/openapi-sending.json": "2cab9e39644f09f00c7d60aa922363539a658cfbd3a998270015cb68a3e0053e",
       "security.py": "86c1d7fcb67deb4255ea7fa626525485a2388f9c010d0ba85b8a66028360c81e",
       "server.py": "8f273a9cc0a6375262d3aecb1360a40a76af95c23bd0f564dc81f7be8cc7410b",

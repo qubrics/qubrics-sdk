@@ -446,6 +446,12 @@ func (r *ManagementGetEmailMetricsForbidden) APIError() *core.APIError {
 	return err
 }
 
+// APIError maps ManagementGetEmailMetricsServiceUnavailable into the shared typed API error.
+func (r *ManagementGetEmailMetricsServiceUnavailable) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 503)
+	return err
+}
+
 // APIError maps ManagementGetEmailMetricsUnauthorized into the shared typed API error.
 func (r *ManagementGetEmailMetricsUnauthorized) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 401)

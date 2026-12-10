@@ -1752,15 +1752,15 @@ export type MailboxCreateAttachmentUploadData = {
 
 export type MailboxCreateAttachmentUploadErrors = {
     /**
-     * Invalid upload request
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request body or attachment too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Attachment uploads unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -1797,15 +1797,19 @@ export type MailboxUploadAttachmentData = {
 
 export type MailboxUploadAttachmentErrors = {
     /**
-     * Invalid upload request
+     * Error response.
      */
     400: ApiError;
     /**
-     * Attachment too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Mailbox service unavailable
+     * Error response.
+     */
+    429: ApiError;
+    /**
+     * Error response.
      */
     503: ApiError;
 };
@@ -1871,7 +1875,7 @@ export type MailboxGetChangesData = {
 
 export type MailboxGetChangesErrors = {
     /**
-     * Invalid sync state
+     * Error response.
      */
     400: ApiError;
 };
@@ -1902,23 +1906,23 @@ export type MailboxGetConnectionData = {
 
 export type MailboxGetConnectionErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Credential is not authorised for this API
+     * Error response.
      */
     403: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Unexpected server error
+     * Error response.
      */
     500: ApiError;
     /**
-     * Authentication service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -1956,43 +1960,43 @@ export type MailboxListDraftsData = {
 
 export type MailboxListDraftsErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2028,43 +2032,43 @@ export type MailboxCreateDraftData = {
 
 export type MailboxCreateDraftErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2105,43 +2109,43 @@ export type MailboxDeleteDraftData = {
 
 export type MailboxDeleteDraftErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2182,43 +2186,43 @@ export type MailboxGetDraftData = {
 
 export type MailboxGetDraftErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2259,43 +2263,43 @@ export type MailboxUpdateDraftData = {
 
 export type MailboxUpdateDraftErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2336,43 +2340,43 @@ export type MailboxControlDraftScheduleData = {
 
 export type MailboxControlDraftScheduleErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2413,43 +2417,43 @@ export type MailboxSendDraftData = {
 
 export type MailboxSendDraftErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2489,23 +2493,23 @@ export type MailboxStreamEventsData = {
 
 export type MailboxStreamEventsErrors = {
     /**
-     * Invalid stream parameters
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox API key required
+     * Error response.
      */
     403: ApiError;
     /**
-     * Too many realtime connections
+     * Error response.
      */
     429: ApiError;
     /**
-     * Realtime events unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2564,15 +2568,15 @@ export type MailboxCreateFolderData = {
 
 export type MailboxCreateFolderErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Folder validation failed
+     * Error response.
      */
     422: ApiError;
 };
@@ -2607,7 +2611,7 @@ export type MailboxDeleteFolderData = {
 
 export type MailboxDeleteFolderErrors = {
     /**
-     * Folder cannot be deleted
+     * Error response.
      */
     409: ApiError;
 };
@@ -2642,7 +2646,7 @@ export type MailboxGetFolderData = {
 
 export type MailboxGetFolderErrors = {
     /**
-     * Folder not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -2677,19 +2681,19 @@ export type MailboxUpdateFolderData = {
 
 export type MailboxUpdateFolderErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Folder not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * ETag conflict
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
 };
@@ -2721,7 +2725,7 @@ export type MailboxGetFolderChangesData = {
 
 export type MailboxGetFolderChangesErrors = {
     /**
-     * Invalid sync state
+     * Error response.
      */
     400: ApiError;
 };
@@ -2753,7 +2757,7 @@ export type MailboxQueryFolderChangesData = {
 
 export type MailboxQueryFolderChangesErrors = {
     /**
-     * Invalid query sync state
+     * Error response.
      */
     400: ApiError;
 };
@@ -2791,15 +2795,15 @@ export type MailboxListIdentitiesData = {
 
 export type MailboxListIdentitiesErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox API access required
+     * Error response.
      */
     403: ApiError;
 };
@@ -2829,15 +2833,15 @@ export type MailboxGetIdentityData = {
 
 export type MailboxGetIdentityErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox API access required
+     * Error response.
      */
     403: ApiError;
     /**
-     * Mailbox service unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2867,27 +2871,27 @@ export type MailboxUpdateIdentityData = {
 
 export type MailboxUpdateIdentityErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox API access required
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Identity could not be updated
+     * Error response.
      */
     422: ApiError;
     /**
-     * Mailbox service unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2925,11 +2929,11 @@ export type MailboxListGrantedMailboxesData = {
 
 export type MailboxListGrantedMailboxesErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox access required
+     * Error response.
      */
     403: ApiError;
 };
@@ -2965,15 +2969,15 @@ export type MailboxGetMeData = {
 
 export type MailboxGetMeErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Root key used on a mailbox-scoped endpoint
+     * Error response.
      */
     403: ApiError;
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -3095,15 +3099,15 @@ export type MailboxListMessagesData = {
 
 export type MailboxListMessagesErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox API access required
+     * Error response.
      */
     403: ApiError;
 };
@@ -3133,15 +3137,15 @@ export type MailboxBatchDeleteMessagesData = {
 
 export type MailboxBatchDeleteMessagesErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * State conflict
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
 };
@@ -3171,15 +3175,15 @@ export type MailboxBatchGetMessagesData = {
 
 export type MailboxBatchGetMessagesErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Message not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
 };
@@ -3209,15 +3213,15 @@ export type MailboxBatchUpdateMessagesData = {
 
 export type MailboxBatchUpdateMessagesErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * State conflict
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
 };
@@ -3253,11 +3257,11 @@ export type MailboxDeleteMessageData = {
 
 export type MailboxDeleteMessageErrors = {
     /**
-     * Message not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * ETag or state conflict
+     * Error response.
      */
     409: ApiError;
 };
@@ -3298,7 +3302,7 @@ export type MailboxGetMessageData = {
 
 export type MailboxGetMessageErrors = {
     /**
-     * Message not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -3333,19 +3337,19 @@ export type MailboxUpdateMessageData = {
 
 export type MailboxUpdateMessageErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Message not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * ETag conflict
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
 };
@@ -3388,11 +3392,11 @@ export type MailboxGetMessageAttachmentData = {
 
 export type MailboxGetMessageAttachmentErrors = {
     /**
-     * Invalid range header
+     * Error response.
      */
     400: ApiError;
     /**
-     * Attachment not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -3443,31 +3447,31 @@ export type MailboxGetAttachmentTextData = {
 
 export type MailboxGetAttachmentTextErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Source attachment or unexpired extraction not found.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -3514,31 +3518,31 @@ export type MailboxRequestAttachmentTextData = {
 
 export type MailboxRequestAttachmentTextErrors = {
     /**
-     * Request could not be completed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Source attachment or unexpired extraction not found.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request could not be completed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -3591,11 +3595,11 @@ export type MailboxListBodyData = {
 
 export type MailboxListBodyErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Message not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -3668,11 +3672,11 @@ export type MailboxListContentData = {
 
 export type MailboxListContentErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Message not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -3713,27 +3717,27 @@ export type MailboxDownloadRawMessageData = {
 
 export type MailboxDownloadRawMessageErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox read permission required
+     * Error response.
      */
     403: ApiError;
     /**
-     * Message not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Unexpected error
+     * Error response.
      */
     500: ApiError;
     /**
-     * Message download unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3839,7 +3843,7 @@ export type MailboxCountMessagesData = {
 
 export type MailboxCountMessagesErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
 };
@@ -3947,7 +3951,7 @@ export type MailboxQueryMessageChangesData = {
 
 export type MailboxQueryMessageChangesErrors = {
     /**
-     * Invalid query sync state or filter
+     * Error response.
      */
     400: ApiError;
 };
@@ -4057,7 +4061,7 @@ export type MailboxSearchMessageSnippetsData = {
 
 export type MailboxSearchMessageSnippetsErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
 };
@@ -4093,23 +4097,23 @@ export type MailboxSendMessageData = {
 
 export type MailboxSendMessageErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Idempotency conflict
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Message validation failed
+     * Error response.
      */
     422: ApiError;
     /**
-     * Mailbox service unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -4147,7 +4151,7 @@ export type MailboxListQuotasData = {
 
 export type MailboxListQuotasErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
 };
@@ -4179,7 +4183,7 @@ export type MailboxGetQuotaChangesData = {
 
 export type MailboxGetQuotaChangesErrors = {
     /**
-     * Invalid sync state
+     * Error response.
      */
     400: ApiError;
 };
@@ -4219,31 +4223,31 @@ export type MailboxGetSenderChoicesData = {
 
 export type MailboxGetSenderChoicesErrors = {
     /**
-     * Request failed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -4279,15 +4283,15 @@ export type MailboxGetSessionData = {
 
 export type MailboxGetSessionErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox API access required
+     * Error response.
      */
     403: ApiError;
     /**
-     * Mailbox service unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -4336,7 +4340,7 @@ export type MailboxListSubmissionsData = {
 
 export type MailboxListSubmissionsErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
 };
@@ -4371,7 +4375,7 @@ export type MailboxGetSubmissionData = {
 
 export type MailboxGetSubmissionErrors = {
     /**
-     * Submission not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -4403,7 +4407,7 @@ export type MailboxGetSubmissionChangesData = {
 
 export type MailboxGetSubmissionChangesErrors = {
     /**
-     * Invalid sync state
+     * Error response.
      */
     400: ApiError;
 };
@@ -4473,15 +4477,15 @@ export type MailboxListThreadsData = {
 
 export type MailboxListThreadsErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Mailbox API access required
+     * Error response.
      */
     403: ApiError;
 };
@@ -4522,7 +4526,7 @@ export type MailboxGetThreadData = {
 
 export type MailboxGetThreadErrors = {
     /**
-     * Thread not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -4592,11 +4596,11 @@ export type MailboxGetThreadContentData = {
 
 export type MailboxGetThreadContentErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Thread not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -4643,11 +4647,11 @@ export type MailboxListThreadMessagesData = {
 
 export type MailboxListThreadMessagesErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Thread not found
+     * Error response.
      */
     404: ApiError;
 };

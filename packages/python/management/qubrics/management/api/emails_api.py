@@ -402,6 +402,7 @@ class EmailsApi:
             '200': "EmailMetricsResponse",
             '401': "ApiError",
             '403': "ApiError",
+            '503': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -487,6 +488,7 @@ class EmailsApi:
             '200': "EmailMetricsResponse",
             '401': "ApiError",
             '403': "ApiError",
+            '503': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -572,6 +574,7 @@ class EmailsApi:
             '200': "EmailMetricsResponse",
             '401': "ApiError",
             '403': "ApiError",
+            '503': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,

@@ -546,7 +546,7 @@ class EmailsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Qubrics\Management\Model\EmailMetricsResponse|\Qubrics\Management\Model\ApiError|\Qubrics\Management\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Qubrics\Management\Model\EmailMetricsResponse|\Qubrics\Management\Model\ApiError|\Qubrics\Management\Model\ApiError|\Qubrics\Management\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function managementGetEmailMetricsWithHttpInfo(
         ?string $window = null,
@@ -606,6 +606,12 @@ class EmailsApi
                         $request,
                         $response,
                     );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\Qubrics\Management\Model\ApiError',
+                        $request,
+                        $response,
+                    );
             }
 
 
@@ -646,6 +652,14 @@ class EmailsApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Qubrics\Management\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Qubrics\Management\Model\ApiError',
