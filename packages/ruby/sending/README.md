@@ -29,8 +29,10 @@ gem install qubrics-sending
 Or add it to your Gemfile:
 
 ```ruby
-gem "qubrics-sending", "~> 2.0"
+gem "qubrics-sending", "~> 3.0"
 ```
+
+Install 3.0.1 or later: 3.0.0 was never published.
 
 ## OAuth access tokens
 
