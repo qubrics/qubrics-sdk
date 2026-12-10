@@ -1387,7 +1387,7 @@ function replaceInFile(filePath, pattern, replacement, label) {
 function buildErrorMethods(packageName, packageDir) {
   const generatedSchemas = readFileSync(join(packageDir, "oas_schemas_gen.go"), "utf8");
   const entries = [
-    ...generatedSchemas.matchAll(/^type ([A-Z]\w+) ((?:ApiError|ErrorResponse|ConnectionErrorResponse)(?:Headers)?)$/gm),
+    ...generatedSchemas.matchAll(/^type ([A-Z]\w+) ((?:ApiErrorResponse|ApiError|ErrorResponse|ConnectionErrorResponse)(?:Headers)?)$/gm),
   ].map((match) => {
     return {
       response: match[2].endsWith("Headers") ? "&r.Response" : "r",

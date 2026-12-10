@@ -98,24 +98,6 @@ export type MailWebhookEventPayload = {
     type: 'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'sendmux.test';
 };
 
-export type SuccessEnvelope = {
-    meta: {
-        [key: string]: unknown;
-    };
-    ok: true;
-};
-
-export type WebhookTestResponse = {
-    /**
-     * The event_id attached to the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers of the test delivery.
-     */
-    event_id: string;
-};
-
-export type ResponseMeta = {
-    request_id: string;
-};
-
 export type ApiError = {
     error: {
         /**
@@ -162,6 +144,24 @@ export type ApiErrorDetail = {
      * Human-readable issue description.
      */
     message: string;
+};
+
+export type SuccessEnvelope = {
+    meta: {
+        [key: string]: unknown;
+    };
+    ok: true;
+};
+
+export type WebhookTestResponse = {
+    /**
+     * The event_id attached to the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers of the test delivery.
+     */
+    event_id: string;
+};
+
+export type ResponseMeta = {
+    request_id: string;
 };
 
 export type WebhookSubscriptionWithSecretResponse = SuccessEnvelope & {
@@ -2002,11 +2002,11 @@ export type ManagementListBalanceData = {
 
 export type ManagementListBalanceErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -2036,11 +2036,11 @@ export type ManagementGetSpendSummaryData = {
 
 export type ManagementGetSpendSummaryErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -2075,11 +2075,11 @@ export type ManagementListTransactionsData = {
 
 export type ManagementListTransactionsErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -2113,11 +2113,11 @@ export type ManagementListDomainsData = {
 
 export type ManagementListDomainsErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -2157,19 +2157,19 @@ export type ManagementCreateDomainData = {
 
 export type ManagementCreateDomainErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Domain already in use, or `Idempotency-Key` was replayed with a different body.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * SES tenant not yet provisioned for this team
+     * Error response.
      */
     503: ApiError;
 };
@@ -2199,19 +2199,19 @@ export type ManagementDeleteDomainData = {
 
 export type ManagementDeleteDomainErrors = {
     /**
-     * Domain not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Domain still has active mailboxes (error code `conflict`).
+     * Error response.
      */
     409: ApiError;
     /**
-     * Unexpected server error.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Deletion is temporarily unavailable; retry after the indicated delay.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2247,7 +2247,7 @@ export type ManagementGetDomainData = {
 
 export type ManagementGetDomainErrors = {
     /**
-     * Domain not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -2288,23 +2288,23 @@ export type ManagementUpdateDomainData = {
 
 export type ManagementUpdateDomainErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Domain not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * `If-Match` mismatch, or the domain cannot be upgraded in its current state.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Unsupported update. Only `{ mode: "send_receive" }` is accepted.
+     * Error response.
      */
     422: ApiError;
 };
@@ -2340,15 +2340,15 @@ export type ManagementGetDomainFiltersData = {
 
 export type ManagementGetDomainFiltersErrors = {
     /**
-     * Domain not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Domain is send-only and does not support inbound filters.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Filter service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2384,27 +2384,27 @@ export type ManagementSetDomainFiltersData = {
 
 export type ManagementSetDomainFiltersErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Domain not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * `If-Match` ETag does not match the server's current version, the domain is send-only, or deletion is in progress.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Rule cap exceeded or invalid rule pattern
+     * Error response.
      */
     422: ApiError;
     /**
-     * Filter service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2434,19 +2434,19 @@ export type ManagementVerifyDomainData = {
 
 export type ManagementVerifyDomainErrors = {
     /**
-     * Domain not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * The domain changed while verification was running.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Unexpected server error.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Verification is temporarily unavailable; retry after the indicated delay.
+     * Error response.
      */
     503: ApiError;
 };
@@ -2476,7 +2476,7 @@ export type ManagementGetDomainZoneFileData = {
 
 export type ManagementGetDomainZoneFileErrors = {
     /**
-     * Domain not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -2530,11 +2530,11 @@ export type ManagementListEmailLogsData = {
 
 export type ManagementListEmailLogsErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -2570,15 +2570,15 @@ export type ManagementGetEmailLogData = {
 
 export type ManagementGetEmailLogErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * Not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -2624,15 +2624,15 @@ export type ManagementGetEmailMetricsData = {
 
 export type ManagementGetEmailMetricsErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * Email metrics temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2683,11 +2683,11 @@ export type ManagementListInboxLogsData = {
 
 export type ManagementListInboxLogsErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -2717,15 +2717,15 @@ export type ManagementGetInboxLogData = {
 
 export type ManagementGetInboxLogErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * Not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -2753,23 +2753,23 @@ export type ManagementListApiKeysData = {
 
 export type ManagementListApiKeysErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Internal error
+     * Error response.
      */
     500: ApiError;
     /**
-     * Service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2800,39 +2800,39 @@ export type ManagementCreateApiKeyData = {
 
 export type ManagementCreateApiKeyErrors = {
     /**
-     * Invalid request
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * Team API key limit reached or request already processed
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Invalid request
+     * Error response.
      */
     422: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Internal error
+     * Error response.
      */
     500: ApiError;
     /**
-     * Service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2859,31 +2859,31 @@ export type ManagementRevokeApiKeyData = {
 
 export type ManagementRevokeApiKeyErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * API key not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Another mail password operation is in progress
+     * Error response.
      */
     409: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Internal error
+     * Error response.
      */
     500: ApiError;
     /**
-     * Service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2913,27 +2913,27 @@ export type ManagementGetApiKeyData = {
 
 export type ManagementGetApiKeyErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * API key not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Internal error
+     * Error response.
      */
     500: ApiError;
     /**
-     * Service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -2963,43 +2963,43 @@ export type ManagementUpdateApiKeyData = {
 
 export type ManagementUpdateApiKeyErrors = {
     /**
-     * Invalid request
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * API key not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * API key changed
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Invalid request
+     * Error response.
      */
     422: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Internal error
+     * Error response.
      */
     500: ApiError;
     /**
-     * Service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3039,43 +3039,43 @@ export type ManagementGetMailboxSendPolicyData = {
 
 export type ManagementGetMailboxSendPolicyErrors = {
     /**
-     * Request failed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -3119,43 +3119,43 @@ export type ManagementReplaceMailboxSendPolicyData = {
 
 export type ManagementReplaceMailboxSendPolicyErrors = {
     /**
-     * Request failed.
+     * Error response.
      */
     400: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     413: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     500: ApiError;
     /**
-     * Request failed.
+     * Error response.
      */
     503: ApiError;
 };
@@ -3193,11 +3193,11 @@ export type ManagementListMailboxesData = {
 
 export type ManagementListMailboxesErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -3258,23 +3258,23 @@ export type ManagementCreateMailboxData = {
 
 export type ManagementCreateMailboxErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Email already in use (error code `conflict`), or `Idempotency-Key` was replayed with a different body (`idempotency_conflict`).
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Domain not yet verified or semantic validation failure
+     * Error response.
      */
     422: ApiError;
     /**
-     * Team is not yet provisioned for sending
+     * Error response.
      */
     503: ApiError;
 };
@@ -3304,11 +3304,11 @@ export type ManagementDeleteMailboxData = {
 
 export type ManagementDeleteMailboxErrors = {
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Deletion is waiting for final usage. Retry after the interval in Retry-After.
+     * Error response.
      */
     503: ApiError;
 };
@@ -3344,7 +3344,7 @@ export type ManagementGetMailboxData = {
 
 export type ManagementGetMailboxErrors = {
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -3380,23 +3380,23 @@ export type ManagementUpdateMailboxData = {
 
 export type ManagementUpdateMailboxErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * `If-Match` ETag does not match the server's current version.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Validation error — unsupported quota tier, quota below current usage, or cross-tenant send_scope reference
+     * Error response.
      */
     422: ApiError;
 };
@@ -3432,11 +3432,11 @@ export type ManagementGetMailboxFiltersData = {
 
 export type ManagementGetMailboxFiltersErrors = {
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Filter service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3472,27 +3472,27 @@ export type ManagementSetMailboxFiltersData = {
 
 export type ManagementSetMailboxFiltersErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * `If-Match` ETag does not match the server's current version.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Rule cap exceeded or invalid rule pattern
+     * Error response.
      */
     422: ApiError;
     /**
-     * Filter service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3533,27 +3533,27 @@ export type ManagementCreateMailboxKeyData = {
 
 export type ManagementCreateMailboxKeyErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Credential limit reached (`limit_exceeded`) or idempotency key conflict (`idempotency_conflict`).
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Mailbox is not active
+     * Error response.
      */
     422: ApiError;
     /**
-     * Credential setup temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3587,7 +3587,7 @@ export type ManagementDeleteMailboxKeyData = {
 
 export type ManagementDeleteMailboxKeyErrors = {
     /**
-     * Mailbox or key not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -3623,19 +3623,19 @@ export type ManagementResumeMailboxData = {
 
 export type ManagementResumeMailboxErrors = {
     /**
-     * Management API access required
+     * Error response.
      */
     403: ApiError;
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Mailbox is deleted, or `Idempotency-Key` was replayed with a different request body.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Mailbox service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3671,19 +3671,19 @@ export type ManagementSuspendMailboxData = {
 
 export type ManagementSuspendMailboxErrors = {
     /**
-     * Management API access required
+     * Error response.
      */
     403: ApiError;
     /**
-     * Mailbox not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Mailbox is deleted, or `Idempotency-Key` was replayed with a different request body.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Mailbox service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3728,27 +3728,27 @@ export type ManagementGetMailboxCostUsageData = {
 
 export type ManagementGetMailboxCostUsageErrors = {
     /**
-     * Invalid or revoked credential.
+     * Error response.
      */
     401: ApiError;
     /**
-     * Your credential type or permissions do not allow this request.
+     * Error response.
      */
     403: ApiError;
     /**
-     * Mailbox usage is unavailable.
+     * Error response.
      */
     404: ApiError;
     /**
-     * Invalid, repeated or unsupported window boundaries.
+     * Error response.
      */
     422: ApiError;
     /**
-     * Rate limit exceeded.
+     * Error response.
      */
     429: ApiError;
     /**
-     * Usage cannot be read. Retry after the interval in Retry-After.
+     * Error response.
      */
     503: ApiError;
 };
@@ -3778,11 +3778,11 @@ export type ManagementCheckMailboxAvailabilityData = {
 
 export type ManagementCheckMailboxAvailabilityErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Management API access with mailbox.admin.create is required
+     * Error response.
      */
     403: ApiError;
 };
@@ -3813,23 +3813,23 @@ export type ManagementGetConnectionData = {
 
 export type ManagementGetConnectionErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Credential is not authorised for this API
+     * Error response.
      */
     403: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Unexpected server error
+     * Error response.
      */
     500: ApiError;
     /**
-     * Authentication service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3877,23 +3877,23 @@ export type ManagementListPermissionsData = {
 
 export type ManagementListPermissionsErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Credential is not authorised
+     * Error response.
      */
     403: ApiError;
     /**
-     * Rate limit exceeded
+     * Error response.
      */
     429: ApiError;
     /**
-     * Authentication service temporarily unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -3929,11 +3929,11 @@ export type ManagementListProvidersData = {
 
 export type ManagementListProvidersErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -3964,15 +3964,15 @@ export type ManagementCreateProviderData = {
 
 export type ManagementCreateProviderErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Limit reached or idempotency conflict
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
 };
@@ -4002,11 +4002,11 @@ export type ManagementDeleteProviderData = {
 
 export type ManagementDeleteProviderErrors = {
     /**
-     * Sending account not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Shared account cannot be deleted
+     * Error response.
      */
     422: ApiError;
 };
@@ -4042,7 +4042,7 @@ export type ManagementGetProviderData = {
 
 export type ManagementGetProviderErrors = {
     /**
-     * Sending account not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -4078,23 +4078,23 @@ export type ManagementUpdateProviderData = {
 
 export type ManagementUpdateProviderErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Sending account not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * ETag conflict
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Shared-account lock or unsupported field
+     * Error response.
      */
     422: ApiError;
 };
@@ -4130,11 +4130,11 @@ export type ManagementActivateProviderData = {
 
 export type ManagementActivateProviderErrors = {
     /**
-     * Sending account not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Idempotency conflict
+     * Error response.
      */
     409: ApiError;
 };
@@ -4170,11 +4170,11 @@ export type ManagementDeactivateProviderData = {
 
 export type ManagementDeactivateProviderErrors = {
     /**
-     * Sending account not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Idempotency conflict
+     * Error response.
      */
     409: ApiError;
 };
@@ -4210,15 +4210,15 @@ export type ManagementTestProviderData = {
 
 export type ManagementTestProviderErrors = {
     /**
-     * Sending account not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Account cannot be tested
+     * Error response.
      */
     422: ApiError;
     /**
-     * Connection testing unavailable
+     * Error response.
      */
     503: ApiError;
 };
@@ -4265,15 +4265,15 @@ export type ManagementRequestSendingAccountLimitIncreaseData = {
 
 export type ManagementRequestSendingAccountLimitIncreaseErrors = {
     /**
-     * This team's sending account limit can't be raised by request
+     * Error response.
      */
     403: ApiError;
     /**
-     * A request is already pending
+     * Error response.
      */
     409: ApiError;
     /**
-     * Increase request is not available yet
+     * Error response.
      */
     422: ApiError;
 };
@@ -4320,19 +4320,19 @@ export type ManagementCreateSharedAmazonSesLimitRequestData = {
 
 export type ManagementCreateSharedAmazonSesLimitRequestErrors = {
     /**
-     * This team's managed sending limit can't be raised by request
+     * Error response.
      */
     403: ApiError;
     /**
-     * Shared Amazon SES account not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * A request is already pending
+     * Error response.
      */
     409: ApiError;
     /**
-     * Increase request is not available yet
+     * Error response.
      */
     422: ApiError;
 };
@@ -4362,11 +4362,11 @@ export type ManagementCancelSharedAmazonSesLimitRequestData = {
 
 export type ManagementCancelSharedAmazonSesLimitRequestErrors = {
     /**
-     * Request not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * Request has already been approved or denied
+     * Error response.
      */
     409: ApiError;
 };
@@ -4391,11 +4391,11 @@ export type ManagementGetProviderStatsData = {
 
 export type ManagementGetProviderStatsErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -4445,11 +4445,11 @@ export type ManagementListWebhooksData = {
 
 export type ManagementListWebhooksErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
 };
@@ -4480,27 +4480,27 @@ export type ManagementCreateWebhookData = {
 
 export type ManagementCreateWebhookErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * `Idempotency-Key` was replayed with a different body (`idempotency_conflict`).
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Validation failed (e.g. non-https URL, unknown event type)
+     * Error response.
      */
     422: ApiError;
 };
@@ -4530,7 +4530,7 @@ export type ManagementDeleteWebhookData = {
 
 export type ManagementDeleteWebhookErrors = {
     /**
-     * Subscription not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -4566,7 +4566,7 @@ export type ManagementGetWebhookData = {
 
 export type ManagementGetWebhookErrors = {
     /**
-     * Subscription not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -4602,23 +4602,23 @@ export type ManagementUpdateWebhookData = {
 
 export type ManagementUpdateWebhookErrors = {
     /**
-     * Invalid request body
+     * Error response.
      */
     400: ApiError;
     /**
-     * Subscription not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * `If-Match` ETag does not match the server's current version.
+     * Error response.
      */
     409: ApiError;
     /**
-     * Request body too large
+     * Error response.
      */
     413: ApiError;
     /**
-     * Validation failed (e.g. non-https URL, unknown event type, empty event list)
+     * Error response.
      */
     422: ApiError;
 };
@@ -4665,19 +4665,19 @@ export type ManagementListDeliveryData = {
 
 export type ManagementListDeliveryErrors = {
     /**
-     * Invalid query parameter
+     * Error response.
      */
     400: ApiError;
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * Subscription not found
+     * Error response.
      */
     404: ApiError;
 };
@@ -4711,15 +4711,15 @@ export type ManagementGetDeliveryPayloadData = {
 
 export type ManagementGetDeliveryPayloadErrors = {
     /**
-     * Authentication required
+     * Error response.
      */
     401: ApiError;
     /**
-     * Insufficient permissions
+     * Error response.
      */
     403: ApiError;
     /**
-     * Delivery not found or payload no longer available
+     * Error response.
      */
     404: ApiError;
 };
@@ -4755,11 +4755,11 @@ export type ManagementRotateWebhookSecretData = {
 
 export type ManagementRotateWebhookSecretErrors = {
     /**
-     * Subscription not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * `Idempotency-Key` was replayed against a different webhook (`idempotency_conflict`).
+     * Error response.
      */
     409: ApiError;
 };
@@ -4795,15 +4795,15 @@ export type ManagementTestWebhookData = {
 
 export type ManagementTestWebhookErrors = {
     /**
-     * Subscription not found
+     * Error response.
      */
     404: ApiError;
     /**
-     * `Idempotency-Key` was replayed against a different webhook (`idempotency_conflict`) or the webhook is not subscribed to `sendmux.test` (`conflict`).
+     * Error response.
      */
     409: ApiError;
     /**
-     * Event publish service is unavailable.
+     * Error response.
      */
     503: ApiError;
 };

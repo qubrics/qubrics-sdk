@@ -1,6 +1,54 @@
 {
   "components": {
     "parameters": {},
+    "responses": {
+      "ApiErrorResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        },
+        "description": "Error response.",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying.",
+            "schema": {
+              "example": 30,
+              "type": "integer"
+            }
+          },
+          "X-RateLimit-Limit": {
+            "description": "Requests allowed in the current rate-limit window.",
+            "schema": {
+              "example": 600,
+              "type": "integer"
+            }
+          },
+          "X-RateLimit-Remaining": {
+            "description": "Requests left in the current rate-limit window.",
+            "schema": {
+              "example": 0,
+              "type": "integer"
+            }
+          },
+          "X-RateLimit-Reset": {
+            "description": "Unix time, in seconds, when the rate-limit window resets.",
+            "schema": {
+              "example": 1767225600,
+              "type": "integer"
+            }
+          },
+          "X-Request-Id": {
+            "description": "Request ID. Matches `meta.request_id`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
     "schemas": {
       "ApiError": {
         "additionalProperties": false,
@@ -11309,23 +11357,11 @@
             "description": "Current spendable balance"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -11377,23 +11413,11 @@
             "description": "Spend summary"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -11466,23 +11490,11 @@
             "description": "Transaction list"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -11540,23 +11552,11 @@
             "description": "Domain list"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -11641,43 +11641,19 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain already in use, or `Idempotency-Key` was replayed with a different body."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "SES tenant not yet provisioned for this team"
           }
         },
@@ -11724,53 +11700,20 @@
             "description": "Deletion result"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain still has active mailboxes (error code `conflict`)."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Unexpected server error."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Deletion is temporarily unavailable; retry after the indicated delay.",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before retrying.",
-                "schema": {
-                  "example": 30,
-                  "type": "integer"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Deletion is temporarily unavailable; retry after the indicated delay."
           }
         },
         "security": [
@@ -11844,13 +11787,7 @@
             }
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain not found"
           }
         },
@@ -11936,53 +11873,23 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "`If-Match` mismatch, or the domain cannot be upgraded in its current state."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Unsupported update. Only `{ mode: \"send_receive\" }` is accepted."
           }
         },
@@ -12058,33 +11965,15 @@
             }
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain is send-only and does not support inbound filters."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Filter service temporarily unavailable"
           }
         },
@@ -12155,63 +12044,27 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "`If-Match` ETag does not match the server's current version, the domain is send-only, or deletion is in progress."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rule cap exceeded or invalid rule pattern"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Filter service temporarily unavailable"
           }
         },
@@ -12258,53 +12111,20 @@
             "description": "Verification result"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "The domain changed while verification was running."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Unexpected server error."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Verification is temporarily unavailable; retry after the indicated delay.",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before retrying.",
-                "schema": {
-                  "example": 30,
-                  "type": "integer"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Verification is temporarily unavailable; retry after the indicated delay."
           }
         },
         "security": [
@@ -12359,13 +12179,7 @@
             }
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain not found"
           }
         },
@@ -12474,23 +12288,11 @@
             "description": "Delivery log list"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -12566,33 +12368,15 @@
             }
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Not found"
           }
         },
@@ -12684,41 +12468,16 @@
             "description": "Email metrics with comparison"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Email metrics temporarily unavailable",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Email metrics temporarily unavailable"
           }
         },
         "security": [
@@ -12823,23 +12582,11 @@
             "description": "Incoming log list"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -12886,33 +12633,15 @@
             "description": "Incoming log detail"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Not found"
           }
         },
@@ -12968,53 +12697,23 @@
             "description": "API key page"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rate limit exceeded"
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Internal error"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Service temporarily unavailable"
           }
         },
@@ -13077,93 +12776,39 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Team API key limit reached or request already processed"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rate limit exceeded"
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Internal error"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Service temporarily unavailable"
           }
         },
@@ -13208,73 +12853,31 @@
             "description": "API key revoked"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "API key not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Another mail password operation is in progress"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rate limit exceeded"
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Internal error"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Service temporarily unavailable"
           }
         },
@@ -13344,63 +12947,27 @@
             }
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "API key not found"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rate limit exceeded"
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Internal error"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Service temporarily unavailable"
           }
         },
@@ -13469,103 +13036,43 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "API key not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "API key changed"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rate limit exceeded"
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Internal error"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Service temporarily unavailable"
           }
         },
@@ -13657,103 +13164,43 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           }
         },
@@ -13858,103 +13305,43 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           }
         },
@@ -14015,33 +13402,15 @@
             "description": "Attachment upload URL created"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid upload request"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body or attachment too large"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Attachment uploads unavailable"
           }
         },
@@ -14117,52 +13486,19 @@
             "description": "Attachment uploaded"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid upload request"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Attachment too large"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Hourly attachment upload limit or request rate limit reached. Wait the number of seconds in the `Retry-After` header.",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds to wait before retrying.",
-                "schema": {
-                  "example": 2400,
-                  "type": "integer"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Hourly attachment upload limit or request rate limit reached. Wait the number of seconds in the `Retry-After` header."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox service unavailable"
           }
         },
@@ -14308,13 +13644,7 @@
             "description": "Mailbox changes"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid sync state"
           }
         },
@@ -14397,68 +13727,24 @@
             }
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Credential is not authorised for this API"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Rate limit exceeded",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Rate limit exceeded"
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Unexpected server error"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Authentication service temporarily unavailable",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Authentication service temporarily unavailable"
           }
         },
         "security": [
@@ -14523,103 +13809,43 @@
             "description": "Saved drafts, newest first."
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -14692,103 +13918,43 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -14855,103 +14021,43 @@
             "description": "Deletion recorded; removal finishes in the background. A send already in progress cannot be deleted."
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -15019,103 +14125,43 @@
             "description": "Draft has not changed."
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -15189,103 +14235,43 @@
             "description": "Saved draft and its revision."
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -15362,103 +14348,43 @@
             "description": "Saved draft and its revision."
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -15535,103 +14461,43 @@
             "description": "Saved draft and its revision."
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -15724,53 +14590,23 @@
             "description": "Server-sent event stream. Event data uses the MailboxRealtimeEvent shape."
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid stream parameters"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox API key required"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Too many realtime connections"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Realtime events unavailable"
           }
         },
@@ -15887,33 +14723,15 @@
             "description": "Folder created"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Folder validation failed"
           }
         },
@@ -15976,13 +14794,7 @@
             "description": "Deletion result"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Folder cannot be deleted"
           }
         },
@@ -16046,13 +14858,7 @@
             "description": "Not modified"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Folder not found"
           }
         },
@@ -16122,43 +14928,19 @@
             "description": "Updated folder"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Folder not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "ETag conflict"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           }
         },
@@ -16223,13 +15005,7 @@
             "description": "Folder changes"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid sync state"
           }
         },
@@ -16294,13 +15070,7 @@
             "description": "Folder query changes"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query sync state"
           }
         },
@@ -16367,33 +15137,15 @@
             "description": "Identity list"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox API access required"
           }
         },
@@ -16440,33 +15192,15 @@
             "description": "Mailbox sender identity"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox API access required"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox service unavailable"
           }
         },
@@ -16520,63 +15254,27 @@
             "description": "Updated mailbox sender identity"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox API access required"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Identity could not be updated"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox service unavailable"
           }
         },
@@ -16643,23 +15341,11 @@
             "description": "Granted mailboxes"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox access required"
           }
         },
@@ -16735,33 +15421,15 @@
             }
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Root key used on a mailbox-scoped endpoint"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           }
         },
@@ -17029,33 +15697,15 @@
             "description": "Message list"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox API access required"
           }
         },
@@ -17111,33 +15761,15 @@
             "description": "Batch delete result"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "State conflict"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           }
         },
@@ -17193,33 +15825,15 @@
             "description": "Batch message result"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message not found"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           }
         },
@@ -17275,33 +15889,15 @@
             "description": "Batch update result"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "State conflict"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           }
         },
@@ -17372,23 +15968,11 @@
             "description": "Deletion result"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "ETag or state conflict"
           }
         },
@@ -17454,13 +16038,7 @@
             "description": "Not modified"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message not found"
           }
         },
@@ -17530,43 +16108,19 @@
             "description": "Updated message"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "ETag conflict"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           }
         },
@@ -17643,23 +16197,11 @@
             "description": "Partial attachment bytes"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid range header"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Attachment not found"
           }
         },
@@ -17836,73 +16378,31 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Source attachment or unexpired extraction not found."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -18056,73 +16556,31 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Source attachment or unexpired extraction not found."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request could not be completed."
           }
         },
@@ -18215,23 +16673,11 @@
             "description": "Not modified"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message not found"
           }
         },
@@ -18387,23 +16833,11 @@
             "description": "Not modified"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message not found"
           }
         },
@@ -18492,63 +16926,27 @@
             "description": "Not modified"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox read permission required"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message not found"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rate limit exceeded"
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Unexpected error"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message download unavailable"
           }
         },
@@ -18768,13 +17166,7 @@
             "description": "Message count"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           }
         },
@@ -19047,13 +17439,7 @@
             "description": "Message query changes"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query sync state or filter"
           }
         },
@@ -19284,13 +17670,7 @@
             "description": "Search snippets"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           }
         },
@@ -19356,53 +17736,23 @@
             "description": "Message queued"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Idempotency conflict"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Message validation failed"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox service unavailable"
           }
         },
@@ -19532,13 +17882,7 @@
             "description": "Quota list"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           }
         },
@@ -19603,13 +17947,7 @@
             "description": "Quota changes"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid sync state"
           }
         },
@@ -19701,73 +18039,31 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request failed."
           }
         },
@@ -19826,33 +18122,15 @@
             "description": "Not modified"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox API access required"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox service unavailable"
           }
         },
@@ -19998,13 +18276,7 @@
             "description": "Submission list"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           }
         },
@@ -20070,13 +18342,7 @@
             "description": "Not modified"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Submission not found"
           }
         },
@@ -20141,13 +18407,7 @@
             "description": "Submission changes"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid sync state"
           }
         },
@@ -20290,33 +18550,15 @@
             "description": "Thread list"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox API access required"
           }
         },
@@ -20384,13 +18626,7 @@
             "description": "Not modified"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Thread not found"
           }
         },
@@ -20574,23 +18810,11 @@
             "description": "Not modified"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Thread not found"
           }
         },
@@ -20679,23 +18903,11 @@
             "description": "Thread messages"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Thread not found"
           }
         },
@@ -20819,23 +19031,11 @@
             "description": "Mailbox list"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -20962,53 +19162,23 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Email already in use (error code `conflict`), or `Idempotency-Key` was replayed with a different body (`idempotency_conflict`)."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Domain not yet verified or semantic validation failure"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Team is not yet provisioned for sending"
           }
         },
@@ -21055,32 +19225,12 @@
             "description": "Deletion result"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Deletion is waiting for final usage. Retry after the interval in Retry-After.",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds before retrying.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Deletion is waiting for final usage. Retry after the interval in Retry-After."
           }
         },
         "security": [
@@ -21153,13 +19303,7 @@
             }
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           }
         },
@@ -21230,53 +19374,23 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "`If-Match` ETag does not match the server's current version."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Validation error — unsupported quota tier, quota below current usage, or cross-tenant send_scope reference"
           }
         },
@@ -21352,23 +19466,11 @@
             }
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Filter service temporarily unavailable"
           }
         },
@@ -21439,63 +19541,27 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "`If-Match` ETag does not match the server's current version."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rule cap exceeded or invalid rule pattern"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Filter service temporarily unavailable"
           }
         },
@@ -21583,63 +19649,27 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Credential limit reached (`limit_exceeded`) or idempotency key conflict (`idempotency_conflict`)."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox is not active"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Credential setup temporarily unavailable"
           }
         },
@@ -21696,13 +19726,7 @@
             "description": "Deletion result"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox or key not found"
           }
         },
@@ -21760,43 +19784,19 @@
             "description": "Resumed mailbox"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Management API access required"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox is deleted, or `Idempotency-Key` was replayed with a different request body."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox service temporarily unavailable"
           }
         },
@@ -21854,43 +19854,19 @@
             "description": "Suspended mailbox"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Management API access required"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox is deleted, or `Idempotency-Key` was replayed with a different request body."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox service temporarily unavailable"
           }
         },
@@ -22001,72 +19977,28 @@
             }
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid or revoked credential."
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Your credential type or permissions do not allow this request."
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Mailbox usage is unavailable."
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid, repeated or unsupported window boundaries."
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Rate limit exceeded."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Usage cannot be read. Retry after the interval in Retry-After.",
-            "headers": {
-              "Retry-After": {
-                "description": "Seconds before retrying.",
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Usage cannot be read. Retry after the interval in Retry-After."
           }
         },
         "security": [
@@ -22113,23 +20045,11 @@
             "description": "Mailbox address availability"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Management API access with mailbox.admin.create is required"
           }
         },
@@ -22212,68 +20132,24 @@
             }
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Credential is not authorised for this API"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Rate limit exceeded",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Rate limit exceeded"
           },
           "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Unexpected server error"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Authentication service temporarily unavailable",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Authentication service temporarily unavailable"
           }
         },
         "security": [
@@ -22408,68 +20284,24 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Credential is not authorised"
           },
           "429": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Rate limit exceeded",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "integer"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Rate limit exceeded"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
-            "description": "Authentication service temporarily unavailable",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "integer"
-                }
-              }
-            }
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Authentication service temporarily unavailable"
           }
         },
         "security": [
@@ -22552,23 +20384,11 @@
             "description": "Sending account list"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -22632,33 +20452,15 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Limit reached or idempotency conflict"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           }
         },
@@ -22706,23 +20508,11 @@
             "description": "Deletion result"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Sending account not found"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Shared account cannot be deleted"
           }
         },
@@ -22789,13 +20579,7 @@
             "description": "Not Modified"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Sending account not found"
           }
         },
@@ -22859,53 +20643,23 @@
             "description": "Updated sending account"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Sending account not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "ETag conflict"
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Shared-account lock or unsupported field"
           }
         },
@@ -22964,23 +20718,11 @@
             "description": "Updated sending account"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Sending account not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Idempotency conflict"
           }
         },
@@ -23039,23 +20781,11 @@
             "description": "Updated sending account"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Sending account not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Idempotency conflict"
           }
         },
@@ -23114,33 +20844,15 @@
             "description": "Connection test result"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Sending account not found"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Account cannot be tested"
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Connection testing unavailable"
           }
         },
@@ -23221,33 +20933,15 @@
             "description": "Request submitted"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "This team's sending account limit can't be raised by request"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "A request is already pending"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Increase request is not available yet"
           }
         },
@@ -23326,43 +21020,19 @@
             "description": "Request submitted"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "This team's managed sending limit can't be raised by request"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Shared Amazon SES account not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "A request is already pending"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Increase request is not available yet"
           }
         },
@@ -23410,23 +21080,11 @@
             "description": "Request cancelled"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request has already been approved or denied"
           }
         },
@@ -23462,23 +21120,11 @@
             "description": "Sending account statistics"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -23568,23 +21214,11 @@
             "description": "Subscription list"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           }
         },
@@ -23649,63 +21283,27 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "`Idempotency-Key` was replayed with a different body (`idempotency_conflict`)."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Validation failed (e.g. non-https URL, unknown event type)"
           }
         },
@@ -23752,13 +21350,7 @@
             "description": "Deletion result"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Subscription not found"
           }
         },
@@ -23833,13 +21425,7 @@
             }
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Subscription not found"
           }
         },
@@ -23910,53 +21496,23 @@
             }
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid request body"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Subscription not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "`If-Match` ETag does not match the server's current version."
           },
           "413": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Request body too large"
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Validation failed (e.g. non-https URL, unknown event type, empty event list)"
           }
         },
@@ -24058,43 +21614,19 @@
             "description": "Delivery-attempt list"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Invalid query parameter"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Subscription not found"
           }
         },
@@ -24150,33 +21682,15 @@
             "description": "Delivery payload"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Authentication required"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Insufficient permissions"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Delivery not found or payload no longer available"
           }
         },
@@ -24234,23 +21748,11 @@
             "description": "Subscription with new signing secret"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Subscription not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "`Idempotency-Key` was replayed against a different webhook (`idempotency_conflict`)."
           }
         },
@@ -24327,33 +21829,15 @@
             "description": "Test event published"
           },
           "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Subscription not found"
           },
           "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "`Idempotency-Key` was replayed against a different webhook (`idempotency_conflict`) or the webhook is not subscribed to `sendmux.test` (`conflict`)."
           },
           "503": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            },
+            "$ref": "#/components/responses/ApiErrorResponse",
             "description": "Event publish service is unavailable."
           }
         },

@@ -16,10 +16,10 @@ func TestConnectionAdditionPreservesExistingErrorLiterals(t *testing.T) {
 		Error: sending.ErrorDetail{Code: "invalid_api_key", Message: "Invalid credential"},
 		Meta:  sending.Meta{RequestID: "req_sending"},
 	}
-	mailboxError := mailbox.MailboxGetMeUnauthorized{
+	mailboxError := mailbox.MailboxGetMeUnauthorized{Response: mailbox.ApiError{
 		Error: mailbox.ApiErrorError{Code: "invalid_api_key", Message: "Invalid credential"},
 		Meta:  mailbox.ApiErrorMeta{RequestID: "req_mailbox"},
-	}
+	}}
 	for name, apiError := range map[string]*core.APIError{
 		"sending": sendError.APIError(), "mailbox": mailboxError.APIError(),
 	} {

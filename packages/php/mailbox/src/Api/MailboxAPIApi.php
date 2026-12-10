@@ -6025,7 +6025,7 @@ class MailboxAPIApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Qubrics\Mailbox\Model\MailboxChangesResponse|\Qubrics\Mailbox\Model\MailboxTypedChangesResponse|\Qubrics\Mailbox\Model\ApiError
+     * @return \Qubrics\Mailbox\Model\MailboxChangesResponse|\Qubrics\Mailbox\Model\MailboxTypedChangesResponse
      */
     public function mailboxGetChanges(
         ?string $since_state = null,
@@ -6039,7 +6039,7 @@ class MailboxAPIApi
         ?int $limit = null,
         ?string $mailbox_id = null,
         string $contentType = self::contentTypes['mailboxGetChanges'][0]
-    ): \Qubrics\Mailbox\Model\MailboxChangesResponse|\Qubrics\Mailbox\Model\MailboxTypedChangesResponse|\Qubrics\Mailbox\Model\ApiError {
+    ): \Qubrics\Mailbox\Model\MailboxChangesResponse|\Qubrics\Mailbox\Model\MailboxTypedChangesResponse {
         list($response) = $this->mailboxGetChangesWithHttpInfo(
             $since_state,
             $types,
@@ -6075,7 +6075,7 @@ class MailboxAPIApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Qubrics\Mailbox\Model\MailboxChangesResponse|\Qubrics\Mailbox\Model\MailboxTypedChangesResponse|\Qubrics\Mailbox\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Qubrics\Mailbox\Model\MailboxChangesResponse|\Qubrics\Mailbox\Model\MailboxTypedChangesResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function mailboxGetChangesWithHttpInfo(
         ?string $since_state = null,

@@ -290,40 +290,6 @@ func (s *ApiErrorErrorCode) UnmarshalText(data []byte) error {
 	}
 }
 
-// ApiErrorHeaders wraps ApiError with response headers.
-type ApiErrorHeaders struct {
-	RetryAfter OptInt
-	Response   ApiError
-}
-
-// GetRetryAfter returns the value of RetryAfter.
-func (s *ApiErrorHeaders) GetRetryAfter() OptInt {
-	return s.RetryAfter
-}
-
-// GetResponse returns the value of Response.
-func (s *ApiErrorHeaders) GetResponse() ApiError {
-	return s.Response
-}
-
-// SetRetryAfter sets the value of RetryAfter.
-func (s *ApiErrorHeaders) SetRetryAfter(val OptInt) {
-	s.RetryAfter = val
-}
-
-// SetResponse sets the value of Response.
-func (s *ApiErrorHeaders) SetResponse(val ApiError) {
-	s.Response = val
-}
-
-func (*ApiErrorHeaders) managementDeleteMailboxKeyRes()  {}
-func (*ApiErrorHeaders) managementDeleteWebhookRes()     {}
-func (*ApiErrorHeaders) managementGetDomainRes()         {}
-func (*ApiErrorHeaders) managementGetDomainZoneFileRes() {}
-func (*ApiErrorHeaders) managementGetMailboxRes()        {}
-func (*ApiErrorHeaders) managementGetProviderRes()       {}
-func (*ApiErrorHeaders) managementGetWebhookRes()        {}
-
 type ApiErrorMeta struct {
 	RequestID string `json:"request_id"`
 }
@@ -350,6 +316,84 @@ func (ApiErrorOk) AllValues() []ApiErrorOk {
 		ApiErrorOkFalse,
 	}
 }
+
+// ApiErrorResponseHeaders wraps ApiError with response headers.
+type ApiErrorResponseHeaders struct {
+	RetryAfter          OptInt
+	XRateLimitLimit     OptInt
+	XRateLimitRemaining OptInt
+	XRateLimitReset     OptInt
+	XRequestID          OptString
+	Response            ApiError
+}
+
+// GetRetryAfter returns the value of RetryAfter.
+func (s *ApiErrorResponseHeaders) GetRetryAfter() OptInt {
+	return s.RetryAfter
+}
+
+// GetXRateLimitLimit returns the value of XRateLimitLimit.
+func (s *ApiErrorResponseHeaders) GetXRateLimitLimit() OptInt {
+	return s.XRateLimitLimit
+}
+
+// GetXRateLimitRemaining returns the value of XRateLimitRemaining.
+func (s *ApiErrorResponseHeaders) GetXRateLimitRemaining() OptInt {
+	return s.XRateLimitRemaining
+}
+
+// GetXRateLimitReset returns the value of XRateLimitReset.
+func (s *ApiErrorResponseHeaders) GetXRateLimitReset() OptInt {
+	return s.XRateLimitReset
+}
+
+// GetXRequestID returns the value of XRequestID.
+func (s *ApiErrorResponseHeaders) GetXRequestID() OptString {
+	return s.XRequestID
+}
+
+// GetResponse returns the value of Response.
+func (s *ApiErrorResponseHeaders) GetResponse() ApiError {
+	return s.Response
+}
+
+// SetRetryAfter sets the value of RetryAfter.
+func (s *ApiErrorResponseHeaders) SetRetryAfter(val OptInt) {
+	s.RetryAfter = val
+}
+
+// SetXRateLimitLimit sets the value of XRateLimitLimit.
+func (s *ApiErrorResponseHeaders) SetXRateLimitLimit(val OptInt) {
+	s.XRateLimitLimit = val
+}
+
+// SetXRateLimitRemaining sets the value of XRateLimitRemaining.
+func (s *ApiErrorResponseHeaders) SetXRateLimitRemaining(val OptInt) {
+	s.XRateLimitRemaining = val
+}
+
+// SetXRateLimitReset sets the value of XRateLimitReset.
+func (s *ApiErrorResponseHeaders) SetXRateLimitReset(val OptInt) {
+	s.XRateLimitReset = val
+}
+
+// SetXRequestID sets the value of XRequestID.
+func (s *ApiErrorResponseHeaders) SetXRequestID(val OptString) {
+	s.XRequestID = val
+}
+
+// SetResponse sets the value of Response.
+func (s *ApiErrorResponseHeaders) SetResponse(val ApiError) {
+	s.Response = val
+}
+
+func (*ApiErrorResponseHeaders) managementDeleteMailboxKeyRes()  {}
+func (*ApiErrorResponseHeaders) managementDeleteWebhookRes()     {}
+func (*ApiErrorResponseHeaders) managementGetDomainRes()         {}
+func (*ApiErrorResponseHeaders) managementGetDomainZoneFileRes() {}
+func (*ApiErrorResponseHeaders) managementGetMailboxRes()        {}
+func (*ApiErrorResponseHeaders) managementGetProviderRes()       {}
+func (*ApiErrorResponseHeaders) managementGetWebhookRes()        {}
 
 // Ref: #/components/schemas/Balance
 type Balance struct {
@@ -760,298 +804,6 @@ func (s *ConnectionCredentialType) UnmarshalText(data []byte) error {
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-// Ref: #/components/schemas/ConnectionErrorResponse
-type ConnectionErrorResponse struct {
-	Error ConnectionErrorResponseError `json:"error"`
-	Meta  ConnectionErrorResponseMeta  `json:"meta"`
-	Ok    ConnectionErrorResponseOk    `json:"ok"`
-}
-
-// GetError returns the value of Error.
-func (s *ConnectionErrorResponse) GetError() ConnectionErrorResponseError {
-	return s.Error
-}
-
-// GetMeta returns the value of Meta.
-func (s *ConnectionErrorResponse) GetMeta() ConnectionErrorResponseMeta {
-	return s.Meta
-}
-
-// GetOk returns the value of Ok.
-func (s *ConnectionErrorResponse) GetOk() ConnectionErrorResponseOk {
-	return s.Ok
-}
-
-// SetError sets the value of Error.
-func (s *ConnectionErrorResponse) SetError(val ConnectionErrorResponseError) {
-	s.Error = val
-}
-
-// SetMeta sets the value of Meta.
-func (s *ConnectionErrorResponse) SetMeta(val ConnectionErrorResponseMeta) {
-	s.Meta = val
-}
-
-// SetOk sets the value of Ok.
-func (s *ConnectionErrorResponse) SetOk(val ConnectionErrorResponseOk) {
-	s.Ok = val
-}
-
-type ConnectionErrorResponseError struct {
-	// Machine-readable error code.
-	Code ConnectionErrorResponseErrorCode `json:"code"`
-	// Link to relevant documentation.
-	DocURL OptString `json:"doc_url"`
-	// Accumulated per-field issues for validation errors. Only present on 400/422 responses.
-	Errors []ApiErrorDetail `json:"errors"`
-	// Human-readable error description.
-	Message string `json:"message"`
-	// The parameter that caused the error.
-	Param OptString `json:"param"`
-	// Whether the caller may safely retry this request. 4xx are typically false (except 429); 5xx are
-	// typically true.
-	Retryable bool `json:"retryable"`
-}
-
-// GetCode returns the value of Code.
-func (s *ConnectionErrorResponseError) GetCode() ConnectionErrorResponseErrorCode {
-	return s.Code
-}
-
-// GetDocURL returns the value of DocURL.
-func (s *ConnectionErrorResponseError) GetDocURL() OptString {
-	return s.DocURL
-}
-
-// GetErrors returns the value of Errors.
-func (s *ConnectionErrorResponseError) GetErrors() []ApiErrorDetail {
-	return s.Errors
-}
-
-// GetMessage returns the value of Message.
-func (s *ConnectionErrorResponseError) GetMessage() string {
-	return s.Message
-}
-
-// GetParam returns the value of Param.
-func (s *ConnectionErrorResponseError) GetParam() OptString {
-	return s.Param
-}
-
-// GetRetryable returns the value of Retryable.
-func (s *ConnectionErrorResponseError) GetRetryable() bool {
-	return s.Retryable
-}
-
-// SetCode sets the value of Code.
-func (s *ConnectionErrorResponseError) SetCode(val ConnectionErrorResponseErrorCode) {
-	s.Code = val
-}
-
-// SetDocURL sets the value of DocURL.
-func (s *ConnectionErrorResponseError) SetDocURL(val OptString) {
-	s.DocURL = val
-}
-
-// SetErrors sets the value of Errors.
-func (s *ConnectionErrorResponseError) SetErrors(val []ApiErrorDetail) {
-	s.Errors = val
-}
-
-// SetMessage sets the value of Message.
-func (s *ConnectionErrorResponseError) SetMessage(val string) {
-	s.Message = val
-}
-
-// SetParam sets the value of Param.
-func (s *ConnectionErrorResponseError) SetParam(val OptString) {
-	s.Param = val
-}
-
-// SetRetryable sets the value of Retryable.
-func (s *ConnectionErrorResponseError) SetRetryable(val bool) {
-	s.Retryable = val
-}
-
-// Machine-readable error code.
-type ConnectionErrorResponseErrorCode string
-
-const (
-	ConnectionErrorResponseErrorCodeInvalidParameter        ConnectionErrorResponseErrorCode = "invalid_parameter"
-	ConnectionErrorResponseErrorCodeMissingParameter        ConnectionErrorResponseErrorCode = "missing_parameter"
-	ConnectionErrorResponseErrorCodeAuthenticationRequired  ConnectionErrorResponseErrorCode = "authentication_required"
-	ConnectionErrorResponseErrorCodeInsufficientPermissions ConnectionErrorResponseErrorCode = "insufficient_permissions"
-	ConnectionErrorResponseErrorCodeKeySpendLimitExceeded   ConnectionErrorResponseErrorCode = "key_spend_limit_exceeded"
-	ConnectionErrorResponseErrorCodeNotFound                ConnectionErrorResponseErrorCode = "not_found"
-	ConnectionErrorResponseErrorCodeConflict                ConnectionErrorResponseErrorCode = "conflict"
-	ConnectionErrorResponseErrorCodeLimitExceeded           ConnectionErrorResponseErrorCode = "limit_exceeded"
-	ConnectionErrorResponseErrorCodeIdempotencyConflict     ConnectionErrorResponseErrorCode = "idempotency_conflict"
-	ConnectionErrorResponseErrorCodePayloadTooLarge         ConnectionErrorResponseErrorCode = "payload_too_large"
-	ConnectionErrorResponseErrorCodeValidationError         ConnectionErrorResponseErrorCode = "validation_error"
-	ConnectionErrorResponseErrorCodeRateLimitExceeded       ConnectionErrorResponseErrorCode = "rate_limit_exceeded"
-	ConnectionErrorResponseErrorCodeServiceUnavailable      ConnectionErrorResponseErrorCode = "service_unavailable"
-	ConnectionErrorResponseErrorCodeInternalError           ConnectionErrorResponseErrorCode = "internal_error"
-)
-
-// AllValues returns all ConnectionErrorResponseErrorCode values.
-func (ConnectionErrorResponseErrorCode) AllValues() []ConnectionErrorResponseErrorCode {
-	return []ConnectionErrorResponseErrorCode{
-		ConnectionErrorResponseErrorCodeInvalidParameter,
-		ConnectionErrorResponseErrorCodeMissingParameter,
-		ConnectionErrorResponseErrorCodeAuthenticationRequired,
-		ConnectionErrorResponseErrorCodeInsufficientPermissions,
-		ConnectionErrorResponseErrorCodeKeySpendLimitExceeded,
-		ConnectionErrorResponseErrorCodeNotFound,
-		ConnectionErrorResponseErrorCodeConflict,
-		ConnectionErrorResponseErrorCodeLimitExceeded,
-		ConnectionErrorResponseErrorCodeIdempotencyConflict,
-		ConnectionErrorResponseErrorCodePayloadTooLarge,
-		ConnectionErrorResponseErrorCodeValidationError,
-		ConnectionErrorResponseErrorCodeRateLimitExceeded,
-		ConnectionErrorResponseErrorCodeServiceUnavailable,
-		ConnectionErrorResponseErrorCodeInternalError,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s ConnectionErrorResponseErrorCode) MarshalText() ([]byte, error) {
-	switch s {
-	case ConnectionErrorResponseErrorCodeInvalidParameter:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeMissingParameter:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeAuthenticationRequired:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeInsufficientPermissions:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeKeySpendLimitExceeded:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeNotFound:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeConflict:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeLimitExceeded:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeIdempotencyConflict:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodePayloadTooLarge:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeValidationError:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeRateLimitExceeded:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeServiceUnavailable:
-		return []byte(s), nil
-	case ConnectionErrorResponseErrorCodeInternalError:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *ConnectionErrorResponseErrorCode) UnmarshalText(data []byte) error {
-	switch ConnectionErrorResponseErrorCode(data) {
-	case ConnectionErrorResponseErrorCodeInvalidParameter:
-		*s = ConnectionErrorResponseErrorCodeInvalidParameter
-		return nil
-	case ConnectionErrorResponseErrorCodeMissingParameter:
-		*s = ConnectionErrorResponseErrorCodeMissingParameter
-		return nil
-	case ConnectionErrorResponseErrorCodeAuthenticationRequired:
-		*s = ConnectionErrorResponseErrorCodeAuthenticationRequired
-		return nil
-	case ConnectionErrorResponseErrorCodeInsufficientPermissions:
-		*s = ConnectionErrorResponseErrorCodeInsufficientPermissions
-		return nil
-	case ConnectionErrorResponseErrorCodeKeySpendLimitExceeded:
-		*s = ConnectionErrorResponseErrorCodeKeySpendLimitExceeded
-		return nil
-	case ConnectionErrorResponseErrorCodeNotFound:
-		*s = ConnectionErrorResponseErrorCodeNotFound
-		return nil
-	case ConnectionErrorResponseErrorCodeConflict:
-		*s = ConnectionErrorResponseErrorCodeConflict
-		return nil
-	case ConnectionErrorResponseErrorCodeLimitExceeded:
-		*s = ConnectionErrorResponseErrorCodeLimitExceeded
-		return nil
-	case ConnectionErrorResponseErrorCodeIdempotencyConflict:
-		*s = ConnectionErrorResponseErrorCodeIdempotencyConflict
-		return nil
-	case ConnectionErrorResponseErrorCodePayloadTooLarge:
-		*s = ConnectionErrorResponseErrorCodePayloadTooLarge
-		return nil
-	case ConnectionErrorResponseErrorCodeValidationError:
-		*s = ConnectionErrorResponseErrorCodeValidationError
-		return nil
-	case ConnectionErrorResponseErrorCodeRateLimitExceeded:
-		*s = ConnectionErrorResponseErrorCodeRateLimitExceeded
-		return nil
-	case ConnectionErrorResponseErrorCodeServiceUnavailable:
-		*s = ConnectionErrorResponseErrorCodeServiceUnavailable
-		return nil
-	case ConnectionErrorResponseErrorCodeInternalError:
-		*s = ConnectionErrorResponseErrorCodeInternalError
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
-// ConnectionErrorResponseHeaders wraps ConnectionErrorResponse with response headers.
-type ConnectionErrorResponseHeaders struct {
-	RetryAfter OptString
-	Response   ConnectionErrorResponse
-}
-
-// GetRetryAfter returns the value of RetryAfter.
-func (s *ConnectionErrorResponseHeaders) GetRetryAfter() OptString {
-	return s.RetryAfter
-}
-
-// GetResponse returns the value of Response.
-func (s *ConnectionErrorResponseHeaders) GetResponse() ConnectionErrorResponse {
-	return s.Response
-}
-
-// SetRetryAfter sets the value of RetryAfter.
-func (s *ConnectionErrorResponseHeaders) SetRetryAfter(val OptString) {
-	s.RetryAfter = val
-}
-
-// SetResponse sets the value of Response.
-func (s *ConnectionErrorResponseHeaders) SetResponse(val ConnectionErrorResponse) {
-	s.Response = val
-}
-
-type ConnectionErrorResponseMeta struct {
-	RequestID string `json:"request_id"`
-}
-
-// GetRequestID returns the value of RequestID.
-func (s *ConnectionErrorResponseMeta) GetRequestID() string {
-	return s.RequestID
-}
-
-// SetRequestID sets the value of RequestID.
-func (s *ConnectionErrorResponseMeta) SetRequestID(val string) {
-	s.RequestID = val
-}
-
-type ConnectionErrorResponseOk bool
-
-const (
-	ConnectionErrorResponseOkFalse ConnectionErrorResponseOk = false
-)
-
-// AllValues returns all ConnectionErrorResponseOk values.
-func (ConnectionErrorResponseOk) AllValues() []ConnectionErrorResponseOk {
-	return []ConnectionErrorResponseOk{
-		ConnectionErrorResponseOkFalse,
 	}
 }
 
@@ -7429,73 +7181,73 @@ func (s *MailboxSendScopeType) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementActivateProviderConflict ApiErrorHeaders
+type ManagementActivateProviderConflict ApiErrorResponseHeaders
 
 func (*ManagementActivateProviderConflict) managementActivateProviderRes() {}
 
-type ManagementActivateProviderNotFound ApiErrorHeaders
+type ManagementActivateProviderNotFound ApiErrorResponseHeaders
 
 func (*ManagementActivateProviderNotFound) managementActivateProviderRes() {}
 
-type ManagementCancelSharedAmazonSesLimitRequestConflict ApiErrorHeaders
+type ManagementCancelSharedAmazonSesLimitRequestConflict ApiErrorResponseHeaders
 
 func (*ManagementCancelSharedAmazonSesLimitRequestConflict) managementCancelSharedAmazonSesLimitRequestRes() {
 }
 
-type ManagementCancelSharedAmazonSesLimitRequestNotFound ApiErrorHeaders
+type ManagementCancelSharedAmazonSesLimitRequestNotFound ApiErrorResponseHeaders
 
 func (*ManagementCancelSharedAmazonSesLimitRequestNotFound) managementCancelSharedAmazonSesLimitRequestRes() {
 }
 
-type ManagementCheckMailboxAvailabilityForbidden ApiErrorHeaders
+type ManagementCheckMailboxAvailabilityForbidden ApiErrorResponseHeaders
 
 func (*ManagementCheckMailboxAvailabilityForbidden) managementCheckMailboxAvailabilityRes() {}
 
-type ManagementCheckMailboxAvailabilityUnauthorized ApiErrorHeaders
+type ManagementCheckMailboxAvailabilityUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementCheckMailboxAvailabilityUnauthorized) managementCheckMailboxAvailabilityRes() {}
 
-type ManagementCreateApiKeyBadRequest ApiErrorHeaders
+type ManagementCreateApiKeyBadRequest ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyBadRequest) managementCreateApiKeyRes() {}
 
-type ManagementCreateApiKeyConflict ApiErrorHeaders
+type ManagementCreateApiKeyConflict ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyConflict) managementCreateApiKeyRes() {}
 
-type ManagementCreateApiKeyForbidden ApiErrorHeaders
+type ManagementCreateApiKeyForbidden ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyForbidden) managementCreateApiKeyRes() {}
 
-type ManagementCreateApiKeyInternalServerError ApiErrorHeaders
+type ManagementCreateApiKeyInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyInternalServerError) managementCreateApiKeyRes() {}
 
-type ManagementCreateApiKeyRequestEntityTooLarge ApiErrorHeaders
+type ManagementCreateApiKeyRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyRequestEntityTooLarge) managementCreateApiKeyRes() {}
 
-type ManagementCreateApiKeyServiceUnavailable ApiErrorHeaders
+type ManagementCreateApiKeyServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyServiceUnavailable) managementCreateApiKeyRes() {}
 
-type ManagementCreateApiKeyTooManyRequests ApiErrorHeaders
+type ManagementCreateApiKeyTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyTooManyRequests) managementCreateApiKeyRes() {}
 
-type ManagementCreateApiKeyUnauthorized ApiErrorHeaders
+type ManagementCreateApiKeyUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyUnauthorized) managementCreateApiKeyRes() {}
 
-type ManagementCreateApiKeyUnprocessableEntity ApiErrorHeaders
+type ManagementCreateApiKeyUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementCreateApiKeyUnprocessableEntity) managementCreateApiKeyRes() {}
 
-type ManagementCreateDomainBadRequest ApiErrorHeaders
+type ManagementCreateDomainBadRequest ApiErrorResponseHeaders
 
 func (*ManagementCreateDomainBadRequest) managementCreateDomainRes() {}
 
-type ManagementCreateDomainConflict ApiErrorHeaders
+type ManagementCreateDomainConflict ApiErrorResponseHeaders
 
 func (*ManagementCreateDomainConflict) managementCreateDomainRes() {}
 
@@ -7568,31 +7320,31 @@ func (s *ManagementCreateDomainReqMode) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementCreateDomainRequestEntityTooLarge ApiErrorHeaders
+type ManagementCreateDomainRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementCreateDomainRequestEntityTooLarge) managementCreateDomainRes() {}
 
-type ManagementCreateDomainServiceUnavailable ApiErrorHeaders
+type ManagementCreateDomainServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementCreateDomainServiceUnavailable) managementCreateDomainRes() {}
 
-type ManagementCreateMailboxBadRequest ApiErrorHeaders
+type ManagementCreateMailboxBadRequest ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxBadRequest) managementCreateMailboxRes() {}
 
-type ManagementCreateMailboxConflict ApiErrorHeaders
+type ManagementCreateMailboxConflict ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxConflict) managementCreateMailboxRes() {}
 
-type ManagementCreateMailboxKeyBadRequest ApiErrorHeaders
+type ManagementCreateMailboxKeyBadRequest ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxKeyBadRequest) managementCreateMailboxKeyRes() {}
 
-type ManagementCreateMailboxKeyConflict ApiErrorHeaders
+type ManagementCreateMailboxKeyConflict ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxKeyConflict) managementCreateMailboxKeyRes() {}
 
-type ManagementCreateMailboxKeyNotFound ApiErrorHeaders
+type ManagementCreateMailboxKeyNotFound ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxKeyNotFound) managementCreateMailboxKeyRes() {}
 
@@ -7611,15 +7363,15 @@ func (s *ManagementCreateMailboxKeyReq) SetAppName(val string) {
 	s.AppName = val
 }
 
-type ManagementCreateMailboxKeyRequestEntityTooLarge ApiErrorHeaders
+type ManagementCreateMailboxKeyRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxKeyRequestEntityTooLarge) managementCreateMailboxKeyRes() {}
 
-type ManagementCreateMailboxKeyServiceUnavailable ApiErrorHeaders
+type ManagementCreateMailboxKeyServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxKeyServiceUnavailable) managementCreateMailboxKeyRes() {}
 
-type ManagementCreateMailboxKeyUnprocessableEntity ApiErrorHeaders
+type ManagementCreateMailboxKeyUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxKeyUnprocessableEntity) managementCreateMailboxKeyRes() {}
 
@@ -7765,123 +7517,123 @@ func (s *ManagementCreateMailboxReqSendScopeType) UnmarshalText(data []byte) err
 	}
 }
 
-type ManagementCreateMailboxRequestEntityTooLarge ApiErrorHeaders
+type ManagementCreateMailboxRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxRequestEntityTooLarge) managementCreateMailboxRes() {}
 
-type ManagementCreateMailboxServiceUnavailable ApiErrorHeaders
+type ManagementCreateMailboxServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxServiceUnavailable) managementCreateMailboxRes() {}
 
-type ManagementCreateMailboxUnprocessableEntity ApiErrorHeaders
+type ManagementCreateMailboxUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementCreateMailboxUnprocessableEntity) managementCreateMailboxRes() {}
 
-type ManagementCreateProviderBadRequest ApiErrorHeaders
+type ManagementCreateProviderBadRequest ApiErrorResponseHeaders
 
 func (*ManagementCreateProviderBadRequest) managementCreateProviderRes() {}
 
-type ManagementCreateProviderConflict ApiErrorHeaders
+type ManagementCreateProviderConflict ApiErrorResponseHeaders
 
 func (*ManagementCreateProviderConflict) managementCreateProviderRes() {}
 
-type ManagementCreateProviderRequestEntityTooLarge ApiErrorHeaders
+type ManagementCreateProviderRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementCreateProviderRequestEntityTooLarge) managementCreateProviderRes() {}
 
-type ManagementCreateSharedAmazonSesLimitRequestConflict ApiErrorHeaders
+type ManagementCreateSharedAmazonSesLimitRequestConflict ApiErrorResponseHeaders
 
 func (*ManagementCreateSharedAmazonSesLimitRequestConflict) managementCreateSharedAmazonSesLimitRequestRes() {
 }
 
-type ManagementCreateSharedAmazonSesLimitRequestForbidden ApiErrorHeaders
+type ManagementCreateSharedAmazonSesLimitRequestForbidden ApiErrorResponseHeaders
 
 func (*ManagementCreateSharedAmazonSesLimitRequestForbidden) managementCreateSharedAmazonSesLimitRequestRes() {
 }
 
-type ManagementCreateSharedAmazonSesLimitRequestNotFound ApiErrorHeaders
+type ManagementCreateSharedAmazonSesLimitRequestNotFound ApiErrorResponseHeaders
 
 func (*ManagementCreateSharedAmazonSesLimitRequestNotFound) managementCreateSharedAmazonSesLimitRequestRes() {
 }
 
-type ManagementCreateSharedAmazonSesLimitRequestUnprocessableEntity ApiErrorHeaders
+type ManagementCreateSharedAmazonSesLimitRequestUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementCreateSharedAmazonSesLimitRequestUnprocessableEntity) managementCreateSharedAmazonSesLimitRequestRes() {
 }
 
-type ManagementCreateWebhookBadRequest ApiErrorHeaders
+type ManagementCreateWebhookBadRequest ApiErrorResponseHeaders
 
 func (*ManagementCreateWebhookBadRequest) managementCreateWebhookRes() {}
 
-type ManagementCreateWebhookConflict ApiErrorHeaders
+type ManagementCreateWebhookConflict ApiErrorResponseHeaders
 
 func (*ManagementCreateWebhookConflict) managementCreateWebhookRes() {}
 
-type ManagementCreateWebhookForbidden ApiErrorHeaders
+type ManagementCreateWebhookForbidden ApiErrorResponseHeaders
 
 func (*ManagementCreateWebhookForbidden) managementCreateWebhookRes() {}
 
-type ManagementCreateWebhookRequestEntityTooLarge ApiErrorHeaders
+type ManagementCreateWebhookRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementCreateWebhookRequestEntityTooLarge) managementCreateWebhookRes() {}
 
-type ManagementCreateWebhookUnauthorized ApiErrorHeaders
+type ManagementCreateWebhookUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementCreateWebhookUnauthorized) managementCreateWebhookRes() {}
 
-type ManagementCreateWebhookUnprocessableEntity ApiErrorHeaders
+type ManagementCreateWebhookUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementCreateWebhookUnprocessableEntity) managementCreateWebhookRes() {}
 
-type ManagementDeactivateProviderConflict ApiErrorHeaders
+type ManagementDeactivateProviderConflict ApiErrorResponseHeaders
 
 func (*ManagementDeactivateProviderConflict) managementDeactivateProviderRes() {}
 
-type ManagementDeactivateProviderNotFound ApiErrorHeaders
+type ManagementDeactivateProviderNotFound ApiErrorResponseHeaders
 
 func (*ManagementDeactivateProviderNotFound) managementDeactivateProviderRes() {}
 
-type ManagementDeleteDomainConflict ApiErrorHeaders
+type ManagementDeleteDomainConflict ApiErrorResponseHeaders
 
 func (*ManagementDeleteDomainConflict) managementDeleteDomainRes() {}
 
-type ManagementDeleteDomainInternalServerError ApiErrorHeaders
+type ManagementDeleteDomainInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementDeleteDomainInternalServerError) managementDeleteDomainRes() {}
 
-type ManagementDeleteDomainNotFound ApiErrorHeaders
+type ManagementDeleteDomainNotFound ApiErrorResponseHeaders
 
 func (*ManagementDeleteDomainNotFound) managementDeleteDomainRes() {}
 
-type ManagementDeleteDomainServiceUnavailable ApiErrorHeaders
+type ManagementDeleteDomainServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementDeleteDomainServiceUnavailable) managementDeleteDomainRes() {}
 
-type ManagementDeleteMailboxNotFound ApiErrorHeaders
+type ManagementDeleteMailboxNotFound ApiErrorResponseHeaders
 
 func (*ManagementDeleteMailboxNotFound) managementDeleteMailboxRes() {}
 
-type ManagementDeleteMailboxServiceUnavailable ApiErrorHeaders
+type ManagementDeleteMailboxServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementDeleteMailboxServiceUnavailable) managementDeleteMailboxRes() {}
 
-type ManagementDeleteProviderNotFound ApiErrorHeaders
+type ManagementDeleteProviderNotFound ApiErrorResponseHeaders
 
 func (*ManagementDeleteProviderNotFound) managementDeleteProviderRes() {}
 
-type ManagementDeleteProviderUnprocessableEntity ApiErrorHeaders
+type ManagementDeleteProviderUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementDeleteProviderUnprocessableEntity) managementDeleteProviderRes() {}
 
-type ManagementGetApiKeyForbidden ApiErrorHeaders
+type ManagementGetApiKeyForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetApiKeyForbidden) managementGetApiKeyRes() {}
 
-type ManagementGetApiKeyInternalServerError ApiErrorHeaders
+type ManagementGetApiKeyInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementGetApiKeyInternalServerError) managementGetApiKeyRes() {}
 
-type ManagementGetApiKeyNotFound ApiErrorHeaders
+type ManagementGetApiKeyNotFound ApiErrorResponseHeaders
 
 func (*ManagementGetApiKeyNotFound) managementGetApiKeyRes() {}
 
@@ -7902,23 +7654,23 @@ func (s *ManagementGetApiKeyNotModified) SetETag(val OptString) {
 
 func (*ManagementGetApiKeyNotModified) managementGetApiKeyRes() {}
 
-type ManagementGetApiKeyServiceUnavailable ApiErrorHeaders
+type ManagementGetApiKeyServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementGetApiKeyServiceUnavailable) managementGetApiKeyRes() {}
 
-type ManagementGetApiKeyTooManyRequests ApiErrorHeaders
+type ManagementGetApiKeyTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementGetApiKeyTooManyRequests) managementGetApiKeyRes() {}
 
-type ManagementGetApiKeyUnauthorized ApiErrorHeaders
+type ManagementGetApiKeyUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetApiKeyUnauthorized) managementGetApiKeyRes() {}
 
-type ManagementGetConnectionForbidden ConnectionErrorResponseHeaders
+type ManagementGetConnectionForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetConnectionForbidden) managementGetConnectionRes() {}
 
-type ManagementGetConnectionInternalServerError ConnectionErrorResponseHeaders
+type ManagementGetConnectionInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementGetConnectionInternalServerError) managementGetConnectionRes() {}
 
@@ -7950,35 +7702,35 @@ func (s *ManagementGetConnectionNotModified) SetXRequestID(val OptString) {
 
 func (*ManagementGetConnectionNotModified) managementGetConnectionRes() {}
 
-type ManagementGetConnectionServiceUnavailable ConnectionErrorResponseHeaders
+type ManagementGetConnectionServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementGetConnectionServiceUnavailable) managementGetConnectionRes() {}
 
-type ManagementGetConnectionTooManyRequests ConnectionErrorResponseHeaders
+type ManagementGetConnectionTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementGetConnectionTooManyRequests) managementGetConnectionRes() {}
 
-type ManagementGetConnectionUnauthorized ConnectionErrorResponseHeaders
+type ManagementGetConnectionUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetConnectionUnauthorized) managementGetConnectionRes() {}
 
-type ManagementGetDeliveryPayloadForbidden ApiErrorHeaders
+type ManagementGetDeliveryPayloadForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetDeliveryPayloadForbidden) managementGetDeliveryPayloadRes() {}
 
-type ManagementGetDeliveryPayloadNotFound ApiErrorHeaders
+type ManagementGetDeliveryPayloadNotFound ApiErrorResponseHeaders
 
 func (*ManagementGetDeliveryPayloadNotFound) managementGetDeliveryPayloadRes() {}
 
-type ManagementGetDeliveryPayloadUnauthorized ApiErrorHeaders
+type ManagementGetDeliveryPayloadUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetDeliveryPayloadUnauthorized) managementGetDeliveryPayloadRes() {}
 
-type ManagementGetDomainFiltersConflict ApiErrorHeaders
+type ManagementGetDomainFiltersConflict ApiErrorResponseHeaders
 
 func (*ManagementGetDomainFiltersConflict) managementGetDomainFiltersRes() {}
 
-type ManagementGetDomainFiltersNotFound ApiErrorHeaders
+type ManagementGetDomainFiltersNotFound ApiErrorResponseHeaders
 
 func (*ManagementGetDomainFiltersNotFound) managementGetDomainFiltersRes() {}
 
@@ -7999,7 +7751,7 @@ func (s *ManagementGetDomainFiltersNotModified) SetETag(val OptString) {
 
 func (*ManagementGetDomainFiltersNotModified) managementGetDomainFiltersRes() {}
 
-type ManagementGetDomainFiltersServiceUnavailable ApiErrorHeaders
+type ManagementGetDomainFiltersServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementGetDomainFiltersServiceUnavailable) managementGetDomainFiltersRes() {}
 
@@ -8062,11 +7814,11 @@ func (s *ManagementGetDomainZoneFileOKHeaders) SetResponse(val ManagementGetDoma
 
 func (*ManagementGetDomainZoneFileOKHeaders) managementGetDomainZoneFileRes() {}
 
-type ManagementGetEmailLogForbidden ApiErrorHeaders
+type ManagementGetEmailLogForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetEmailLogForbidden) managementGetEmailLogRes() {}
 
-type ManagementGetEmailLogNotFound ApiErrorHeaders
+type ManagementGetEmailLogNotFound ApiErrorResponseHeaders
 
 func (*ManagementGetEmailLogNotFound) managementGetEmailLogRes() {}
 
@@ -8087,11 +7839,11 @@ func (s *ManagementGetEmailLogNotModified) SetETag(val OptString) {
 
 func (*ManagementGetEmailLogNotModified) managementGetEmailLogRes() {}
 
-type ManagementGetEmailLogUnauthorized ApiErrorHeaders
+type ManagementGetEmailLogUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetEmailLogUnauthorized) managementGetEmailLogRes() {}
 
-type ManagementGetEmailMetricsForbidden ApiErrorHeaders
+type ManagementGetEmailMetricsForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetEmailMetricsForbidden) managementGetEmailMetricsRes() {}
 
@@ -8137,11 +7889,11 @@ func (s *ManagementGetEmailMetricsGranularity) UnmarshalText(data []byte) error 
 	}
 }
 
-type ManagementGetEmailMetricsServiceUnavailable ApiErrorHeaders
+type ManagementGetEmailMetricsServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementGetEmailMetricsServiceUnavailable) managementGetEmailMetricsRes() {}
 
-type ManagementGetEmailMetricsUnauthorized ApiErrorHeaders
+type ManagementGetEmailMetricsUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetEmailMetricsUnauthorized) managementGetEmailMetricsRes() {}
 
@@ -8194,23 +7946,23 @@ func (s *ManagementGetEmailMetricsWindow) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementGetInboxLogForbidden ApiErrorHeaders
+type ManagementGetInboxLogForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetInboxLogForbidden) managementGetInboxLogRes() {}
 
-type ManagementGetInboxLogNotFound ApiErrorHeaders
+type ManagementGetInboxLogNotFound ApiErrorResponseHeaders
 
 func (*ManagementGetInboxLogNotFound) managementGetInboxLogRes() {}
 
-type ManagementGetInboxLogUnauthorized ApiErrorHeaders
+type ManagementGetInboxLogUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetInboxLogUnauthorized) managementGetInboxLogRes() {}
 
-type ManagementGetMailboxCostUsageForbidden ApiErrorHeaders
+type ManagementGetMailboxCostUsageForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxCostUsageForbidden) managementGetMailboxCostUsageRes() {}
 
-type ManagementGetMailboxCostUsageNotFound ApiErrorHeaders
+type ManagementGetMailboxCostUsageNotFound ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxCostUsageNotFound) managementGetMailboxCostUsageRes() {}
 
@@ -8242,23 +7994,23 @@ func (s *ManagementGetMailboxCostUsageNotModified) SetETag(val OptString) {
 
 func (*ManagementGetMailboxCostUsageNotModified) managementGetMailboxCostUsageRes() {}
 
-type ManagementGetMailboxCostUsageServiceUnavailable ApiErrorHeaders
+type ManagementGetMailboxCostUsageServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxCostUsageServiceUnavailable) managementGetMailboxCostUsageRes() {}
 
-type ManagementGetMailboxCostUsageTooManyRequests ApiErrorHeaders
+type ManagementGetMailboxCostUsageTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxCostUsageTooManyRequests) managementGetMailboxCostUsageRes() {}
 
-type ManagementGetMailboxCostUsageUnauthorized ApiErrorHeaders
+type ManagementGetMailboxCostUsageUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxCostUsageUnauthorized) managementGetMailboxCostUsageRes() {}
 
-type ManagementGetMailboxCostUsageUnprocessableEntity ApiErrorHeaders
+type ManagementGetMailboxCostUsageUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxCostUsageUnprocessableEntity) managementGetMailboxCostUsageRes() {}
 
-type ManagementGetMailboxFiltersNotFound ApiErrorHeaders
+type ManagementGetMailboxFiltersNotFound ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxFiltersNotFound) managementGetMailboxFiltersRes() {}
 
@@ -8279,7 +8031,7 @@ func (s *ManagementGetMailboxFiltersNotModified) SetETag(val OptString) {
 
 func (*ManagementGetMailboxFiltersNotModified) managementGetMailboxFiltersRes() {}
 
-type ManagementGetMailboxFiltersServiceUnavailable ApiErrorHeaders
+type ManagementGetMailboxFiltersServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxFiltersServiceUnavailable) managementGetMailboxFiltersRes() {}
 
@@ -8300,23 +8052,23 @@ func (s *ManagementGetMailboxNotModified) SetETag(val OptString) {
 
 func (*ManagementGetMailboxNotModified) managementGetMailboxRes() {}
 
-type ManagementGetMailboxSendPolicyBadRequest ApiErrorHeaders
+type ManagementGetMailboxSendPolicyBadRequest ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyBadRequest) managementGetMailboxSendPolicyRes() {}
 
-type ManagementGetMailboxSendPolicyConflict ApiErrorHeaders
+type ManagementGetMailboxSendPolicyConflict ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyConflict) managementGetMailboxSendPolicyRes() {}
 
-type ManagementGetMailboxSendPolicyForbidden ApiErrorHeaders
+type ManagementGetMailboxSendPolicyForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyForbidden) managementGetMailboxSendPolicyRes() {}
 
-type ManagementGetMailboxSendPolicyInternalServerError ApiErrorHeaders
+type ManagementGetMailboxSendPolicyInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyInternalServerError) managementGetMailboxSendPolicyRes() {}
 
-type ManagementGetMailboxSendPolicyNotFound ApiErrorHeaders
+type ManagementGetMailboxSendPolicyNotFound ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyNotFound) managementGetMailboxSendPolicyRes() {}
 
@@ -8337,7 +8089,7 @@ func (s *ManagementGetMailboxSendPolicyNotModified) SetETag(val OptString) {
 
 func (*ManagementGetMailboxSendPolicyNotModified) managementGetMailboxSendPolicyRes() {}
 
-type ManagementGetMailboxSendPolicyRequestEntityTooLarge ApiErrorHeaders
+type ManagementGetMailboxSendPolicyRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyRequestEntityTooLarge) managementGetMailboxSendPolicyRes() {}
 
@@ -8383,19 +8135,19 @@ func (s *ManagementGetMailboxSendPolicyScope) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementGetMailboxSendPolicyServiceUnavailable ApiErrorHeaders
+type ManagementGetMailboxSendPolicyServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyServiceUnavailable) managementGetMailboxSendPolicyRes() {}
 
-type ManagementGetMailboxSendPolicyTooManyRequests ApiErrorHeaders
+type ManagementGetMailboxSendPolicyTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyTooManyRequests) managementGetMailboxSendPolicyRes() {}
 
-type ManagementGetMailboxSendPolicyUnauthorized ApiErrorHeaders
+type ManagementGetMailboxSendPolicyUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyUnauthorized) managementGetMailboxSendPolicyRes() {}
 
-type ManagementGetMailboxSendPolicyUnprocessableEntity ApiErrorHeaders
+type ManagementGetMailboxSendPolicyUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementGetMailboxSendPolicyUnprocessableEntity) managementGetMailboxSendPolicyRes() {}
 
@@ -8404,11 +8156,11 @@ type ManagementGetProviderNotModified struct{}
 
 func (*ManagementGetProviderNotModified) managementGetProviderRes() {}
 
-type ManagementGetProviderStatsForbidden ApiErrorHeaders
+type ManagementGetProviderStatsForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetProviderStatsForbidden) managementGetProviderStatsRes() {}
 
-type ManagementGetProviderStatsUnauthorized ApiErrorHeaders
+type ManagementGetProviderStatsUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetProviderStatsUnauthorized) managementGetProviderStatsRes() {}
 
@@ -8461,11 +8213,11 @@ func (s *ManagementGetSpendSummaryDays) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementGetSpendSummaryForbidden ApiErrorHeaders
+type ManagementGetSpendSummaryForbidden ApiErrorResponseHeaders
 
 func (*ManagementGetSpendSummaryForbidden) managementGetSpendSummaryRes() {}
 
-type ManagementGetSpendSummaryUnauthorized ApiErrorHeaders
+type ManagementGetSpendSummaryUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementGetSpendSummaryUnauthorized) managementGetSpendSummaryRes() {}
 
@@ -8486,35 +8238,35 @@ func (s *ManagementGetWebhookNotModified) SetETag(val OptString) {
 
 func (*ManagementGetWebhookNotModified) managementGetWebhookRes() {}
 
-type ManagementListApiKeysForbidden ApiErrorHeaders
+type ManagementListApiKeysForbidden ApiErrorResponseHeaders
 
 func (*ManagementListApiKeysForbidden) managementListApiKeysRes() {}
 
-type ManagementListApiKeysInternalServerError ApiErrorHeaders
+type ManagementListApiKeysInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementListApiKeysInternalServerError) managementListApiKeysRes() {}
 
-type ManagementListApiKeysServiceUnavailable ApiErrorHeaders
+type ManagementListApiKeysServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementListApiKeysServiceUnavailable) managementListApiKeysRes() {}
 
-type ManagementListApiKeysTooManyRequests ApiErrorHeaders
+type ManagementListApiKeysTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementListApiKeysTooManyRequests) managementListApiKeysRes() {}
 
-type ManagementListApiKeysUnauthorized ApiErrorHeaders
+type ManagementListApiKeysUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListApiKeysUnauthorized) managementListApiKeysRes() {}
 
-type ManagementListBalanceForbidden ApiErrorHeaders
+type ManagementListBalanceForbidden ApiErrorResponseHeaders
 
 func (*ManagementListBalanceForbidden) managementListBalanceRes() {}
 
-type ManagementListBalanceUnauthorized ApiErrorHeaders
+type ManagementListBalanceUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListBalanceUnauthorized) managementListBalanceRes() {}
 
-type ManagementListDeliveryBadRequest ApiErrorHeaders
+type ManagementListDeliveryBadRequest ApiErrorResponseHeaders
 
 func (*ManagementListDeliveryBadRequest) managementListDeliveryRes() {}
 
@@ -8602,11 +8354,11 @@ func (s *ManagementListDeliveryEventType) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementListDeliveryForbidden ApiErrorHeaders
+type ManagementListDeliveryForbidden ApiErrorResponseHeaders
 
 func (*ManagementListDeliveryForbidden) managementListDeliveryRes() {}
 
-type ManagementListDeliveryNotFound ApiErrorHeaders
+type ManagementListDeliveryNotFound ApiErrorResponseHeaders
 
 func (*ManagementListDeliveryNotFound) managementListDeliveryRes() {}
 
@@ -8666,19 +8418,19 @@ func (s *ManagementListDeliveryResult) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementListDeliveryUnauthorized ApiErrorHeaders
+type ManagementListDeliveryUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListDeliveryUnauthorized) managementListDeliveryRes() {}
 
-type ManagementListDomainsForbidden ApiErrorHeaders
+type ManagementListDomainsForbidden ApiErrorResponseHeaders
 
 func (*ManagementListDomainsForbidden) managementListDomainsRes() {}
 
-type ManagementListDomainsUnauthorized ApiErrorHeaders
+type ManagementListDomainsUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListDomainsUnauthorized) managementListDomainsRes() {}
 
-type ManagementListEmailLogsForbidden ApiErrorHeaders
+type ManagementListEmailLogsForbidden ApiErrorResponseHeaders
 
 func (*ManagementListEmailLogsForbidden) managementListEmailLogsRes() {}
 
@@ -8738,7 +8490,7 @@ func (s *ManagementListEmailLogsStatus) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementListEmailLogsUnauthorized ApiErrorHeaders
+type ManagementListEmailLogsUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListEmailLogsUnauthorized) managementListEmailLogsRes() {}
 
@@ -8783,15 +8535,15 @@ func (s *ManagementListInboxLogsEventType) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementListInboxLogsForbidden ApiErrorHeaders
+type ManagementListInboxLogsForbidden ApiErrorResponseHeaders
 
 func (*ManagementListInboxLogsForbidden) managementListInboxLogsRes() {}
 
-type ManagementListInboxLogsUnauthorized ApiErrorHeaders
+type ManagementListInboxLogsUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListInboxLogsUnauthorized) managementListInboxLogsRes() {}
 
-type ManagementListMailboxesForbidden ApiErrorHeaders
+type ManagementListMailboxesForbidden ApiErrorResponseHeaders
 
 func (*ManagementListMailboxesForbidden) managementListMailboxesRes() {}
 
@@ -8831,15 +8583,15 @@ func (s *ManagementListMailboxesIncludeDeleted) UnmarshalText(data []byte) error
 	}
 }
 
-type ManagementListMailboxesUnauthorized ApiErrorHeaders
+type ManagementListMailboxesUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListMailboxesUnauthorized) managementListMailboxesRes() {}
 
-type ManagementListPermissionsBadRequest ApiErrorHeaders
+type ManagementListPermissionsBadRequest ApiErrorResponseHeaders
 
 func (*ManagementListPermissionsBadRequest) managementListPermissionsRes() {}
 
-type ManagementListPermissionsForbidden ApiErrorHeaders
+type ManagementListPermissionsForbidden ApiErrorResponseHeaders
 
 func (*ManagementListPermissionsForbidden) managementListPermissionsRes() {}
 
@@ -8893,19 +8645,19 @@ func (s *ManagementListPermissionsNotModified) SetXRequestID(val OptString) {
 
 func (*ManagementListPermissionsNotModified) managementListPermissionsRes() {}
 
-type ManagementListPermissionsServiceUnavailable ApiErrorHeaders
+type ManagementListPermissionsServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementListPermissionsServiceUnavailable) managementListPermissionsRes() {}
 
-type ManagementListPermissionsTooManyRequests ApiErrorHeaders
+type ManagementListPermissionsTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementListPermissionsTooManyRequests) managementListPermissionsRes() {}
 
-type ManagementListPermissionsUnauthorized ApiErrorHeaders
+type ManagementListPermissionsUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListPermissionsUnauthorized) managementListPermissionsRes() {}
 
-type ManagementListProvidersForbidden ApiErrorHeaders
+type ManagementListProvidersForbidden ApiErrorResponseHeaders
 
 func (*ManagementListProvidersForbidden) managementListProvidersRes() {}
 
@@ -9019,11 +8771,11 @@ func (s *ManagementListProvidersType) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementListProvidersUnauthorized ApiErrorHeaders
+type ManagementListProvidersUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListProvidersUnauthorized) managementListProvidersRes() {}
 
-type ManagementListTransactionsForbidden ApiErrorHeaders
+type ManagementListTransactionsForbidden ApiErrorResponseHeaders
 
 func (*ManagementListTransactionsForbidden) managementListTransactionsRes() {}
 
@@ -9089,40 +8841,40 @@ func (s *ManagementListTransactionsType) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementListTransactionsUnauthorized ApiErrorHeaders
+type ManagementListTransactionsUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListTransactionsUnauthorized) managementListTransactionsRes() {}
 
-type ManagementListWebhooksForbidden ApiErrorHeaders
+type ManagementListWebhooksForbidden ApiErrorResponseHeaders
 
 func (*ManagementListWebhooksForbidden) managementListWebhooksRes() {}
 
-type ManagementListWebhooksUnauthorized ApiErrorHeaders
+type ManagementListWebhooksUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementListWebhooksUnauthorized) managementListWebhooksRes() {}
 
-type ManagementReplaceMailboxSendPolicyBadRequest ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyBadRequest ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyBadRequest) managementReplaceMailboxSendPolicyRes() {}
 
-type ManagementReplaceMailboxSendPolicyConflict ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyConflict ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyConflict) managementReplaceMailboxSendPolicyRes() {}
 
-type ManagementReplaceMailboxSendPolicyForbidden ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyForbidden ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyForbidden) managementReplaceMailboxSendPolicyRes() {}
 
-type ManagementReplaceMailboxSendPolicyInternalServerError ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyInternalServerError) managementReplaceMailboxSendPolicyRes() {
 }
 
-type ManagementReplaceMailboxSendPolicyNotFound ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyNotFound ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyNotFound) managementReplaceMailboxSendPolicyRes() {}
 
-type ManagementReplaceMailboxSendPolicyRequestEntityTooLarge ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyRequestEntityTooLarge) managementReplaceMailboxSendPolicyRes() {
 }
@@ -9169,172 +8921,172 @@ func (s *ManagementReplaceMailboxSendPolicyScope) UnmarshalText(data []byte) err
 	}
 }
 
-type ManagementReplaceMailboxSendPolicyServiceUnavailable ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyServiceUnavailable) managementReplaceMailboxSendPolicyRes() {
 }
 
-type ManagementReplaceMailboxSendPolicyTooManyRequests ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyTooManyRequests) managementReplaceMailboxSendPolicyRes() {}
 
-type ManagementReplaceMailboxSendPolicyUnauthorized ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyUnauthorized) managementReplaceMailboxSendPolicyRes() {}
 
-type ManagementReplaceMailboxSendPolicyUnprocessableEntity ApiErrorHeaders
+type ManagementReplaceMailboxSendPolicyUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementReplaceMailboxSendPolicyUnprocessableEntity) managementReplaceMailboxSendPolicyRes() {
 }
 
-type ManagementRequestSendingAccountLimitIncreaseConflict ApiErrorHeaders
+type ManagementRequestSendingAccountLimitIncreaseConflict ApiErrorResponseHeaders
 
 func (*ManagementRequestSendingAccountLimitIncreaseConflict) managementRequestSendingAccountLimitIncreaseRes() {
 }
 
-type ManagementRequestSendingAccountLimitIncreaseForbidden ApiErrorHeaders
+type ManagementRequestSendingAccountLimitIncreaseForbidden ApiErrorResponseHeaders
 
 func (*ManagementRequestSendingAccountLimitIncreaseForbidden) managementRequestSendingAccountLimitIncreaseRes() {
 }
 
-type ManagementRequestSendingAccountLimitIncreaseUnprocessableEntity ApiErrorHeaders
+type ManagementRequestSendingAccountLimitIncreaseUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementRequestSendingAccountLimitIncreaseUnprocessableEntity) managementRequestSendingAccountLimitIncreaseRes() {
 }
 
-type ManagementResumeMailboxConflict ApiErrorHeaders
+type ManagementResumeMailboxConflict ApiErrorResponseHeaders
 
 func (*ManagementResumeMailboxConflict) managementResumeMailboxRes() {}
 
-type ManagementResumeMailboxForbidden ApiErrorHeaders
+type ManagementResumeMailboxForbidden ApiErrorResponseHeaders
 
 func (*ManagementResumeMailboxForbidden) managementResumeMailboxRes() {}
 
-type ManagementResumeMailboxNotFound ApiErrorHeaders
+type ManagementResumeMailboxNotFound ApiErrorResponseHeaders
 
 func (*ManagementResumeMailboxNotFound) managementResumeMailboxRes() {}
 
-type ManagementResumeMailboxServiceUnavailable ApiErrorHeaders
+type ManagementResumeMailboxServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementResumeMailboxServiceUnavailable) managementResumeMailboxRes() {}
 
-type ManagementRevokeApiKeyConflict ApiErrorHeaders
+type ManagementRevokeApiKeyConflict ApiErrorResponseHeaders
 
 func (*ManagementRevokeApiKeyConflict) managementRevokeApiKeyRes() {}
 
-type ManagementRevokeApiKeyForbidden ApiErrorHeaders
+type ManagementRevokeApiKeyForbidden ApiErrorResponseHeaders
 
 func (*ManagementRevokeApiKeyForbidden) managementRevokeApiKeyRes() {}
 
-type ManagementRevokeApiKeyInternalServerError ApiErrorHeaders
+type ManagementRevokeApiKeyInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementRevokeApiKeyInternalServerError) managementRevokeApiKeyRes() {}
 
-type ManagementRevokeApiKeyNotFound ApiErrorHeaders
+type ManagementRevokeApiKeyNotFound ApiErrorResponseHeaders
 
 func (*ManagementRevokeApiKeyNotFound) managementRevokeApiKeyRes() {}
 
-type ManagementRevokeApiKeyServiceUnavailable ApiErrorHeaders
+type ManagementRevokeApiKeyServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementRevokeApiKeyServiceUnavailable) managementRevokeApiKeyRes() {}
 
-type ManagementRevokeApiKeyTooManyRequests ApiErrorHeaders
+type ManagementRevokeApiKeyTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementRevokeApiKeyTooManyRequests) managementRevokeApiKeyRes() {}
 
-type ManagementRevokeApiKeyUnauthorized ApiErrorHeaders
+type ManagementRevokeApiKeyUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementRevokeApiKeyUnauthorized) managementRevokeApiKeyRes() {}
 
-type ManagementRotateWebhookSecretConflict ApiErrorHeaders
+type ManagementRotateWebhookSecretConflict ApiErrorResponseHeaders
 
 func (*ManagementRotateWebhookSecretConflict) managementRotateWebhookSecretRes() {}
 
-type ManagementRotateWebhookSecretNotFound ApiErrorHeaders
+type ManagementRotateWebhookSecretNotFound ApiErrorResponseHeaders
 
 func (*ManagementRotateWebhookSecretNotFound) managementRotateWebhookSecretRes() {}
 
-type ManagementSetDomainFiltersBadRequest ApiErrorHeaders
+type ManagementSetDomainFiltersBadRequest ApiErrorResponseHeaders
 
 func (*ManagementSetDomainFiltersBadRequest) managementSetDomainFiltersRes() {}
 
-type ManagementSetDomainFiltersConflict ApiErrorHeaders
+type ManagementSetDomainFiltersConflict ApiErrorResponseHeaders
 
 func (*ManagementSetDomainFiltersConflict) managementSetDomainFiltersRes() {}
 
-type ManagementSetDomainFiltersNotFound ApiErrorHeaders
+type ManagementSetDomainFiltersNotFound ApiErrorResponseHeaders
 
 func (*ManagementSetDomainFiltersNotFound) managementSetDomainFiltersRes() {}
 
-type ManagementSetDomainFiltersRequestEntityTooLarge ApiErrorHeaders
+type ManagementSetDomainFiltersRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementSetDomainFiltersRequestEntityTooLarge) managementSetDomainFiltersRes() {}
 
-type ManagementSetDomainFiltersServiceUnavailable ApiErrorHeaders
+type ManagementSetDomainFiltersServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementSetDomainFiltersServiceUnavailable) managementSetDomainFiltersRes() {}
 
-type ManagementSetDomainFiltersUnprocessableEntity ApiErrorHeaders
+type ManagementSetDomainFiltersUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementSetDomainFiltersUnprocessableEntity) managementSetDomainFiltersRes() {}
 
-type ManagementSetMailboxFiltersBadRequest ApiErrorHeaders
+type ManagementSetMailboxFiltersBadRequest ApiErrorResponseHeaders
 
 func (*ManagementSetMailboxFiltersBadRequest) managementSetMailboxFiltersRes() {}
 
-type ManagementSetMailboxFiltersConflict ApiErrorHeaders
+type ManagementSetMailboxFiltersConflict ApiErrorResponseHeaders
 
 func (*ManagementSetMailboxFiltersConflict) managementSetMailboxFiltersRes() {}
 
-type ManagementSetMailboxFiltersNotFound ApiErrorHeaders
+type ManagementSetMailboxFiltersNotFound ApiErrorResponseHeaders
 
 func (*ManagementSetMailboxFiltersNotFound) managementSetMailboxFiltersRes() {}
 
-type ManagementSetMailboxFiltersRequestEntityTooLarge ApiErrorHeaders
+type ManagementSetMailboxFiltersRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementSetMailboxFiltersRequestEntityTooLarge) managementSetMailboxFiltersRes() {}
 
-type ManagementSetMailboxFiltersServiceUnavailable ApiErrorHeaders
+type ManagementSetMailboxFiltersServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementSetMailboxFiltersServiceUnavailable) managementSetMailboxFiltersRes() {}
 
-type ManagementSetMailboxFiltersUnprocessableEntity ApiErrorHeaders
+type ManagementSetMailboxFiltersUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementSetMailboxFiltersUnprocessableEntity) managementSetMailboxFiltersRes() {}
 
-type ManagementSuspendMailboxConflict ApiErrorHeaders
+type ManagementSuspendMailboxConflict ApiErrorResponseHeaders
 
 func (*ManagementSuspendMailboxConflict) managementSuspendMailboxRes() {}
 
-type ManagementSuspendMailboxForbidden ApiErrorHeaders
+type ManagementSuspendMailboxForbidden ApiErrorResponseHeaders
 
 func (*ManagementSuspendMailboxForbidden) managementSuspendMailboxRes() {}
 
-type ManagementSuspendMailboxNotFound ApiErrorHeaders
+type ManagementSuspendMailboxNotFound ApiErrorResponseHeaders
 
 func (*ManagementSuspendMailboxNotFound) managementSuspendMailboxRes() {}
 
-type ManagementSuspendMailboxServiceUnavailable ApiErrorHeaders
+type ManagementSuspendMailboxServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementSuspendMailboxServiceUnavailable) managementSuspendMailboxRes() {}
 
-type ManagementTestProviderNotFound ApiErrorHeaders
+type ManagementTestProviderNotFound ApiErrorResponseHeaders
 
 func (*ManagementTestProviderNotFound) managementTestProviderRes() {}
 
-type ManagementTestProviderServiceUnavailable ApiErrorHeaders
+type ManagementTestProviderServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementTestProviderServiceUnavailable) managementTestProviderRes() {}
 
-type ManagementTestProviderUnprocessableEntity ApiErrorHeaders
+type ManagementTestProviderUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementTestProviderUnprocessableEntity) managementTestProviderRes() {}
 
-type ManagementTestWebhookConflict ApiErrorHeaders
+type ManagementTestWebhookConflict ApiErrorResponseHeaders
 
 func (*ManagementTestWebhookConflict) managementTestWebhookRes() {}
 
-type ManagementTestWebhookNotFound ApiErrorHeaders
+type ManagementTestWebhookNotFound ApiErrorResponseHeaders
 
 func (*ManagementTestWebhookNotFound) managementTestWebhookRes() {}
 
@@ -9428,59 +9180,59 @@ func (ManagementTestWebhookOKOk) AllValues() []ManagementTestWebhookOKOk {
 	}
 }
 
-type ManagementTestWebhookServiceUnavailable ApiErrorHeaders
+type ManagementTestWebhookServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementTestWebhookServiceUnavailable) managementTestWebhookRes() {}
 
-type ManagementUpdateApiKeyBadRequest ApiErrorHeaders
+type ManagementUpdateApiKeyBadRequest ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyBadRequest) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyConflict ApiErrorHeaders
+type ManagementUpdateApiKeyConflict ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyConflict) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyForbidden ApiErrorHeaders
+type ManagementUpdateApiKeyForbidden ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyForbidden) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyInternalServerError ApiErrorHeaders
+type ManagementUpdateApiKeyInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyInternalServerError) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyNotFound ApiErrorHeaders
+type ManagementUpdateApiKeyNotFound ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyNotFound) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyRequestEntityTooLarge ApiErrorHeaders
+type ManagementUpdateApiKeyRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyRequestEntityTooLarge) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyServiceUnavailable ApiErrorHeaders
+type ManagementUpdateApiKeyServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyServiceUnavailable) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyTooManyRequests ApiErrorHeaders
+type ManagementUpdateApiKeyTooManyRequests ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyTooManyRequests) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyUnauthorized ApiErrorHeaders
+type ManagementUpdateApiKeyUnauthorized ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyUnauthorized) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateApiKeyUnprocessableEntity ApiErrorHeaders
+type ManagementUpdateApiKeyUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementUpdateApiKeyUnprocessableEntity) managementUpdateApiKeyRes() {}
 
-type ManagementUpdateDomainBadRequest ApiErrorHeaders
+type ManagementUpdateDomainBadRequest ApiErrorResponseHeaders
 
 func (*ManagementUpdateDomainBadRequest) managementUpdateDomainRes() {}
 
-type ManagementUpdateDomainConflict ApiErrorHeaders
+type ManagementUpdateDomainConflict ApiErrorResponseHeaders
 
 func (*ManagementUpdateDomainConflict) managementUpdateDomainRes() {}
 
-type ManagementUpdateDomainNotFound ApiErrorHeaders
+type ManagementUpdateDomainNotFound ApiErrorResponseHeaders
 
 func (*ManagementUpdateDomainNotFound) managementUpdateDomainRes() {}
 
@@ -9534,87 +9286,87 @@ func (s *ManagementUpdateDomainReqMode) UnmarshalText(data []byte) error {
 	}
 }
 
-type ManagementUpdateDomainRequestEntityTooLarge ApiErrorHeaders
+type ManagementUpdateDomainRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementUpdateDomainRequestEntityTooLarge) managementUpdateDomainRes() {}
 
-type ManagementUpdateDomainUnprocessableEntity ApiErrorHeaders
+type ManagementUpdateDomainUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementUpdateDomainUnprocessableEntity) managementUpdateDomainRes() {}
 
-type ManagementUpdateMailboxBadRequest ApiErrorHeaders
+type ManagementUpdateMailboxBadRequest ApiErrorResponseHeaders
 
 func (*ManagementUpdateMailboxBadRequest) managementUpdateMailboxRes() {}
 
-type ManagementUpdateMailboxConflict ApiErrorHeaders
+type ManagementUpdateMailboxConflict ApiErrorResponseHeaders
 
 func (*ManagementUpdateMailboxConflict) managementUpdateMailboxRes() {}
 
-type ManagementUpdateMailboxNotFound ApiErrorHeaders
+type ManagementUpdateMailboxNotFound ApiErrorResponseHeaders
 
 func (*ManagementUpdateMailboxNotFound) managementUpdateMailboxRes() {}
 
-type ManagementUpdateMailboxRequestEntityTooLarge ApiErrorHeaders
+type ManagementUpdateMailboxRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementUpdateMailboxRequestEntityTooLarge) managementUpdateMailboxRes() {}
 
-type ManagementUpdateMailboxUnprocessableEntity ApiErrorHeaders
+type ManagementUpdateMailboxUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementUpdateMailboxUnprocessableEntity) managementUpdateMailboxRes() {}
 
-type ManagementUpdateProviderBadRequest ApiErrorHeaders
+type ManagementUpdateProviderBadRequest ApiErrorResponseHeaders
 
 func (*ManagementUpdateProviderBadRequest) managementUpdateProviderRes() {}
 
-type ManagementUpdateProviderConflict ApiErrorHeaders
+type ManagementUpdateProviderConflict ApiErrorResponseHeaders
 
 func (*ManagementUpdateProviderConflict) managementUpdateProviderRes() {}
 
-type ManagementUpdateProviderNotFound ApiErrorHeaders
+type ManagementUpdateProviderNotFound ApiErrorResponseHeaders
 
 func (*ManagementUpdateProviderNotFound) managementUpdateProviderRes() {}
 
-type ManagementUpdateProviderRequestEntityTooLarge ApiErrorHeaders
+type ManagementUpdateProviderRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementUpdateProviderRequestEntityTooLarge) managementUpdateProviderRes() {}
 
-type ManagementUpdateProviderUnprocessableEntity ApiErrorHeaders
+type ManagementUpdateProviderUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementUpdateProviderUnprocessableEntity) managementUpdateProviderRes() {}
 
-type ManagementUpdateWebhookBadRequest ApiErrorHeaders
+type ManagementUpdateWebhookBadRequest ApiErrorResponseHeaders
 
 func (*ManagementUpdateWebhookBadRequest) managementUpdateWebhookRes() {}
 
-type ManagementUpdateWebhookConflict ApiErrorHeaders
+type ManagementUpdateWebhookConflict ApiErrorResponseHeaders
 
 func (*ManagementUpdateWebhookConflict) managementUpdateWebhookRes() {}
 
-type ManagementUpdateWebhookNotFound ApiErrorHeaders
+type ManagementUpdateWebhookNotFound ApiErrorResponseHeaders
 
 func (*ManagementUpdateWebhookNotFound) managementUpdateWebhookRes() {}
 
-type ManagementUpdateWebhookRequestEntityTooLarge ApiErrorHeaders
+type ManagementUpdateWebhookRequestEntityTooLarge ApiErrorResponseHeaders
 
 func (*ManagementUpdateWebhookRequestEntityTooLarge) managementUpdateWebhookRes() {}
 
-type ManagementUpdateWebhookUnprocessableEntity ApiErrorHeaders
+type ManagementUpdateWebhookUnprocessableEntity ApiErrorResponseHeaders
 
 func (*ManagementUpdateWebhookUnprocessableEntity) managementUpdateWebhookRes() {}
 
-type ManagementVerifyDomainConflict ApiErrorHeaders
+type ManagementVerifyDomainConflict ApiErrorResponseHeaders
 
 func (*ManagementVerifyDomainConflict) managementVerifyDomainRes() {}
 
-type ManagementVerifyDomainInternalServerError ApiErrorHeaders
+type ManagementVerifyDomainInternalServerError ApiErrorResponseHeaders
 
 func (*ManagementVerifyDomainInternalServerError) managementVerifyDomainRes() {}
 
-type ManagementVerifyDomainNotFound ApiErrorHeaders
+type ManagementVerifyDomainNotFound ApiErrorResponseHeaders
 
 func (*ManagementVerifyDomainNotFound) managementVerifyDomainRes() {}
 
-type ManagementVerifyDomainServiceUnavailable ApiErrorHeaders
+type ManagementVerifyDomainServiceUnavailable ApiErrorResponseHeaders
 
 func (*ManagementVerifyDomainServiceUnavailable) managementVerifyDomainRes() {}
 
