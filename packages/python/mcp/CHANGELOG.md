@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.1](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.0...python-mcp-v3.2.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **mcp:** publish a new MCP Registry metadata version ([#486](https://github.com/qubrics/qubrics-sdk/issues/486)) ([4c18a3e](https://github.com/qubrics/qubrics-sdk/commit/4c18a3edaf200ed0655da578ea6b042157b06237))
+
 ## [3.2.0](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.1.1...python-mcp-v3.2.0) (2026-12-11)
 
 
