@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/qubrics/qubrics-sdk/compare/ruby-gateway/v1.1.0...ruby-gateway/v1.1.1) (2026-12-11)
+
+
+### Documentation
+
+* **ruby-gateway:** add install instructions ([#483](https://github.com/qubrics/qubrics-sdk/issues/483)) ([02a7562](https://github.com/qubrics/qubrics-sdk/commit/02a756294717595e071fcb34a13f0764233ea9a1))
+
 ## [1.1.0](https://github.com/qubrics/qubrics-sdk/compare/ruby-gateway-v1.0.0...ruby-gateway/v1.1.0) (2026-12-11)
 
 
