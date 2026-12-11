@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/qubrics/qubrics-sdk/compare/rust-v1.1.0...rust-v1.2.0) (2026-12-11)
+
+
+### Features
+
+* **management:** request a resource limit increase ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([035ac35](https://github.com/qubrics/qubrics-sdk/commit/035ac35bbec8275cee4552e77d5f1a05b117d08f))
+
 ## [1.1.0](https://github.com/qubrics/qubrics-sdk/compare/rust-v1.0.0...rust-v1.1.0) (2026-12-09)
 
 
