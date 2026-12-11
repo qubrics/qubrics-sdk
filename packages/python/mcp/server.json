@@ -10,7 +10,7 @@
     "id": "1253958043",
     "subfolder": "packages/python/mcp"
   },
-  "version": "3.0.2",
+  "version": "3.2.1",
   "remotes": [
     {
       "type": "streamable-http",
