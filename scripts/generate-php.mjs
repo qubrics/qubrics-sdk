@@ -225,7 +225,7 @@ function writeFilteredSpec(surface) {
   if (surface.name === "management") preserveWebhookHistory(source, { exposeKnownLabels: true });
   source.info.title = source.info.title.replaceAll("Sendmux", "Qubrics");
   source.info.description = source.info.description?.replaceAll("Sendmux", "Qubrics");
-  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://app.qubrics.com/api/v1" }];
+  source.servers = [{ url: surface.name === "gateway" ? "https://api.qubrics.com" : "https://api.qubrics.com/v1" }];
   if (surface.name === "gateway") prepareGatewayContract(source);
   prepareAttachmentUnion(source);
   prepareDeliveryGroupPrimitiveUnion(source, surface);

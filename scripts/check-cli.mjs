@@ -1652,6 +1652,30 @@ try {
   }), "Agent token exchange with valid JSON but an unfinished response body");
   serverState.authStall = undefined;
 
+  const realFetch = globalThis.fetch;
+  const defaultOriginUrls = [];
+  globalThis.fetch = async (url) => {
+    defaultOriginUrls.push(String(url));
+    return Response.json({ access_token: "agent.default", mailbox: { email: "default@agent.test", status: "active" }, registration_id: "areg_default" });
+  };
+  try {
+    await registerAgent({ configDir: agentConfigDir, makeDefault: false, profileName: "default-origin-agent" });
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  const defaultOriginProfile = (await readCliConfig(agentConfigDir)).profiles["default-origin-agent"];
+  assertDeepEqual({
+    urls: defaultOriginUrls,
+    appApiBaseUrl: defaultOriginProfile.appApiBaseUrl,
+    authBaseUrl: defaultOriginProfile.authBaseUrl,
+    sendingApiBaseUrl: defaultOriginProfile.sendingApiBaseUrl,
+  }, {
+    urls: ["https://app.qubrics.com/agent-auth/agent/identity", "https://api.qubrics.com/v1/mailbox/me"],
+    appApiBaseUrl: "https://api.qubrics.com/v1",
+    authBaseUrl: "https://app.qubrics.com/agent-auth",
+    sendingApiBaseUrl: "https://api.qubrics.com/v1",
+  }, "Default agent profiles call the API at api.qubrics.com and sign in at app.qubrics.com");
+
   console.log("CLI gate checks passed.");
 } finally {
   const address = server.address();

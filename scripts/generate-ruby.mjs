@@ -28,7 +28,7 @@ const surfaces = [
     spec: ".codegen/openapi-sending.openapi-generator.codegen.json",
     tags: ["Attachments", "Emails", "Meta"],
     keySurface: "SENDING",
-    defaultBaseUrl: "https://smtp.qubrics.com/api/v1",
+    defaultBaseUrl: "https://api.qubrics.com/v1",
     modelNameMappings: [],
   },
   {
@@ -39,7 +39,7 @@ const surfaces = [
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
     tags: ["Mailbox API"],
     keySurface: "MAILBOX",
-    defaultBaseUrl: "https://app.qubrics.com/api/v1",
+    defaultBaseUrl: "https://api.qubrics.com/v1",
     modelNameMappings: ["ApiError=ApiErrorResponse"],
     // Generated constants dropped by a schema regeneration that still resolve, as deprecated constants,
     // until the next planned major. An entry may land ahead of the regeneration that drops its
@@ -75,7 +75,7 @@ const surfaces = [
       "Webhooks",
     ],
     keySurface: "ROOT",
-    defaultBaseUrl: "https://app.qubrics.com/api/v1",
+    defaultBaseUrl: "https://api.qubrics.com/v1",
     modelNameMappings: ["ApiError=ApiErrorResponse"],
     // Dropped once the API publishes nullable references as anyOf: [{ $ref }, { type: "null" }].
     deprecatedModelAliases: [

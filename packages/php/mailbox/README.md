@@ -76,7 +76,7 @@ Nonempty Qubrics values take precedence over `SENDMUX_API_KEY` and
 ## Features
 
 - Validates `smx_mbx_` keys or scoped `smx_agent_` tokens before configuring the client.
-- Uses `https://app.qubrics.com/api/v1` by default.
+- Uses `https://api.qubrics.com/v1` by default.
 - Adds retry and rate-limit backoff behaviour through `qubrics/core`.
 - Covers mailbox identity, folders, messages, attachments, submissions, threads, quota, usage, and event streams.
 - Includes generated models for Mailbox API requests and responses.
