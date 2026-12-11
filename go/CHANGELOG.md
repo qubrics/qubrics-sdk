@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.0.0](https://github.com/qubrics/qubrics-sdk/compare/go/v4.1.0...go/v5.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **go:** Go import path is qubrics.com/go/v5. Error response types wrap ApiError with the response headers: read res.Response.Error instead of res.Error.
+
+### Features
+
+* **go:** move the Go module to qubrics.com/go/v5 ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([6ce1153](https://github.com/qubrics/qubrics-sdk/commit/6ce11537797179b2cc82e60555339d5dbee01dd9))
+* **management:** request a resource limit increase ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([035ac35](https://github.com/qubrics/qubrics-sdk/commit/035ac35bbec8275cee4552e77d5f1a05b117d08f))
+
 ## [4.1.0](https://github.com/qubrics/qubrics-sdk/compare/go/v4.0.0...go/v4.1.0) (2026-12-09)
 
 
