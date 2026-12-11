@@ -1,6 +1,6 @@
 {
   "sources": {
-    "openapi-app.json": "0767524d684d59ff578209c2a26338446a4b5bac202b7a95c0154518c29546e2",
+    "openapi-app.json": "92079771831daf4a299b3b0ca0df844fd975c9d6825331cf9b6dcb66dc22bcd0",
     "openapi-sending.json": "2cab9e39644f09f00c7d60aa922363539a658cfbd3a998270015cb68a3e0053e"
   },
   "operations": [
@@ -858,6 +858,14 @@
       "operationId": "managementReplaceMailboxSendPolicy",
       "method": "PUT",
       "path": "/mailbox-send-policies/{scope}/{public_id}",
+      "publicMethods": [],
+      "decision": "raw-json-only",
+      "reason": "No named operation-specific API or certification; manual relative-path JSON calls only."
+    },
+    {
+      "operationId": "managementRequestResourceLimitIncrease",
+      "method": "POST",
+      "path": "/limits/{resource_type}/request-increase",
       "publicMethods": [],
       "decision": "raw-json-only",
       "reason": "No named operation-specific API or certification; manual relative-path JSON calls only."

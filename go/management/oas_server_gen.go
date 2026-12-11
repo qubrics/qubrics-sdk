@@ -378,6 +378,14 @@ type Handler interface {
 	//
 	// PUT /mailbox-send-policies/{scope}/{public_id}
 	ManagementReplaceMailboxSendPolicy(ctx context.Context, req *ReplaceMailboxSendPolicy, params ManagementReplaceMailboxSendPolicyParams) (ManagementReplaceMailboxSendPolicyRes, error)
+	// ManagementRequestResourceLimitIncrease implements managementRequestResourceLimitIncrease operation.
+	//
+	// Asks for more room on one resource type, such as `mailboxes` or `webhooks`. Limits rise
+	// automatically as usage nears them. Use this to get more ahead of time. Requires the create scope
+	// for that resource.
+	//
+	// POST /limits/{resource_type}/request-increase
+	ManagementRequestResourceLimitIncrease(ctx context.Context, params ManagementRequestResourceLimitIncreaseParams) (ManagementRequestResourceLimitIncreaseRes, error)
 	// ManagementRequestSendingAccountLimitIncrease implements managementRequestSendingAccountLimitIncrease operation.
 	//
 	// Creates a request to increase the number of custom or connected sending accounts allowed for the
