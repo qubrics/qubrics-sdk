@@ -86,6 +86,7 @@ var operationRolesBearerAuth = map[string][]string{
 	ManagementListTransactionsOperation:                   []string{},
 	ManagementListWebhooksOperation:                       []string{},
 	ManagementReplaceMailboxSendPolicyOperation:           []string{},
+	ManagementRequestResourceLimitIncreaseOperation:       []string{},
 	ManagementRequestSendingAccountLimitIncreaseOperation: []string{},
 	ManagementResumeMailboxOperation:                      []string{},
 	ManagementRevokeApiKeyOperation:                       []string{},

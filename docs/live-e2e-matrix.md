@@ -32,16 +32,16 @@ Available successful CLI JSON records selective resource ownership even when int
 
 ## Summary
 
-- Operations: 132 total; 130 OpenAPI operations and 2 custom MCP operation.
-- OpenAPI operations by surface: gateway 6, management 63, mailbox 53, sending 8.
+- Operations: 133 total; 131 OpenAPI operations and 2 custom MCP operation.
+- OpenAPI operations by surface: gateway 6, management 64, mailbox 53, sending 8.
 - CLI adapters required per available OpenAPI operation.
 - Applicable MCP operation pairs: 66 (not a unique tool count).
 - Default executable live operations: 63.
-- Blocked behind safety gates: 69.
+- Blocked behind safety gates: 70.
 - Withheld operations (no applicable adapters): 0.
 - Fixture setup sources: mailboxSubmissionId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_STAGING_SEND=1; SENDMUX_LIVE_E2E_FIXTURE_SEND_TO allowlist), managementWebhookDeliveryId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_LIVE_E2E_WEBHOOK_URL allowlist), managementWebhookId (SENDMUX_LIVE_E2E_FIXTURE_SETUP=1; SENDMUX_LIVE_E2E_WEBHOOK_URL allowlist).
-- Risks: binary 11, destructive 10, mutation 40, read 65, send 5, stream 1.
-- Modes: binary_fixture 11, create_cleanup 9, destructive_cleanup_only 10, mutation_fixture 20, read 40, read_fixture 25, send 5, stream 1, update_restore 11.
+- Risks: binary 11, destructive 10, mutation 41, read 65, send 5, stream 1.
+- Modes: binary_fixture 11, create_cleanup 9, destructive_cleanup_only 10, mutation_fixture 21, read 40, read_fixture 25, send 5, stream 1, update_restore 11.
 
 ## Matrix
 
@@ -153,6 +153,7 @@ Available successful CLI JSON records selective resource ownership even when int
 | management | `managementListTransactions` | GET | `/billing/transactions` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | management | `managementListWebhooks` | GET | `/webhooks` | read | read | typescript, python, go, php, ruby | yes | management_list_webhooks | none | fixture |
 | management | `managementReplaceMailboxSendPolicy` | PUT | `/mailbox-send-policies/{scope}/{public_id}` | update_restore | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | restore-original |
+| management | `managementRequestResourceLimitIncrease` | POST | `/limits/{resource_type}/request-increase` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | management | `managementRequestSendingAccountLimitIncrease` | POST | `/providers/limits/sending-accounts/request-increase` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | management | `managementResumeMailbox` | POST | `/mailboxes/{public_id}/resume` | mutation_fixture | mutation | typescript, python, go, php, ruby | yes | management_resume_mailbox | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | fixture |
 | management | `managementRevokeApiKey` | DELETE | `/keys/{public_id}` | destructive_cleanup_only | destructive | typescript, python, go, php, ruby | yes | not curated | SENDMUX_LIVE_E2E_MUTATIONS=1; E2E resource ownership registry | e2e-owned |

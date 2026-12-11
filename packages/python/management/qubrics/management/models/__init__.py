@@ -124,6 +124,8 @@ from qubrics.management.models.provider_usage import ProviderUsage
 from qubrics.management.models.provider_usage_item import ProviderUsageItem
 from qubrics.management.models.provider_usage_response import ProviderUsageResponse
 from qubrics.management.models.replace_mailbox_send_policy import ReplaceMailboxSendPolicy
+from qubrics.management.models.resource_limit_request import ResourceLimitRequest
+from qubrics.management.models.resource_limit_request_response import ResourceLimitRequestResponse
 from qubrics.management.models.resource_limit_snapshot import ResourceLimitSnapshot
 from qubrics.management.models.response_meta import ResponseMeta
 from qubrics.management.models.sending_account_limit_request import SendingAccountLimitRequest

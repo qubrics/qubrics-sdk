@@ -538,6 +538,17 @@ func (UnimplementedHandler) ManagementReplaceMailboxSendPolicy(ctx context.Conte
 	return r, ht.ErrNotImplemented
 }
 
+// ManagementRequestResourceLimitIncrease implements managementRequestResourceLimitIncrease operation.
+//
+// Asks for more room on one resource type, such as `mailboxes` or `webhooks`. Limits rise
+// automatically as usage nears them. Use this to get more ahead of time. Requires the create scope
+// for that resource.
+//
+// POST /limits/{resource_type}/request-increase
+func (UnimplementedHandler) ManagementRequestResourceLimitIncrease(ctx context.Context, params ManagementRequestResourceLimitIncreaseParams) (r ManagementRequestResourceLimitIncreaseRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ManagementRequestSendingAccountLimitIncrease implements managementRequestSendingAccountLimitIncrease operation.
 //
 // Creates a request to increase the number of custom or connected sending accounts allowed for the

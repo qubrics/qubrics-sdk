@@ -151,6 +151,8 @@ __all__ = [
     "ProviderUsageItem",
     "ProviderUsageResponse",
     "ReplaceMailboxSendPolicy",
+    "ResourceLimitRequest",
+    "ResourceLimitRequestResponse",
     "ResourceLimitSnapshot",
     "ResponseMeta",
     "SendingAccountLimitRequest",
@@ -331,6 +333,8 @@ from qubrics.management.models.provider_usage import ProviderUsage as ProviderUs
 from qubrics.management.models.provider_usage_item import ProviderUsageItem as ProviderUsageItem
 from qubrics.management.models.provider_usage_response import ProviderUsageResponse as ProviderUsageResponse
 from qubrics.management.models.replace_mailbox_send_policy import ReplaceMailboxSendPolicy as ReplaceMailboxSendPolicy
+from qubrics.management.models.resource_limit_request import ResourceLimitRequest as ResourceLimitRequest
+from qubrics.management.models.resource_limit_request_response import ResourceLimitRequestResponse as ResourceLimitRequestResponse
 from qubrics.management.models.resource_limit_snapshot import ResourceLimitSnapshot as ResourceLimitSnapshot
 from qubrics.management.models.response_meta import ResponseMeta as ResponseMeta
 from qubrics.management.models.sending_account_limit_request import SendingAccountLimitRequest as SendingAccountLimitRequest

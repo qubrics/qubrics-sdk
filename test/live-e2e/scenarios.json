@@ -3309,6 +3309,41 @@
       "mode": "update_restore",
       "risk": "mutation"
     },
+    "managementRequestResourceLimitIncrease": {
+      "adapters": {
+        "cli": true,
+        "mcp": null,
+        "sdk": [
+          "typescript",
+          "python",
+          "go",
+          "php",
+          "ruby"
+        ]
+      },
+      "assertions": [
+        "ok-envelope",
+        "request-id",
+        "mutation-result"
+      ],
+      "fixture": {
+        "body": "none",
+        "headers": [
+          "Idempotency-Key"
+        ],
+        "pathParams": [
+          "resource_type"
+        ],
+        "queryParams": [],
+        "resourceOwnership": "fixture"
+      },
+      "gates": [
+        "SENDMUX_LIVE_E2E_MUTATIONS=1",
+        "E2E resource ownership registry"
+      ],
+      "mode": "mutation_fixture",
+      "risk": "mutation"
+    },
     "managementRequestSendingAccountLimitIncrease": {
       "adapters": {
         "cli": true,

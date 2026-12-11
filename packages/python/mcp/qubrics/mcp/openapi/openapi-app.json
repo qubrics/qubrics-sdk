@@ -9098,6 +9098,45 @@
         ],
         "type": "object"
       },
+      "ResourceLimitRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "$ref": "#/components/schemas/ResourceLimitSnapshot"
+          },
+          "request_id": {
+            "example": "trir_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "ResourceLimitRequestResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SuccessEnvelope"
+          },
+          {
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/ResourceLimitRequest"
+              },
+              "meta": {
+                "$ref": "#/components/schemas/ResponseMeta"
+              }
+            },
+            "required": [
+              "data"
+            ],
+            "type": "object"
+          }
+        ],
+        "unevaluatedProperties": false
+      },
       "ResourceLimitSnapshot": {
         "additionalProperties": false,
         "properties": {
@@ -13089,6 +13128,108 @@
           "key.update"
         ],
         "x-qubrics-suspension-exempt": true
+      }
+    },
+    "/limits/{resource_type}/request-increase": {
+      "post": {
+        "description": "Asks for more room on one resource type, such as `mailboxes` or `webhooks`. Limits rise automatically as usage nears them. Use this to get more ahead of time. Requires the create scope for that resource.",
+        "operationId": "managementRequestResourceLimitIncrease",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource_type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "domains",
+                "mailboxes",
+                "sending_accounts",
+                "webhooks",
+                "api_keys",
+                "team_members"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "description": "Client-chosen unique key to safely retry the request. Cached for 24h per (team, endpoint, key). Different body with same key returns 409 idempotency_conflict.",
+              "example": "providers-create-20260525-001",
+              "maxLength": 255,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceLimitRequestResponse"
+                }
+              }
+            },
+            "description": "Request submitted"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "Unknown resource type"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "A request is already pending"
+          },
+          "422": {
+            "$ref": "#/components/responses/ApiErrorResponse",
+            "description": "The resource already has room to grow"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "oauth2": [
+              "domain.create"
+            ]
+          },
+          {
+            "oauth2": [
+              "mailbox.admin.create"
+            ]
+          },
+          {
+            "oauth2": [
+              "provider.create"
+            ]
+          },
+          {
+            "oauth2": [
+              "webhook.create"
+            ]
+          },
+          {
+            "oauth2": [
+              "key.create"
+            ]
+          },
+          {
+            "oauth2": [
+              "team.update"
+            ]
+          }
+        ],
+        "summary": "Request a resource limit increase",
+        "tags": [
+          "Billing"
+        ]
       }
     },
     "/mailbox-send-policies/{scope}/{public_id}": {
@@ -20934,7 +21075,7 @@
           },
           "403": {
             "$ref": "#/components/responses/ApiErrorResponse",
-            "description": "This team's sending account limit can't be raised by request"
+            "description": "Insufficient permissions"
           },
           "409": {
             "$ref": "#/components/responses/ApiErrorResponse",

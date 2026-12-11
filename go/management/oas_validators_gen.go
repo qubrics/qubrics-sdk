@@ -6054,6 +6054,57 @@ func (s *ManagementReplaceMailboxSendPolicyUnprocessableEntity) Validate() error
 	return nil
 }
 
+func (s *ManagementRequestResourceLimitIncreaseConflict) Validate() error {
+	alias := (*ApiErrorResponseHeaders)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *ManagementRequestResourceLimitIncreaseForbidden) Validate() error {
+	alias := (*ApiErrorResponseHeaders)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *ManagementRequestResourceLimitIncreaseNotFound) Validate() error {
+	alias := (*ApiErrorResponseHeaders)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s ManagementRequestResourceLimitIncreaseResourceType) Validate() error {
+	switch s {
+	case "domains":
+		return nil
+	case "mailboxes":
+		return nil
+	case "sending_accounts":
+		return nil
+	case "webhooks":
+		return nil
+	case "api_keys":
+		return nil
+	case "team_members":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
+func (s *ManagementRequestResourceLimitIncreaseUnprocessableEntity) Validate() error {
+	alias := (*ApiErrorResponseHeaders)(s)
+	if err := alias.Validate(); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (s *ManagementRequestSendingAccountLimitIncreaseConflict) Validate() error {
 	alias := (*ApiErrorResponseHeaders)(s)
 	if err := alias.Validate(); err != nil {
@@ -9897,6 +9948,72 @@ func (s *ReplaceMailboxSendPolicyPolicyRecipientsDeny) Validate() error {
 		return &validate.Error{Fields: failures}
 	}
 	return nil
+}
+
+func (s *ResourceLimitRequest) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Limit.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "limit",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s *ResourceLimitRequestResponse) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.Ok.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "ok",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "data",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
+func (s ResourceLimitRequestResponseOk) Validate() error {
+	switch s {
+	case true:
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *ResourceLimitSnapshot) Validate() error {

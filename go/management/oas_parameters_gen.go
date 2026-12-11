@@ -6300,6 +6300,152 @@ func decodeManagementReplaceMailboxSendPolicyParams(args [2]string, argsEscaped 
 	return params, nil
 }
 
+// ManagementRequestResourceLimitIncreaseParams is parameters of managementRequestResourceLimitIncrease operation.
+type ManagementRequestResourceLimitIncreaseParams struct {
+	ResourceType   ManagementRequestResourceLimitIncreaseResourceType
+	IdempotencyKey OptString
+}
+
+func unpackManagementRequestResourceLimitIncreaseParams(packed middleware.Parameters) (params ManagementRequestResourceLimitIncreaseParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "resource_type",
+			In:   "path",
+		}
+		params.ResourceType = packed[key].(ManagementRequestResourceLimitIncreaseResourceType)
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "Idempotency-Key",
+			In:   "header",
+		}
+		if v, ok := packed[key]; ok {
+			params.IdempotencyKey = v.(OptString)
+		}
+	}
+	return params
+}
+
+func decodeManagementRequestResourceLimitIncreaseParams(args [1]string, argsEscaped bool, r *http.Request) (params ManagementRequestResourceLimitIncreaseParams, _ error) {
+	h := uri.NewHeaderDecoder(r.Header)
+	// Decode path: resource_type.
+	if err := func() error {
+		param := args[0]
+		if argsEscaped {
+			unescaped, err := url.PathUnescape(args[0])
+			if err != nil {
+				return errors.Wrap(err, "unescape path")
+			}
+			param = unescaped
+		}
+		if len(param) > 0 {
+			d := uri.NewPathDecoder(uri.PathDecoderConfig{
+				Param:   "resource_type",
+				Value:   param,
+				Style:   uri.PathStyleSimple,
+				Explode: false,
+			})
+
+			if err := func() error {
+				val, err := d.DecodeValue()
+				if err != nil {
+					return err
+				}
+
+				c, err := conv.ToString(val)
+				if err != nil {
+					return err
+				}
+
+				params.ResourceType = ManagementRequestResourceLimitIncreaseResourceType(c)
+				return nil
+			}(); err != nil {
+				return err
+			}
+			if err := func() error {
+				if err := params.ResourceType.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return validate.ErrFieldRequired
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "resource_type",
+			In:   "path",
+			Err:  err,
+		}
+	}
+	// Decode header: Idempotency-Key.
+	if err := func() error {
+		cfg := uri.HeaderParameterDecodingConfig{
+			Name:    "Idempotency-Key",
+			Explode: false,
+		}
+		if err := h.HasParam(cfg); err == nil {
+			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotIdempotencyKeyVal string
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotIdempotencyKeyVal = c
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.IdempotencyKey.SetTo(paramsDotIdempotencyKeyVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.IdempotencyKey.Get(); ok {
+					if err := func() error {
+						if err := (validate.String{
+							MinLength:    0,
+							MinLengthSet: false,
+							MaxLength:    255,
+							MaxLengthSet: true,
+							Email:        false,
+							Hostname:     false,
+							Regex:        nil,
+						}).Validate(string(value)); err != nil {
+							return errors.Wrap(err, "string")
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "Idempotency-Key",
+			In:   "header",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // ManagementRequestSendingAccountLimitIncreaseParams is parameters of managementRequestSendingAccountLimitIncrease operation.
 type ManagementRequestSendingAccountLimitIncreaseParams struct {
 	IdempotencyKey OptString

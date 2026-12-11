@@ -4623,6 +4623,46 @@ export const operations = {
     "requiredKeyKind": "root",
     "surface": "management"
   },
+  managementRequestResourceLimitIncrease: {
+    "bodyKind": "none",
+    "command": "management:request-resource-limit-increase",
+    "description": "Request a resource limit increase",
+    "headerParams": [
+      {
+        "name": "Idempotency-Key",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    ],
+    "method": "post",
+    "operationId": "managementRequestResourceLimitIncrease",
+    "path": "/limits/{resource_type}/request-increase",
+    "pathParams": [
+      {
+        "name": "resource_type",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "domains",
+            "mailboxes",
+            "sending_accounts",
+            "webhooks",
+            "api_keys",
+            "team_members"
+          ]
+        }
+      }
+    ],
+    "queryParams": [],
+    "responseKind": "json",
+    "requestBodyRequired": false,
+    "requiredKeyKind": "root",
+    "surface": "management"
+  },
   managementRequestSendingAccountLimitIncrease: {
     "bodyKind": "none",
     "command": "management:request-sending-account-limit-increase",
