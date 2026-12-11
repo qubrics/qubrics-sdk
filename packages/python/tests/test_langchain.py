@@ -64,7 +64,8 @@ def test_all_tools_resolve_current_oauth_token(monkeypatch: Any) -> None:
     def request(
         _pool: Any, method: str, url: str, **kwargs: Any,
     ) -> urllib3.HTTPResponse:
-        requests.append((urlsplit(url).path, kwargs["headers"]["Authorization"]))
+        # The consumer cohort may pair this source with a published client on the old /api/v1 default.
+        requests.append((urlsplit(url).path.removeprefix("/api"), kwargs["headers"]["Authorization"]))
         payload: dict[str, Any] = {
             "ok": True,
             "meta": {"request_id": "req_aaaaaaaaaaaaaaaaaaaaaaaa"},
