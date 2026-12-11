@@ -1258,7 +1258,10 @@ jobs:
         run: node .publication-guard/scripts/publication-guard.mjs candidate --sha "$CANDIDATE_SHA"
 
       - name: Configure RubyGems trusted publishing credentials
-        uses: rubygems/configure-rubygems-credentials@762a4b77c3300434bb57c7ce80b20e36231927aa # v2.0.0
+        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          # RubyGems.org account that owns a new gem's first push through a pending trusted publisher; unset is ignored.
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
 
       - name: Publish Ruby packages to RubyGems
         run: pnpm publish:rubygems
