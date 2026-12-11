@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.1.1...ts-management-v3.2.0) (2026-12-11)
+
+
+### Features
+
+* **management:** request a resource limit increase ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([035ac35](https://github.com/qubrics/qubrics-sdk/commit/035ac35bbec8275cee4552e77d5f1a05b117d08f))
+
 ## [3.1.1](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.1.0...ts-management-v3.1.1) (2026-12-09)
 
 
