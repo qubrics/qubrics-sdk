@@ -1,0 +1,7 @@
+Welcome to Sendmux.
+Sendmux Team
+Thanks for using sendmux today
+SENDMUX keeps your inbox safe
+Powered by SendMux
+<p>Sendmux SES route</p>
+"from": "Sendmux <noreply@qubrics.com>"

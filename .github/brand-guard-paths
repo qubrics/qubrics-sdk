@@ -1,0 +1,8 @@
+# Brand guard scope: user-facing text. Git pathspecs, one per line.
+README.md
+**/README.md
+CHANGELOG.md
+**/CHANGELOG.md
+docs
+:(exclude)evidence/**
+:(exclude)test/**
