@@ -150,13 +150,13 @@ class DefaultApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Qubrics\Gateway\Model\Execute200Response|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\ValidateEmail429Response
+     * @return \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\UsageResponse|\Qubrics\Gateway\Model\SupplierOrderResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited
      */
     public function execute(
         \Qubrics\Gateway\Model\ExecuteRequest $execute_request,
         ?string $idempotency_key = null,
         string $contentType = self::contentTypes['execute'][0]
-    ): \Qubrics\Gateway\Model\Execute200Response|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\ValidateEmail429Response {
+    ): \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\UsageResponse|\Qubrics\Gateway\Model\SupplierOrderResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited {
         list($response) = $this->executeWithHttpInfo(
             $execute_request,
             $idempotency_key,
@@ -174,7 +174,7 @@ class DefaultApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Qubrics\Gateway\Model\Execute200Response|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ValidateEmail429Response|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\UsageResponse|\Qubrics\Gateway\Model\SupplierOrderResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited, HTTP status code, HTTP response headers (array of strings)
      */
     public function executeWithHttpInfo(
         \Qubrics\Gateway\Model\ExecuteRequest $execute_request,
@@ -2172,13 +2172,13 @@ class DefaultApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\ValidateEmail429Response
+     * @return \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited
      */
     public function validateEmail(
         \Qubrics\Gateway\Model\ValidateEmailRequest $validate_email_request,
         ?string $idempotency_key = null,
         string $contentType = self::contentTypes['validateEmail'][0]
-    ): \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\ValidateEmail429Response {
+    ): \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited {
         list($response) = $this->validateEmailWithHttpInfo(
             $validate_email_request,
             $idempotency_key,
@@ -2196,7 +2196,7 @@ class DefaultApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array of \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ValidateEmail429Response|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Qubrics\Gateway\Model\ValidationResponse|\Qubrics\Gateway\Model\ErrorResponse|\Qubrics\Gateway\Model\PaymentRequired|\Qubrics\Gateway\Model\TeamRateLimited|\Qubrics\Gateway\Model\SupplierRateLimited, HTTP status code, HTTP response headers (array of strings)
      */
     public function validateEmailWithHttpInfo(
         \Qubrics\Gateway\Model\ValidateEmailRequest $validate_email_request,

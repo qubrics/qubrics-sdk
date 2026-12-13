@@ -341,6 +341,10 @@ function markResponseUnion(operation, status, models, label) {
   const type = models.map((model) => `\\Qubrics\\Gateway\\Model\\${model}`).join("|");
   response["x-sendmux-response-union-type"] = type;
   if (status === "200") operation["x-sendmux-response-union-type"] = type;
+  // The method's declared return type must name every model the response handler can return.
+  const returnModels = Object.values(operation.responses).flatMap((item) => item["x-sendmux-response-union-type"]?.split("|")
+    ?? [item.content?.["application/json"]?.schema?.$ref?.split("/").at(-1)].filter(Boolean).map((model) => `\\Qubrics\\Gateway\\Model\\${model}`));
+  operation["x-sendmux-response-return-type"] = [...new Set(returnModels)].join("|");
 }
 
 function prepareAttachmentUnion(document) {
