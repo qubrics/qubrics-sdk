@@ -1,0 +1,16 @@
+npx -y sendmux-mcp
+import { createClient } from "@sendmux/sdk";
+https://api.sendmux.ai/v1/emails
+Subscribe to the sendmux.test event
+"sendmux_message_id": null
+SENDMUX_TRANSACTIONAL_API_KEY
+const config: SendmuxFeedbackConfig = getSendmuxConfig();
+X-Sendmux-Signature: sha256=abc
+Qubrics (formerly Sendmux) is the new name.
+Sendmux is now Qubrics.
+pip install langchain-sendmux
+namespace: sendmux-system
+"name": "sendmux",
+const u = sendmuxSkillUrl();
+use sendmux::SendingClient;
+Run `sendmux login` to sign in.

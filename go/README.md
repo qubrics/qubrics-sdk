@@ -204,7 +204,7 @@ The v1, v2 and v3 tags remain available under their existing paths. Existing `SE
 
 `sendmux.ai/go/v3` is a new major module. Version 2 (`sendmux.ai/go/v2`, last release `go/v2.0.0`) and version 1 (`sendmux.ai/go`, last release `go/v1.6.1`) keep working unchanged and are not retracted. Every type name, constant, constructor and method of v2.0.0 still compiles in v3.0.0: the names the regenerated packages no longer emit are declared as deprecated aliases and shims in `mailbox/deprecated_aliases.go` and `management/deprecated_aliases.go`. Beyond the import path, the two changes in steps 2 and 3 can stop existing code from compiling in v3.0.0. The agent-email API update below adds a further response-type change.
 
-1. Require the v3 module and change every Sendmux import in the same commit, then run `go mod tidy` to drop the v2 requirement:
+1. Require the v3 module and change every `sendmux.ai/go/v2` import in the same commit, then run `go mod tidy` to drop the v2 requirement:
 
    ```sh
    go get sendmux.ai/go/v3@v3.0.0
