@@ -1,5 +1,22 @@
 # Changelog
 
+## [4.0.2](https://github.com/qubrics/qubrics-sdk/compare/python-mailbox-v4.0.1...python-mailbox-v4.0.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **core:** accept smx_int_ keys on Mailbox and Sending clients and the CLI ([#490](https://github.com/qubrics/qubrics-sdk/issues/490)) ([00f3623](https://github.com/qubrics/qubrics-sdk/commit/00f3623d5c2acfadc3ac0cb4f4a7eb47fa848200)), closes [#468](https://github.com/qubrics/qubrics-sdk/issues/468)
+
+
+### Reverts
+
+* "docs: regenerate SDKs for the attachment content_type description" ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([#509](https://github.com/qubrics/qubrics-sdk/issues/509)) ([aa06ee7](https://github.com/qubrics/qubrics-sdk/commit/aa06ee72cf37eff129e908992f9a2d1e533afa16))
+
+
+### Documentation
+
+* regenerate SDKs for the attachment content_type description from qubrics/docs 7f34ccf ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([8408ef9](https://github.com/qubrics/qubrics-sdk/commit/8408ef95c2713d34fea327cd9b51c95dd5f5552c))
+
 ## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/python-mailbox-v4.0.0...python-mailbox-v4.0.1) (2026-12-09)
 
 
