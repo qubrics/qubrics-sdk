@@ -97,7 +97,7 @@ def build_contract() -> dict[str, Any]:
             "provenance": {
                 "sources": source_hashes(),
                 "build_inputs": {
-                    "pyproject.toml": hashlib.sha256((PACKAGE_DIR.parents[1] / "pyproject.toml").read_bytes()).hexdigest(),
+                    "pyproject.toml": hashlib.sha256(versionless_pyproject()).hexdigest(),
                     "scripts/mcp-conformance-required-checks.json": hashlib.sha256((repository_root / "scripts/mcp-conformance-required-checks.json").read_bytes()).hexdigest(),
                 },
                 "runtime": {name: version(name) for name in ("fastmcp", "mcp")},
@@ -140,8 +140,13 @@ def build_contract() -> dict[str, Any]:
     )
 
 
+def render_contract() -> str:
+    # ensure_ascii=False matches JSON.stringify, so release-please extra-files can bump package.version in place.
+    return f"{json.dumps(build_contract(), indent=2, sort_keys=True, ensure_ascii=False)}\n"
+
+
 def write_contract() -> None:
-    CONTRACT_PATH.write_text(f"{json.dumps(build_contract(), indent=2, sort_keys=True)}\n")
+    CONTRACT_PATH.write_text(render_contract(), encoding="utf-8")
 
 
 def schema_maximum(schema: dict[str, Any]) -> int | None:
@@ -175,6 +180,12 @@ def load_contract() -> dict[str, Any]:
     return contract
 
 
+def versionless_pyproject() -> bytes:
+    # The release version is pinned by package.version; leaving it out of this hash lets release-please bump it alone.
+    text = (PACKAGE_DIR.parents[1] / "pyproject.toml").read_text()
+    return text.replace(f'version = "{read_project_version()}"\n', "", 1).encode()
+
+
 def read_project_version() -> str:
     in_project = False
     for line in (PACKAGE_DIR.parents[1] / "pyproject.toml").read_text().splitlines():
@@ -190,6 +201,9 @@ def normalise(value: Any) -> Any:
         return {key: normalise(child) for key, child in sorted(value.items())}
     if isinstance(value, list):
         return [normalise(child) for child in value]
+    if isinstance(value, float) and value.is_integer():
+        # JSON.stringify writes 1.0 as 1; matching it keeps release-please rewrites byte-identical.
+        return int(value)
     return value
 
 
@@ -198,8 +212,7 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     arguments = parser.parse_args()
     if arguments.check:
-        expected = f"{json.dumps(build_contract(), indent=2, sort_keys=True)}\n"
-        if CONTRACT_PATH.read_text() != expected:
+        if CONTRACT_PATH.read_text(encoding="utf-8") != render_contract():
             raise SystemExit("MCP contract is stale; regenerate it from the package factory")
     else:
         write_contract()

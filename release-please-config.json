@@ -185,6 +185,16 @@
           "type": "json",
           "path": "server.json",
           "jsonpath": "$.packages[?(@.registryType==\"pypi\" && @.identifier==\"qubrics-mcp\")].version"
+        },
+        {
+          "type": "json",
+          "path": "server.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "qubrics/mcp/mcp-contract.json",
+          "jsonpath": "$.package.version"
         }
       ],
       "exclude-paths": [
