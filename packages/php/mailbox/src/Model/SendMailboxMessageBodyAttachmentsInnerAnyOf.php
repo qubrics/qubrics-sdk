@@ -327,7 +327,7 @@ class SendMailboxMessageBodyAttachmentsInnerAnyOf implements ModelInterface, Arr
     /**
      * Sets content_type
      *
-     * @param string $content_type content_type
+     * @param string $content_type Bare media type in `type/subtype` form, such as `application/pdf`, up to 255 characters. Parameters such as `; charset=utf-8` are rejected with 422 `validation_error`.
      *
      * @return $this
      */
