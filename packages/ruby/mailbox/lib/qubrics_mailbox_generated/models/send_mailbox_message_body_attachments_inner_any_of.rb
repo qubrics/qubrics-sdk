@@ -18,6 +18,7 @@ module Qubrics::Mailbox::Generated
     # Base64-encoded content for small inline attachments. Use /mailbox/attachments:upload for larger files.
     attr_accessor :content
 
+    # Bare media type in `type/subtype` form, such as `application/pdf`, up to 255 characters. Parameters such as `; charset=utf-8` are rejected with 422 `validation_error`.
     attr_accessor :content_type
 
     attr_accessor :filename
