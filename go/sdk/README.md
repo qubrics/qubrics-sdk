@@ -24,8 +24,8 @@ import (
 
 | Surface | Import path | API key |
 | --- | --- | --- |
-| Sending | `qubrics.com/go/v5/sending` | `smx_mbx_*` or owner-approved `smx_agent_*` |
-| Mailbox | `qubrics.com/go/v5/mailbox` | `smx_mbx_*` or `smx_agent_*` |
+| Sending | `qubrics.com/go/v5/sending` | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` |
+| Mailbox | `qubrics.com/go/v5/mailbox` | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` |
 | Management | `qubrics.com/go/v5/management` | `smx_root_*` |
 | Core helpers | `qubrics.com/go/v5/core` | n/a |
 

@@ -534,6 +534,19 @@ try {
     })), [{ method: "GET", url: route, authorization: `Bearer ${key}`, body: "" }],
     "connection check must make one authenticated GET without a mailbox selector or body");
   }
+  assertCliSuccess(await runCli(["profiles:set", "int", "--api-key", createdKeySecret]), "save an smx_int_ profile");
+  for (const [surface, route] of [["mailbox", "/mailbox/connection"], ["sending", "/me"]]) {
+    for (const [source, args, env] of [
+      ["QUBRICS_API_KEY", [], { QUBRICS_API_KEY: createdKeySecret }],
+      ["profile", ["--profile", "int"], {}],
+    ]) {
+      const before = serverState.requests.length;
+      const result = await runCli([`${surface}:get-connection`, ...args, "--base-url", baseUrl, "--json"], env);
+      assertCliSuccess(result, `${surface} connection check with an smx_int_ key from ${source}`);
+      assertDeepEqual(serverState.requests.slice(before).map((request) => [request.url, request.headers.authorization]),
+        [[route, `Bearer ${createdKeySecret}`]], `${surface} must send an smx_int_ key from ${source} as the bearer token`);
+    }
+  }
   const jsonResult = await runCli([
     "mailbox:messages:list",
     "--api-key",

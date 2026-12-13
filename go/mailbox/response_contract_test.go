@@ -63,3 +63,23 @@ func TestListResponseMetadataContracts(t *testing.T) {
 		}
 	})
 }
+
+func TestIntegrationKeyIsSentAsBearer(t *testing.T) {
+	var received string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		received = r.Header.Get("Authorization")
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer server.Close()
+	client, err := mailbox.New("smx_int_test", mailbox.WithBaseURL(server.URL))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, _ = client.MailboxGetConnection(context.Background(), mailbox.MailboxGetConnectionParams{})
+	if received != "Bearer smx_int_test" {
+		t.Fatalf("authorization=%q", received)
+	}
+	if _, err := mailbox.New("smx_root_test"); err == nil {
+		t.Fatal("mailbox client accepted a root key")
+	}
+}

@@ -74,6 +74,7 @@ module Qubrics
 
       def self.compatible_surface?(api_key, actual, expected_surface)
         return true if actual == expected_surface
+        return true if api_key.start_with?(INTEGRATION_PREFIX)
         return true if expected_surface == ApiKeySurface::SENDING &&
                        (api_key.start_with?(MAILBOX_PREFIX) || api_key.start_with?(AGENT_PREFIX))
         return true if expected_surface == ApiKeySurface::MAILBOX && actual == ApiKeySurface::MAILBOX

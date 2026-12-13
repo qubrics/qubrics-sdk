@@ -7,7 +7,8 @@ import { SendmuxApiError } from "./errors.js";
 export function assertApiKeyKind(apiKey: string, expected?: ApiKeyKind): ApiKeyKind {
   const isMailboxKey = apiKey.startsWith("smx_mbx_");
   const isAgentToken = apiKey.startsWith("smx_agent_");
-  const isTeamKey = apiKey.startsWith("smx_root_") || apiKey.startsWith("smx_int_");
+  const isIntegrationKey = apiKey.startsWith("smx_int_");
+  const isTeamKey = apiKey.startsWith("smx_root_") || isIntegrationKey;
   const actual = isMailboxKey || isAgentToken ? "mailbox" : isTeamKey ? "root" : undefined;
 
   if (!actual) {
@@ -17,6 +18,7 @@ export function assertApiKeyKind(apiKey: string, expected?: ApiKeyKind): ApiKeyK
   const isCompatible =
     !expected ||
     actual === expected ||
+    isIntegrationKey ||
     (expected === "sending" && (isMailboxKey || isAgentToken)) ||
     (expected === "mailbox" && actual === "mailbox");
 

@@ -30,13 +30,13 @@ def validate_api_key(api_key: str, *, surface: ApiKeySurface) -> None:
         return
 
     if surface == "mailbox":
-        if not (api_key.startswith("smx_mbx_") or api_key.startswith("smx_agent_")):
-            raise ValueError("Expected a smx_mbx_ or smx_agent_ API key for the mailbox surface")
+        if not api_key.startswith(("smx_mbx_", "smx_agent_", "smx_int_")):
+            raise ValueError("Expected a smx_mbx_, smx_int_ or smx_agent_ API key for the mailbox surface")
         return
 
     if surface == "sending":
-        if not (api_key.startswith("smx_mbx_") or api_key.startswith("smx_agent_")):
-            raise ValueError("Expected a smx_mbx_ or owner-approved smx_agent_ API key for the sending surface")
+        if not api_key.startswith(("smx_mbx_", "smx_agent_", "smx_int_")):
+            raise ValueError("Expected a smx_mbx_, smx_int_ or owner-approved smx_agent_ API key for the sending surface")
         return
 
     raise ValueError(f"Unknown Qubrics API key surface: {surface}")
