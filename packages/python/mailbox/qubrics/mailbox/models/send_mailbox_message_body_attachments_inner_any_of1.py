@@ -28,7 +28,7 @@ class SendMailboxMessageBodyAttachmentsInnerAnyOf1(BaseModel):
     SendMailboxMessageBodyAttachmentsInnerAnyOf1
     """ # noqa: E501
     blob_id: StrictStr = Field(description="Blob ID returned by /mailbox/attachments:upload.")
-    content_type: StrictStr = Field(description="Bare media type in `type/subtype` form, such as `application/pdf`, up to 255 characters. Parameters such as `; charset=utf-8` are rejected with 422 `validation_error`.")
+    content_type: StrictStr
     filename: StrictStr
     __properties: ClassVar[List[str]] = ["blob_id", "content_type", "filename"]
 
