@@ -30,7 +30,7 @@
   ],
   "provenance": {
     "build_inputs": {
-      "pyproject.toml": "39d7f5a6ce339854d7756eb179bed1dcdae8c2e0ec9991a687db157b6f68a552",
+      "pyproject.toml": "6f735dab06cc5928f68b66b85acb04dde4440cfd6611341523084193dfafd7fe",
       "scripts/mcp-conformance-required-checks.json": "c82a24f9f893f69c45ab31949e4089f80836230e913d95ca7a05f5933cb788e4"
     },
     "certified_protocols": "scripts/mcp-conformance-required-checks.json",
