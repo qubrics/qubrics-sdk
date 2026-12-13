@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.1.2](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.1.1...ts-mailbox-v3.1.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **core:** accept smx_int_ keys on Mailbox and Sending clients and the CLI ([#490](https://github.com/qubrics/qubrics-sdk/issues/490)) ([00f3623](https://github.com/qubrics/qubrics-sdk/commit/00f3623d5c2acfadc3ac0cb4f4a7eb47fa848200)), closes [#468](https://github.com/qubrics/qubrics-sdk/issues/468)
+
+
+### Reverts
+
+* "docs: regenerate SDKs for the attachment content_type description" ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([#509](https://github.com/qubrics/qubrics-sdk/issues/509)) ([aa06ee7](https://github.com/qubrics/qubrics-sdk/commit/aa06ee72cf37eff129e908992f9a2d1e533afa16))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.1.2
+
 ## [3.1.1](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.1.0...ts-mailbox-v3.1.1) (2026-12-09)
 
 

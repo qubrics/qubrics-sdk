@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.3](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.2...ts-ai-sdk-v1.0.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* accept smx_int_ keys on Mailbox and Sending in Rust, MCP, AI SDK and LangChain ([#493](https://github.com/qubrics/qubrics-sdk/issues/493)) ([43e405a](https://github.com/qubrics/qubrics-sdk/commit/43e405a02bef470853d1f9a418fc9494901619ca)), closes [#492](https://github.com/qubrics/qubrics-sdk/issues/492)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/mailbox bumped to 3.1.2
+    * @qubrics/sending bumped to 2.0.3
+
 ## [1.0.2](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.1...ts-ai-sdk-v1.0.2) (2026-12-09)
 
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.2.1](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.0...ts-cli-v2.2.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **core:** accept smx_int_ keys on Mailbox and Sending clients and the CLI ([#490](https://github.com/qubrics/qubrics-sdk/issues/490)) ([00f3623](https://github.com/qubrics/qubrics-sdk/commit/00f3623d5c2acfadc3ac0cb4f4a7eb47fa848200)), closes [#468](https://github.com/qubrics/qubrics-sdk/issues/468)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.3
+
 ## [2.2.0](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.1.0...ts-cli-v2.2.0) (2026-12-11)
 
 
