@@ -17033,11 +17033,9 @@ func (s *SendMailboxMessageBody) SetTo(val []MailboxAddress) {
 type SendMailboxMessageBodyAttachmentsItem struct {
 	// Base64-encoded content for small inline attachments. Use /mailbox/attachments:upload for larger
 	// files.
-	Content OptString `json:"content"`
-	// Bare media type in `type/subtype` form, such as `application/pdf`, up to 255 characters.
-	// Parameters such as `; charset=utf-8` are rejected with 422 `validation_error`.
-	ContentType string `json:"content_type"`
-	Filename    string `json:"filename"`
+	Content     OptString `json:"content"`
+	ContentType string    `json:"content_type"`
+	Filename    string    `json:"filename"`
 	// Blob ID returned by /mailbox/attachments:upload.
 	BlobID OptString `json:"blob_id"`
 }
