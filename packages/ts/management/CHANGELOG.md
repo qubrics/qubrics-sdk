@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.2.1](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.2.0...ts-management-v3.2.1) (2026-12-13)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.1.2
+
 ## [3.2.0](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.1.1...ts-management-v3.2.0) (2026-12-11)
 
 
