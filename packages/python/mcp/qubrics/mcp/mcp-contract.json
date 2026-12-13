@@ -30,7 +30,7 @@
   ],
   "provenance": {
     "build_inputs": {
-      "pyproject.toml": "16fbf43c22ff2bb712a3a1d2407a54098af2f830e72786904022915d1333e521",
+      "pyproject.toml": "6fa30d25fa1cf671de8fbd678f74c3f23794fa1d24a01dc5a20e4cf05d4f99d7",
       "scripts/mcp-conformance-required-checks.json": "c82a24f9f893f69c45ab31949e4089f80836230e913d95ca7a05f5933cb788e4"
     },
     "certified_protocols": "scripts/mcp-conformance-required-checks.json",
@@ -46,7 +46,7 @@
       "a2a.py": "87a24d9099cb6d2c5d3fba9234f338d300d5c75a1b271b195fc8217c8ad45885",
       "cli.py": "7d38a9704eff170b983d4239e380a3c2a08cbff36226370c3a2098c96b51ad5a",
       "config.py": "a69059776df6c5d980abdb3d5306a377e9820e23597616f41ed05b3219796230",
-      "contract.py": "253737af5185f68d4059ca83a3dfe8c9710bcae1ea6a2c7ff0aeac949cb7b6fc",
+      "contract.py": "c017f42e85e2d0dbde57620d6b674680037bcc31ff7d1fd8af2ebff4d5f14d18",
       "curation.py": "0d5843d4bd793dd47e08655aebbc8719e4aa56090f690439b6c40ca40406c3cb",
       "hosted.py": "db87492b06ac24aabdad9e8470fc02614cb6ca4f4308ab63490d4b408f150dd4",
       "hosted_auth.py": "fcde289c6e4713413c631bfabff0ccc49847efd28da39cb55da43877805de3f0",
@@ -303,8 +303,8 @@
               },
               "max_body_chars": {
                 "description": "Maximum body characters per message before truncation.",
-                "maximum": 1000000.0,
-                "minimum": 1.0,
+                "maximum": 1000000,
+                "minimum": 1,
                 "type": "integer"
               },
               "part": {
@@ -1474,13 +1474,13 @@
               },
               "expected_revision": {
                 "description": "Exact saved content revision.",
-                "exclusiveMinimum": 0.0,
+                "exclusiveMinimum": 0,
                 "type": "integer"
               },
               "expected_schedule_version": {
                 "description": "Current schedule version; stale requests return conflict. Repeating the last identical request returns its current result.",
-                "maximum": 2147483647.0,
-                "minimum": 0.0,
+                "maximum": 2147483647,
+                "minimum": 0,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -1574,8 +1574,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -1757,12 +1757,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -1937,12 +1937,12 @@
               },
               "max_size_bytes": {
                 "description": "Maximum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "min_size_bytes": {
                 "description": "Minimum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "not_keyword": {
@@ -2104,8 +2104,8 @@
                     },
                     "size_bytes": {
                       "description": "Attachment size in bytes; verified when saved.",
-                      "maximum": 7500000.0,
-                      "minimum": 0.0,
+                      "maximum": 7500000,
+                      "minimum": 0,
                       "type": "integer"
                     }
                   },
@@ -2389,8 +2389,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -2572,12 +2572,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -3015,8 +3015,8 @@
               },
               "max_bytes": {
                 "description": "Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.",
-                "maximum": 1048576.0,
-                "minimum": 1.0,
+                "maximum": 1048576,
+                "minimum": 1,
                 "type": "integer"
               },
               "message_id": {
@@ -3185,8 +3185,8 @@
               },
               "limit": {
                 "description": "Maximum change records to return (default 50, max 500).",
-                "maximum": 500.0,
-                "minimum": 1.0,
+                "maximum": 500,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -3993,8 +3993,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -4176,12 +4176,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -4871,7 +4871,7 @@
                             "type": "string"
                           },
                           "in_reply_to": {
-                            "description": "`In-Reply-To` header values, with the surrounding angle brackets removed \u2014 the message this one replies to. Empty when the message is not a reply.",
+                            "description": "`In-Reply-To` header values, with the surrounding angle brackets removed — the message this one replies to. Empty when the message is not a reply.",
                             "example": [
                               "20260918.0009@example.com"
                             ],
@@ -4915,7 +4915,7 @@
                             ]
                           },
                           "references": {
-                            "description": "`References` header values, with the surrounding angle brackets removed \u2014 the ancestor chain of this message, oldest first. Empty when the message starts a conversation.",
+                            "description": "`References` header values, with the surrounding angle brackets removed — the ancestor chain of this message, oldest first. Empty when the message starts a conversation.",
                             "example": [
                               "20260917.0001@example.com",
                               "20260918.0009@example.com"
@@ -6340,8 +6340,8 @@
               },
               "max_body_chars": {
                 "description": "Maximum body characters to return before truncation.",
-                "maximum": 1000000.0,
-                "minimum": 1.0,
+                "maximum": 1000000,
+                "minimum": 1,
                 "type": "integer"
               },
               "message_id": {
@@ -6549,8 +6549,8 @@
               },
               "max_body_chars": {
                 "description": "Maximum body characters to return before truncation.",
-                "maximum": 1000000.0,
-                "minimum": 1.0,
+                "maximum": 1000000,
+                "minimum": 1,
                 "type": "integer"
               },
               "message_id": {
@@ -7129,8 +7129,8 @@
               },
               "limit": {
                 "description": "Page size; default 50, maximum 100.",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -7212,8 +7212,8 @@
                                   },
                                   "size_bytes": {
                                     "description": "Attachment size in bytes; verified when saved.",
-                                    "maximum": 7500000.0,
-                                    "minimum": 0.0,
+                                    "maximum": 7500000,
+                                    "minimum": 0,
                                     "type": "integer"
                                   }
                                 },
@@ -7395,12 +7395,12 @@
                             },
                             "revision": {
                               "description": "Current draft revision.",
-                              "exclusiveMinimum": 0.0,
+                              "exclusiveMinimum": 0,
                               "type": "integer"
                             },
                             "schedule_version": {
                               "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                              "minimum": 0.0,
+                              "minimum": 0,
                               "type": "integer"
                             },
                             "scheduled_for": {
@@ -7540,13 +7540,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -7706,8 +7706,8 @@
               },
               "limit": {
                 "description": "Maximum results (default 50).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "q": {
@@ -7830,13 +7830,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -8048,7 +8048,7 @@
                 "type": "string"
               },
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "folder_id": {
@@ -8081,8 +8081,8 @@
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -8091,12 +8091,12 @@
               },
               "max_size_bytes": {
                 "description": "Maximum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "min_size_bytes": {
                 "description": "Minimum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "not_keyword": {
@@ -8508,13 +8508,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -8916,7 +8916,7 @@
                 "type": "string"
               },
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "folder_id": {
@@ -8933,8 +8933,8 @@
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -9804,8 +9804,8 @@
               },
               "max_bytes": {
                 "description": "Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.",
-                "maximum": 1048576.0,
-                "minimum": 1.0,
+                "maximum": 1048576,
+                "minimum": 1,
                 "type": "integer"
               },
               "message_id": {
@@ -10014,8 +10014,8 @@
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -10024,7 +10024,7 @@
               },
               "max_size_bytes": {
                 "description": "Maximum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "message_ids": {
@@ -10033,7 +10033,7 @@
               },
               "min_size_bytes": {
                 "description": "Minimum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "not_keyword": {
@@ -10194,13 +10194,13 @@
               },
               "expected_revision": {
                 "description": "Exact saved revision to send. A stale revision returns conflict.",
-                "exclusiveMinimum": 0.0,
+                "exclusiveMinimum": 0,
                 "type": "integer"
               },
               "expected_schedule_version": {
                 "description": "Current schedule version. Required for scheduling and after cancelling a schedule.",
-                "maximum": 2147483647.0,
-                "minimum": 0.0,
+                "maximum": 2147483647,
+                "minimum": 0,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -10289,8 +10289,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -10472,12 +10472,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -10952,8 +10952,8 @@
                     },
                     "size_bytes": {
                       "description": "Attachment size in bytes; verified when saved.",
-                      "maximum": 7500000.0,
-                      "minimum": 0.0,
+                      "maximum": 7500000,
+                      "minimum": 0,
                       "type": "integer"
                     }
                   },
@@ -11037,7 +11037,7 @@
               },
               "expected_revision": {
                 "description": "The revision that was reviewed; a stale value returns conflict.",
-                "exclusiveMinimum": 0.0,
+                "exclusiveMinimum": 0,
                 "type": "integer"
               },
               "from": {
@@ -11216,8 +11216,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -11399,12 +11399,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -12521,8 +12521,8 @@
               },
               "max_body_chars": {
                 "description": "Maximum body characters per message before truncation.",
-                "maximum": 1000000.0,
-                "minimum": 1.0,
+                "maximum": 1000000,
+                "minimum": 1,
                 "type": "integer"
               },
               "part": {
@@ -13692,13 +13692,13 @@
               },
               "expected_revision": {
                 "description": "Exact saved content revision.",
-                "exclusiveMinimum": 0.0,
+                "exclusiveMinimum": 0,
                 "type": "integer"
               },
               "expected_schedule_version": {
                 "description": "Current schedule version; stale requests return conflict. Repeating the last identical request returns its current result.",
-                "maximum": 2147483647.0,
-                "minimum": 0.0,
+                "maximum": 2147483647,
+                "minimum": 0,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -13792,8 +13792,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -13975,12 +13975,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -14155,12 +14155,12 @@
               },
               "max_size_bytes": {
                 "description": "Maximum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "min_size_bytes": {
                 "description": "Minimum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "not_keyword": {
@@ -14322,8 +14322,8 @@
                     },
                     "size_bytes": {
                       "description": "Attachment size in bytes; verified when saved.",
-                      "maximum": 7500000.0,
-                      "minimum": 0.0,
+                      "maximum": 7500000,
+                      "minimum": 0,
                       "type": "integer"
                     }
                   },
@@ -14607,8 +14607,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -14790,12 +14790,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -15233,8 +15233,8 @@
               },
               "max_bytes": {
                 "description": "Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.",
-                "maximum": 1048576.0,
-                "minimum": 1.0,
+                "maximum": 1048576,
+                "minimum": 1,
                 "type": "integer"
               },
               "message_id": {
@@ -15403,8 +15403,8 @@
               },
               "limit": {
                 "description": "Maximum change records to return (default 50, max 500).",
-                "maximum": 500.0,
-                "minimum": 1.0,
+                "maximum": 500,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -16211,8 +16211,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -16394,12 +16394,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -17089,7 +17089,7 @@
                             "type": "string"
                           },
                           "in_reply_to": {
-                            "description": "`In-Reply-To` header values, with the surrounding angle brackets removed \u2014 the message this one replies to. Empty when the message is not a reply.",
+                            "description": "`In-Reply-To` header values, with the surrounding angle brackets removed — the message this one replies to. Empty when the message is not a reply.",
                             "example": [
                               "20260918.0009@example.com"
                             ],
@@ -17133,7 +17133,7 @@
                             ]
                           },
                           "references": {
-                            "description": "`References` header values, with the surrounding angle brackets removed \u2014 the ancestor chain of this message, oldest first. Empty when the message starts a conversation.",
+                            "description": "`References` header values, with the surrounding angle brackets removed — the ancestor chain of this message, oldest first. Empty when the message starts a conversation.",
                             "example": [
                               "20260917.0001@example.com",
                               "20260918.0009@example.com"
@@ -18558,8 +18558,8 @@
               },
               "max_body_chars": {
                 "description": "Maximum body characters to return before truncation.",
-                "maximum": 1000000.0,
-                "minimum": 1.0,
+                "maximum": 1000000,
+                "minimum": 1,
                 "type": "integer"
               },
               "message_id": {
@@ -18767,8 +18767,8 @@
               },
               "max_body_chars": {
                 "description": "Maximum body characters to return before truncation.",
-                "maximum": 1000000.0,
-                "minimum": 1.0,
+                "maximum": 1000000,
+                "minimum": 1,
                 "type": "integer"
               },
               "message_id": {
@@ -19347,8 +19347,8 @@
               },
               "limit": {
                 "description": "Page size; default 50, maximum 100.",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -19430,8 +19430,8 @@
                                   },
                                   "size_bytes": {
                                     "description": "Attachment size in bytes; verified when saved.",
-                                    "maximum": 7500000.0,
-                                    "minimum": 0.0,
+                                    "maximum": 7500000,
+                                    "minimum": 0,
                                     "type": "integer"
                                   }
                                 },
@@ -19613,12 +19613,12 @@
                             },
                             "revision": {
                               "description": "Current draft revision.",
-                              "exclusiveMinimum": 0.0,
+                              "exclusiveMinimum": 0,
                               "type": "integer"
                             },
                             "schedule_version": {
                               "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                              "minimum": 0.0,
+                              "minimum": 0,
                               "type": "integer"
                             },
                             "scheduled_for": {
@@ -19758,13 +19758,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -19924,8 +19924,8 @@
               },
               "limit": {
                 "description": "Maximum results (default 50).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "q": {
@@ -20048,13 +20048,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -20266,7 +20266,7 @@
                 "type": "string"
               },
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "folder_id": {
@@ -20299,8 +20299,8 @@
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -20309,12 +20309,12 @@
               },
               "max_size_bytes": {
                 "description": "Maximum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "min_size_bytes": {
                 "description": "Minimum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "not_keyword": {
@@ -20726,13 +20726,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -21134,7 +21134,7 @@
                 "type": "string"
               },
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "folder_id": {
@@ -21151,8 +21151,8 @@
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -22022,8 +22022,8 @@
               },
               "max_bytes": {
                 "description": "Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.",
-                "maximum": 1048576.0,
-                "minimum": 1.0,
+                "maximum": 1048576,
+                "minimum": 1,
                 "type": "integer"
               },
               "message_id": {
@@ -22232,8 +22232,8 @@
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100).",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -22242,7 +22242,7 @@
               },
               "max_size_bytes": {
                 "description": "Maximum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "message_ids": {
@@ -22251,7 +22251,7 @@
               },
               "min_size_bytes": {
                 "description": "Minimum message size in bytes.",
-                "minimum": 0.0,
+                "minimum": 0,
                 "type": "integer"
               },
               "not_keyword": {
@@ -22412,13 +22412,13 @@
               },
               "expected_revision": {
                 "description": "Exact saved revision to send. A stale revision returns conflict.",
-                "exclusiveMinimum": 0.0,
+                "exclusiveMinimum": 0,
                 "type": "integer"
               },
               "expected_schedule_version": {
                 "description": "Current schedule version. Required for scheduling and after cancelling a schedule.",
-                "maximum": 2147483647.0,
-                "minimum": 0.0,
+                "maximum": 2147483647,
+                "minimum": 0,
                 "type": "integer"
               },
               "mailbox_id": {
@@ -22507,8 +22507,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -22690,12 +22690,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -23170,8 +23170,8 @@
                     },
                     "size_bytes": {
                       "description": "Attachment size in bytes; verified when saved.",
-                      "maximum": 7500000.0,
-                      "minimum": 0.0,
+                      "maximum": 7500000,
+                      "minimum": 0,
                       "type": "integer"
                     }
                   },
@@ -23255,7 +23255,7 @@
               },
               "expected_revision": {
                 "description": "The revision that was reviewed; a stale value returns conflict.",
-                "exclusiveMinimum": 0.0,
+                "exclusiveMinimum": 0,
                 "type": "integer"
               },
               "from": {
@@ -23434,8 +23434,8 @@
                                 },
                                 "size_bytes": {
                                   "description": "Attachment size in bytes; verified when saved.",
-                                  "maximum": 7500000.0,
-                                  "minimum": 0.0,
+                                  "maximum": 7500000,
+                                  "minimum": 0,
                                   "type": "integer"
                                 }
                               },
@@ -23617,12 +23617,12 @@
                           },
                           "revision": {
                             "description": "Current draft revision.",
-                            "exclusiveMinimum": 0.0,
+                            "exclusiveMinimum": 0,
                             "type": "integer"
                           },
                           "schedule_version": {
                             "description": "Schedule control version. Changes whenever a schedule is created, moved or cancelled.",
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "scheduled_for": {
@@ -24903,7 +24903,7 @@
                           "mailbox_count": {
                             "description": "Active mailboxes currently using this domain",
                             "example": 14,
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "mode": {
@@ -25058,7 +25058,7 @@
               "quota_bytes": {
                 "description": "Storage quota in bytes. Allowed values: 1073741824 (1 GB), 5368709120 (5 GB), 53687091200 (50 GB).",
                 "example": 5368709120,
-                "minimum": 1.0,
+                "minimum": 1,
                 "type": "integer"
               },
               "send_scope": {
@@ -25155,7 +25155,7 @@
                                     "type": "string"
                                   },
                                   "secret": {
-                                    "description": "Mailbox credential \u2014 shown exactly once. Use as a Bearer token on the HTTP API and as the password for IMAP retrieval and SMTP submission.",
+                                    "description": "Mailbox credential — shown exactly once. Use as a Bearer token on the HTTP API and as the password for IMAP retrieval and SMTP submission.",
                                     "type": "string"
                                   },
                                   "server": {
@@ -25189,7 +25189,7 @@
                                 "type": "null"
                               }
                             ],
-                            "description": "Initial credential for the mailbox. `null` if credential generation failed \u2014 call POST /mailboxes/{id}/keys to retry."
+                            "description": "Initial credential for the mailbox. `null` if credential generation failed — call POST /mailboxes/{id}/keys to retry."
                           },
                           "mailbox": {
                             "additionalProperties": false,
@@ -25406,7 +25406,7 @@
                                 "type": "string"
                               },
                               "secret": {
-                                "description": "Mailbox credential \u2014 shown exactly once. Use as a Bearer token on the HTTP API and as the password for IMAP retrieval and SMTP submission.",
+                                "description": "Mailbox credential — shown exactly once. Use as a Bearer token on the HTTP API and as the password for IMAP retrieval and SMTP submission.",
                                 "type": "string"
                               },
                               "server": {
@@ -25557,7 +25557,7 @@
                 "type": "string"
               },
               "url": {
-                "description": "HTTPS endpoint that will receive event POSTs. Must be https:// \u2014 plain HTTP is rejected.",
+                "description": "HTTPS endpoint that will receive event POSTs. Must be https:// — plain HTTP is rejected.",
                 "example": "https://hooks.example.com/qubrics",
                 "format": "uri",
                 "type": "string"
@@ -25660,7 +25660,7 @@
                           },
                           "secret": {
                             "description": "Signing secret for both webhook signature versions. X-Qubrics-Signature signs the exact body bytes. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> and signs X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes. The X-Sendmux-Signature, X-Sendmux-Signature-V2 and X-Sendmux-Timestamp headers carry the same values and remain supported indefinitely. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.",
-                            "example": "whsec_a9f3c2\u2026",
+                            "example": "whsec_a9f3c2…",
                             "type": "string"
                           },
                           "updated_at": {
@@ -26262,7 +26262,7 @@
                           "mailbox_count": {
                             "description": "Active mailboxes currently using this domain",
                             "example": 14,
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "mode": {
@@ -26466,8 +26466,8 @@
                         "properties": {
                           "accepted_recipient_count": {
                             "description": "Recipient occurrences accepted by the provider, or null when no recipient snapshot exists",
-                            "maximum": 50.0,
-                            "minimum": 0.0,
+                            "maximum": 50,
+                            "minimum": 0,
                             "type": [
                               "integer",
                               "null"
@@ -26528,8 +26528,8 @@
                           },
                           "recipient_count": {
                             "description": "Total recipient occurrences, or null when no recipient snapshot exists",
-                            "maximum": 50.0,
-                            "minimum": 0.0,
+                            "maximum": 50,
+                            "minimum": 0,
                             "type": [
                               "integer",
                               "null"
@@ -26589,8 +26589,8 @@
                           },
                           "rejected_recipient_count": {
                             "description": "Recipient occurrences rejected by the provider, or null when no recipient snapshot exists",
-                            "maximum": 50.0,
-                            "minimum": 0.0,
+                            "maximum": 50,
+                            "minimum": 0,
                             "type": [
                               "integer",
                               "null"
@@ -27535,13 +27535,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100)",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               }
             },
@@ -27788,7 +27788,7 @@
                             "mailbox_count": {
                               "description": "Active mailboxes currently using this domain",
                               "example": 14,
-                              "minimum": 0.0,
+                              "minimum": 0,
                               "type": "integer"
                             },
                             "mode": {
@@ -27949,8 +27949,8 @@
               },
               "limit": {
                 "description": "Max results (default 25)",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "provider_id": {
@@ -28013,8 +28013,8 @@
                           "properties": {
                             "accepted_recipient_count": {
                               "description": "Recipient occurrences accepted by the provider, or null when no recipient snapshot exists",
-                              "maximum": 50.0,
-                              "minimum": 0.0,
+                              "maximum": 50,
+                              "minimum": 0,
                               "type": [
                                 "integer",
                                 "null"
@@ -28075,8 +28075,8 @@
                             },
                             "recipient_count": {
                               "description": "Total recipient occurrences, or null when no recipient snapshot exists",
-                              "maximum": 50.0,
-                              "minimum": 0.0,
+                              "maximum": 50,
+                              "minimum": 0,
                               "type": [
                                 "integer",
                                 "null"
@@ -28084,8 +28084,8 @@
                             },
                             "rejected_recipient_count": {
                               "description": "Recipient occurrences rejected by the provider, or null when no recipient snapshot exists",
-                              "maximum": 50.0,
-                              "minimum": 0.0,
+                              "maximum": 50,
+                              "minimum": 0,
                               "type": [
                                 "integer",
                                 "null"
@@ -28224,7 +28224,7 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "include_deleted": {
@@ -28236,8 +28236,8 @@
               },
               "limit": {
                 "description": "Max results (default 50, max 100)",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               }
             },
@@ -28419,13 +28419,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100)",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               }
             },
@@ -29075,7 +29075,7 @@
               "quota_bytes": {
                 "description": "Storage quota in bytes. Allowed values: 1073741824 (1 GB), 5368709120 (5 GB), 53687091200 (50 GB).",
                 "example": 5368709120,
-                "minimum": 1.0,
+                "minimum": 1,
                 "type": "integer"
               },
               "send_scope": {
@@ -29822,7 +29822,7 @@
                           "mailbox_count": {
                             "description": "Active mailboxes currently using this domain",
                             "example": 14,
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "mode": {
@@ -29977,7 +29977,7 @@
               "quota_bytes": {
                 "description": "Storage quota in bytes. Allowed values: 1073741824 (1 GB), 5368709120 (5 GB), 53687091200 (50 GB).",
                 "example": 5368709120,
-                "minimum": 1.0,
+                "minimum": 1,
                 "type": "integer"
               },
               "send_scope": {
@@ -30074,7 +30074,7 @@
                                     "type": "string"
                                   },
                                   "secret": {
-                                    "description": "Mailbox credential \u2014 shown exactly once. Use as a Bearer token on the HTTP API and as the password for IMAP retrieval and SMTP submission.",
+                                    "description": "Mailbox credential — shown exactly once. Use as a Bearer token on the HTTP API and as the password for IMAP retrieval and SMTP submission.",
                                     "type": "string"
                                   },
                                   "server": {
@@ -30108,7 +30108,7 @@
                                 "type": "null"
                               }
                             ],
-                            "description": "Initial credential for the mailbox. `null` if credential generation failed \u2014 call POST /mailboxes/{id}/keys to retry."
+                            "description": "Initial credential for the mailbox. `null` if credential generation failed — call POST /mailboxes/{id}/keys to retry."
                           },
                           "mailbox": {
                             "additionalProperties": false,
@@ -30325,7 +30325,7 @@
                                 "type": "string"
                               },
                               "secret": {
-                                "description": "Mailbox credential \u2014 shown exactly once. Use as a Bearer token on the HTTP API and as the password for IMAP retrieval and SMTP submission.",
+                                "description": "Mailbox credential — shown exactly once. Use as a Bearer token on the HTTP API and as the password for IMAP retrieval and SMTP submission.",
                                 "type": "string"
                               },
                               "server": {
@@ -30476,7 +30476,7 @@
                 "type": "string"
               },
               "url": {
-                "description": "HTTPS endpoint that will receive event POSTs. Must be https:// \u2014 plain HTTP is rejected.",
+                "description": "HTTPS endpoint that will receive event POSTs. Must be https:// — plain HTTP is rejected.",
                 "example": "https://hooks.example.com/qubrics",
                 "format": "uri",
                 "type": "string"
@@ -30579,7 +30579,7 @@
                           },
                           "secret": {
                             "description": "Signing secret for both webhook signature versions. X-Qubrics-Signature signs the exact body bytes. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> and signs X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes. The X-Sendmux-Signature, X-Sendmux-Signature-V2 and X-Sendmux-Timestamp headers carry the same values and remain supported indefinitely. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.",
-                            "example": "whsec_a9f3c2\u2026",
+                            "example": "whsec_a9f3c2…",
                             "type": "string"
                           },
                           "updated_at": {
@@ -31181,7 +31181,7 @@
                           "mailbox_count": {
                             "description": "Active mailboxes currently using this domain",
                             "example": 14,
-                            "minimum": 0.0,
+                            "minimum": 0,
                             "type": "integer"
                           },
                           "mode": {
@@ -31385,8 +31385,8 @@
                         "properties": {
                           "accepted_recipient_count": {
                             "description": "Recipient occurrences accepted by the provider, or null when no recipient snapshot exists",
-                            "maximum": 50.0,
-                            "minimum": 0.0,
+                            "maximum": 50,
+                            "minimum": 0,
                             "type": [
                               "integer",
                               "null"
@@ -31447,8 +31447,8 @@
                           },
                           "recipient_count": {
                             "description": "Total recipient occurrences, or null when no recipient snapshot exists",
-                            "maximum": 50.0,
-                            "minimum": 0.0,
+                            "maximum": 50,
+                            "minimum": 0,
                             "type": [
                               "integer",
                               "null"
@@ -31508,8 +31508,8 @@
                           },
                           "rejected_recipient_count": {
                             "description": "Recipient occurrences rejected by the provider, or null when no recipient snapshot exists",
-                            "maximum": 50.0,
-                            "minimum": 0.0,
+                            "maximum": 50,
+                            "minimum": 0,
                             "type": [
                               "integer",
                               "null"
@@ -32454,13 +32454,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100)",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               }
             },
@@ -32707,7 +32707,7 @@
                             "mailbox_count": {
                               "description": "Active mailboxes currently using this domain",
                               "example": 14,
-                              "minimum": 0.0,
+                              "minimum": 0,
                               "type": "integer"
                             },
                             "mode": {
@@ -32868,8 +32868,8 @@
               },
               "limit": {
                 "description": "Max results (default 25)",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               },
               "provider_id": {
@@ -32932,8 +32932,8 @@
                           "properties": {
                             "accepted_recipient_count": {
                               "description": "Recipient occurrences accepted by the provider, or null when no recipient snapshot exists",
-                              "maximum": 50.0,
-                              "minimum": 0.0,
+                              "maximum": 50,
+                              "minimum": 0,
                               "type": [
                                 "integer",
                                 "null"
@@ -32994,8 +32994,8 @@
                             },
                             "recipient_count": {
                               "description": "Total recipient occurrences, or null when no recipient snapshot exists",
-                              "maximum": 50.0,
-                              "minimum": 0.0,
+                              "maximum": 50,
+                              "minimum": 0,
                               "type": [
                                 "integer",
                                 "null"
@@ -33003,8 +33003,8 @@
                             },
                             "rejected_recipient_count": {
                               "description": "Recipient occurrences rejected by the provider, or null when no recipient snapshot exists",
-                              "maximum": 50.0,
-                              "minimum": 0.0,
+                              "maximum": 50,
+                              "minimum": 0,
                               "type": [
                                 "integer",
                                 "null"
@@ -33143,7 +33143,7 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "include_deleted": {
@@ -33155,8 +33155,8 @@
               },
               "limit": {
                 "description": "Max results (default 50, max 100)",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               }
             },
@@ -33338,13 +33338,13 @@
           "input_schema": {
             "properties": {
               "cursor": {
-                "description": "Pagination cursor \u2014 the `next_cursor` from the previous response.",
+                "description": "Pagination cursor — the `next_cursor` from the previous response.",
                 "type": "string"
               },
               "limit": {
                 "description": "Maximum results (default 50, max 100)",
-                "maximum": 100.0,
-                "minimum": 1.0,
+                "maximum": 100,
+                "minimum": 1,
                 "type": "integer"
               }
             },
@@ -33994,7 +33994,7 @@
               "quota_bytes": {
                 "description": "Storage quota in bytes. Allowed values: 1073741824 (1 GB), 5368709120 (5 GB), 53687091200 (50 GB).",
                 "example": 5368709120,
-                "minimum": 1.0,
+                "minimum": 1,
                 "type": "integer"
               },
               "send_scope": {
@@ -34394,7 +34394,7 @@
               "size_bytes": {
                 "description": "Exact byte size that will be uploaded.",
                 "example": 20480,
-                "exclusiveMinimum": 0.0,
+                "exclusiveMinimum": 0,
                 "type": "integer"
               }
             },
@@ -35869,7 +35869,7 @@
               "size_bytes": {
                 "description": "Exact byte size that will be uploaded.",
                 "example": 20480,
-                "exclusiveMinimum": 0.0,
+                "exclusiveMinimum": 0,
                 "type": "integer"
               }
             },
