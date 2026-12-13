@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.3](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v2.1.2...ts-core-v2.1.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ts:** re-release the TypeScript packages whose npm publish failed ([#516](https://github.com/qubrics/qubrics-sdk/issues/516)) ([5e908dd](https://github.com/qubrics/qubrics-sdk/commit/5e908dd108e41626e6f6e4017f5c9b6c1572b6d8))
+
 ## [2.1.2](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v2.1.1...ts-core-v2.1.2) (2026-12-13)
 
 > Not published to npm. The `ts-core-v2.1.2` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.

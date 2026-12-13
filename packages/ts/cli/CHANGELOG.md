@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.2.2](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.1...ts-cli-v2.2.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ts:** re-release the TypeScript packages whose npm publish failed ([#516](https://github.com/qubrics/qubrics-sdk/issues/516)) ([5e908dd](https://github.com/qubrics/qubrics-sdk/commit/5e908dd108e41626e6f6e4017f5c9b6c1572b6d8))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.4
+
 ## [2.2.1](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.0...ts-cli-v2.2.1) (2026-12-13)
 
 > Not published to npm. The `ts-cli-v2.2.1` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
