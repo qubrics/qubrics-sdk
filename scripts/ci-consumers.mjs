@@ -23,7 +23,7 @@ export const pythonPackages = [
 export const pythonVerificationCohorts = [
   { name: "native", packages: pythonPackages.filter(({ name }) => ["core", "sending", "mailbox", "management", "gateway", "mcp"].includes(name)) },
   { name: "sdk", packages: pythonPackages.filter(({ name }) => name === "sdk") },
-  { name: "langchain", packages: pythonPackages.filter(({ name }) => ["sending", "langchain"].includes(name)) },
+  { name: "langchain", packages: pythonPackages.filter(({ name }) => ["core", "sending", "langchain"].includes(name)) },
 ];
 const ownedChildren = new Set();
 

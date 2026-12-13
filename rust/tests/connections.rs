@@ -69,3 +69,27 @@ async fn sending_connection_needs_no_email_payload() {
     assert!(request.starts_with("get /api/v1/me http/1.1\r\n"));
     assert!(request.contains("authorization: bearer smx_mbx_test\r\n"));
 }
+
+#[tokio::test]
+async fn integration_key_reaches_mailbox_and_sending() {
+    let (base_url, server) = connection_server();
+    let client = MailboxClient::new("smx_int_test")
+        .unwrap()
+        .with_base_url(base_url)
+        .unwrap();
+    client.get_connection().await.unwrap();
+    let request = server.join().unwrap().to_lowercase();
+    assert!(request.contains("authorization: bearer smx_int_test\r\n"));
+
+    let (base_url, server) = connection_server();
+    let client = SendingClient::new("smx_int_test")
+        .unwrap()
+        .with_base_url(base_url)
+        .unwrap();
+    client.get_connection().await.unwrap();
+    let request = server.join().unwrap().to_lowercase();
+    assert!(request.contains("authorization: bearer smx_int_test\r\n"));
+
+    assert!(MailboxClient::new("smx_root_test").is_err());
+    assert!(SendingClient::new("smx_root_test").is_err());
+}

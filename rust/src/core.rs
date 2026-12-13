@@ -17,9 +17,9 @@ pub type Result<T> = std::result::Result<T, Error>;
 pub enum ApiKeySurface {
     /// Team API keys with the `smx_root_` or `smx_int_` prefix.
     Root,
-    /// Mailbox-scoped API keys or agent tokens with `smx_mbx_` or `smx_agent_` prefixes.
+    /// Mailbox-scoped API keys or agent tokens with `smx_mbx_`, `smx_int_` or `smx_agent_` prefixes.
     Mailbox,
-    /// Send-capable API keys or owner-approved agent tokens with `smx_mbx_` or `smx_agent_` prefixes.
+    /// Send-capable API keys or owner-approved agent tokens with `smx_mbx_`, `smx_int_` or `smx_agent_` prefixes.
     Sending,
 }
 
@@ -45,21 +45,12 @@ pub fn validate_api_key(api_key: &str, surface: ApiKeySurface) -> Result<()> {
                 expected: ApiKeySurface::Root,
             })
         }
-        ApiKeySurface::Mailbox if !api_key.starts_with("smx_mbx_") => {
-            if api_key.starts_with("smx_agent_") {
-                return Ok(());
-            }
-
-            Err(Error::InvalidApiKeySurface {
-                expected: ApiKeySurface::Mailbox,
-            })
-        }
-        ApiKeySurface::Sending
-            if !api_key.starts_with("smx_mbx_") && !api_key.starts_with("smx_agent_") =>
+        ApiKeySurface::Mailbox | ApiKeySurface::Sending
+            if !["smx_mbx_", "smx_agent_", "smx_int_"]
+                .iter()
+                .any(|prefix| api_key.starts_with(prefix)) =>
         {
-            Err(Error::InvalidApiKeySurface {
-                expected: ApiKeySurface::Sending,
-            })
+            Err(Error::InvalidApiKeySurface { expected: surface })
         }
         _ => Ok(()),
     }
