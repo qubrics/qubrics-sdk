@@ -29,7 +29,7 @@ class SetSupplierOrderRequest(BaseModel):
     SetSupplierOrderRequest
     """ # noqa: E501
     endpoint_id: Annotated[str, Field(min_length=1, strict=True, max_length=128)]
-    supplier_order: Annotated[List[StrictStr], Field(min_length=1, max_length=32)]
+    supplier_order: Annotated[List[StrictStr], Field(min_length=1, max_length=2)]
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["endpoint_id", "supplier_order"]
 

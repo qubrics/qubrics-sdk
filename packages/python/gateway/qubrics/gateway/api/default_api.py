@@ -389,7 +389,7 @@ class DefaultApi:
     ) -> SupplierOrderResponse:
         """get_supplier_order
 
-        Read the supplier order for an endpoint.
+        Read the provider order for an endpoint.
 
         :param get_supplier_order_request: (required)
         :type get_supplier_order_request: GetSupplierOrderRequest
@@ -464,7 +464,7 @@ class DefaultApi:
     ) -> ApiResponse[SupplierOrderResponse]:
         """get_supplier_order
 
-        Read the supplier order for an endpoint.
+        Read the provider order for an endpoint.
 
         :param get_supplier_order_request: (required)
         :type get_supplier_order_request: GetSupplierOrderRequest
@@ -539,7 +539,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """get_supplier_order
 
-        Read the supplier order for an endpoint.
+        Read the provider order for an endpoint.
 
         :param get_supplier_order_request: (required)
         :type get_supplier_order_request: GetSupplierOrderRequest
@@ -1277,7 +1277,7 @@ class DefaultApi:
     ) -> SupplierOrderResponse:
         """set_supplier_order
 
-        Replace the supplier order for an endpoint.
+        Replace the provider order for an endpoint.
 
         :param set_supplier_order_request: (required)
         :type set_supplier_order_request: SetSupplierOrderRequest
@@ -1352,7 +1352,7 @@ class DefaultApi:
     ) -> ApiResponse[SupplierOrderResponse]:
         """set_supplier_order
 
-        Replace the supplier order for an endpoint.
+        Replace the provider order for an endpoint.
 
         :param set_supplier_order_request: (required)
         :type set_supplier_order_request: SetSupplierOrderRequest
@@ -1427,7 +1427,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """set_supplier_order
 
-        Replace the supplier order for an endpoint.
+        Replace the provider order for an endpoint.
 
         :param set_supplier_order_request: (required)
         :type set_supplier_order_request: SetSupplierOrderRequest

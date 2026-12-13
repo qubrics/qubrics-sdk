@@ -101,7 +101,7 @@ module Qubrics::Gateway::Generated
       return data, status_code, headers
     end
 
-    # Read the supplier order for an endpoint.
+    # Read the provider order for an endpoint.
     # @param get_supplier_order_request [GetSupplierOrderRequest]
     # @param [Hash] opts the optional parameters
     # @return [SupplierOrderResponse]
@@ -110,7 +110,7 @@ module Qubrics::Gateway::Generated
       data
     end
 
-    # Read the supplier order for an endpoint.
+    # Read the provider order for an endpoint.
     # @param get_supplier_order_request [GetSupplierOrderRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(SupplierOrderResponse, Integer, Hash)>] SupplierOrderResponse data, response status code and response headers
@@ -299,7 +299,7 @@ module Qubrics::Gateway::Generated
       return data, status_code, headers
     end
 
-    # Replace the supplier order for an endpoint.
+    # Replace the provider order for an endpoint.
     # @param set_supplier_order_request [SetSupplierOrderRequest]
     # @param [Hash] opts the optional parameters
     # @return [SupplierOrderResponse]
@@ -308,7 +308,7 @@ module Qubrics::Gateway::Generated
       data
     end
 
-    # Replace the supplier order for an endpoint.
+    # Replace the provider order for an endpoint.
     # @param set_supplier_order_request [SetSupplierOrderRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(SupplierOrderResponse, Integer, Hash)>] SupplierOrderResponse data, response status code and response headers

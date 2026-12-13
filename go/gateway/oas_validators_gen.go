@@ -762,7 +762,7 @@ func (s *SetSupplierOrderReq) Validate() error {
 		if err := (validate.Array{
 			MinLength:    1,
 			MinLengthSet: true,
-			MaxLength:    32,
+			MaxLength:    2,
 			MaxLengthSet: true,
 		}).ValidateLength(len(s.SupplierOrder)); err != nil {
 			return errors.Wrap(err, "array")
