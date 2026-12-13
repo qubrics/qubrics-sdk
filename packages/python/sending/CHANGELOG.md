@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [2.1.3](https://github.com/qubrics/qubrics-sdk/compare/python-sending-v2.1.2...python-sending-v2.1.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **python:** require qubrics-core 2.1.1 in qubrics-sending ([3ef3ef4](https://github.com/qubrics/qubrics-sdk/commit/3ef3ef47e01db427a7dac70826b6ee524f3ef5af))
+
 ## [2.1.2](https://github.com/qubrics/qubrics-sdk/compare/python-sending-v2.1.1...python-sending-v2.1.2) (2026-12-13)
 
 
