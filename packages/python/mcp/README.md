@@ -20,8 +20,8 @@ Connect a Model Context Protocol (MCP) or Agent2Agent (A2A) client to Qubrics to
 ## Requirements
 
 - Python 3.10 or newer.
-- A send-capable `smx_mbx_*` key or owner-approved Sending-resource `smx_agent_*` token for Sending tools.
-- A mailbox-scoped `smx_mbx_*` key or scoped `smx_agent_*` token for Mailbox tools.
+- A send-capable `smx_mbx_*` key, `smx_int_*` key or owner-approved Sending-resource `smx_agent_*` token for Sending tools.
+- A mailbox-scoped `smx_mbx_*` key, `smx_int_*` key or scoped `smx_agent_*` token for Mailbox tools.
 - A root `smx_root_*` key for Management tools.
 
 <a id="unreleased-200-upgrade"></a>

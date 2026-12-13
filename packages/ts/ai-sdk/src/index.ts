@@ -15,8 +15,8 @@ import { createSendingClient, sendingSendEmail } from "@qubrics/sending";
  */
 export interface SendmuxToolsConfig {
   /**
-   * A send + receive capable mailbox API key (`smx_mbx_*`) or a scoped agent
-   * token. Read it from your environment; never hard-code it.
+   * A send + receive capable mailbox API key (`smx_mbx_*`), an `smx_int_*` key
+   * or a scoped agent token. Read it from your environment; never hard-code it.
    */
   apiKey?: string;
   /** REST OAuth token or provider; supply this instead of apiKey. */

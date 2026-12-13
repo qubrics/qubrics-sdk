@@ -34,3 +34,4 @@ for (const [name, tool] of Object.entries(tools)) {
 console.log("ai-sdk tool set OK:", names.join(", "));
 
 await import("../packages/ts/ai-sdk/tests/oauth.mjs");
+await import("../packages/ts/ai-sdk/tests/integration-key.mjs");

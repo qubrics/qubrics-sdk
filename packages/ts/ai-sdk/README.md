@@ -121,7 +121,7 @@ qubrics({ apiKey, defaultFrom });
 
 | Option | Required | Purpose |
 | --- | --- | --- |
-| `apiKey` | If no `accessToken` | A send + receive mailbox key (`smx_mbx_*`) or a scoped agent token (`smx_agent_*`) |
+| `apiKey` | If no `accessToken` | A send + receive mailbox key (`smx_mbx_*`), an `smx_int_*` key or a scoped agent token (`smx_agent_*`) |
 | `accessToken` | If no `apiKey` | A bare REST OAuth token or a synchronous or asynchronous token provider |
 | `defaultFrom` | no | Default sender for `send_email`. Without it, the model has to supply `from` on every call |
 

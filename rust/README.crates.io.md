@@ -7,8 +7,8 @@ management. Sending includes typed request and response models. For Mailbox
 and Management, typed surface clients expose raw JSON helpers. Not every
 OpenAPI operation has a named Rust method:
 
-- `qubrics::sending` for Sending API requests with send-capable `smx_mbx_*` keys or owner-approved Sending-resource `smx_agent_*` tokens.
-- `qubrics::mailbox` for Mailbox API requests with `smx_mbx_*` keys or scoped `smx_agent_*` tokens.
+- `qubrics::sending` for Sending API requests with send-capable `smx_mbx_*` keys, `smx_int_*` keys or owner-approved Sending-resource `smx_agent_*` tokens.
+- `qubrics::mailbox` for Mailbox API requests with `smx_mbx_*` keys, `smx_int_*` keys or scoped `smx_agent_*` tokens.
 - `qubrics::management` for Management API requests with `smx_root_*` keys.
 
 Generic raw JSON helpers are available.
@@ -58,7 +58,7 @@ async fn main() -> qubrics::Result<()> {
 
 ## Sending API
 
-Use a send-capable `smx_mbx_` key or owner-approved Sending-resource `smx_agent_` token.
+Use a send-capable `smx_mbx_` key, `smx_int_` key or owner-approved Sending-resource `smx_agent_` token.
 
 ```rust,no_run
 use qubrics::core::RequestOptions;
@@ -95,7 +95,7 @@ async fn main() -> qubrics::Result<()> {
 
 ## Mailbox API
 
-Use a mailbox-scoped `smx_mbx_` key or scoped `smx_agent_` token.
+Use a mailbox-scoped `smx_mbx_` key, `smx_int_` key or scoped `smx_agent_` token.
 
 ```rust,no_run
 #[tokio::main]
@@ -153,8 +153,8 @@ Use a REST access token with the operation's required scopes and mailbox access.
 
 Do not hard-code API keys or commit them to source control.
 
-- Sending clients accept send-capable keys with the `smx_mbx_` prefix or owner-approved Sending-resource `smx_agent_` tokens.
-- Mailbox clients accept `smx_mbx_` keys or scoped `smx_agent_` tokens.
+- Sending clients accept send-capable keys with the `smx_mbx_` prefix, `smx_int_` keys or owner-approved Sending-resource `smx_agent_` tokens.
+- Mailbox clients accept `smx_mbx_` keys, `smx_int_` keys or scoped `smx_agent_` tokens.
 - Management clients require root keys with the `smx_root_` prefix.
 - Store keys in your secret manager and pass them through environment variables
   or your runtime secret injection mechanism.
