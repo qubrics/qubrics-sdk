@@ -14,7 +14,7 @@ Generated TypeScript client for the Qubrics Mailbox API.
 
 ## Requirements
 
-- A mailbox-scoped `smx_mbx_*` key or scoped `smx_agent_*` token; alternatively, a REST OAuth grant for this surface.
+- A mailbox-scoped `smx_mbx_*` key, `smx_int_*` key or scoped `smx_agent_*` token; alternatively, a REST OAuth grant for this surface.
 - A JavaScript runtime with the standard Fetch API.
 
 ## Installation

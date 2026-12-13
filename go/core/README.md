@@ -50,7 +50,7 @@ func newHTTPClient() *http.Client {
 }
 ```
 
-Use `KeySurfaceSending` for send-capable `smx_mbx_` keys or owner-approved Sending-resource `smx_agent_` tokens, `KeySurfaceMailbox` for `smx_mbx_` keys or scoped `smx_agent_` tokens, and `KeySurfaceRoot` for `smx_root_` keys.
+Use `KeySurfaceSending` for send-capable `smx_mbx_` keys, `smx_int_` keys or owner-approved Sending-resource `smx_agent_` tokens, `KeySurfaceMailbox` for `smx_mbx_` keys, `smx_int_` keys or scoped `smx_agent_` tokens, and `KeySurfaceRoot` for `smx_root_` keys.
 
 Most applications should import `qubrics.com/go/v5/sending`, `qubrics.com/go/v5/mailbox`, or `qubrics.com/go/v5/management` directly. Those packages apply the core helpers for you.
 

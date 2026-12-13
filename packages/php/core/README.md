@@ -55,7 +55,7 @@ $retryOptions = new RetryOptions(maxAttempts: 3);
 
 ## Features
 
-- `Auth` validates `smx_root_` prefixes for root clients, send-capable `smx_mbx_` prefixes or owner-approved Sending-resource `smx_agent_` tokens for Sending clients, and mailbox-compatible `smx_mbx_` or `smx_agent_` prefixes for Mailbox clients.
+- `Auth` validates `smx_root_` prefixes for root clients, send-capable `smx_mbx_` or `smx_int_` prefixes or owner-approved Sending-resource `smx_agent_` tokens for Sending clients, and mailbox-compatible `smx_mbx_`, `smx_int_` or `smx_agent_` prefixes for Mailbox clients.
 - `Headers` builds `Idempotency-Key`, `If-Match`, and `If-None-Match` header arrays.
 - `Pagination::iterate()` streams cursor-paginated responses.
 - `Auth::accessTokenMiddleware()` validates a bare OAuth token or callable provider and adds the bearer header per attempt.

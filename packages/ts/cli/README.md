@@ -20,8 +20,8 @@ Agent-drivable command line interface for Qubrics.
 - No existing Qubrics account or API key is required to register an agent inbox.
 - npm global installs, `npx`, or a downloaded release tarball.
 - Management commands require an OAuth profile with the requested permissions or a root `smx_root_*` key.
-- Sending commands require an OAuth profile with `email.send`, a send-capable `smx_mbx_*` key, or an owner-approved agent profile.
-- Mailbox commands require an OAuth profile with the requested mailbox permissions, a mailbox-scoped `smx_mbx_*` key, or a registered agent profile.
+- Sending commands require an OAuth profile with `email.send`, a send-capable `smx_mbx_*` or `smx_int_*` key, or an owner-approved agent profile.
+- Mailbox commands require an OAuth profile with the requested mailbox permissions, a mailbox-scoped `smx_mbx_*` or `smx_int_*` key, or a registered agent profile.
 
 ## Installation
 

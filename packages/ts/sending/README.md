@@ -14,7 +14,7 @@ Generated TypeScript client for the Qubrics Sending API.
 
 ## Requirements
 
-- A send-capable `smx_mbx_*` key or owner-approved Sending-resource `smx_agent_*` token; alternatively, a REST OAuth grant for this surface.
+- A send-capable `smx_mbx_*` key, `smx_int_*` key or owner-approved Sending-resource `smx_agent_*` token; alternatively, a REST OAuth grant for this surface.
 - A JavaScript runtime with the standard Fetch API.
 
 ## Installation

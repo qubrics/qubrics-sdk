@@ -12,7 +12,7 @@ Read the PHP SDK guide at [qubrics.com/docs/sdks/php](https://qubrics.com/docs/s
 
 - PHP 8.2 or newer.
 - Composer.
-- A mailbox-scoped `smx_mbx_` key or scoped `smx_agent_` token. Alternatively, use a REST OAuth access token with the required scopes.
+- A mailbox-scoped `smx_mbx_` key, `smx_int_` key or scoped `smx_agent_` token. Alternatively, use a REST OAuth access token with the required scopes.
 
 ## Installation
 
@@ -75,7 +75,7 @@ Nonempty Qubrics values take precedence over `SENDMUX_API_KEY` and
 
 ## Features
 
-- Validates `smx_mbx_` keys or scoped `smx_agent_` tokens before configuring the client.
+- Validates `smx_mbx_` keys, `smx_int_` keys or scoped `smx_agent_` tokens before configuring the client.
 - Uses `https://app.qubrics.com/api/v1` by default.
 - Adds retry and rate-limit backoff behaviour through `qubrics/core`.
 - Covers mailbox identity, folders, messages, attachments, submissions, threads, quota, usage, and event streams.

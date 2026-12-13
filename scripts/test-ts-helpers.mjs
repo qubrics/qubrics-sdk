@@ -50,6 +50,27 @@ for (const [surface, createClient, getConnection] of [
   ["mailbox", createMailboxClient, mailboxGetConnection],
   ["sending", createSendingClient, sendingGetConnection],
 ]) {
+  await test(`${surface} sends an smx_int_ key as the bearer token`, async () => {
+    const authorizations = [];
+    const fetch = async (request) => {
+      authorizations.push(request.headers.get("Authorization"));
+      return Response.json({});
+    };
+    await getConnection({ client: createClient({ apiKey: "smx_int_test", fetch }) });
+    assert.deepEqual(authorizations, ["Bearer smx_int_test"]);
+    if (surface !== "management") {
+      await assert.rejects(getConnection({ client: createClient({ apiKey: "smx_root_test", fetch }) }), (error) => {
+        assert.match(String(error.cause ?? error), /Expected a (mailbox|sending) API key, received a root API key/);
+        return true;
+      });
+      await assert.rejects(getConnection({ client: createClient({ apiKey: "smx_bad_test", fetch }) }), (error) => {
+        assert.match(String(error.cause ?? error), /Qubrics API keys must start with smx_root_, smx_int_, smx_mbx_, or smx_agent_/);
+        return true;
+      });
+      assert.equal(authorizations.length, 1);
+    }
+  });
+
   await test(`${surface} defaults to Qubrics service hosts`, async (t) => {
     const names = ["QUBRICS_BASE_URL", "SENDMUX_BASE_URL", "QUBRICS_ACCESS_TOKEN", "SENDMUX_ACCESS_TOKEN"];
     const original = { ...process.env };

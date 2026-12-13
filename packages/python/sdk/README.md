@@ -18,8 +18,8 @@ Optional umbrella package for the Qubrics Python SDK.
 ## Requirements
 
 - Python 3.10 or newer.
-- A send-capable `smx_mbx_*` key or owner-approved Sending-resource `smx_agent_*` token for Sending clients.
-- A mailbox-scoped `smx_mbx_*` key or scoped `smx_agent_*` token for Mailbox clients.
+- A send-capable `smx_mbx_*` key, `smx_int_*` key or owner-approved Sending-resource `smx_agent_*` token for Sending clients.
+- A mailbox-scoped `smx_mbx_*` key, `smx_int_*` key or scoped `smx_agent_*` token for Mailbox clients.
 - A root `smx_root_*` key for Management clients.
 
 For OAuth, use a REST access token with the scopes and mailbox access required by the operation. See [OAuth for REST APIs](https://qubrics.com/docs/developer-tools/oauth).

@@ -27,11 +27,11 @@ export function isApiKeyCompatibleWithKind(apiKey: string, expectedKind: Require
   }
 
   if (expectedKind === "sending") {
-    return apiKey.startsWith("smx_mbx_") || apiKey.startsWith("smx_agent_");
+    return apiKey.startsWith("smx_mbx_") || apiKey.startsWith("smx_agent_") || apiKey.startsWith("smx_int_");
   }
 
   const actual = inferApiKeyKind(apiKey);
-  return expectedKind === "any" || actual === expectedKind || (expectedKind === "root" && actual === "integration");
+  return expectedKind === "any" || actual === expectedKind || actual === "integration";
 }
 
 export function apiKeyKindLabel(kind: RequiredApiKeyKind | ApiKeyKind): string {
