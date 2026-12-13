@@ -12,7 +12,7 @@
 
 Qubrics is building a gateway to bring **Marketing APIs for AI** together. The three parts of the gateway are designed to share one API key, one prepaid wallet and the same SDKs, CLI and Model Context Protocol (MCP) tools.
 
-- **Gateway** will route requests to partner APIs at the partner's list price, starting with email validation (next). The `@qubrics/gateway` client is published ahead of the API.
+- **Gateway** routes requests to partner APIs at the partner's list price. Search and execute are live; email validation is next.
 - **Hosted** covers services Qubrics runs, starting with agent mailboxes (live).
 - **Connectors** lets teams connect their own accounts once and share access, starting with sending through Gmail, Outlook and SMTP (live).
 
@@ -35,7 +35,7 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | npm | `@qubrics/sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `npm install @qubrics/sending` | [`packages/ts/sending`](packages/ts/sending) |
 | npm | `@qubrics/mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `npm install @qubrics/mailbox` | [`packages/ts/mailbox`](packages/ts/mailbox) |
 | npm | `@qubrics/management` | Management API | `smx_root_*` | `npm install @qubrics/management` | [`packages/ts/management`](packages/ts/management) |
-| npm | `@qubrics/gateway` | Gateway API (next; client published ahead of the API) | `smx_root_*` | `npm install @qubrics/gateway` | [`packages/ts/gateway`](packages/ts/gateway) |
+| npm | `@qubrics/gateway` | Gateway API | `smx_root_*` | `npm install @qubrics/gateway` | [`packages/ts/gateway`](packages/ts/gateway) |
 | npm | `@qubrics/sdk` | TypeScript umbrella package | surface-specific | `npm install @qubrics/sdk` | [`packages/ts/sdk`](packages/ts/sdk) |
 | npm | `@qubrics/cli` | `qubrics` CLI | command/profile-specific | `npm install -g @qubrics/cli` | [`packages/ts/cli`](packages/ts/cli) |
 | npm | `@qubrics/ai-sdk` | Vercel AI SDK tools (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `npm install @qubrics/ai-sdk ai zod` | [`packages/ts/ai-sdk`](packages/ts/ai-sdk) |
@@ -46,7 +46,7 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | PyPI | `qubrics-sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `pip install qubrics-sending` | [`packages/python/sending`](packages/python/sending) |
 | PyPI | `qubrics-mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `pip install qubrics-mailbox` | [`packages/python/mailbox`](packages/python/mailbox) |
 | PyPI | `qubrics-management` | Management API | `smx_root_*` | `pip install qubrics-management` | [`packages/python/management`](packages/python/management) |
-| PyPI | `qubrics-gateway` | Gateway API (next; client published ahead of the API) | `smx_root_*` | `pip install qubrics-gateway` | [`packages/python/gateway`](packages/python/gateway) |
+| PyPI | `qubrics-gateway` | Gateway API | `smx_root_*` | `pip install qubrics-gateway` | [`packages/python/gateway`](packages/python/gateway) |
 | PyPI | `qubrics-sdk` | Python umbrella package | surface-specific | `pip install qubrics-sdk` | [`packages/python/sdk`](packages/python/sdk) |
 | PyPI | `qubrics-mcp` | Local MCP plus hosted MCP and A2A servers | OAuth for hosted; surface-specific keys for local | `pip install qubrics-mcp` | [`packages/python/mcp`](packages/python/mcp) |
 | PyPI | `langchain-qubrics` | LangChain toolkit (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `pip install langchain-qubrics` | [`packages/python/langchain`](packages/python/langchain) |
