@@ -9285,6 +9285,8 @@
                       "type": "string"
                     },
                     "content_type": {
+                      "description": "Bare media type in `type/subtype` form, such as `application/pdf`, up to 255 characters. Parameters such as `; charset=utf-8` are rejected with 422 `validation_error`.",
+                      "example": "application/pdf",
                       "type": "string"
                     },
                     "filename": {
@@ -9306,6 +9308,8 @@
                       "type": "string"
                     },
                     "content_type": {
+                      "description": "Bare media type in `type/subtype` form, such as `application/pdf`, up to 255 characters. Parameters such as `; charset=utf-8` are rejected with 422 `validation_error`.",
+                      "example": "application/pdf",
                       "type": "string"
                     },
                     "filename": {

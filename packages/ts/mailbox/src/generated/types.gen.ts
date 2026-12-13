@@ -168,6 +168,9 @@ export type SendMailboxMessageBody = {
          * Base64-encoded content for small inline attachments. Use /mailbox/attachments:upload for larger files.
          */
         content: string;
+        /**
+         * Bare media type in `type/subtype` form, such as `application/pdf`, up to 255 characters. Parameters such as `; charset=utf-8` are rejected with 422 `validation_error`.
+         */
         content_type: string;
         filename: string;
     } | {
@@ -175,6 +178,9 @@ export type SendMailboxMessageBody = {
          * Blob ID returned by /mailbox/attachments:upload.
          */
         blob_id: string;
+        /**
+         * Bare media type in `type/subtype` form, such as `application/pdf`, up to 255 characters. Parameters such as `; charset=utf-8` are rejected with 422 `validation_error`.
+         */
         content_type: string;
         filename: string;
     }>;
