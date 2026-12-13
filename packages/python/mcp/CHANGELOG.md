@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.2.2](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.1...python-mcp-v3.2.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* accept smx_int_ keys on Mailbox and Sending in Rust, MCP, AI SDK and LangChain ([#493](https://github.com/qubrics/qubrics-sdk/issues/493)) ([43e405a](https://github.com/qubrics/qubrics-sdk/commit/43e405a02bef470853d1f9a418fc9494901619ca)), closes [#492](https://github.com/qubrics/qubrics-sdk/issues/492)
+
+
+### Reverts
+
+* "docs: regenerate SDKs for the attachment content_type description" ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([#509](https://github.com/qubrics/qubrics-sdk/issues/509)) ([aa06ee7](https://github.com/qubrics/qubrics-sdk/commit/aa06ee72cf37eff129e908992f9a2d1e533afa16))
+
+
+### Documentation
+
+* regenerate SDKs for the attachment content_type description from qubrics/docs 7f34ccf ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([8408ef9](https://github.com/qubrics/qubrics-sdk/commit/8408ef95c2713d34fea327cd9b51c95dd5f5552c))
+
 ## [3.2.1](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.0...python-mcp-v3.2.1) (2026-12-11)
 
 
