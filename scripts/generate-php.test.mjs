@@ -73,7 +73,7 @@ await test("Mailbox generation can change version without changing sibling packa
 
 await test("PHP split verification honours independent versions and the aggregate Mailbox range", async () => {
   await workspace("php-split-versions", async (directory) => {
-    const versions = { core: "3.0.0", sending: "3.0.0", mailbox: "3.0.0", management: "3.0.0", gateway: "1.0.0", sdk: "3.0.0" };
+    const versions = { core: "3.0.0", sending: "3.0.0", mailbox: "4.0.0", management: "4.0.0", gateway: "1.0.0", sdk: "4.0.0" };
     let checker = readFileSync(join(root, "scripts/check-php-splits.mjs"), "utf8");
     for (const [name, version] of Object.entries(versions)) {
       cpSync(join(root, "packages/php", name), join(directory, "packages/php", name), { recursive: true });
@@ -104,7 +104,7 @@ writeFileSync("split-result.json", JSON.stringify({ status: child.status, stdout
     assert.notEqual(rejected.status, 0, "The legacy aggregate range must reject the independently versioned Mailbox");
     assert.match(rejected.stderr, /requires qubrics\/mailbox \^2\.1/);
 
-    manifest.require["qubrics/mailbox"] = "^3.0";
+    manifest.require["qubrics/mailbox"] = "^4.0";
     writeFileSync(manifestPath, JSON.stringify(manifest));
     await run(process.execPath, ["run-split-check.mjs"], { cwd: directory });
     const accepted = JSON.parse(readFileSync(join(directory, "split-result.json"), "utf8"));
