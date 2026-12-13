@@ -22,7 +22,7 @@
   },
   "package": {
     "identity": "qubrics-mcp",
-    "version": "3.2.2"
+    "version": "3.2.3"
   },
   "protocols": [
     "2025-11-25",
@@ -30,7 +30,7 @@
   ],
   "provenance": {
     "build_inputs": {
-      "pyproject.toml": "99a904daeb75ee5e4da35c03eb628e3e5c51fb88b7a623055ecc55dadd151e74",
+      "pyproject.toml": "16fbf43c22ff2bb712a3a1d2407a54098af2f830e72786904022915d1333e521",
       "scripts/mcp-conformance-required-checks.json": "c82a24f9f893f69c45ab31949e4089f80836230e913d95ca7a05f5933cb788e4"
     },
     "certified_protocols": "scripts/mcp-conformance-required-checks.json",
