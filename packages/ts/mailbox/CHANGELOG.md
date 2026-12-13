@@ -2,6 +2,8 @@
 
 ## [3.1.2](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.1.1...ts-mailbox-v3.1.2) (2026-12-13)
 
+> Not published to npm. The `ts-mailbox-v3.1.2` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
+
 
 ### Bug Fixes
 
