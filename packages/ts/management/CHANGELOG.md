@@ -2,6 +2,8 @@
 
 ## [3.2.1](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.2.0...ts-management-v3.2.1) (2026-12-13)
 
+> Not published to npm. The `ts-management-v3.2.1` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
+
 
 ### Dependencies
 

@@ -10,6 +10,8 @@
 
 ## [2.0.3](https://github.com/qubrics/qubrics-sdk/compare/ts-sending-v2.0.2...ts-sending-v2.0.3) (2026-12-13)
 
+> Not published to npm. The `ts-sending-v2.0.3` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
+
 
 ### Bug Fixes
 
