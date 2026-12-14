@@ -13,7 +13,7 @@ function options() {
     result[key] = args[index + 1];
   }
   for (const key of allowed.filter((key) => key !== "evidence")) if (!result[key]) throw new Error(`Missing --${key}`);
-  if (!["core", "sending", "mailbox", "management", "sdk"].includes(result.package) || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(result.version)) throw new Error("Invalid PHP package/version");
+  if (!["core", "sending", "mailbox", "management", "gateway", "sdk"].includes(result.package) || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(result.version)) throw new Error("Invalid PHP package/version");
   immutableSha(result["sdk-sha"]); immutableSha(result["split-sha"]);
   if (result.evidence && !/^evidence\/[a-z0-9-]+-\d{8}\.md$/.test(result.evidence)) throw new Error("Expected one explicit release evidence filename");
   return result;

@@ -54,9 +54,9 @@ $expect((string) $request->getUri() === 'https://api.qubrics.com/v1/enrichment/v
 $expect($request->getHeaderLine('Authorization') === 'Bearer smx_root_fixture', 'Root keys authenticate Gateway requests');
 $expect($request->getHeaderLine('Idempotency-Key') === 'idempotency.fixture', 'Idempotency keys reach Gateway requests');
 
-$apiReturning = static function (int $status, array $body): DefaultApi {
+$apiReturning = static function (int $status, array $body, bool $httpErrors = true): DefaultApi {
     $handler = HandlerStack::create(new MockHandler([new Response($status, ['Content-Type' => 'application/json'], json_encode($body, JSON_THROW_ON_ERROR))]));
-    return new DefaultApi(new Client(['handler' => $handler]), new Configuration());
+    return new DefaultApi(new Client(['handler' => $handler, 'http_errors' => $httpErrors]), new Configuration());
 };
 $errorObjectFor = static function (int $status, array $body) use ($apiReturning): mixed {
     try {
@@ -77,6 +77,11 @@ $expect($payment instanceof PaymentRequired && $payment->getError()->getCode() =
 $validation = ['ok' => true, 'data' => ['email' => 'fixture@example.com', 'result' => 'valid', 'served_by' => 'supplier', 'served_by_fallback' => false], 'meta' => $meta];
 [$executed] = $apiReturning(200, $validation)->executeWithHttpInfo(new ExecuteRequest(['endpoint_id' => 'validate-email', 'params' => []]), 'idem.fixture');
 $expect($executed instanceof ValidationResponse && $executed->getData()->getEmail() === 'fixture@example.com', 'Execute keeps validation fields');
+$executedDirect = $apiReturning(200, $validation)->execute(new ExecuteRequest(['endpoint_id' => 'validate-email', 'params' => []]), 'idem.fixture');
+$expect($executedDirect instanceof ValidationResponse, 'execute() returns the decoded response model');
+$limited = $apiReturning(429, ['ok' => false, 'error' => ['code' => 'rate_limit_exceeded', 'message' => 'Team limit', 'retryable' => true, 'doc_url' => 'https://docs.qubrics.com/errors'], 'meta' => $meta], false)
+    ->validateEmail(new ValidateEmailRequest(['email' => 'fixture@example.com']), 'idem.fixture');
+$expect($limited instanceof TeamRateLimited, 'validateEmail() returns a 429 body when HTTP errors are off');
 
 $undeclared = $errorObjectFor(429, ['ok' => false, 'error' => ['code' => 'rate_limited', 'message' => 'New code']]);
 $expect($undeclared instanceof TeamRateLimited, 'An undeclared 429 body still reaches the caller as ApiException');

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.3](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.2...ts-cli-v2.2.3) (2026-12-14)
+
+
+### Documentation
+
+* **cli:** add the Homebrew install ([#1536](https://github.com/qubrics/qubrics-sdk/issues/1536)) ([#535](https://github.com/qubrics/qubrics-sdk/issues/535)) ([1ceba72](https://github.com/qubrics/qubrics-sdk/commit/1ceba72d7f9bb305f24a54cf7a5bba3446fc50da))
+
 ## [2.2.2](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.1...ts-cli-v2.2.2) (2026-12-13)
 
 

@@ -6,7 +6,7 @@
 
 TypeScript client for the Qubrics Gateway API at `https://api.qubrics.com`: email validation, endpoint search and execute, supplier order and usage.
 
-> The Gateway API is coming next and is not serving requests yet. This client is published ahead of it so the SDK, CLI and MCP tools share one release.
+> The Gateway API serves `search` and `execute` today. Call any endpoint that `search` returns through `execute`. `validateEmail`, `listUsage` and the supplier-order calls are not served yet and return 404.
 
 ## Documentation
 
