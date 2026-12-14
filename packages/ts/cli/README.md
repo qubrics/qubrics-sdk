@@ -29,6 +29,12 @@ Agent-drivable command line interface for Qubrics.
 npm install -g @qubrics/cli
 ```
 
+On macOS you can also install it with Homebrew:
+
+```sh
+brew install qubrics/tap/qubrics
+```
+
 The package exposes the `qubrics` binary.
 
 For one major release, `sendmux` remains available and prints `sendmux is deprecated. Use qubrics instead.` before running the same command. Existing profiles stay in their current location.
