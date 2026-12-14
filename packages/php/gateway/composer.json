@@ -16,5 +16,8 @@
     "psr-4": {
       "Qubrics\\Gateway\\": "src/"
     }
+  },
+  "scripts": {
+    "test": "php tests/public-contract.php"
   }
 }
