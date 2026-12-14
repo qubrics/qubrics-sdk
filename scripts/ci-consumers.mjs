@@ -343,7 +343,7 @@ sys.exit(pytest.main(sys.argv[1:], plugins=[NoSkippedTests()]))
     return;
   }
   const mcpTests = join(root, "packages/python/mcp/tests");
-  const runtimeTests = readdirSync(mcpTests).filter((name) => name.startsWith("test_") && name.endsWith(".py") && !["test_contract.py", "test_contract_packaging.py"].includes(name));
+  const runtimeTests = readdirSync(mcpTests).filter((name) => name.startsWith("test_") && name.endsWith(".py") && !["test_contract.py", "test_contract_packaging.py", "test_fly_config.py"].includes(name));
   await run(python, ["runtime_tests.py", "--import-mode=importlib", join(root, "packages/python/tests"), `--ignore=${join(root, "packages/python/tests/test_langchain.py")}`, ...runtimeTests.map((name) => join(mcpTests, name))], { cwd: consumer, env });
 }
 

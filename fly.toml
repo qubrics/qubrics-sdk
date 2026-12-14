@@ -1,5 +1,25 @@
-app = "qubrics-mcp-pilot"
+app = "qubrics-mcp"
 primary_region = "fra"
+
+# Same values as the K3s sendmux-mcp deployment, except the app is reached on
+# its private Flycast address. INTERNAL_API_SECRET and POSTHOG_PROJECT_TOKEN are
+# Fly secrets loaded from 1Password; nothing secret belongs here.
+[env]
+  SENDMUX_MCP_HOST = "0.0.0.0"
+  SENDMUX_MCP_PORT = "8765"
+  SENDMUX_MCP_PATH = "/mcp"
+  SENDMUX_MCP_APP_ORIGIN = "https://app.sendmux.ai"
+  SENDMUX_MCP_OAUTH_ISSUER = "https://app.sendmux.ai,https://app.qubrics.com"
+  SENDMUX_MCP_AUTHORIZATION_SERVERS = "https://app.qubrics.com,https://app.sendmux.ai"
+  SENDMUX_MCP_ALLOWED_ORIGINS = "https://app.sendmux.ai,https://app.qubrics.com"
+  SENDMUX_MCP_SCOPES_SUPPORTED = "analytics.read,billing.read,domain.create,domain.read,domain.verify,email.send,logs.read,mailbox.admin.create,mailbox.admin.manage,mailbox.admin.read,mailbox.read,mailbox.settings.update,webhook.create,webhook.manage,webhook.read"
+  SENDMUX_MCP_RESOURCE_BASE_URL = "https://mcp.sendmux.ai"
+  SENDMUX_MCP_JWKS_URI = "http://qubrics-app.flycast:3000/.well-known/jwks.json"
+  SENDMUX_MCP_PROXY_URL = "http://qubrics-app.flycast:3000/api/internal/mcp/proxy"
+  POSTHOG_PROJECT_ID = "211493"
+  POSTHOG_HOST = "https://eu.i.posthog.com"
+  POSTHOG_UI_HOST = "https://eu.posthog.com"
+  POSTHOG_ENVIRONMENT = "production"
 
 [build]
   dockerfile = "packages/python/mcp/Dockerfile"
@@ -8,12 +28,21 @@ primary_region = "fra"
   strategy = "rolling"
   release_command = """python -c 'from qubrics.mcp.hosted import create_hosted_http_app; create_hosted_http_app()'"""
 
+# Private only: the app has a Flycast address and no public IP. Flycast is
+# HTTP-only, so force_https stays off. One Machine always runs; the proxy starts
+# the stopped spares under load and stops them when idle.
 [http_service]
   internal_port = 8765
-  force_https = true
+  force_https = false
   auto_start_machines = true
   auto_stop_machines = "stop"
   min_machines_running = 1
+
+  # Starting point for the A26 load proof, which sets the final values.
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 2
+    hard_limit = 25
 
   [[http_service.checks]]
     method = "GET"
