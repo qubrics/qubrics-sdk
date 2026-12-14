@@ -37,7 +37,7 @@ type Invoker interface {
 	Execute(ctx context.Context, request *ExecuteReq, params ExecuteParams) (ExecuteRes, error)
 	// GetSupplierOrder invokes getSupplierOrder operation.
 	//
-	// Read the supplier order for an endpoint.
+	// Read the provider order for an endpoint.
 	//
 	// POST /v1/account/get-supplier-order
 	GetSupplierOrder(ctx context.Context, request *GetSupplierOrderReq) (GetSupplierOrderRes, error)
@@ -55,7 +55,7 @@ type Invoker interface {
 	Search(ctx context.Context, request *SearchReq) (SearchRes, error)
 	// SetSupplierOrder invokes setSupplierOrder operation.
 	//
-	// Replace the supplier order for an endpoint.
+	// Replace the provider order for an endpoint.
 	//
 	// POST /v1/account/set-supplier-order
 	SetSupplierOrder(ctx context.Context, request *SetSupplierOrderReq) (SetSupplierOrderRes, error)
@@ -239,7 +239,7 @@ func (c *Client) sendExecute(ctx context.Context, request *ExecuteReq, params Ex
 
 // GetSupplierOrder invokes getSupplierOrder operation.
 //
-// Read the supplier order for an endpoint.
+// Read the provider order for an endpoint.
 //
 // POST /v1/account/get-supplier-order
 func (c *Client) GetSupplierOrder(ctx context.Context, request *GetSupplierOrderReq) (GetSupplierOrderRes, error) {
@@ -563,7 +563,7 @@ func (c *Client) sendSearch(ctx context.Context, request *SearchReq) (res Search
 
 // SetSupplierOrder invokes setSupplierOrder operation.
 //
-// Replace the supplier order for an endpoint.
+// Replace the provider order for an endpoint.
 //
 // POST /v1/account/set-supplier-order
 func (c *Client) SetSupplierOrder(ctx context.Context, request *SetSupplierOrderReq) (SetSupplierOrderRes, error) {

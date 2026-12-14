@@ -103,8 +103,8 @@ module Qubrics::Gateway::Generated
         invalid_properties.push('invalid value for "supplier_order", supplier_order cannot be nil.')
       end
 
-      if @supplier_order.length > 32
-        invalid_properties.push('invalid value for "supplier_order", number of items must be less than or equal to 32.')
+      if @supplier_order.length > 2
+        invalid_properties.push('invalid value for "supplier_order", number of items must be less than or equal to 2.')
       end
 
       if @supplier_order.length < 1
@@ -122,7 +122,7 @@ module Qubrics::Gateway::Generated
       return false if @endpoint_id.to_s.length > 128
       return false if @endpoint_id.to_s.length < 1
       return false if @supplier_order.nil?
-      return false if @supplier_order.length > 32
+      return false if @supplier_order.length > 2
       return false if @supplier_order.length < 1
       true
     end
@@ -152,8 +152,8 @@ module Qubrics::Gateway::Generated
         fail ArgumentError, 'supplier_order cannot be nil'
       end
 
-      if supplier_order.length > 32
-        fail ArgumentError, 'invalid value for "supplier_order", number of items must be less than or equal to 32.'
+      if supplier_order.length > 2
+        fail ArgumentError, 'invalid value for "supplier_order", number of items must be less than or equal to 2.'
       end
 
       if supplier_order.length < 1

@@ -19,7 +19,7 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 };
 
 /**
- * Read the supplier order for an endpoint.
+ * Read the provider order for an endpoint.
  */
 export const getSupplierOrder = <ThrowOnError extends boolean = false>(options: Options<GetSupplierOrderData, ThrowOnError>) => (options.client ?? client).post<GetSupplierOrderResponses, GetSupplierOrderErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -32,7 +32,7 @@ export const getSupplierOrder = <ThrowOnError extends boolean = false>(options: 
 });
 
 /**
- * Replace the supplier order for an endpoint.
+ * Replace the provider order for an endpoint.
  */
 export const setSupplierOrder = <ThrowOnError extends boolean = false>(options: Options<SetSupplierOrderData, ThrowOnError>) => (options.client ?? client).post<SetSupplierOrderResponses, SetSupplierOrderErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],

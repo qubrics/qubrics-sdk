@@ -16,7 +16,7 @@ type Handler interface {
 	Execute(ctx context.Context, req *ExecuteReq, params ExecuteParams) (ExecuteRes, error)
 	// GetSupplierOrder implements getSupplierOrder operation.
 	//
-	// Read the supplier order for an endpoint.
+	// Read the provider order for an endpoint.
 	//
 	// POST /v1/account/get-supplier-order
 	GetSupplierOrder(ctx context.Context, req *GetSupplierOrderReq) (GetSupplierOrderRes, error)
@@ -34,7 +34,7 @@ type Handler interface {
 	Search(ctx context.Context, req *SearchReq) (SearchRes, error)
 	// SetSupplierOrder implements setSupplierOrder operation.
 	//
-	// Replace the supplier order for an endpoint.
+	// Replace the provider order for an endpoint.
 	//
 	// POST /v1/account/set-supplier-order
 	SetSupplierOrder(ctx context.Context, req *SetSupplierOrderReq) (SetSupplierOrderRes, error)

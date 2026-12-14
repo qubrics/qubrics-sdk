@@ -32,7 +32,7 @@ export const operations = {
   getSupplierOrder: {
     "bodyKind": "json",
     "command": "gateway:get-supplier-order",
-    "description": "Read the supplier order for an endpoint.",
+    "description": "Read the provider order for an endpoint.",
     "headerParams": [],
     "method": "post",
     "operationId": "getSupplierOrder",
@@ -5367,7 +5367,7 @@ export const operations = {
   setSupplierOrder: {
     "bodyKind": "json",
     "command": "gateway:set-supplier-order",
-    "description": "Replace the supplier order for an endpoint.",
+    "description": "Replace the provider order for an endpoint.",
     "headerParams": [],
     "method": "post",
     "operationId": "setSupplierOrder",
