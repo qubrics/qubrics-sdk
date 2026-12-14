@@ -39,6 +39,10 @@ runs:
 
     - name: Check out reviewed skills
       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      env:
+        GIT_CONFIG_COUNT: 1
+        GIT_CONFIG_KEY_0: core.autocrlf
+        GIT_CONFIG_VALUE_0: false
       with:
         repository: qubrics/skills
         ref: ${{ steps.source.outputs.revision }}
