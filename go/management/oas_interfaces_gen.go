@@ -181,6 +181,10 @@ type ManagementReplaceMailboxSendPolicyRes interface {
 	managementReplaceMailboxSendPolicyRes()
 }
 
+type ManagementRequestResourceLimitIncreaseRes interface {
+	managementRequestResourceLimitIncreaseRes()
+}
+
 type ManagementRequestSendingAccountLimitIncreaseRes interface {
 	managementRequestSendingAccountLimitIncreaseRes()
 }

@@ -1,5 +1,56 @@
 # Changelog
 
+## [2.2.3](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.2...ts-cli-v2.2.3) (2026-12-14)
+
+
+### Documentation
+
+* **cli:** add the Homebrew install ([#1536](https://github.com/qubrics/qubrics-sdk/issues/1536)) ([#535](https://github.com/qubrics/qubrics-sdk/issues/535)) ([1ceba72](https://github.com/qubrics/qubrics-sdk/commit/1ceba72d7f9bb305f24a54cf7a5bba3446fc50da))
+
+## [2.2.2](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.1...ts-cli-v2.2.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ts:** re-release the TypeScript packages whose npm publish failed ([#516](https://github.com/qubrics/qubrics-sdk/issues/516)) ([5e908dd](https://github.com/qubrics/qubrics-sdk/commit/5e908dd108e41626e6f6e4017f5c9b6c1572b6d8))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.4
+
+## [2.2.1](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.0...ts-cli-v2.2.1) (2026-12-13)
+
+> Not published to npm. The `ts-cli-v2.2.1` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
+
+
+### Bug Fixes
+
+* **core:** accept smx_int_ keys on Mailbox and Sending clients and the CLI ([#490](https://github.com/qubrics/qubrics-sdk/issues/490)) ([00f3623](https://github.com/qubrics/qubrics-sdk/commit/00f3623d5c2acfadc3ac0cb4f4a7eb47fa848200)), closes [#468](https://github.com/qubrics/qubrics-sdk/issues/468)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.3
+
+## [2.2.0](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.1.0...ts-cli-v2.2.0) (2026-12-11)
+
+
+### Features
+
+* **management:** request a resource limit increase ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([035ac35](https://github.com/qubrics/qubrics-sdk/commit/035ac35bbec8275cee4552e77d5f1a05b117d08f))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.2
+
 ## [2.1.0](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.0.0...ts-cli-v2.1.0) (2026-12-09)
 
 

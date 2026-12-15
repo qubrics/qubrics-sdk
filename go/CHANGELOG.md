@@ -1,5 +1,30 @@
 # Changelog
 
+## [5.0.1](https://github.com/qubrics/qubrics-sdk/compare/go/v5.0.0...go/v5.0.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* accept smx_int_ keys on Mailbox and Sending in Rust, MCP, AI SDK and LangChain ([#493](https://github.com/qubrics/qubrics-sdk/issues/493)) ([43e405a](https://github.com/qubrics/qubrics-sdk/commit/43e405a02bef470853d1f9a418fc9494901619ca)), closes [#492](https://github.com/qubrics/qubrics-sdk/issues/492)
+* **core:** accept smx_int_ keys on Mailbox and Sending clients and the CLI ([#490](https://github.com/qubrics/qubrics-sdk/issues/490)) ([00f3623](https://github.com/qubrics/qubrics-sdk/commit/00f3623d5c2acfadc3ac0cb4f4a7eb47fa848200)), closes [#468](https://github.com/qubrics/qubrics-sdk/issues/468)
+
+
+### Reverts
+
+* "docs: regenerate SDKs for the attachment content_type description" ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([#509](https://github.com/qubrics/qubrics-sdk/issues/509)) ([aa06ee7](https://github.com/qubrics/qubrics-sdk/commit/aa06ee72cf37eff129e908992f9a2d1e533afa16))
+
+## [5.0.0](https://github.com/qubrics/qubrics-sdk/compare/go/v4.1.0...go/v5.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **go:** Go import path is qubrics.com/go/v5. Error response types wrap ApiError with the response headers: read res.Response.Error instead of res.Error.
+
+### Features
+
+* **go:** move the Go module to qubrics.com/go/v5 ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([6ce1153](https://github.com/qubrics/qubrics-sdk/commit/6ce11537797179b2cc82e60555339d5dbee01dd9))
+* **management:** request a resource limit increase ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([035ac35](https://github.com/qubrics/qubrics-sdk/commit/035ac35bbec8275cee4552e77d5f1a05b117d08f))
+
 ## [4.1.0](https://github.com/qubrics/qubrics-sdk/compare/go/v4.0.0...go/v4.1.0) (2026-12-09)
 
 

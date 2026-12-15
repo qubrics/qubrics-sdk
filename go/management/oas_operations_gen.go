@@ -54,6 +54,7 @@ const (
 	ManagementListTransactionsOperation                   OperationName = "ManagementListTransactions"
 	ManagementListWebhooksOperation                       OperationName = "ManagementListWebhooks"
 	ManagementReplaceMailboxSendPolicyOperation           OperationName = "ManagementReplaceMailboxSendPolicy"
+	ManagementRequestResourceLimitIncreaseOperation       OperationName = "ManagementRequestResourceLimitIncrease"
 	ManagementRequestSendingAccountLimitIncreaseOperation OperationName = "ManagementRequestSendingAccountLimitIncrease"
 	ManagementResumeMailboxOperation                      OperationName = "ManagementResumeMailbox"
 	ManagementRevokeApiKeyOperation                       OperationName = "ManagementRevokeApiKey"

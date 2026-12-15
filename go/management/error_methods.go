@@ -848,6 +848,30 @@ func (r *ManagementReplaceMailboxSendPolicyUnprocessableEntity) APIError() *core
 	return err
 }
 
+// APIError maps ManagementRequestResourceLimitIncreaseConflict into the shared typed API error.
+func (r *ManagementRequestResourceLimitIncreaseConflict) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 409)
+	return err
+}
+
+// APIError maps ManagementRequestResourceLimitIncreaseForbidden into the shared typed API error.
+func (r *ManagementRequestResourceLimitIncreaseForbidden) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 403)
+	return err
+}
+
+// APIError maps ManagementRequestResourceLimitIncreaseNotFound into the shared typed API error.
+func (r *ManagementRequestResourceLimitIncreaseNotFound) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 404)
+	return err
+}
+
+// APIError maps ManagementRequestResourceLimitIncreaseUnprocessableEntity into the shared typed API error.
+func (r *ManagementRequestResourceLimitIncreaseUnprocessableEntity) APIError() *core.APIError {
+	err, _ := core.APIErrorFromResponse(&r.Response, 422)
+	return err
+}
+
 // APIError maps ManagementRequestSendingAccountLimitIncreaseConflict into the shared typed API error.
 func (r *ManagementRequestSendingAccountLimitIncreaseConflict) APIError() *core.APIError {
 	err, _ := core.APIErrorFromResponse(&r.Response, 409)

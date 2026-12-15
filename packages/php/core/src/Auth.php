@@ -35,7 +35,8 @@ final class Auth
     {
         $isMailboxKey = str_starts_with($apiKey, 'smx_mbx_');
         $isAgentToken = str_starts_with($apiKey, 'smx_agent_');
-        $isTeamKey = str_starts_with($apiKey, 'smx_root_') || str_starts_with($apiKey, 'smx_int_');
+        $isIntegrationKey = str_starts_with($apiKey, 'smx_int_');
+        $isTeamKey = str_starts_with($apiKey, 'smx_root_') || $isIntegrationKey;
         $actual = $isMailboxKey || $isAgentToken
             ? ApiKeySurface::Mailbox
             : ($isTeamKey ? ApiKeySurface::Root : null);
@@ -47,6 +48,7 @@ final class Auth
         }
 
         $isCompatible = $actual === $expected
+            || $isIntegrationKey
             || ($expected === ApiKeySurface::Sending && ($isMailboxKey || $isAgentToken))
             || ($expected === ApiKeySurface::Mailbox && $actual === ApiKeySurface::Mailbox);
 

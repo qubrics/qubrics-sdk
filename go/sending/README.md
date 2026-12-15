@@ -18,7 +18,7 @@ import "qubrics.com/go/v5/sending"
 
 ## Authentication
 
-Use a send-capable `smx_mbx_` key or owner-approved Sending-resource `smx_agent_` token. `sending.New` validates the prefix before creating the client.
+Use a send-capable `smx_mbx_` key, `smx_int_` key or owner-approved Sending-resource `smx_agent_` token. `sending.New` validates the prefix before creating the client.
 
 In this checkout, client constructors accept `sending.QubricsOption` and `sending.SendmuxOption` remains a deprecated alias. Version 4.0.0 exports `sending.SendmuxOption`.
 

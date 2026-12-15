@@ -64,8 +64,8 @@ For OAuth, use each factory's `WithAccessToken` variant, such as `SendingFactory
 | Package | Use it for | API key |
 | --- | --- | --- |
 | [`qubrics/core`](https://packagist.org/packages/qubrics/core) | Shared helpers for auth, headers, retries, pagination, and errors. | Any Qubrics API key. |
-| [`qubrics/sending`](https://packagist.org/packages/qubrics/sending) | Sending API client. | `smx_mbx_` or owner-approved `smx_agent_` |
-| [`qubrics/mailbox`](https://packagist.org/packages/qubrics/mailbox) | Mailbox API client. | `smx_mbx_` or scoped `smx_agent_` |
+| [`qubrics/sending`](https://packagist.org/packages/qubrics/sending) | Sending API client. | `smx_mbx_`, `smx_int_` or owner-approved `smx_agent_` |
+| [`qubrics/mailbox`](https://packagist.org/packages/qubrics/mailbox) | Mailbox API client. | `smx_mbx_`, `smx_int_` or scoped `smx_agent_` |
 | [`qubrics/management`](https://packagist.org/packages/qubrics/management) | Management API client. | `smx_root_` |
 
 The package also exposes `Qubrics\Sdk\Sdk::VERSION` for package-version checks.

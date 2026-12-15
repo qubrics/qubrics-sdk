@@ -19,6 +19,15 @@ class QubricsEnvironmentTest < Minitest::Test
     previous.each { |name, value| value.nil? ? ENV.delete(name) : ENV[name] = value }
   end
 
+  def test_mailbox_and_sending_accept_integration_keys
+    %i[mailbox sending].each do |surface|
+      client = Qubrics::SDK.public_send(surface, api_key: 'smx_int_test')
+      assert_equal 'Bearer smx_int_test', client.configuration.auth_settings.values.first[:value]
+      error = assert_raises(ArgumentError) { Qubrics::SDK.public_send(surface, api_key: 'smx_root_test') }
+      assert_match(/received a root API key/, error.message)
+    end
+  end
+
   def test_legacy_then_qubrics_then_explicit_configuration
     names = %w[SENDMUX_API_KEY SENDMUX_BASE_URL QUBRICS_API_KEY QUBRICS_BASE_URL]
     previous = names.to_h { |name| [name, ENV.fetch(name, nil)] }

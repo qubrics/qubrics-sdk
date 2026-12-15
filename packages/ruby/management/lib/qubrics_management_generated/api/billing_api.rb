@@ -217,5 +217,80 @@ module Qubrics::Management::Generated
       end
       return data, status_code, headers
     end
+
+    # Request a resource limit increase
+    # Asks for more room on one resource type, such as `mailboxes` or `webhooks`. Limits rise automatically as usage nears them. Use this to get more ahead of time. Requires the create scope for that resource.
+    # @param resource_type [String]
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key
+    # @return [ResourceLimitRequestResponse]
+    def management_request_resource_limit_increase(resource_type, opts = {})
+      data, _status_code, _headers = management_request_resource_limit_increase_with_http_info(resource_type, opts)
+      data
+    end
+
+    # Request a resource limit increase
+    # Asks for more room on one resource type, such as &#x60;mailboxes&#x60; or &#x60;webhooks&#x60;. Limits rise automatically as usage nears them. Use this to get more ahead of time. Requires the create scope for that resource.
+    # @param resource_type [String]
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key
+    # @return [Array<(ResourceLimitRequestResponse, Integer, Hash)>] ResourceLimitRequestResponse data, response status code and response headers
+    def management_request_resource_limit_increase_with_http_info(resource_type, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BillingApi.management_request_resource_limit_increase ...'
+      end
+      # verify the required parameter 'resource_type' is set
+      if @api_client.config.client_side_validation && resource_type.nil?
+        fail ArgumentError, "Missing the required parameter 'resource_type' when calling BillingApi.management_request_resource_limit_increase"
+      end
+      # verify enum value
+      allowable_values = ["domains", "mailboxes", "sending_accounts", "webhooks", "api_keys", "team_members", "unknown_default_open_api"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(resource_type)
+        fail ArgumentError, "invalid value for \"resource_type\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 255
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling BillingApi.management_request_resource_limit_increase, the character length must be smaller than or equal to 255.'
+      end
+
+      # resource path
+      local_var_path = '/limits/{resource_type}/request-increase'.sub('{resource_type}', CGI.escape(resource_type.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ResourceLimitRequestResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2', 'bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"BillingApi.management_request_resource_limit_increase",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BillingApi#management_request_resource_limit_increase\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
   end
 end

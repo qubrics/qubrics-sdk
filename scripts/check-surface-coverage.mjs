@@ -647,7 +647,7 @@ function mcpExclusionReason(operation) {
     return "Destructive resource lifecycle endpoint; intentionally excluded from default MCP curation.";
   }
 
-  if (/^management(ListProviders|CreateProvider|UpdateProvider|ActivateProvider|DeactivateProvider|TestProvider|GetProvider|GetProviderLimits|GetProviderStats|GetProviderUsage|RequestSendingAccountLimitIncrease|GetSharedAmazonSesLimitRequest|CreateSharedAmazonSesLimitRequest|CancelSharedAmazonSesLimitRequest)$/.test(id)) {
+  if (/^management(ListProviders|CreateProvider|UpdateProvider|ActivateProvider|DeactivateProvider|TestProvider|GetProvider|GetProviderLimits|GetProviderStats|GetProviderUsage|RequestSendingAccountLimitIncrease|RequestResourceLimitIncrease|GetSharedAmazonSesLimitRequest|CreateSharedAmazonSesLimitRequest|CancelSharedAmazonSesLimitRequest)$/.test(id)) {
     return "Provider and limit administration is excluded from default MCP curation; provider setup remains a deliberate management workflow outside agent defaults.";
   }
 

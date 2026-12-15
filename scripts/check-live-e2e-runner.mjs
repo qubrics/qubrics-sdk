@@ -37,6 +37,7 @@ const keyMutationsWithoutOwnedFixtures = [
   "getSupplierOrder",
   "listUsage",
   "managementCreateApiKey",
+  "managementRequestResourceLimitIncrease",
   "managementRevokeApiKey",
   "managementUpdateApiKey",
   "search",

@@ -1333,6 +1333,16 @@ export type MailboxSendPolicySnapshot = {
     version: string;
 };
 
+export type ResourceLimitRequestResponse = SuccessEnvelope & {
+    data: ResourceLimitRequest;
+    meta?: ResponseMeta;
+};
+
+export type ResourceLimitRequest = {
+    limit: ResourceLimitSnapshot;
+    request_id: string;
+};
+
 export type UpdateTeamKeyRequest = {
     /**
      * Expiry date and time. Use null for a key that does not expire.
@@ -3014,6 +3024,51 @@ export type ManagementUpdateApiKeyResponses = {
 };
 
 export type ManagementUpdateApiKeyResponse = ManagementUpdateApiKeyResponses[keyof ManagementUpdateApiKeyResponses];
+
+export type ManagementRequestResourceLimitIncreaseData = {
+    body?: never;
+    headers?: {
+        /**
+         * Client-chosen unique key to safely retry the request. Cached for 24h per (team, endpoint, key). Different body with same key returns 409 idempotency_conflict.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        resource_type: 'domains' | 'mailboxes' | 'sending_accounts' | 'webhooks' | 'api_keys' | 'team_members';
+    };
+    query?: never;
+    url: '/limits/{resource_type}/request-increase';
+};
+
+export type ManagementRequestResourceLimitIncreaseErrors = {
+    /**
+     * Error response.
+     */
+    403: ApiError;
+    /**
+     * Error response.
+     */
+    404: ApiError;
+    /**
+     * Error response.
+     */
+    409: ApiError;
+    /**
+     * Error response.
+     */
+    422: ApiError;
+};
+
+export type ManagementRequestResourceLimitIncreaseError = ManagementRequestResourceLimitIncreaseErrors[keyof ManagementRequestResourceLimitIncreaseErrors];
+
+export type ManagementRequestResourceLimitIncreaseResponses = {
+    /**
+     * Request submitted
+     */
+    200: ResourceLimitRequestResponse;
+};
+
+export type ManagementRequestResourceLimitIncreaseResponse = ManagementRequestResourceLimitIncreaseResponses[keyof ManagementRequestResourceLimitIncreaseResponses];
 
 export type ManagementGetMailboxSendPolicyData = {
     body?: never;

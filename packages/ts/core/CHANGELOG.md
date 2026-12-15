@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.1.3](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v2.1.2...ts-core-v2.1.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ts:** re-release the TypeScript packages whose npm publish failed ([#516](https://github.com/qubrics/qubrics-sdk/issues/516)) ([5e908dd](https://github.com/qubrics/qubrics-sdk/commit/5e908dd108e41626e6f6e4017f5c9b6c1572b6d8))
+
+## [2.1.2](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v2.1.1...ts-core-v2.1.2) (2026-12-13)
+
+> Not published to npm. The `ts-core-v2.1.2` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
+
+
+### Bug Fixes
+
+* **core:** accept smx_int_ keys on Mailbox and Sending clients and the CLI ([#490](https://github.com/qubrics/qubrics-sdk/issues/490)) ([00f3623](https://github.com/qubrics/qubrics-sdk/commit/00f3623d5c2acfadc3ac0cb4f4a7eb47fa848200)), closes [#468](https://github.com/qubrics/qubrics-sdk/issues/468)
+
 ## [2.1.1](https://github.com/qubrics/qubrics-sdk/compare/ts-core-v2.1.0...ts-core-v2.1.1) (2026-12-09)
 
 

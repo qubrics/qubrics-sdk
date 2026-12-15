@@ -9,10 +9,10 @@ const consumerRoot = join(root, ".tmp", "php-split-consumer");
 const packages = [
   { name: "core", composer: "qubrics/core", repo: "qubrics-php-core", fixtureVersion: "3.0.0" },
   { name: "sending", composer: "qubrics/sending", repo: "qubrics-php-sending", fixtureVersion: "3.0.0" },
-  { name: "mailbox", composer: "qubrics/mailbox", repo: "qubrics-php-mailbox", fixtureVersion: "3.0.0" },
-  { name: "management", composer: "qubrics/management", repo: "qubrics-php-management", fixtureVersion: "3.0.0" },
+  { name: "mailbox", composer: "qubrics/mailbox", repo: "qubrics-php-mailbox", fixtureVersion: "4.0.0" },
+  { name: "management", composer: "qubrics/management", repo: "qubrics-php-management", fixtureVersion: "4.0.0" },
   { name: "gateway", composer: "qubrics/gateway", repo: "qubrics-php-gateway", fixtureVersion: "1.0.0" },
-  { name: "sdk", composer: "qubrics/sdk", repo: "qubrics-php-sdk", fixtureVersion: "3.0.0" },
+  { name: "sdk", composer: "qubrics/sdk", repo: "qubrics-php-sdk", fixtureVersion: "4.0.0" },
 ];
 
 rmSync(splitRoot, { force: true, recursive: true });

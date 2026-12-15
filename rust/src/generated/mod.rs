@@ -15,7 +15,7 @@ pub const SENDING_OPENAPI_PATH: &str =
 
 /// SHA-256 of `SENDING_OPENAPI_PATH` at the time this crate surface was added.
 pub const SENDING_OPENAPI_SHA256: &str =
-    "2cab9e39644f09f00c7d60aa922363539a658cfbd3a998270015cb68a3e0053e";
+    "64140c6e8561989e0d9e8dd7447ec642b4a2be659953134eca65f4ce0db10f9a";
 
 /// Repository-relative OpenAPI snapshot path used for Sendmux provenance.
 ///
@@ -25,7 +25,7 @@ pub const APP_OPENAPI_PATH: &str = "packages/python/mcp/qubrics/mcp/openapi/open
 
 /// SHA-256 of `APP_OPENAPI_PATH` at the time this crate surface was added.
 pub const APP_OPENAPI_SHA256: &str =
-    "0767524d684d59ff578209c2a26338446a4b5bac202b7a95c0154518c29546e2";
+    "214608beb505ec20f41f6b4dac104e8d02a6f9747c777dcc4e72d3a371f60b12";
 
 /// Tags included from the Sending API snapshot.
 pub const SENDING_TAGS: &[&str] = &["Emails", "Meta"];

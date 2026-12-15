@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.2.1](https://github.com/qubrics/qubrics-sdk/compare/rust-v1.2.0...rust-v1.2.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* accept smx_int_ keys on Mailbox and Sending in Rust, MCP, AI SDK and LangChain ([#493](https://github.com/qubrics/qubrics-sdk/issues/493)) ([43e405a](https://github.com/qubrics/qubrics-sdk/commit/43e405a02bef470853d1f9a418fc9494901619ca)), closes [#492](https://github.com/qubrics/qubrics-sdk/issues/492)
+
+
+### Reverts
+
+* "docs: regenerate SDKs for the attachment content_type description" ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([#509](https://github.com/qubrics/qubrics-sdk/issues/509)) ([aa06ee7](https://github.com/qubrics/qubrics-sdk/commit/aa06ee72cf37eff129e908992f9a2d1e533afa16))
+
+## [1.2.0](https://github.com/qubrics/qubrics-sdk/compare/rust-v1.1.0...rust-v1.2.0) (2026-12-11)
+
+
+### Features
+
+* **management:** request a resource limit increase ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([035ac35](https://github.com/qubrics/qubrics-sdk/commit/035ac35bbec8275cee4552e77d5f1a05b117d08f))
+
 ## [1.1.0](https://github.com/qubrics/qubrics-sdk/compare/rust-v1.0.0...rust-v1.1.0) (2026-12-09)
 
 

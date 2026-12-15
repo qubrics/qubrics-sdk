@@ -57,6 +57,24 @@ final class QubricsPackagesTest extends TestCase
         }
     }
 
+    public function testMailboxAndSendingClientsAcceptIntegrationKeys(): void
+    {
+        self::assertSame('smx_int_test', MailboxFactory::configuration('smx_int_test')->getAccessToken());
+        self::assertSame('smx_int_test', SendingFactory::configuration('smx_int_test')->getAccessToken());
+        $mailboxRequest = MailboxFactory::createMailboxAPIApi('smx_int_test')->mailboxGetConnectionRequest();
+        self::assertSame('Bearer smx_int_test', $mailboxRequest->getHeaderLine('Authorization'));
+        $sendingRequest = SendingFactory::createMetaApi('smx_int_test')->sendingGetConnectionRequest();
+        self::assertSame('Bearer smx_int_test', $sendingRequest->getHeaderLine('Authorization'));
+        foreach ([ApiKeySurface::Mailbox, ApiKeySurface::Sending] as $surface) {
+            try {
+                Auth::assertApiKeySurface('smx_root_test', $surface);
+                self::fail('Root key accepted on the ' . $surface->value . ' surface');
+            } catch (\InvalidArgumentException $error) {
+                self::assertStringContainsString('received a root API key', $error->getMessage());
+            }
+        }
+    }
+
     public function testBothMessageIdContractsSurviveNamespaceRename(): void
     {
         $data = new WebhookEventData(['sendmux_message_id' => 'legacy', 'qubrics_message_id' => 'current']);

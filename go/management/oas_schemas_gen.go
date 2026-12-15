@@ -8939,6 +8939,92 @@ type ManagementReplaceMailboxSendPolicyUnprocessableEntity ApiErrorResponseHeade
 func (*ManagementReplaceMailboxSendPolicyUnprocessableEntity) managementReplaceMailboxSendPolicyRes() {
 }
 
+type ManagementRequestResourceLimitIncreaseConflict ApiErrorResponseHeaders
+
+func (*ManagementRequestResourceLimitIncreaseConflict) managementRequestResourceLimitIncreaseRes() {}
+
+type ManagementRequestResourceLimitIncreaseForbidden ApiErrorResponseHeaders
+
+func (*ManagementRequestResourceLimitIncreaseForbidden) managementRequestResourceLimitIncreaseRes() {}
+
+type ManagementRequestResourceLimitIncreaseNotFound ApiErrorResponseHeaders
+
+func (*ManagementRequestResourceLimitIncreaseNotFound) managementRequestResourceLimitIncreaseRes() {}
+
+type ManagementRequestResourceLimitIncreaseResourceType string
+
+const (
+	ManagementRequestResourceLimitIncreaseResourceTypeDomains         ManagementRequestResourceLimitIncreaseResourceType = "domains"
+	ManagementRequestResourceLimitIncreaseResourceTypeMailboxes       ManagementRequestResourceLimitIncreaseResourceType = "mailboxes"
+	ManagementRequestResourceLimitIncreaseResourceTypeSendingAccounts ManagementRequestResourceLimitIncreaseResourceType = "sending_accounts"
+	ManagementRequestResourceLimitIncreaseResourceTypeWebhooks        ManagementRequestResourceLimitIncreaseResourceType = "webhooks"
+	ManagementRequestResourceLimitIncreaseResourceTypeAPIKeys         ManagementRequestResourceLimitIncreaseResourceType = "api_keys"
+	ManagementRequestResourceLimitIncreaseResourceTypeTeamMembers     ManagementRequestResourceLimitIncreaseResourceType = "team_members"
+)
+
+// AllValues returns all ManagementRequestResourceLimitIncreaseResourceType values.
+func (ManagementRequestResourceLimitIncreaseResourceType) AllValues() []ManagementRequestResourceLimitIncreaseResourceType {
+	return []ManagementRequestResourceLimitIncreaseResourceType{
+		ManagementRequestResourceLimitIncreaseResourceTypeDomains,
+		ManagementRequestResourceLimitIncreaseResourceTypeMailboxes,
+		ManagementRequestResourceLimitIncreaseResourceTypeSendingAccounts,
+		ManagementRequestResourceLimitIncreaseResourceTypeWebhooks,
+		ManagementRequestResourceLimitIncreaseResourceTypeAPIKeys,
+		ManagementRequestResourceLimitIncreaseResourceTypeTeamMembers,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ManagementRequestResourceLimitIncreaseResourceType) MarshalText() ([]byte, error) {
+	switch s {
+	case ManagementRequestResourceLimitIncreaseResourceTypeDomains:
+		return []byte(s), nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeMailboxes:
+		return []byte(s), nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeSendingAccounts:
+		return []byte(s), nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeWebhooks:
+		return []byte(s), nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeAPIKeys:
+		return []byte(s), nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeTeamMembers:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ManagementRequestResourceLimitIncreaseResourceType) UnmarshalText(data []byte) error {
+	switch ManagementRequestResourceLimitIncreaseResourceType(data) {
+	case ManagementRequestResourceLimitIncreaseResourceTypeDomains:
+		*s = ManagementRequestResourceLimitIncreaseResourceTypeDomains
+		return nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeMailboxes:
+		*s = ManagementRequestResourceLimitIncreaseResourceTypeMailboxes
+		return nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeSendingAccounts:
+		*s = ManagementRequestResourceLimitIncreaseResourceTypeSendingAccounts
+		return nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeWebhooks:
+		*s = ManagementRequestResourceLimitIncreaseResourceTypeWebhooks
+		return nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeAPIKeys:
+		*s = ManagementRequestResourceLimitIncreaseResourceTypeAPIKeys
+		return nil
+	case ManagementRequestResourceLimitIncreaseResourceTypeTeamMembers:
+		*s = ManagementRequestResourceLimitIncreaseResourceTypeTeamMembers
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type ManagementRequestResourceLimitIncreaseUnprocessableEntity ApiErrorResponseHeaders
+
+func (*ManagementRequestResourceLimitIncreaseUnprocessableEntity) managementRequestResourceLimitIncreaseRes() {
+}
+
 type ManagementRequestSendingAccountLimitIncreaseConflict ApiErrorResponseHeaders
 
 func (*ManagementRequestSendingAccountLimitIncreaseConflict) managementRequestSendingAccountLimitIncreaseRes() {
@@ -16850,6 +16936,123 @@ func (s *ReplaceMailboxSendPolicyPolicyRecipientsDeny) SetAddresses(val []string
 // SetDomains sets the value of Domains.
 func (s *ReplaceMailboxSendPolicyPolicyRecipientsDeny) SetDomains(val []string) {
 	s.Domains = val
+}
+
+// Ref: #/components/schemas/ResourceLimitRequest
+type ResourceLimitRequest struct {
+	Limit     ResourceLimitSnapshot `json:"limit"`
+	RequestID string                `json:"request_id"`
+}
+
+// GetLimit returns the value of Limit.
+func (s *ResourceLimitRequest) GetLimit() ResourceLimitSnapshot {
+	return s.Limit
+}
+
+// GetRequestID returns the value of RequestID.
+func (s *ResourceLimitRequest) GetRequestID() string {
+	return s.RequestID
+}
+
+// SetLimit sets the value of Limit.
+func (s *ResourceLimitRequest) SetLimit(val ResourceLimitSnapshot) {
+	s.Limit = val
+}
+
+// SetRequestID sets the value of RequestID.
+func (s *ResourceLimitRequest) SetRequestID(val string) {
+	s.RequestID = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/ResourceLimitRequestResponse
+type ResourceLimitRequestResponse struct {
+	// Merged property.
+	Meta ResourceLimitRequestResponseMeta `json:"meta"`
+	Ok   ResourceLimitRequestResponseOk   `json:"ok"`
+	Data ResourceLimitRequest             `json:"data"`
+}
+
+// GetMeta returns the value of Meta.
+func (s *ResourceLimitRequestResponse) GetMeta() ResourceLimitRequestResponseMeta {
+	return s.Meta
+}
+
+// GetOk returns the value of Ok.
+func (s *ResourceLimitRequestResponse) GetOk() ResourceLimitRequestResponseOk {
+	return s.Ok
+}
+
+// GetData returns the value of Data.
+func (s *ResourceLimitRequestResponse) GetData() ResourceLimitRequest {
+	return s.Data
+}
+
+// SetMeta sets the value of Meta.
+func (s *ResourceLimitRequestResponse) SetMeta(val ResourceLimitRequestResponseMeta) {
+	s.Meta = val
+}
+
+// SetOk sets the value of Ok.
+func (s *ResourceLimitRequestResponse) SetOk(val ResourceLimitRequestResponseOk) {
+	s.Ok = val
+}
+
+// SetData sets the value of Data.
+func (s *ResourceLimitRequestResponse) SetData(val ResourceLimitRequest) {
+	s.Data = val
+}
+
+func (*ResourceLimitRequestResponse) managementRequestResourceLimitIncreaseRes() {}
+
+// Merged schema.
+type ResourceLimitRequestResponseMeta struct {
+	RequestID       string `json:"request_id"`
+	AdditionalProps ResourceLimitRequestResponseMetaAdditional
+}
+
+// GetRequestID returns the value of RequestID.
+func (s *ResourceLimitRequestResponseMeta) GetRequestID() string {
+	return s.RequestID
+}
+
+// GetAdditionalProps returns the value of AdditionalProps.
+func (s *ResourceLimitRequestResponseMeta) GetAdditionalProps() ResourceLimitRequestResponseMetaAdditional {
+	return s.AdditionalProps
+}
+
+// SetRequestID sets the value of RequestID.
+func (s *ResourceLimitRequestResponseMeta) SetRequestID(val string) {
+	s.RequestID = val
+}
+
+// SetAdditionalProps sets the value of AdditionalProps.
+func (s *ResourceLimitRequestResponseMeta) SetAdditionalProps(val ResourceLimitRequestResponseMetaAdditional) {
+	s.AdditionalProps = val
+}
+
+type ResourceLimitRequestResponseMetaAdditional map[string]jx.Raw
+
+func (s *ResourceLimitRequestResponseMetaAdditional) init() ResourceLimitRequestResponseMetaAdditional {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+type ResourceLimitRequestResponseOk bool
+
+const (
+	ResourceLimitRequestResponseOkTrue ResourceLimitRequestResponseOk = true
+)
+
+// AllValues returns all ResourceLimitRequestResponseOk values.
+func (ResourceLimitRequestResponseOk) AllValues() []ResourceLimitRequestResponseOk {
+	return []ResourceLimitRequestResponseOk{
+		ResourceLimitRequestResponseOkTrue,
+	}
 }
 
 // Ref: #/components/schemas/ResourceLimitSnapshot

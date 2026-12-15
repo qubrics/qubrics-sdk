@@ -1,5 +1,50 @@
 # Changelog
 
+## [3.2.4](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.3...python-mcp-v3.2.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **mcp:** publish MCP Registry metadata 3.2.4 and let release-please keep it and the contract current ([#518](https://github.com/qubrics/qubrics-sdk/issues/518)) ([2f2cd67](https://github.com/qubrics/qubrics-sdk/commit/2f2cd675257ad5f22462f9e2fa06b8a6b76f0ea4))
+
+## [3.2.3](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.2...python-mcp-v3.2.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **mcp:** regenerate the MCP contract for 3.2.2 ([#512](https://github.com/qubrics/qubrics-sdk/issues/512)) ([59b9f96](https://github.com/qubrics/qubrics-sdk/commit/59b9f96c123db074b21ee4180288f96ef8b123ef))
+
+## [3.2.2](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.1...python-mcp-v3.2.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* accept smx_int_ keys on Mailbox and Sending in Rust, MCP, AI SDK and LangChain ([#493](https://github.com/qubrics/qubrics-sdk/issues/493)) ([43e405a](https://github.com/qubrics/qubrics-sdk/commit/43e405a02bef470853d1f9a418fc9494901619ca)), closes [#492](https://github.com/qubrics/qubrics-sdk/issues/492)
+
+
+### Reverts
+
+* "docs: regenerate SDKs for the attachment content_type description" ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([#509](https://github.com/qubrics/qubrics-sdk/issues/509)) ([aa06ee7](https://github.com/qubrics/qubrics-sdk/commit/aa06ee72cf37eff129e908992f9a2d1e533afa16))
+
+
+### Documentation
+
+* regenerate SDKs for the attachment content_type description from qubrics/docs 7f34ccf ([#508](https://github.com/qubrics/qubrics-sdk/issues/508)) ([8408ef9](https://github.com/qubrics/qubrics-sdk/commit/8408ef95c2713d34fea327cd9b51c95dd5f5552c))
+
+## [3.2.1](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.0...python-mcp-v3.2.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **mcp:** publish a new MCP Registry metadata version ([#486](https://github.com/qubrics/qubrics-sdk/issues/486)) ([4c18a3e](https://github.com/qubrics/qubrics-sdk/commit/4c18a3edaf200ed0655da578ea6b042157b06237))
+
+## [3.2.0](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.1.1...python-mcp-v3.2.0) (2026-12-11)
+
+
+### Features
+
+* **management:** request a resource limit increase ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([035ac35](https://github.com/qubrics/qubrics-sdk/commit/035ac35bbec8275cee4552e77d5f1a05b117d08f))
+
 ## [3.1.1](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.1.0...python-mcp-v3.1.1) (2026-12-09)
 
 

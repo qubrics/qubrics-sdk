@@ -19,8 +19,8 @@ go get qubrics.com/go/v5@v5.0.0
 | Package | Import path | API key |
 | --- | --- | --- |
 | Core helpers | `qubrics.com/go/v5/core` | n/a |
-| Sending client | `qubrics.com/go/v5/sending` | `smx_mbx_*` or owner-approved `smx_agent_*` |
-| Mailbox client | `qubrics.com/go/v5/mailbox` | `smx_mbx_*` or `smx_agent_*` |
+| Sending client | `qubrics.com/go/v5/sending` | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` |
+| Mailbox client | `qubrics.com/go/v5/mailbox` | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` |
 | Management client | `qubrics.com/go/v5/management` | `smx_root_*` |
 | Module anchor | `qubrics.com/go/v5/sdk` | n/a |
 
@@ -204,7 +204,7 @@ The v1, v2 and v3 tags remain available under their existing paths. Existing `SE
 
 `sendmux.ai/go/v3` is a new major module. Version 2 (`sendmux.ai/go/v2`, last release `go/v2.0.0`) and version 1 (`sendmux.ai/go`, last release `go/v1.6.1`) keep working unchanged and are not retracted. Every type name, constant, constructor and method of v2.0.0 still compiles in v3.0.0: the names the regenerated packages no longer emit are declared as deprecated aliases and shims in `mailbox/deprecated_aliases.go` and `management/deprecated_aliases.go`. Beyond the import path, the two changes in steps 2 and 3 can stop existing code from compiling in v3.0.0. The agent-email API update below adds a further response-type change.
 
-1. Require the v3 module and change every Sendmux import in the same commit, then run `go mod tidy` to drop the v2 requirement:
+1. Require the v3 module and change every `sendmux.ai/go/v2` import in the same commit, then run `go mod tidy` to drop the v2 requirement:
 
    ```sh
    go get sendmux.ai/go/v3@v3.0.0
@@ -264,8 +264,8 @@ Version 1 (`sendmux.ai/go`) programs move straight to v3 with the same steps; th
 
 ## Runtime behaviour
 
-- `sending.New` accepts send-capable `smx_mbx_` keys or owner-approved Sending-resource `smx_agent_` tokens.
-- `mailbox.New` accepts mailbox `smx_mbx_` keys or scoped `smx_agent_` tokens.
+- `sending.New` accepts send-capable `smx_mbx_` keys, `smx_int_` keys or owner-approved Sending-resource `smx_agent_` tokens.
+- `mailbox.New` accepts mailbox `smx_mbx_` keys, `smx_int_` keys or scoped `smx_agent_` tokens.
 - `management.New` accepts root API keys with the `smx_root_` prefix.
 - Each surface supports `WithBaseURL`, `WithHTTPClient`, and `WithRetryOptions`.
 - Mutation methods accept idempotency headers through helpers such as `sending.IdempotencyKey`.

@@ -573,7 +573,7 @@
   "paths": {
     "/v1/account/get-supplier-order": {
       "post": {
-        "description": "Read the supplier order for an endpoint.",
+        "description": "Read the provider order for an endpoint.",
         "operationId": "getSupplierOrder",
         "parameters": [],
         "requestBody": {
@@ -870,7 +870,7 @@
     },
     "/v1/account/set-supplier-order": {
       "post": {
-        "description": "Replace the supplier order for an endpoint.",
+        "description": "Replace the provider order for an endpoint.",
         "operationId": "setSupplierOrder",
         "parameters": [],
         "requestBody": {
@@ -888,7 +888,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "maxItems": 32,
+                    "maxItems": 2,
                     "minItems": 1,
                     "type": "array",
                     "uniqueItems": true

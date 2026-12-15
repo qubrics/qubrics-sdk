@@ -84,6 +84,9 @@ class BillingApi
         'managementListTransactions' => [
             'application/json',
         ],
+        'managementRequestResourceLimitIncrease' => [
+            'application/json',
+        ],
     ];
 
     /**
@@ -1119,6 +1122,382 @@ class BillingApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation managementRequestResourceLimitIncrease
+     *
+     * Request a resource limit increase
+     *
+     * @param  string $resource_type resource_type (required)
+     * @param  string|null $idempotency_key idempotency_key (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['managementRequestResourceLimitIncrease'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Qubrics\Management\Model\ResourceLimitRequestResponse|\Qubrics\Management\Model\ApiError
+     */
+    public function managementRequestResourceLimitIncrease(
+        string $resource_type,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['managementRequestResourceLimitIncrease'][0]
+    ): \Qubrics\Management\Model\ResourceLimitRequestResponse|\Qubrics\Management\Model\ApiError {
+        list($response) = $this->managementRequestResourceLimitIncreaseWithHttpInfo(
+            $resource_type,
+            $idempotency_key,
+            $contentType
+        );
+        return $response;
+    }
+
+    /**
+     * Operation managementRequestResourceLimitIncreaseWithHttpInfo
+     *
+     * Request a resource limit increase
+     *
+     * @param  string $resource_type resource_type (required)
+     * @param  string|null $idempotency_key idempotency_key (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['managementRequestResourceLimitIncrease'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array of \Qubrics\Management\Model\ResourceLimitRequestResponse|\Qubrics\Management\Model\ApiError|\Qubrics\Management\Model\ApiError|\Qubrics\Management\Model\ApiError|\Qubrics\Management\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function managementRequestResourceLimitIncreaseWithHttpInfo(
+        string $resource_type,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['managementRequestResourceLimitIncrease'][0]
+    ): array {
+        $request = $this->managementRequestResourceLimitIncreaseRequest(
+            $resource_type,
+            $idempotency_key,
+            $contentType
+        );
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch ($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Qubrics\Management\Model\ResourceLimitRequestResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Qubrics\Management\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Qubrics\Management\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Qubrics\Management\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Qubrics\Management\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+            }
+
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Qubrics\Management\Model\ResourceLimitRequestResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Qubrics\Management\Model\ResourceLimitRequestResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Qubrics\Management\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Qubrics\Management\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Qubrics\Management\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Qubrics\Management\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation managementRequestResourceLimitIncreaseAsync
+     *
+     * Request a resource limit increase
+     *
+     * @param  string $resource_type resource_type (required)
+     * @param  string|null $idempotency_key idempotency_key (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['managementRequestResourceLimitIncrease'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function managementRequestResourceLimitIncreaseAsync(
+        string $resource_type,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['managementRequestResourceLimitIncrease'][0]
+    ): PromiseInterface {
+        return $this->managementRequestResourceLimitIncreaseAsyncWithHttpInfo(
+            $resource_type,
+            $idempotency_key,
+            $contentType
+        )
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation managementRequestResourceLimitIncreaseAsyncWithHttpInfo
+     *
+     * Request a resource limit increase
+     *
+     * @param  string $resource_type resource_type (required)
+     * @param  string|null $idempotency_key idempotency_key (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['managementRequestResourceLimitIncrease'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function managementRequestResourceLimitIncreaseAsyncWithHttpInfo(
+        string $resource_type,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['managementRequestResourceLimitIncrease'][0]
+    ): PromiseInterface {
+        $returnType = '\Qubrics\Management\Model\ResourceLimitRequestResponse';
+        $request = $this->managementRequestResourceLimitIncreaseRequest(
+            $resource_type,
+            $idempotency_key,
+            $contentType
+        );
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType, $request) {
+                    return $this->handleResponseWithDataType($returnType, $request, $response);
+                },
+                function ($exception) {
+                    if ($exception instanceof RequestException) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            $exception->getResponse() ? $exception->getResponse()->getHeaders() : null,
+                            $exception->getResponse() ? (string) $exception->getResponse()->getBody() : null
+                        );
+                    }
+
+                    if ($exception instanceof ConnectException) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+
+                    if ($exception instanceof \Throwable) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+
+                    throw new ApiException('[0] Unknown API error', 0, null, null);
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'managementRequestResourceLimitIncrease'
+     *
+     * @param  string $resource_type resource_type (required)
+     * @param  string|null $idempotency_key idempotency_key (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['managementRequestResourceLimitIncrease'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function managementRequestResourceLimitIncreaseRequest(
+        string $resource_type,
+        ?string $idempotency_key = null,
+        string $contentType = self::contentTypes['managementRequestResourceLimitIncrease'][0]
+    ): Request {
+
+        // verify the required parameter 'resource_type' is set
+        if ($resource_type === null || (is_array($resource_type) && count($resource_type) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $resource_type when calling managementRequestResourceLimitIncrease'
+            );
+        }
+
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling BillingApi.managementRequestResourceLimitIncrease, must be smaller than or equal to 255.');
+        }
+
+
+        $resourcePath = '/limits/{resource_type}/request-increase';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($resource_type !== null) {
+            $resourcePath = str_replace(
+                '{resource_type}',
+                ObjectSerializer::toPathValue($resource_type),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        // this endpoint requires Bearer (API Key) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

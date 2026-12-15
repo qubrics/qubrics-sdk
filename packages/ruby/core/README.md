@@ -46,7 +46,7 @@ surface = Qubrics::Core::Auth.assert_api_key_surface(
 puts surface
 ```
 
-Use `Qubrics::Core::ApiKeySurface::ROOT` for root-key management clients, `Qubrics::Core::ApiKeySurface::SENDING` for send-capable `smx_mbx_` keys or owner-approved Sending-resource `smx_agent_` tokens, and `Qubrics::Core::ApiKeySurface::MAILBOX` for mailbox-compatible credentials. Mailbox-compatible credentials can start with `smx_mbx_` or `smx_agent_`.
+Use `Qubrics::Core::ApiKeySurface::ROOT` for root-key management clients, `Qubrics::Core::ApiKeySurface::SENDING` for send-capable `smx_mbx_` keys, `smx_int_` keys or owner-approved Sending-resource `smx_agent_` tokens, and `Qubrics::Core::ApiKeySurface::MAILBOX` for mailbox-compatible credentials. Mailbox-compatible credentials can start with `smx_mbx_`, `smx_int_` or `smx_agent_`.
 
 Surface clients accept `access_token:` as a bare token or callable instead of `api_key:`. Token providers run before each request; the application owns token storage and refresh.
 

@@ -1,5 +1,37 @@
 # Changelog
 
+## [3.2.2](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.2.1...ts-management-v3.2.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ts:** re-release the TypeScript packages whose npm publish failed ([#516](https://github.com/qubrics/qubrics-sdk/issues/516)) ([5e908dd](https://github.com/qubrics/qubrics-sdk/commit/5e908dd108e41626e6f6e4017f5c9b6c1572b6d8))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.1.3
+
+## [3.2.1](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.2.0...ts-management-v3.2.1) (2026-12-13)
+
+> Not published to npm. The `ts-management-v3.2.1` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.1.2
+
+## [3.2.0](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.1.1...ts-management-v3.2.0) (2026-12-11)
+
+
+### Features
+
+* **management:** request a resource limit increase ([#1364](https://github.com/qubrics/qubrics-sdk/issues/1364)) ([035ac35](https://github.com/qubrics/qubrics-sdk/commit/035ac35bbec8275cee4552e77d5f1a05b117d08f))
+
 ## [3.1.1](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.1.0...ts-management-v3.1.1) (2026-12-09)
 
 

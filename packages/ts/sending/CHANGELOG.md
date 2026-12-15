@@ -8,6 +8,36 @@
 
 * add Node file attachment helper for Sending API email sends
 
+## [2.0.4](https://github.com/qubrics/qubrics-sdk/compare/ts-sending-v2.0.3...ts-sending-v2.0.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ts:** re-release the TypeScript packages whose npm publish failed ([#516](https://github.com/qubrics/qubrics-sdk/issues/516)) ([5e908dd](https://github.com/qubrics/qubrics-sdk/commit/5e908dd108e41626e6f6e4017f5c9b6c1572b6d8))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.1.3
+
+## [2.0.3](https://github.com/qubrics/qubrics-sdk/compare/ts-sending-v2.0.2...ts-sending-v2.0.3) (2026-12-13)
+
+> Not published to npm. The `ts-sending-v2.0.3` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
+
+
+### Bug Fixes
+
+* **core:** accept smx_int_ keys on Mailbox and Sending clients and the CLI ([#490](https://github.com/qubrics/qubrics-sdk/issues/490)) ([00f3623](https://github.com/qubrics/qubrics-sdk/commit/00f3623d5c2acfadc3ac0cb4f4a7eb47fa848200)), closes [#468](https://github.com/qubrics/qubrics-sdk/issues/468)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/core bumped to 2.1.2
+
 ## [2.0.2](https://github.com/qubrics/qubrics-sdk/compare/ts-sending-v2.0.1...ts-sending-v2.0.2) (2026-12-09)
 
 

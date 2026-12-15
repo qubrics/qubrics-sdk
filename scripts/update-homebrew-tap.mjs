@@ -107,12 +107,14 @@ async function main() {
 
 async function npmViewWithRetry(pkg, field) {
   let lastError;
-  for (let attempt = 1; attempt <= 6; attempt += 1) {
+  // npm lists a new version minutes after publish accepts it (ts-cli 2.2.2: about 2 minutes), so poll for about 8 minutes.
+  const attempts = 20;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
       return JSON.parse(execFileSync("npm", ["view", pkg, field, "--json"], { encoding: "utf8" }).trim());
     } catch (error) {
       lastError = error;
-      await sleep(attempt * 5000);
+      if (attempt < attempts) await sleep(Math.min(attempt * 5000, 30000));
     }
   }
   throw lastError;

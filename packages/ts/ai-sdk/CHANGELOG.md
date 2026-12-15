@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.0.4](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.3...ts-ai-sdk-v1.0.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ts:** re-release the TypeScript packages whose npm publish failed ([#516](https://github.com/qubrics/qubrics-sdk/issues/516)) ([5e908dd](https://github.com/qubrics/qubrics-sdk/commit/5e908dd108e41626e6f6e4017f5c9b6c1572b6d8))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/mailbox bumped to 3.1.3
+    * @qubrics/sending bumped to 2.0.4
+
+## [1.0.3](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.2...ts-ai-sdk-v1.0.3) (2026-12-13)
+
+> Not published to npm. The `ts-ai-sdk-v1.0.3` tag exists on GitHub only: its npm publish failed on repository drift (run 49079765891). The next patch release ships these changes.
+
+
+### Bug Fixes
+
+* accept smx_int_ keys on Mailbox and Sending in Rust, MCP, AI SDK and LangChain ([#493](https://github.com/qubrics/qubrics-sdk/issues/493)) ([43e405a](https://github.com/qubrics/qubrics-sdk/commit/43e405a02bef470853d1f9a418fc9494901619ca)), closes [#492](https://github.com/qubrics/qubrics-sdk/issues/492)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/mailbox bumped to 3.1.2
+    * @qubrics/sending bumped to 2.0.3
+
 ## [1.0.2](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.1...ts-ai-sdk-v1.0.2) (2026-12-09)
 
 

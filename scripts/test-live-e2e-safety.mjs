@@ -277,6 +277,7 @@ test("all-gates default selects custom MCP operations with mailbox credential re
       "getSupplierOrder",
       "listUsage",
       "managementCreateApiKey",
+      "managementRequestResourceLimitIncrease",
       "managementRevokeApiKey",
       "managementUpdateApiKey",
       "search",

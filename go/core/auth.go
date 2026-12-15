@@ -22,9 +22,9 @@ type KeySurface string
 const (
 	// KeySurfaceRoot accepts root/team API keys.
 	KeySurfaceRoot KeySurface = "root"
-	// KeySurfaceMailbox accepts mailbox-scoped API keys or scoped agent tokens.
+	// KeySurfaceMailbox accepts mailbox-scoped or integration API keys, or scoped agent tokens.
 	KeySurfaceMailbox KeySurface = "mailbox"
-	// KeySurfaceSending accepts send-capable mailbox API keys or owner-approved agent tokens.
+	// KeySurfaceSending accepts send-capable mailbox or integration API keys, or owner-approved agent tokens.
 	KeySurfaceSending KeySurface = "sending"
 )
 
@@ -38,9 +38,9 @@ func ValidateAPIKey(apiKey string, surface KeySurface) error {
 	case surface == KeySurfaceRoot && !strings.HasPrefix(apiKey, "smx_root_") && !strings.HasPrefix(apiKey, "smx_int_"):
 		return errors.New("qubrics: management API key must start with smx_root_ or smx_int_")
 	case surface == KeySurfaceMailbox && !isMailboxCompatibleAPIKey(apiKey):
-		return errors.New("qubrics: mailbox API key must start with smx_mbx_ or smx_agent_")
+		return errors.New("qubrics: mailbox API key must start with smx_mbx_, smx_int_ or smx_agent_")
 	case surface == KeySurfaceSending && !isMailboxCompatibleAPIKey(apiKey):
-		return errors.New("qubrics: sending API key must start with smx_mbx_ or smx_agent_")
+		return errors.New("qubrics: sending API key must start with smx_mbx_, smx_int_ or smx_agent_")
 	case surface != KeySurfaceRoot && surface != KeySurfaceMailbox && surface != KeySurfaceSending:
 		return errors.New("qubrics: unknown API key surface")
 	default:
@@ -49,5 +49,5 @@ func ValidateAPIKey(apiKey string, surface KeySurface) error {
 }
 
 func isMailboxCompatibleAPIKey(apiKey string) bool {
-	return strings.HasPrefix(apiKey, "smx_mbx_") || strings.HasPrefix(apiKey, "smx_agent_")
+	return strings.HasPrefix(apiKey, "smx_mbx_") || strings.HasPrefix(apiKey, "smx_agent_") || strings.HasPrefix(apiKey, "smx_int_")
 }

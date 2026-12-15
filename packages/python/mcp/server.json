@@ -10,7 +10,7 @@
     "id": "1253958043",
     "subfolder": "packages/python/mcp"
   },
-  "version": "3.0.2",
+  "version": "3.2.4",
   "remotes": [
     {
       "type": "streamable-http",
@@ -33,7 +33,7 @@
     {
       "registryType": "pypi",
       "identifier": "qubrics-mcp",
-      "version": "3.1.1",
+      "version": "3.2.4",
       "transport": {
         "type": "stdio"
       },
@@ -62,7 +62,7 @@
           "placeholder": "smx_root_..."
         },
         {
-          "description": "Optional send-capable smx_mbx_ key or owner-approved smx_agent_ token for Sending API tools when it differs from the Mailbox API key.",
+          "description": "Optional send-capable smx_mbx_ key, smx_int_ key or owner-approved smx_agent_ token for Sending API tools when it differs from the Mailbox API key.",
           "format": "string",
           "isRequired": false,
           "isSecret": true,

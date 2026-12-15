@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.2](https://github.com/qubrics/qubrics-sdk/compare/python-langchain-v4.0.1...python-langchain-v4.0.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* accept smx_int_ keys on Mailbox and Sending in Rust, MCP, AI SDK and LangChain ([#493](https://github.com/qubrics/qubrics-sdk/issues/493)) ([43e405a](https://github.com/qubrics/qubrics-sdk/commit/43e405a02bef470853d1f9a418fc9494901619ca)), closes [#492](https://github.com/qubrics/qubrics-sdk/issues/492)
+
 ## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/python-langchain-v1.0.0...python-langchain-v4.0.1) (2026-12-09)
 
 

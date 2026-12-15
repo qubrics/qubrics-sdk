@@ -24,7 +24,7 @@ func (UnimplementedHandler) Execute(ctx context.Context, req *ExecuteReq, params
 
 // GetSupplierOrder implements getSupplierOrder operation.
 //
-// Read the supplier order for an endpoint.
+// Read the provider order for an endpoint.
 //
 // POST /v1/account/get-supplier-order
 func (UnimplementedHandler) GetSupplierOrder(ctx context.Context, req *GetSupplierOrderReq) (r GetSupplierOrderRes, _ error) {
@@ -51,7 +51,7 @@ func (UnimplementedHandler) Search(ctx context.Context, req *SearchReq) (r Searc
 
 // SetSupplierOrder implements setSupplierOrder operation.
 //
-// Replace the supplier order for an endpoint.
+// Replace the provider order for an endpoint.
 //
 // POST /v1/account/set-supplier-order
 func (UnimplementedHandler) SetSupplierOrder(ctx context.Context, req *SetSupplierOrderReq) (r SetSupplierOrderRes, _ error) {

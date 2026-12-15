@@ -1509,7 +1509,7 @@
                 }
               }
             },
-            "description": "Rate limit exceeded or Free daily sending limit reached (Retry-After header included)"
+            "description": "Rate limit exceeded or daily sending limit reached (Retry-After header included)"
           },
           "503": {
             "content": {
@@ -1654,7 +1654,7 @@
                 }
               }
             },
-            "description": "Rate limit exceeded or Free daily sending limit reached (Retry-After header included)"
+            "description": "Rate limit exceeded or daily sending limit reached (Retry-After header included)"
           },
           "503": {
             "content": {

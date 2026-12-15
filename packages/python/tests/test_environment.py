@@ -34,7 +34,18 @@ def test_clients_default_to_qubrics_hosts(monkeypatch: pytest.MonkeyPatch, facto
         assert client.configuration.host == "https://app.qubrics.com/api/v1"
 
 
-@pytest.mark.parametrize("create,key", [(create_mailbox_client, "smx_mbx_"), (create_management_client, "smx_root_"), (create_sending_client, "smx_mbx_")])
+@pytest.mark.parametrize("factory", [create_mailbox_client, create_sending_client])
+def test_mailbox_and_sending_clients_accept_integration_keys(factory: Callable[..., Any]) -> None:
+    with factory(api_key="smx_int_test") as client:
+        settings = client.configuration.auth_settings().values()
+        assert "Bearer smx_int_test" in {setting["value"] for setting in settings}
+    with pytest.raises(ValueError):
+        factory(api_key="smx_root_test")
+    with pytest.raises(ValueError):
+        factory(api_key="smx_bad_test")
+
+
+@pytest.mark.parametrize("create,key", [(create_mailbox_client, "smx_mbx_"),(create_management_client, "smx_root_"), (create_sending_client, "smx_mbx_")])
 def test_clients_use_legacy_env_then_qubrics_env_then_explicit_configuration(monkeypatch: pytest.MonkeyPatch, create: Callable[..., Any], key: str) -> None:
     for prefix in ("QUBRICS", "SENDMUX"):
         for suffix in ("API_KEY", "ACCESS_TOKEN", "BASE_URL"):

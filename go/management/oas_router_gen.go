@@ -482,6 +482,51 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 				}
 
+			case 'l': // Prefix: "limits/"
+
+				if l := len("limits/"); len(elem) >= l && elem[0:l] == "limits/" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				// Param: "resource_type"
+				// Match until "/"
+				idx := strings.IndexByte(elem, '/')
+				if idx < 0 {
+					idx = len(elem)
+				}
+				args[0] = elem[:idx]
+				elem = elem[idx:]
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case '/': // Prefix: "/request-increase"
+
+					if l := len("/request-increase"); len(elem) >= l && elem[0:l] == "/request-increase" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleManagementRequestResourceLimitIncreaseRequest([1]string{
+								args[0],
+							}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, "POST")
+						}
+
+						return
+					}
+
+				}
+
 			case 'm': // Prefix: "m"
 
 				if l := len("m"); len(elem) >= l && elem[0:l] == "m" {
@@ -1947,6 +1992,53 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 							r.summary = "Update an API key"
 							r.operationID = "managementUpdateApiKey"
 							r.pathPattern = "/keys/{public_id}"
+							r.args = args
+							r.count = 1
+							return r, true
+						default:
+							return
+						}
+					}
+
+				}
+
+			case 'l': // Prefix: "limits/"
+
+				if l := len("limits/"); len(elem) >= l && elem[0:l] == "limits/" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				// Param: "resource_type"
+				// Match until "/"
+				idx := strings.IndexByte(elem, '/')
+				if idx < 0 {
+					idx = len(elem)
+				}
+				args[0] = elem[:idx]
+				elem = elem[idx:]
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case '/': // Prefix: "/request-increase"
+
+					if l := len("/request-increase"); len(elem) >= l && elem[0:l] == "/request-increase" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = ManagementRequestResourceLimitIncreaseOperation
+							r.summary = "Request a resource limit increase"
+							r.operationID = "managementRequestResourceLimitIncrease"
+							r.pathPattern = "/limits/{resource_type}/request-increase"
 							r.args = args
 							r.count = 1
 							return r, true

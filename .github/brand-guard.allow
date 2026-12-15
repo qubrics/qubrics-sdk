@@ -1,0 +1,25 @@
+# Brand guard allow-list: live legacy identifiers that keep the Sendmux name.
+# One Perl regex per line; the reason sits on the comment above it.
+# Brand copy is never allow-listed: write Qubrics.
+
+# The rebrand notice itself.
+\(?formerly\s+Sendmux\)?
+Sendmux\s+is\s+now\s+Qubrics
+# Legacy webhook headers, still sent beside X-Qubrics-*.
+\bX-Sendmux-[A-Za-z-]+
+# Env vars and constants: SENDMUX_API_KEY, SENDMUX_*.
+SENDMUX_[A-Z0-9_*]*
+# Code identifiers with Sendmux inside a word: SendmuxFeedbackConfig, getSendmuxConfig, sendmuxSkillUrl.
+(?<=[A-Za-z0-9_])[Ss]endmux|[Ss]endmux(?=[A-Z0-9_])
+# Lowercase resource names, hostnames, packages, storage keys and events:
+# sendmux-mcp, @sendmux/sdk, api.sendmux.ai, sendmux.test, sendmux_message_id, sendmux::Client.
+(?<=[@.\/-])sendmux|sendmux(?=[-_.\/:@][A-Za-z0-9:])
+# Code spans and string literals naming a legacy command, package or id: `sendmux`, "sendmux".
+`[^`]*sendmux[^`]*`
+(["'])sendmux\1
+
+# SDK: the live sendmux crate pointer, legacy Chocolatey packages and snap listing.
+^# sendmux$
+^sendmux = 
+Upgrade from Sendmux
+legacy Sendmux

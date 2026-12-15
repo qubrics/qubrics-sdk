@@ -229,7 +229,7 @@ func (s *Server) handleExecuteRequest(args [0]string, argsEscaped bool, w http.R
 
 // handleGetSupplierOrderRequest handles getSupplierOrder operation.
 //
-// Read the supplier order for an endpoint.
+// Read the provider order for an endpoint.
 //
 // POST /v1/account/get-supplier-order
 func (s *Server) handleGetSupplierOrderRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -775,7 +775,7 @@ func (s *Server) handleSearchRequest(args [0]string, argsEscaped bool, w http.Re
 
 // handleSetSupplierOrderRequest handles setSupplierOrder operation.
 //
-// Replace the supplier order for an endpoint.
+// Replace the provider order for an endpoint.
 //
 // POST /v1/account/set-supplier-order
 func (s *Server) handleSetSupplierOrderRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

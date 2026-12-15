@@ -18,7 +18,7 @@ import "qubrics.com/go/v5/mailbox"
 
 ## Authentication
 
-Use a mailbox-scoped `smx_mbx_` key or a scoped `smx_agent_` token. `mailbox.New` validates the prefix before creating the client.
+Use a mailbox-scoped `smx_mbx_` key, `smx_int_` key or a scoped `smx_agent_` token. `mailbox.New` validates the prefix before creating the client.
 
 In this checkout, client constructors accept `mailbox.QubricsOption` and `mailbox.SendmuxOption` remains a deprecated alias. Version 4.0.0 exports `mailbox.SendmuxOption`.
 

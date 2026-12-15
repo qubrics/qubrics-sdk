@@ -5,6 +5,7 @@ parameters:
     - packages/php/sending/src
     - packages/php/mailbox/src
     - packages/php/management/src
+    - packages/php/gateway/src
     - packages/php/sdk/src
     - packages/php/tests
   excludePaths:
@@ -30,4 +31,11 @@ parameters:
       - packages/php/management/src/FormDataProcessor.php
       - packages/php/management/src/HeaderSelector.php
       - packages/php/management/src/ObjectSerializer.php
+      - packages/php/gateway/src/Api
+      - packages/php/gateway/src/Model
+      - packages/php/gateway/src/ApiException.php
+      - packages/php/gateway/src/Configuration.php
+      - packages/php/gateway/src/FormDataProcessor.php
+      - packages/php/gateway/src/HeaderSelector.php
+      - packages/php/gateway/src/ObjectSerializer.php
   tmpDir: .tmp/phpstan

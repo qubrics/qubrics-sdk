@@ -273,8 +273,8 @@ class SetSupplierOrderRequest implements ModelInterface, ArrayAccess, JsonSerial
         if ($this->container['supplier_order'] === null) {
             $invalidProperties[] = "'supplier_order' can't be null";
         }
-        if (!is_null($this->container['supplier_order']) && (count($this->container['supplier_order']) > 32)) {
-            $invalidProperties[] = "invalid value for 'supplier_order', number of items must be less than or equal to 32.";
+        if (!is_null($this->container['supplier_order']) && (count($this->container['supplier_order']) > 2)) {
+            $invalidProperties[] = "invalid value for 'supplier_order', number of items must be less than or equal to 2.";
         }
 
         if (!is_null($this->container['supplier_order']) && (count($this->container['supplier_order']) < 1)) {
@@ -350,8 +350,8 @@ class SetSupplierOrderRequest implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException('non-nullable supplier_order cannot be null');
         }
 
-        if ((count($supplier_order) > 32)) {
-            throw new InvalidArgumentException('invalid value for $supplier_order when calling SetSupplierOrderRequest., number of items must be less than or equal to 32.');
+        if ((count($supplier_order) > 2)) {
+            throw new InvalidArgumentException('invalid value for $supplier_order when calling SetSupplierOrderRequest., number of items must be less than or equal to 2.');
         }
         if ((count($supplier_order) < 1)) {
             throw new InvalidArgumentException('invalid length for $supplier_order when calling SetSupplierOrderRequest., number of items must be greater than or equal to 1.');

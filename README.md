@@ -12,7 +12,7 @@
 
 Qubrics is building a gateway to bring **Marketing APIs for AI** together. The three parts of the gateway are designed to share one API key, one prepaid wallet and the same SDKs, CLI and Model Context Protocol (MCP) tools.
 
-- **Gateway** will route requests to partner APIs at the partner's list price, starting with email validation (next). The `@qubrics/gateway` client is published ahead of the API.
+- **Gateway** routes requests to partner APIs at the partner's list price. Search and execute are live; email validation is next.
 - **Hosted** covers services Qubrics runs, starting with agent mailboxes (live).
 - **Connectors** lets teams connect their own accounts once and share access, starting with sending through Gmail, Outlook and SMTP (live).
 
@@ -32,10 +32,10 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | Ecosystem | Package | Surface | API-key / hosted auth | Install | Source |
 | --- | --- | --- | --- | --- | --- |
 | npm | `@qubrics/core` | Shared TypeScript helpers | n/a | `npm install @qubrics/core` | [`packages/ts/core`](packages/ts/core) |
-| npm | `@qubrics/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `npm install @qubrics/sending` | [`packages/ts/sending`](packages/ts/sending) |
-| npm | `@qubrics/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `npm install @qubrics/mailbox` | [`packages/ts/mailbox`](packages/ts/mailbox) |
+| npm | `@qubrics/sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `npm install @qubrics/sending` | [`packages/ts/sending`](packages/ts/sending) |
+| npm | `@qubrics/mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `npm install @qubrics/mailbox` | [`packages/ts/mailbox`](packages/ts/mailbox) |
 | npm | `@qubrics/management` | Management API | `smx_root_*` | `npm install @qubrics/management` | [`packages/ts/management`](packages/ts/management) |
-| npm | `@qubrics/gateway` | Gateway API (next; client published ahead of the API) | `smx_root_*` | `npm install @qubrics/gateway` | [`packages/ts/gateway`](packages/ts/gateway) |
+| npm | `@qubrics/gateway` | Gateway API | `smx_root_*` | `npm install @qubrics/gateway` | [`packages/ts/gateway`](packages/ts/gateway) |
 | npm | `@qubrics/sdk` | TypeScript umbrella package | surface-specific | `npm install @qubrics/sdk` | [`packages/ts/sdk`](packages/ts/sdk) |
 | npm | `@qubrics/cli` | `qubrics` CLI | command/profile-specific | `npm install -g @qubrics/cli` | [`packages/ts/cli`](packages/ts/cli) |
 | npm | `@qubrics/ai-sdk` | Vercel AI SDK tools (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `npm install @qubrics/ai-sdk ai zod` | [`packages/ts/ai-sdk`](packages/ts/ai-sdk) |
@@ -43,27 +43,27 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | npm | `sendmux-mcp` | Previous name of the stdio bridge, kept for existing configs | OAuth | `npx -y sendmux-mcp` | [`packages/ts/mcp-compat`](packages/ts/mcp-compat) |
 | Homebrew | `qubrics` | `qubrics` CLI | command/profile-specific | `brew install qubrics/tap/qubrics` | [`qubrics/homebrew-tap`](https://github.com/qubrics/homebrew-tap) |
 | PyPI | `qubrics-core` | Shared Python helpers | n/a | `pip install qubrics-core` | [`packages/python/core`](packages/python/core) |
-| PyPI | `qubrics-sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `pip install qubrics-sending` | [`packages/python/sending`](packages/python/sending) |
-| PyPI | `qubrics-mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `pip install qubrics-mailbox` | [`packages/python/mailbox`](packages/python/mailbox) |
+| PyPI | `qubrics-sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `pip install qubrics-sending` | [`packages/python/sending`](packages/python/sending) |
+| PyPI | `qubrics-mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `pip install qubrics-mailbox` | [`packages/python/mailbox`](packages/python/mailbox) |
 | PyPI | `qubrics-management` | Management API | `smx_root_*` | `pip install qubrics-management` | [`packages/python/management`](packages/python/management) |
-| PyPI | `qubrics-gateway` | Gateway API (next; client published ahead of the API) | `smx_root_*` | `pip install qubrics-gateway` | [`packages/python/gateway`](packages/python/gateway) |
+| PyPI | `qubrics-gateway` | Gateway API | `smx_root_*` | `pip install qubrics-gateway` | [`packages/python/gateway`](packages/python/gateway) |
 | PyPI | `qubrics-sdk` | Python umbrella package | surface-specific | `pip install qubrics-sdk` | [`packages/python/sdk`](packages/python/sdk) |
 | PyPI | `qubrics-mcp` | Local MCP plus hosted MCP and A2A servers | OAuth for hosted; surface-specific keys for local | `pip install qubrics-mcp` | [`packages/python/mcp`](packages/python/mcp) |
 | PyPI | `langchain-qubrics` | LangChain toolkit (agent inbox + sending) | REST OAuth or send + receive `smx_mbx_*` / `smx_agent_*` | `pip install langchain-qubrics` | [`packages/python/langchain`](packages/python/langchain) |
 | Go | `qubrics.com/go/v5/core` | Shared Go helpers | n/a | `go get qubrics.com/go/v5@v5.0.0` | [`go/core`](go/core) |
-| Go | `qubrics.com/go/v5/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/sending`](go/sending) |
-| Go | `qubrics.com/go/v5/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/mailbox`](go/mailbox) |
+| Go | `qubrics.com/go/v5/sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/sending`](go/sending) |
+| Go | `qubrics.com/go/v5/mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/mailbox`](go/mailbox) |
 | Go | `qubrics.com/go/v5/management` | Management API | `smx_root_*` | `go get qubrics.com/go/v5@v5.0.0` | [`go/management`](go/management) |
 | Go | `qubrics.com/go/v5/sdk` | Module anchor | n/a | `go get qubrics.com/go/v5@v5.0.0` | [`go/sdk`](go/sdk) |
 | crates.io | `qubrics` 1.1.0 | Rust umbrella crate | surface-specific | `cargo add qubrics@=1.1.0` | [`rust`](rust) |
 | Packagist | `qubrics/core` | Shared PHP helpers | n/a | `composer require qubrics/core:^3.0` | [`packages/php/core`](packages/php/core) |
-| Packagist | `qubrics/sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `composer require qubrics/sending:^3.0` | [`packages/php/sending`](packages/php/sending) |
-| Packagist | `qubrics/mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `composer require qubrics/mailbox:^3.0` | [`packages/php/mailbox`](packages/php/mailbox) |
+| Packagist | `qubrics/sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `composer require qubrics/sending:^3.0` | [`packages/php/sending`](packages/php/sending) |
+| Packagist | `qubrics/mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `composer require qubrics/mailbox:^3.0` | [`packages/php/mailbox`](packages/php/mailbox) |
 | Packagist | `qubrics/management` | Management API | `smx_root_*` | `composer require qubrics/management:^3.0` | [`packages/php/management`](packages/php/management) |
 | Packagist | `qubrics/sdk` | PHP umbrella package | surface-specific | `composer require qubrics/sdk:^3.0` | [`packages/php/sdk`](packages/php/sdk) |
 | RubyGems | `qubrics-core` | Shared Ruby helpers | n/a | `gem install qubrics-core` | [`packages/ruby/core`](packages/ruby/core) |
-| RubyGems | `qubrics-sending` | Sending API | `smx_mbx_*` or owner-approved `smx_agent_*` | `gem install qubrics-sending` | [`packages/ruby/sending`](packages/ruby/sending) |
-| RubyGems | `qubrics-mailbox` | Mailbox API | `smx_mbx_*` or `smx_agent_*` | `gem install qubrics-mailbox` | [`packages/ruby/mailbox`](packages/ruby/mailbox) |
+| RubyGems | `qubrics-sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `gem install qubrics-sending` | [`packages/ruby/sending`](packages/ruby/sending) |
+| RubyGems | `qubrics-mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `gem install qubrics-mailbox` | [`packages/ruby/mailbox`](packages/ruby/mailbox) |
 | RubyGems | `qubrics-management` | Management API | `smx_root_*` | `gem install qubrics-management` | [`packages/ruby/management`](packages/ruby/management) |
 | RubyGems | `qubrics-sdk` | Ruby umbrella package | surface-specific | `gem install qubrics-sdk` | [`packages/ruby/sdk`](packages/ruby/sdk) |
 
@@ -98,7 +98,7 @@ composer require qubrics/sending:^3.0
 gem install qubrics-sending
 ```
 
-Use send-capable `smx_mbx_*` keys or owner-approved Sending-resource `smx_agent_*` tokens for Sending clients. Use `smx_mbx_*` keys or scoped `smx_agent_*` tokens for Mailbox clients. Use root `smx_root_*` keys for Management clients. Agent tokens remain limited by server-side scopes; pre-claim self-registered agent tokens do not include `email.send`.
+Use send-capable `smx_mbx_*` keys, `smx_int_*` keys or owner-approved Sending-resource `smx_agent_*` tokens for Sending clients. Use `smx_mbx_*` keys, `smx_int_*` keys or scoped `smx_agent_*` tokens for Mailbox clients. Use root `smx_root_*` keys for Management clients. Agent tokens remain limited by server-side scopes; pre-claim self-registered agent tokens do not include `email.send`.
 
 ## OAuth authentication
 

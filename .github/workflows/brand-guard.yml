@@ -1,0 +1,22 @@
+name: Brand guard
+
+# Fails a pull request that adds "Sendmux" to user-facing text (qubrics/qubrics#1521).
+# Scope: .github/brand-guard-paths. Allow-list: .github/brand-guard.allow.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  brand-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+      - name: Self-test on fixtures
+        run: scripts/brand-guard.sh --self-test
+      - name: Check added lines
+        run: scripts/brand-guard.sh --base "origin/${{ github.base_ref }}"
