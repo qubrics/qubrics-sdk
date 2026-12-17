@@ -4,27 +4,27 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0ed1fae8f0a318bc48c5f25f6c485e14",
+    "content-hash": "feaba9427bf2b4d1f889a770e0bf1759",
     "packages": [],
     "packages-dev": [
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.18.0",
+            "version": "7.19.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0"
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
-                "reference": "fbb22db4a1b4619163a68dc1a7e9ff24efac63f0",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.7",
+                "guzzlehttp/psr7": "^2.13.8",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -117,7 +117,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.18.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
             },
             "funding": [
                 {
@@ -133,7 +133,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T17:25:01+00:00"
+            "time": "2026-12-17T00:46:39+00:00",
+            "published-time": "2026-12-17T00:47:48+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -221,16 +222,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.7",
+            "version": "2.13.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb"
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/efbd6638fa19e42cefbe89ed4f3467ed473991bb",
-                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
                 "shasum": ""
             },
             "require": {
@@ -320,7 +321,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.7"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
             },
             "funding": [
                 {
@@ -336,7 +337,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T00:13:21+00:00"
+            "time": "2026-12-15T23:17:28+00:00",
+            "published-time": "2026-12-15T23:18:08+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -1289,11 +1291,14 @@
             "dist": {
                 "type": "path",
                 "url": "packages/php/gateway",
-                "reference": "f51bc47227a16cc41f0f932c62122172a369df30"
+                "reference": "f9427f1f2f04c6e5ff5480da806777f7949d3e69"
             },
             "require": {
+                "ext-curl": "*",
+                "ext-json": "*",
                 "ext-mbstring": "*",
-                "guzzlehttp/guzzle": "^7.0",
+                "guzzlehttp/guzzle": "^7.15.5",
+                "guzzlehttp/psr7": "^2.13.1",
                 "php": "^8.2",
                 "qubrics/core": "^3.0"
             },
@@ -1302,6 +1307,11 @@
                 "psr-4": {
                     "Qubrics\\Gateway\\": "src/"
                 }
+            },
+            "scripts": {
+                "test": [
+                    "php tests/public-contract.php"
+                ]
             },
             "license": [
                 "MIT"
@@ -1314,11 +1324,11 @@
         },
         {
             "name": "qubrics/mailbox",
-            "version": "3.0.0",
+            "version": "4.0.0",
             "dist": {
                 "type": "path",
                 "url": "packages/php/mailbox",
-                "reference": "91fc31958d693b67f880c6a9f1fbc30967cd05ff"
+                "reference": "e303085b20cba3f4cbd3d2ead8e73ab5a48ce4eb"
             },
             "require": {
                 "ext-curl": "*",
@@ -1351,11 +1361,11 @@
         },
         {
             "name": "qubrics/management",
-            "version": "3.0.0",
+            "version": "4.0.0",
             "dist": {
                 "type": "path",
                 "url": "packages/php/management",
-                "reference": "5904d743a2b47a67f6c4efdb4feb362efcaaf7ff"
+                "reference": "eeb691c6a70a30ee18fe078df6fed1da50b2058a"
             },
             "require": {
                 "ext-curl": "*",
@@ -1387,14 +1397,14 @@
             "dist": {
                 "type": "path",
                 "url": "packages/php/sdk",
-                "reference": "0d36514c75257b482e2eccdf8aac5be11f393286"
+                "reference": "3554b005f2af5b35757ce18b9310d15ab7c41be4"
             },
             "require": {
                 "php": "^8.2",
                 "qubrics/core": "^3.0",
                 "qubrics/gateway": "^1.0",
-                "qubrics/mailbox": "^3.0",
-                "qubrics/management": "^3.0",
+                "qubrics/mailbox": "^4.0",
+                "qubrics/management": "^4.0",
                 "qubrics/sending": "^3.0"
             },
             "type": "library",
@@ -2825,5 +2835,5 @@
         "php": "^8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
