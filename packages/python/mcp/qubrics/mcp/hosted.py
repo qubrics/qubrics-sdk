@@ -28,6 +28,7 @@ from qubrics.mcp.hosted_auth import (
     HOSTED_MCP_DISCOVERY_SCOPES,
     HOSTED_MCP_RESOURCE_URLS,
     HostedAuthConfig,
+    HostedTokenIntrospection,
     create_remote_auth_provider,
     hosted_mcp_resource_url,
 )
@@ -63,6 +64,7 @@ class HostedServerRuntimeConfig:
     jwks_uri: str
     resource_base_url: str
     proxy_url: str
+    introspection_url: str
     internal_bearer_token: str | None
     mcp_path: str
     host: str
@@ -83,6 +85,7 @@ def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
     authorization_servers = parse_csv(env_value("SENDMUX_MCP_AUTHORIZATION_SERVERS")) or issuers
     jwks_uri = env_value("SENDMUX_MCP_JWKS_URI", f"{app_origin}/.well-known/jwks.json")
     proxy_url = env_value("SENDMUX_MCP_PROXY_URL", f"{app_origin}/api/internal/mcp/proxy")
+    introspection_url = env_value("SENDMUX_MCP_INTROSPECTION_URL", f"{app_origin}/api/internal/oauth/introspect")
     allowed_origins = normalise_hosted_allowed_origins(
         parse_csv(env_value("SENDMUX_MCP_ALLOWED_ORIGINS")) or default_hosted_allowed_origins(app_origin)
     )
@@ -93,6 +96,7 @@ def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
         jwks_uri=jwks_uri,
         resource_base_url=resource_base_url,
         proxy_url=proxy_url,
+        introspection_url=introspection_url,
         internal_bearer_token=os.environ.get("INTERNAL_API_SECRET"),
         mcp_path=mcp_path,
         host=env_value("SENDMUX_MCP_HOST", "0.0.0.0"),
@@ -103,7 +107,11 @@ def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
     )
 
 
-def create_hosted_server(runtime: HostedServerRuntimeConfig | None = None) -> FastMCP:
+def create_hosted_server(
+    runtime: HostedServerRuntimeConfig | None = None,
+    *,
+    introspection_transport: httpx.AsyncBaseTransport | None = None,
+) -> FastMCP:
     runtime = runtime or hosted_runtime_config_from_env()
     auth_provider = create_remote_auth_provider(
         HostedAuthConfig(
@@ -113,7 +121,13 @@ def create_hosted_server(runtime: HostedServerRuntimeConfig | None = None) -> Fa
             resource_base_url=runtime.resource_base_url,
             mcp_path=runtime.mcp_path,
             scopes_supported=runtime.scopes_supported,
-        )
+        ),
+        HostedTokenIntrospection(
+            url=runtime.introspection_url,
+            internal_bearer_token=runtime.internal_bearer_token,
+            resource=hosted_mcp_resource_url(runtime.resource_base_url, runtime.mcp_path),
+            transport=introspection_transport,
+        ),
     )
     parent = FastMCP(
         "Qubrics MCP",
@@ -171,9 +185,10 @@ def create_hosted_http_app(
     *,
     a2a_token_verifier: A2ATokenVerifier | None = None,
     a2a_proxy_transport: httpx.AsyncBaseTransport | None = None,
+    introspection_transport: httpx.AsyncBaseTransport | None = None,
 ) -> Starlette:
     runtime = runtime or hosted_runtime_config_from_env()
-    server = create_hosted_server(runtime)
+    server = create_hosted_server(runtime, introspection_transport=introspection_transport)
     resource_aliases = (
         HOSTED_MCP_RESOURCE_URLS
         if hosted_mcp_resource_url(runtime.resource_base_url, runtime.mcp_path) in HOSTED_MCP_RESOURCE_URLS
