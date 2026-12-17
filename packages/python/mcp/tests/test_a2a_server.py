@@ -443,6 +443,7 @@ def hosted_runtime() -> HostedServerRuntimeConfig:
         jwks_uri="https://app.sendmux.ai/.well-known/jwks.json",
         resource_base_url="https://mcp.sendmux.ai",
         proxy_url="https://app.sendmux.ai/api/internal/mcp/proxy",
+        introspection_url="https://app.sendmux.ai/api/internal/oauth/introspect",
         internal_bearer_token="internal-service-token",
         mcp_path="/mcp",
         host="127.0.0.1",
