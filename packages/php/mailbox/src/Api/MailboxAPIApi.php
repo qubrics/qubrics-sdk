@@ -5498,6 +5498,7 @@ class MailboxAPIApi
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $if_none_match Return 304 when the authorised response is unchanged. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxGetAttachmentText'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -5510,6 +5511,7 @@ class MailboxAPIApi
         ?int $max_bytes = null,
         ?string $if_none_match = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxGetAttachmentText'][0]
     ): \Qubrics\Mailbox\Model\MailboxAttachmentTextResponse|\Qubrics\Mailbox\Model\ApiError|null {
         list($response) = $this->mailboxGetAttachmentTextWithHttpInfo(
@@ -5518,6 +5520,7 @@ class MailboxAPIApi
             $max_bytes,
             $if_none_match,
             $mailbox_id,
+            $ocr,
             $contentType
         );
         return $response;
@@ -5533,6 +5536,7 @@ class MailboxAPIApi
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $if_none_match Return 304 when the authorised response is unchanged. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxGetAttachmentText'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -5545,6 +5549,7 @@ class MailboxAPIApi
         ?int $max_bytes = null,
         ?string $if_none_match = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxGetAttachmentText'][0]
     ): array {
         $request = $this->mailboxGetAttachmentTextRequest(
@@ -5553,6 +5558,7 @@ class MailboxAPIApi
             $max_bytes,
             $if_none_match,
             $mailbox_id,
+            $ocr,
             $contentType
         );
 
@@ -5746,6 +5752,7 @@ class MailboxAPIApi
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $if_none_match Return 304 when the authorised response is unchanged. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxGetAttachmentText'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -5757,6 +5764,7 @@ class MailboxAPIApi
         ?int $max_bytes = null,
         ?string $if_none_match = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxGetAttachmentText'][0]
     ): PromiseInterface {
         return $this->mailboxGetAttachmentTextAsyncWithHttpInfo(
@@ -5765,6 +5773,7 @@ class MailboxAPIApi
             $max_bytes,
             $if_none_match,
             $mailbox_id,
+            $ocr,
             $contentType
         )
             ->then(
@@ -5784,6 +5793,7 @@ class MailboxAPIApi
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $if_none_match Return 304 when the authorised response is unchanged. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxGetAttachmentText'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -5795,6 +5805,7 @@ class MailboxAPIApi
         ?int $max_bytes = null,
         ?string $if_none_match = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxGetAttachmentText'][0]
     ): PromiseInterface {
         $returnType = '\Qubrics\Mailbox\Model\MailboxAttachmentTextResponse';
@@ -5804,6 +5815,7 @@ class MailboxAPIApi
             $max_bytes,
             $if_none_match,
             $mailbox_id,
+            $ocr,
             $contentType
         );
 
@@ -5858,6 +5870,7 @@ class MailboxAPIApi
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $if_none_match Return 304 when the authorised response is unchanged. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxGetAttachmentText'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -5869,6 +5882,7 @@ class MailboxAPIApi
         ?int $max_bytes = null,
         ?string $if_none_match = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxGetAttachmentText'][0]
     ): Request {
 
@@ -5896,6 +5910,7 @@ class MailboxAPIApi
 
 
 
+
         $resourcePath = '/mailbox/messages/{message_id}/attachments/{attachment_id}/text';
         $formParams = [];
         $queryParams = [];
@@ -5916,6 +5931,15 @@ class MailboxAPIApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $mailbox_id,
             'mailbox_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $ocr,
+            'ocr', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -19587,6 +19611,7 @@ class MailboxAPIApi
      * @param  string $attachment_id Attachment ID from that message. (required)
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxRequestAttachmentText'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -19598,6 +19623,7 @@ class MailboxAPIApi
         string $attachment_id,
         ?int $max_bytes = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxRequestAttachmentText'][0]
     ): \Qubrics\Mailbox\Model\MailboxAttachmentTextResponse|\Qubrics\Mailbox\Model\ApiError {
         list($response) = $this->mailboxRequestAttachmentTextWithHttpInfo(
@@ -19605,6 +19631,7 @@ class MailboxAPIApi
             $attachment_id,
             $max_bytes,
             $mailbox_id,
+            $ocr,
             $contentType
         );
         return $response;
@@ -19619,6 +19646,7 @@ class MailboxAPIApi
      * @param  string $attachment_id Attachment ID from that message. (required)
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxRequestAttachmentText'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -19630,6 +19658,7 @@ class MailboxAPIApi
         string $attachment_id,
         ?int $max_bytes = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxRequestAttachmentText'][0]
     ): array {
         $request = $this->mailboxRequestAttachmentTextRequest(
@@ -19637,6 +19666,7 @@ class MailboxAPIApi
             $attachment_id,
             $max_bytes,
             $mailbox_id,
+            $ocr,
             $contentType
         );
 
@@ -19827,6 +19857,7 @@ class MailboxAPIApi
      * @param  string $attachment_id Attachment ID from that message. (required)
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxRequestAttachmentText'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -19837,6 +19868,7 @@ class MailboxAPIApi
         string $attachment_id,
         ?int $max_bytes = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxRequestAttachmentText'][0]
     ): PromiseInterface {
         return $this->mailboxRequestAttachmentTextAsyncWithHttpInfo(
@@ -19844,6 +19876,7 @@ class MailboxAPIApi
             $attachment_id,
             $max_bytes,
             $mailbox_id,
+            $ocr,
             $contentType
         )
             ->then(
@@ -19862,6 +19895,7 @@ class MailboxAPIApi
      * @param  string $attachment_id Attachment ID from that message. (required)
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxRequestAttachmentText'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -19872,6 +19906,7 @@ class MailboxAPIApi
         string $attachment_id,
         ?int $max_bytes = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxRequestAttachmentText'][0]
     ): PromiseInterface {
         $returnType = '\Qubrics\Mailbox\Model\MailboxAttachmentTextResponse';
@@ -19880,6 +19915,7 @@ class MailboxAPIApi
             $attachment_id,
             $max_bytes,
             $mailbox_id,
+            $ocr,
             $contentType
         );
 
@@ -19929,6 +19965,7 @@ class MailboxAPIApi
      * @param  string $attachment_id Attachment ID from that message. (required)
      * @param  int|null $max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too. (optional)
      * @param  string|null $mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox. (optional)
+     * @param  string|null $ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['mailboxRequestAttachmentText'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -19939,6 +19976,7 @@ class MailboxAPIApi
         string $attachment_id,
         ?int $max_bytes = null,
         ?string $mailbox_id = null,
+        ?string $ocr = null,
         string $contentType = self::contentTypes['mailboxRequestAttachmentText'][0]
     ): Request {
 
@@ -19965,6 +20003,7 @@ class MailboxAPIApi
 
 
 
+
         $resourcePath = '/mailbox/messages/{message_id}/attachments/{attachment_id}/text';
         $formParams = [];
         $queryParams = [];
@@ -19985,6 +20024,15 @@ class MailboxAPIApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $mailbox_id,
             'mailbox_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $ocr,
+            'ocr', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

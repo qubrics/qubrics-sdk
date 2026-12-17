@@ -16404,6 +16404,20 @@
             }
           },
           {
+            "description": "Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.",
+            "in": "query",
+            "name": "ocr",
+            "required": false,
+            "schema": {
+              "description": "Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string"
+            }
+          },
+          {
             "description": "Return 304 when the authorised response is unchanged.",
             "in": "header",
             "name": "If-None-Match",
@@ -16567,7 +16581,7 @@
         ]
       },
       "post": {
-        "description": "Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.",
+        "description": "Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is available. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.",
         "operationId": "mailboxRequestAttachmentText",
         "parameters": [
           {
@@ -16600,6 +16614,20 @@
               "maximum": 1048576,
               "minimum": 1,
               "type": "integer"
+            }
+          },
+          {
+            "description": "Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.",
+            "in": "query",
+            "name": "ocr",
+            "required": false,
+            "schema": {
+              "description": "Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string"
             }
           },
           {

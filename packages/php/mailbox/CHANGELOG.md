@@ -7,6 +7,10 @@
 - Publish as `qubrics/mailbox` at 3.0.0 with `Qubrics\` namespaces and Qubrics service defaults.
 - Keep existing credential prefixes, OAuth/custom URL configuration and compatibility wire names.
 
+### Added
+
+- `mailboxRequestAttachmentText()` and `mailboxGetAttachmentText()` accept an optional trailing `$ocr` argument (`'true'` or `'false'`) that requests text recognition for a scanned PDF of up to 5 pages or a supported image where OCR is available. Omitting it keeps standard extraction and the existing argument order.
+
 ### Changed
 
 - Breaking: successful `mailboxGetChanges()` responses use `MailboxChangesResponse` or `MailboxTypedChangesResponse` instead of `MailboxGetChanges200Response`. Update typed wrappers and response handling for the two data models; see the [3.0 migration guide](https://github.com/Sendmux/sendmux-sdk/blob/main/packages/php/UPGRADING-3.0.md).

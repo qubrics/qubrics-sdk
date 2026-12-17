@@ -39,3 +39,14 @@ def test_cost_usage_tool_requires_mailbox_administration_read() -> None:
     assert name in authorised_tool_names("management", ("mailbox.admin.read",))
     assert name not in authorised_tool_names("management", ("billing.read",))
     assert name not in authorised_tool_names("mailbox", ("mailbox.admin.read",))
+
+
+def test_attachment_text_tools_offer_the_ocr_opt_in() -> None:
+    tools = {tool["name"]: tool for tool in asyncio.run(collect_tools())["mailbox"]}
+    for name in ("mailbox_request_attachment_text", "mailbox_get_attachment_text"):
+        tool = tools[name]
+        ocr = tool["input_schema"]["properties"]["ocr"]
+        assert ocr["enum"] == ["true", "false"]
+        assert ocr["description"]
+        assert "ocr" not in tool["input_schema"].get("required", [])
+        assert "OCR is unavailable" not in tool["description"]

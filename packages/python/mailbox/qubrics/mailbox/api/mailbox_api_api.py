@@ -4127,6 +4127,7 @@ class MailboxAPIApi:
         max_bytes: Annotated[Optional[Annotated[int, Field(le=1048576, strict=True, ge=1)]], Field(description="Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.")] = None,
         if_none_match: Annotated[Optional[StrictStr], Field(description="Return 304 when the authorised response is unchanged.")] = None,
         mailbox_id: Annotated[Optional[StrictStr], Field(description="Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.")] = None,
+        ocr: Annotated[Optional[StrictStr], Field(description="Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4154,6 +4155,8 @@ class MailboxAPIApi:
         :type if_none_match: str
         :param mailbox_id: Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
         :type mailbox_id: str
+        :param ocr: Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
+        :type ocr: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4182,6 +4185,7 @@ class MailboxAPIApi:
             max_bytes=max_bytes,
             if_none_match=if_none_match,
             mailbox_id=mailbox_id,
+            ocr=ocr,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4219,6 +4223,7 @@ class MailboxAPIApi:
         max_bytes: Annotated[Optional[Annotated[int, Field(le=1048576, strict=True, ge=1)]], Field(description="Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.")] = None,
         if_none_match: Annotated[Optional[StrictStr], Field(description="Return 304 when the authorised response is unchanged.")] = None,
         mailbox_id: Annotated[Optional[StrictStr], Field(description="Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.")] = None,
+        ocr: Annotated[Optional[StrictStr], Field(description="Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4246,6 +4251,8 @@ class MailboxAPIApi:
         :type if_none_match: str
         :param mailbox_id: Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
         :type mailbox_id: str
+        :param ocr: Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
+        :type ocr: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4274,6 +4281,7 @@ class MailboxAPIApi:
             max_bytes=max_bytes,
             if_none_match=if_none_match,
             mailbox_id=mailbox_id,
+            ocr=ocr,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4311,6 +4319,7 @@ class MailboxAPIApi:
         max_bytes: Annotated[Optional[Annotated[int, Field(le=1048576, strict=True, ge=1)]], Field(description="Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.")] = None,
         if_none_match: Annotated[Optional[StrictStr], Field(description="Return 304 when the authorised response is unchanged.")] = None,
         mailbox_id: Annotated[Optional[StrictStr], Field(description="Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.")] = None,
+        ocr: Annotated[Optional[StrictStr], Field(description="Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4338,6 +4347,8 @@ class MailboxAPIApi:
         :type if_none_match: str
         :param mailbox_id: Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
         :type mailbox_id: str
+        :param ocr: Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
+        :type ocr: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4366,6 +4377,7 @@ class MailboxAPIApi:
             max_bytes=max_bytes,
             if_none_match=if_none_match,
             mailbox_id=mailbox_id,
+            ocr=ocr,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4398,6 +4410,7 @@ class MailboxAPIApi:
         max_bytes,
         if_none_match,
         mailbox_id,
+        ocr,
         _request_auth,
         _content_type,
         _headers,
@@ -4431,6 +4444,10 @@ class MailboxAPIApi:
         if mailbox_id is not None:
 
             _query_params.append(('mailbox_id', mailbox_id))
+
+        if ocr is not None:
+
+            _query_params.append(('ocr', ocr))
 
         # process the header parameters
         if if_none_match is not None:
@@ -15158,6 +15175,7 @@ class MailboxAPIApi:
         attachment_id: Annotated[StrictStr, Field(description="Attachment ID from that message.")],
         max_bytes: Annotated[Optional[Annotated[int, Field(le=1048576, strict=True, ge=1)]], Field(description="Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.")] = None,
         mailbox_id: Annotated[Optional[StrictStr], Field(description="Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.")] = None,
+        ocr: Annotated[Optional[StrictStr], Field(description="Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15173,7 +15191,7 @@ class MailboxAPIApi:
     ) -> MailboxAttachmentTextResponse:
         """Request attachment text
 
-        Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
+        Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is available. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
 
         :param message_id: Message ID in the selected mailbox. (required)
         :type message_id: str
@@ -15183,6 +15201,8 @@ class MailboxAPIApi:
         :type max_bytes: int
         :param mailbox_id: Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
         :type mailbox_id: str
+        :param ocr: Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
+        :type ocr: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -15210,6 +15230,7 @@ class MailboxAPIApi:
             attachment_id=attachment_id,
             max_bytes=max_bytes,
             mailbox_id=mailbox_id,
+            ocr=ocr,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -15245,6 +15266,7 @@ class MailboxAPIApi:
         attachment_id: Annotated[StrictStr, Field(description="Attachment ID from that message.")],
         max_bytes: Annotated[Optional[Annotated[int, Field(le=1048576, strict=True, ge=1)]], Field(description="Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.")] = None,
         mailbox_id: Annotated[Optional[StrictStr], Field(description="Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.")] = None,
+        ocr: Annotated[Optional[StrictStr], Field(description="Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15260,7 +15282,7 @@ class MailboxAPIApi:
     ) -> ApiResponse[MailboxAttachmentTextResponse]:
         """Request attachment text
 
-        Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
+        Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is available. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
 
         :param message_id: Message ID in the selected mailbox. (required)
         :type message_id: str
@@ -15270,6 +15292,8 @@ class MailboxAPIApi:
         :type max_bytes: int
         :param mailbox_id: Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
         :type mailbox_id: str
+        :param ocr: Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
+        :type ocr: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -15297,6 +15321,7 @@ class MailboxAPIApi:
             attachment_id=attachment_id,
             max_bytes=max_bytes,
             mailbox_id=mailbox_id,
+            ocr=ocr,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -15332,6 +15357,7 @@ class MailboxAPIApi:
         attachment_id: Annotated[StrictStr, Field(description="Attachment ID from that message.")],
         max_bytes: Annotated[Optional[Annotated[int, Field(le=1048576, strict=True, ge=1)]], Field(description="Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.")] = None,
         mailbox_id: Annotated[Optional[StrictStr], Field(description="Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.")] = None,
+        ocr: Annotated[Optional[StrictStr], Field(description="Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -15347,7 +15373,7 @@ class MailboxAPIApi:
     ) -> RESTResponseType:
         """Request attachment text
 
-        Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
+        Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is available. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
 
         :param message_id: Message ID in the selected mailbox. (required)
         :type message_id: str
@@ -15357,6 +15383,8 @@ class MailboxAPIApi:
         :type max_bytes: int
         :param mailbox_id: Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
         :type mailbox_id: str
+        :param ocr: Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
+        :type ocr: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -15384,6 +15412,7 @@ class MailboxAPIApi:
             attachment_id=attachment_id,
             max_bytes=max_bytes,
             mailbox_id=mailbox_id,
+            ocr=ocr,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -15414,6 +15443,7 @@ class MailboxAPIApi:
         attachment_id,
         max_bytes,
         mailbox_id,
+        ocr,
         _request_auth,
         _content_type,
         _headers,
@@ -15447,6 +15477,10 @@ class MailboxAPIApi:
         if mailbox_id is not None:
 
             _query_params.append(('mailbox_id', mailbox_id))
+
+        if ocr is not None:
+
+            _query_params.append(('ocr', ocr))
 
         # process the header parameters
         # process the form parameters

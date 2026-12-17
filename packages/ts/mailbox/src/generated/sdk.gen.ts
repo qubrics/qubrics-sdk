@@ -425,7 +425,7 @@ export const mailboxGetAttachmentText = <ThrowOnError extends boolean = false>(o
 /**
  * Request attachment text
  *
- * Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
+ * Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is available. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
  */
 export const mailboxRequestAttachmentText = <ThrowOnError extends boolean = false>(options: Options<MailboxRequestAttachmentTextData, ThrowOnError>) => (options.client ?? client).post<MailboxRequestAttachmentTextResponses, MailboxRequestAttachmentTextErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],

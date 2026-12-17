@@ -3447,6 +3447,10 @@ export type MailboxGetAttachmentTextData = {
          * Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
          */
         mailbox_id?: string;
+        /**
+         * Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
+         */
+        ocr?: 'true' | 'false';
     };
     url: '/mailbox/messages/{message_id}/attachments/{attachment_id}/text';
 };
@@ -3518,6 +3522,10 @@ export type MailboxRequestAttachmentTextData = {
          * Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
          */
         mailbox_id?: string;
+        /**
+         * Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
+         */
+        ocr?: 'true' | 'false';
     };
     url: '/mailbox/messages/{message_id}/attachments/{attachment_id}/text';
 };
