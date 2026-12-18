@@ -385,7 +385,7 @@ class MailWebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets id
      *
-     * @param string $id Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers.
+     * @param string $id Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.
      *
      * @return $this
      */
@@ -466,7 +466,7 @@ class MailWebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets type
      *
-     * @param string $type Dotted event type. Same value as the X-Qubrics-Event-Type and X-Sendmux-Event-Type headers.
+     * @param string $type Dotted event type. Same value as the X-Qubrics-Event-Type header.
      *
      * @return $this
      */
