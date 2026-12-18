@@ -321,9 +321,9 @@ type Invoker interface {
 	//
 	// Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this
 	// request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key
-	// is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and
-	// the source attachment are checked before serving cached text. If extraction cannot complete, use
-	// the original attachment download.
+	// is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is
+	// available. Current mailbox access and the source attachment are checked before serving cached text.
+	//  If extraction cannot complete, use the original attachment download.
 	//
 	// POST /mailbox/messages/{message_id}/attachments/{attachment_id}/text
 	MailboxRequestAttachmentText(ctx context.Context, params MailboxRequestAttachmentTextParams) (MailboxRequestAttachmentTextRes, error)
@@ -2635,6 +2635,23 @@ func (c *Client) sendMailboxGetAttachmentText(ctx context.Context, params Mailbo
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.MailboxID.Get(); ok {
 				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "ocr" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "ocr",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Ocr.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
 			}
 			return nil
 		}); err != nil {
@@ -9096,9 +9113,10 @@ func (c *Client) sendMailboxQueryMessageChanges(ctx context.Context, params Mail
 //
 // Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this
 // request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key
-// is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and
-// the source attachment are checked before serving cached text. If extraction cannot complete, use
-// the original attachment download.
+// is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is
+// available. Current mailbox access and the source attachment are checked before serving cached text.
+//
+//	If extraction cannot complete, use the original attachment download.
 //
 // POST /mailbox/messages/{message_id}/attachments/{attachment_id}/text
 func (c *Client) MailboxRequestAttachmentText(ctx context.Context, params MailboxRequestAttachmentTextParams) (MailboxRequestAttachmentTextRes, error) {
@@ -9214,6 +9232,23 @@ func (c *Client) sendMailboxRequestAttachmentText(ctx context.Context, params Ma
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.MailboxID.Get(); ok {
 				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "ocr" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "ocr",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Ocr.Get(); ok {
+				return e.EncodeValue(conv.StringToString(string(val)))
 			}
 			return nil
 		}); err != nil {

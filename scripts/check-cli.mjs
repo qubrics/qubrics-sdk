@@ -534,6 +534,16 @@ try {
     })), [{ method: "GET", url: route, authorization: `Bearer ${key}`, body: "" }],
     "connection check must make one authenticated GET without a mailbox selector or body");
   }
+  for (const [command, method] of [["mailbox:request-attachment-text", "POST"], ["mailbox:get-attachment-text", "GET"]]) {
+    const before = serverState.requests.length;
+    const result = await runCli([
+      command, "--path", "message_id=msg_ocr", "--path", "attachment_id=att_ocr", "--query", "ocr=true",
+      "--base-url", baseUrl, "--json",
+    ], { QUBRICS_API_KEY: mailboxKey });
+    assertCliSuccess(result, `${command} with the OCR opt-in`);
+    assertDeepEqual(serverState.requests.slice(before).map((request) => [request.method, request.url]),
+      [[method, "/mailbox/messages/msg_ocr/attachments/att_ocr/text?ocr=true"]], `${command} must send ocr=true`);
+  }
   assertCliSuccess(await runCli(["profiles:set", "int", "--api-key", createdKeySecret]), "save an smx_int_ profile");
   for (const [surface, route] of [["mailbox", "/mailbox/connection"], ["sending", "/me"]]) {
     for (const [source, args, env] of [

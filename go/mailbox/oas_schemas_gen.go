@@ -5751,6 +5751,50 @@ type MailboxGetAttachmentTextOK MailboxAttachmentTextResponseHeaders
 
 func (*MailboxGetAttachmentTextOK) mailboxGetAttachmentTextRes() {}
 
+// Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or
+// set false for standard extraction. Each mode is a separate extraction: poll GET with the same
+// value you sent to POST. Returns 400 where OCR is not available.
+type MailboxGetAttachmentTextOcr string
+
+const (
+	MailboxGetAttachmentTextOcrTrue  MailboxGetAttachmentTextOcr = "true"
+	MailboxGetAttachmentTextOcrFalse MailboxGetAttachmentTextOcr = "false"
+)
+
+// AllValues returns all MailboxGetAttachmentTextOcr values.
+func (MailboxGetAttachmentTextOcr) AllValues() []MailboxGetAttachmentTextOcr {
+	return []MailboxGetAttachmentTextOcr{
+		MailboxGetAttachmentTextOcrTrue,
+		MailboxGetAttachmentTextOcrFalse,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s MailboxGetAttachmentTextOcr) MarshalText() ([]byte, error) {
+	switch s {
+	case MailboxGetAttachmentTextOcrTrue:
+		return []byte(s), nil
+	case MailboxGetAttachmentTextOcrFalse:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *MailboxGetAttachmentTextOcr) UnmarshalText(data []byte) error {
+	switch MailboxGetAttachmentTextOcr(data) {
+	case MailboxGetAttachmentTextOcrTrue:
+		*s = MailboxGetAttachmentTextOcrTrue
+		return nil
+	case MailboxGetAttachmentTextOcrFalse:
+		*s = MailboxGetAttachmentTextOcrFalse
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 type MailboxGetAttachmentTextServiceUnavailable ApiErrorResponseHeaders
 
 func (*MailboxGetAttachmentTextServiceUnavailable) mailboxGetAttachmentTextRes() {}
@@ -9910,6 +9954,50 @@ func (*MailboxRequestAttachmentTextNotFound) mailboxRequestAttachmentTextRes() {
 type MailboxRequestAttachmentTextOK MailboxAttachmentTextResponseHeaders
 
 func (*MailboxRequestAttachmentTextOK) mailboxRequestAttachmentTextRes() {}
+
+// Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or
+// set false for standard extraction. Each mode is a separate extraction: poll GET with the same
+// value you sent to POST. Returns 400 where OCR is not available.
+type MailboxRequestAttachmentTextOcr string
+
+const (
+	MailboxRequestAttachmentTextOcrTrue  MailboxRequestAttachmentTextOcr = "true"
+	MailboxRequestAttachmentTextOcrFalse MailboxRequestAttachmentTextOcr = "false"
+)
+
+// AllValues returns all MailboxRequestAttachmentTextOcr values.
+func (MailboxRequestAttachmentTextOcr) AllValues() []MailboxRequestAttachmentTextOcr {
+	return []MailboxRequestAttachmentTextOcr{
+		MailboxRequestAttachmentTextOcrTrue,
+		MailboxRequestAttachmentTextOcrFalse,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s MailboxRequestAttachmentTextOcr) MarshalText() ([]byte, error) {
+	switch s {
+	case MailboxRequestAttachmentTextOcrTrue:
+		return []byte(s), nil
+	case MailboxRequestAttachmentTextOcrFalse:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *MailboxRequestAttachmentTextOcr) UnmarshalText(data []byte) error {
+	switch MailboxRequestAttachmentTextOcr(data) {
+	case MailboxRequestAttachmentTextOcrTrue:
+		*s = MailboxRequestAttachmentTextOcrTrue
+		return nil
+	case MailboxRequestAttachmentTextOcrFalse:
+		*s = MailboxRequestAttachmentTextOcrFalse
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
 
 type MailboxRequestAttachmentTextServiceUnavailable ApiErrorResponseHeaders
 
@@ -15241,6 +15329,52 @@ func (o OptMailboxDraftFrom) Or(d MailboxDraftFrom) MailboxDraftFrom {
 	return d
 }
 
+// NewOptMailboxGetAttachmentTextOcr returns new OptMailboxGetAttachmentTextOcr with value set to v.
+func NewOptMailboxGetAttachmentTextOcr(v MailboxGetAttachmentTextOcr) OptMailboxGetAttachmentTextOcr {
+	return OptMailboxGetAttachmentTextOcr{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptMailboxGetAttachmentTextOcr is optional MailboxGetAttachmentTextOcr.
+type OptMailboxGetAttachmentTextOcr struct {
+	Value MailboxGetAttachmentTextOcr
+	Set   bool
+}
+
+// IsSet returns true if OptMailboxGetAttachmentTextOcr was set.
+func (o OptMailboxGetAttachmentTextOcr) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptMailboxGetAttachmentTextOcr) Reset() {
+	var v MailboxGetAttachmentTextOcr
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptMailboxGetAttachmentTextOcr) SetTo(v MailboxGetAttachmentTextOcr) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptMailboxGetAttachmentTextOcr) Get() (v MailboxGetAttachmentTextOcr, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptMailboxGetAttachmentTextOcr) Or(d MailboxGetAttachmentTextOcr) MailboxGetAttachmentTextOcr {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptMailboxGetThreadContentIncludeAttachments returns new OptMailboxGetThreadContentIncludeAttachments with value set to v.
 func NewOptMailboxGetThreadContentIncludeAttachments(v MailboxGetThreadContentIncludeAttachments) OptMailboxGetThreadContentIncludeAttachments {
 	return OptMailboxGetThreadContentIncludeAttachments{
@@ -16201,6 +16335,52 @@ func (o OptMailboxQueryMessageChangesSortDirection) Get() (v MailboxQueryMessage
 
 // Or returns value if set, or given parameter if does not.
 func (o OptMailboxQueryMessageChangesSortDirection) Or(d MailboxQueryMessageChangesSortDirection) MailboxQueryMessageChangesSortDirection {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptMailboxRequestAttachmentTextOcr returns new OptMailboxRequestAttachmentTextOcr with value set to v.
+func NewOptMailboxRequestAttachmentTextOcr(v MailboxRequestAttachmentTextOcr) OptMailboxRequestAttachmentTextOcr {
+	return OptMailboxRequestAttachmentTextOcr{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptMailboxRequestAttachmentTextOcr is optional MailboxRequestAttachmentTextOcr.
+type OptMailboxRequestAttachmentTextOcr struct {
+	Value MailboxRequestAttachmentTextOcr
+	Set   bool
+}
+
+// IsSet returns true if OptMailboxRequestAttachmentTextOcr was set.
+func (o OptMailboxRequestAttachmentTextOcr) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptMailboxRequestAttachmentTextOcr) Reset() {
+	var v MailboxRequestAttachmentTextOcr
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptMailboxRequestAttachmentTextOcr) SetTo(v MailboxRequestAttachmentTextOcr) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptMailboxRequestAttachmentTextOcr) Get() (v MailboxRequestAttachmentTextOcr, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptMailboxRequestAttachmentTextOcr) Or(d MailboxRequestAttachmentTextOcr) MailboxRequestAttachmentTextOcr {
 	if v, ok := o.Get(); ok {
 		return v
 	}

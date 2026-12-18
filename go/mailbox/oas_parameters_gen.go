@@ -2482,6 +2482,10 @@ type MailboxGetAttachmentTextParams struct {
 	// Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when
 	// the credential is scoped to exactly one mailbox.
 	MailboxID OptString
+	// Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or
+	// set false for standard extraction. Each mode is a separate extraction: poll GET with the same
+	// value you sent to POST. Returns 400 where OCR is not available.
+	Ocr OptMailboxGetAttachmentTextOcr
 }
 
 func unpackMailboxGetAttachmentTextParams(packed middleware.Parameters) (params MailboxGetAttachmentTextParams) {
@@ -2524,6 +2528,15 @@ func unpackMailboxGetAttachmentTextParams(packed middleware.Parameters) (params 
 		}
 		if v, ok := packed[key]; ok {
 			params.MailboxID = v.(OptString)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "ocr",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Ocr = v.(OptMailboxGetAttachmentTextOcr)
 		}
 	}
 	return params
@@ -2763,6 +2776,62 @@ func decodeMailboxGetAttachmentTextParams(args [2]string, argsEscaped bool, r *h
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
 			Name: "mailbox_id",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: ocr.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "ocr",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotOcrVal MailboxGetAttachmentTextOcr
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotOcrVal = MailboxGetAttachmentTextOcr(c)
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Ocr.SetTo(paramsDotOcrVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Ocr.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "ocr",
 			In:   "query",
 			Err:  err,
 		}
@@ -13331,6 +13400,10 @@ type MailboxRequestAttachmentTextParams struct {
 	// Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when
 	// the credential is scoped to exactly one mailbox.
 	MailboxID OptString
+	// Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or
+	// set false for standard extraction. Each mode is a separate extraction: poll GET with the same
+	// value you sent to POST. Returns 400 where OCR is not available.
+	Ocr OptMailboxRequestAttachmentTextOcr
 }
 
 func unpackMailboxRequestAttachmentTextParams(packed middleware.Parameters) (params MailboxRequestAttachmentTextParams) {
@@ -13364,6 +13437,15 @@ func unpackMailboxRequestAttachmentTextParams(packed middleware.Parameters) (par
 		}
 		if v, ok := packed[key]; ok {
 			params.MailboxID = v.(OptString)
+		}
+	}
+	{
+		key := middleware.ParameterKey{
+			Name: "ocr",
+			In:   "query",
+		}
+		if v, ok := packed[key]; ok {
+			params.Ocr = v.(OptMailboxRequestAttachmentTextOcr)
 		}
 	}
 	return params
@@ -13563,6 +13645,62 @@ func decodeMailboxRequestAttachmentTextParams(args [2]string, argsEscaped bool, 
 	}(); err != nil {
 		return params, &ogenerrors.DecodeParamError{
 			Name: "mailbox_id",
+			In:   "query",
+			Err:  err,
+		}
+	}
+	// Decode query: ocr.
+	if err := func() error {
+		cfg := uri.QueryParameterDecodingConfig{
+			Name:    "ocr",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.HasParam(cfg); err == nil {
+			if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
+				var paramsDotOcrVal MailboxRequestAttachmentTextOcr
+				if err := func() error {
+					val, err := d.DecodeValue()
+					if err != nil {
+						return err
+					}
+
+					c, err := conv.ToString(val)
+					if err != nil {
+						return err
+					}
+
+					paramsDotOcrVal = MailboxRequestAttachmentTextOcr(c)
+					return nil
+				}(); err != nil {
+					return err
+				}
+				params.Ocr.SetTo(paramsDotOcrVal)
+				return nil
+			}); err != nil {
+				return err
+			}
+			if err := func() error {
+				if value, ok := params.Ocr.Get(); ok {
+					if err := func() error {
+						if err := value.Validate(); err != nil {
+							return err
+						}
+						return nil
+					}(); err != nil {
+						return err
+					}
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "ocr",
 			In:   "query",
 			Err:  err,
 		}

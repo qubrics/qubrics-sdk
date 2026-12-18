@@ -2614,6 +2614,10 @@ func (s *Server) handleMailboxGetAttachmentTextRequest(args [2]string, argsEscap
 					Name: "mailbox_id",
 					In:   "query",
 				}: params.MailboxID,
+				{
+					Name: "ocr",
+					In:   "query",
+				}: params.Ocr,
 			},
 			Raw: r,
 		}
@@ -8744,9 +8748,10 @@ func (s *Server) handleMailboxQueryMessageChangesRequest(args [0]string, argsEsc
 //
 // Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this
 // request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key
-// is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and
-// the source attachment are checked before serving cached text. If extraction cannot complete, use
-// the original attachment download.
+// is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is
+// available. Current mailbox access and the source attachment are checked before serving cached text.
+//
+//	If extraction cannot complete, use the original attachment download.
 //
 // POST /mailbox/messages/{message_id}/attachments/{attachment_id}/text
 func (s *Server) handleMailboxRequestAttachmentTextRequest(args [2]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
@@ -8898,6 +8903,10 @@ func (s *Server) handleMailboxRequestAttachmentTextRequest(args [2]string, argsE
 					Name: "mailbox_id",
 					In:   "query",
 				}: params.MailboxID,
+				{
+					Name: "ocr",
+					In:   "query",
+				}: params.Ocr,
 			},
 			Raw: r,
 		}

@@ -609,6 +609,17 @@ export const operations = {
         }
       },
       {
+        "name": "ocr",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        }
+      },
+      {
         "name": "mailbox_id",
         "required": false,
         "schema": {
@@ -2564,6 +2575,17 @@ export const operations = {
           "type": "integer",
           "minimum": 1,
           "maximum": 1048576
+        }
+      },
+      {
+        "name": "ocr",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
         }
       },
       {

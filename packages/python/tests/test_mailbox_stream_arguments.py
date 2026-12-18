@@ -23,6 +23,8 @@ def endpoint() -> Iterator[tuple[str, list[tuple[str, str | None]]]]:
             self.send_header("Content-Length", "0")
             self.end_headers()
 
+        do_POST = do_GET
+
         def log_message(self, format: str, *args: Any) -> None:
             pass
 
@@ -66,3 +68,17 @@ def test_published_positional_arguments_reach_request(method: str, mailbox_id: s
     assert query["close_after"] == ["60"]
     assert query.get("mailbox_id") == ([mailbox_id] if mailbox_id is not None else None)
     assert last_event_id == "resume-header"
+
+
+@pytest.mark.parametrize(("method", "args"), [
+    ("mailbox_get_attachment_text", (100, '"etag"', "mailbox_123")),
+    ("mailbox_request_attachment_text", (100, "mailbox_123")),
+])
+def test_attachment_text_positional_arguments_keep_their_published_order(method: str, args: tuple[Any, ...], endpoint: Any) -> None:
+    url, requests = endpoint
+    with create_mailbox_client(api_key="smx_mbx_test", base_url=url) as client:
+        with pytest.raises(QubricsApiError):
+            getattr(MailboxAPIApi(client), method)("msg_1", "att_1", *args)
+
+    query = parse_qs(urlsplit(requests[0][0]).query)
+    assert query == {"max_bytes": ["100"], "mailbox_id": ["mailbox_123"]}
