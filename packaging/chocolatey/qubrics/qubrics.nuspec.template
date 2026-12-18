@@ -19,6 +19,8 @@
     <description><![CDATA[
 Qubrics is a gateway for marketing APIs for AI. Email is live.
 
+Qubrics is a paid service, so using this CLI needs a paid Qubrics account. Usage is drawn from a prepaid wallet. New accounts get a $1 signup credit, and after that you top up the wallet to keep using the service.
+
 Use `qubrics` to manage domains, mailboxes and sending from a Windows terminal. Configure local profiles and add `--json` to use the results in scripts.
 
 Run `qubrics --help` to see the available commands. Sign in with OAuth or use a Qubrics API key to make API calls.
