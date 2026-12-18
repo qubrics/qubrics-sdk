@@ -32,3 +32,4 @@ def test_fly_env_reaches_the_app_privately_and_holds_no_secret(monkeypatch: pyte
 
     assert urlparse(runtime.jwks_uri).hostname == "qubrics-app.flycast"
     assert urlparse(runtime.proxy_url).hostname == "qubrics-app.flycast"
+    assert urlparse(runtime.introspection_url).hostname == "qubrics-app.flycast"

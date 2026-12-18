@@ -48,8 +48,8 @@
       "config.py": "a69059776df6c5d980abdb3d5306a377e9820e23597616f41ed05b3219796230",
       "contract.py": "c017f42e85e2d0dbde57620d6b674680037bcc31ff7d1fd8af2ebff4d5f14d18",
       "curation.py": "c98d2e12507ecfd940bd00568111f0964772c09535d7280c574d94310b176ae8",
-      "hosted.py": "db87492b06ac24aabdad9e8470fc02614cb6ca4f4308ab63490d4b408f150dd4",
-      "hosted_auth.py": "fcde289c6e4713413c631bfabff0ccc49847efd28da39cb55da43877805de3f0",
+      "hosted.py": "74e77e84c2784e494e89f1f4c087062ea5f18fffe7b4ce2a2c9ad6b0437b20c1",
+      "hosted_auth.py": "c88bf8183fcfe3311cc6240e4718ddad56370efc84aff32ec6536fb1751320dd",
       "hosted_proxy.py": "87b8137b0756b9cbb268cf111dc77a5814df6422af9018a7275260fb2bfe33f3",
       "live_e2e.py": "ccb7193600a294f038600094a08a51fa943091a00e1848af12aac84004f18842",
       "observability.py": "2dc20c5edc6b9515aadaf34ae8a388f5196e8a62c524c66c4dad4f43fec28d1d",
@@ -58,7 +58,7 @@
       "response_ownership.py": "eff042d51d3d158438e05fd131e0e993fa76706a2895838e84114fb0c488ef83",
       "retry.py": "14654bdc36c4e11c2ccd66f92388937a4422809288edf8331e9a86d081432fb8",
       "runtime_openapi/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "runtime_openapi/openapi-app.json": "b5ddb4689c8b99e5da1e7d04c374f59b23c99563be1538e1a2f8e971ad7c916d",
+      "runtime_openapi/openapi-app.json": "b4f8aecaeeda93a6ff7436dc63c58ad79a6c92ef717e2297982b313f4d7de8fa",
       "runtime_openapi/openapi-sending.json": "64140c6e8561989e0d9e8dd7447ec642b4a2be659953134eca65f4ce0db10f9a",
       "security.py": "86c1d7fcb67deb4255ea7fa626525485a2388f9c010d0ba85b8a66028360c81e",
       "server.py": "8f273a9cc0a6375262d3aecb1360a40a76af95c23bd0f564dc81f7be8cc7410b",
@@ -25699,7 +25699,7 @@
                             ]
                           },
                           "secret": {
-                            "description": "Signing secret for both webhook signature versions. X-Qubrics-Signature signs the exact body bytes. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> and signs X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes. The X-Sendmux-Signature, X-Sendmux-Signature-V2 and X-Sendmux-Timestamp headers carry the same values and remain supported indefinitely. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.",
+                            "description": "Signing secret for every webhook signature. Standard Webhooks: webhook-signature contains v1,<base64 HMAC-SHA256> of webhook-id, a full stop, webhook-timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the bytes the base64 after whsec_ encodes. The secret uses unpadded URL-safe base64, so a library that expects standard base64 needs - replaced with +, _ with / and = padding added. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> of X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the whole secret string. X-Qubrics-Signature contains sha256=<hex HMAC-SHA256> of the exact body bytes alone, with the same key. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.",
                             "example": "whsec_a9f3c2…",
                             "type": "string"
                           },
@@ -29042,7 +29042,7 @@
                         "additionalProperties": false,
                         "properties": {
                           "event_id": {
-                            "description": "The event_id attached to the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers of the test delivery.",
+                            "description": "The event_id attached to the X-Qubrics-Event-Id and webhook-id headers of the test delivery.",
                             "example": "evt_clxxxxxxxxxxxxxxxxxxxxxxxxx",
                             "type": "string"
                           }
@@ -30618,7 +30618,7 @@
                             ]
                           },
                           "secret": {
-                            "description": "Signing secret for both webhook signature versions. X-Qubrics-Signature signs the exact body bytes. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> and signs X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes. The X-Sendmux-Signature, X-Sendmux-Signature-V2 and X-Sendmux-Timestamp headers carry the same values and remain supported indefinitely. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.",
+                            "description": "Signing secret for every webhook signature. Standard Webhooks: webhook-signature contains v1,<base64 HMAC-SHA256> of webhook-id, a full stop, webhook-timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the bytes the base64 after whsec_ encodes. The secret uses unpadded URL-safe base64, so a library that expects standard base64 needs - replaced with +, _ with / and = padding added. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> of X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the whole secret string. X-Qubrics-Signature contains sha256=<hex HMAC-SHA256> of the exact body bytes alone, with the same key. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.",
                             "example": "whsec_a9f3c2…",
                             "type": "string"
                           },
@@ -33961,7 +33961,7 @@
                         "additionalProperties": false,
                         "properties": {
                           "event_id": {
-                            "description": "The event_id attached to the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers of the test delivery.",
+                            "description": "The event_id attached to the X-Qubrics-Event-Id and webhook-id headers of the test delivery.",
                             "example": "evt_clxxxxxxxxxxxxxxxxxxxxxxxxx",
                             "type": "string"
                           }

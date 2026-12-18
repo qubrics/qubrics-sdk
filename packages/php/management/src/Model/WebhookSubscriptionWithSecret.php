@@ -595,7 +595,7 @@ class WebhookSubscriptionWithSecret implements ModelInterface, ArrayAccess, Json
     /**
      * Sets secret
      *
-     * @param string $secret Signing secret for both webhook signature versions. X-Qubrics-Signature signs the exact body bytes. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> and signs X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes. The X-Sendmux-Signature, X-Sendmux-Signature-V2 and X-Sendmux-Timestamp headers carry the same values and remain supported indefinitely. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.
+     * @param string $secret Signing secret for every webhook signature. Standard Webhooks: webhook-signature contains v1,<base64 HMAC-SHA256> of webhook-id, a full stop, webhook-timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the bytes the base64 after whsec_ encodes. The secret uses unpadded URL-safe base64, so a library that expects standard base64 needs - replaced with +, _ with / and = padding added. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> of X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the whole secret string. X-Qubrics-Signature contains sha256=<hex HMAC-SHA256> of the exact body bytes alone, with the same key. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.
      *
      * @return $this
      */
