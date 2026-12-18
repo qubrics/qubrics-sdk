@@ -15,7 +15,7 @@ require 'time'
 
 module Qubrics::Management::Generated
   class WebhookTestResponse < ApiModelBase
-    # The event_id attached to the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers of the test delivery.
+    # The event_id attached to the X-Qubrics-Event-Id and webhook-id headers of the test delivery.
     attr_accessor :event_id
 
     # Attribute mapping from ruby-style variable name to JSON key.
