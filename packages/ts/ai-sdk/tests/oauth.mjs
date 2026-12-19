@@ -39,9 +39,9 @@ await test("all AI SDK tools resolve the current OAuth token before each request
     options,
   );
   assert.deepEqual(requests, [
-    { path: "/api/v1/mailbox/messages", authorization: "Bearer oauth-first", body: null },
+    { path: "/v1/mailbox/messages", authorization: "Bearer oauth-first", body: null },
     {
-      path: "/api/v1/emails/send",
+      path: "/v1/emails/send",
       authorization: "Bearer oauth-second",
       body: {
         from: { email: "agent@example.com" },
@@ -53,7 +53,7 @@ await test("all AI SDK tools resolve the current OAuth token before each request
       },
     },
     {
-      path: "/api/v1/mailbox/messages/send",
+      path: "/v1/mailbox/messages/send",
       authorization: "Bearer oauth-third",
       body: {
         to: [{ email: "reader@example.com", name: null }],

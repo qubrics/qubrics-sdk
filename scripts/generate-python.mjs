@@ -275,7 +275,7 @@ function writeFilteredSpec(surface) {
   if (surface.name === "management") preserveWebhookHistory(source);
   source.info.title = source.info.title.replaceAll("Sendmux", "Qubrics");
   source.info.description = source.info.description?.replaceAll("Sendmux", "Qubrics");
-  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://app.qubrics.com/api/v1" }];
+  source.servers = [{ url: surface.name === "gateway" ? "https://api.qubrics.com" : "https://api.qubrics.com/v1" }];
   const allowed = new Set(surface.tags ?? []);
   const paths = {};
 
@@ -422,7 +422,7 @@ function writeSurfaceClient(surface) {
   const className = toPascal(surface.name);
   const keySurface = surface.name === "management" || surface.name === "gateway" ? "root" : surface.name === "sending" ? "sending" : "mailbox";
   const defaultBaseUrl =
-    surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://app.qubrics.com/api/v1";
+    surface.name === "gateway" ? "https://api.qubrics.com" : "https://api.qubrics.com/v1";
 
   writeFileSync(
     join(packageDir, "client.py"),

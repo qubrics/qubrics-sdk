@@ -2,7 +2,7 @@
 
 module Qubrics
   module Management
-    DEFAULT_BASE_URL = 'https://app.qubrics.com/api/v1'
+    DEFAULT_BASE_URL = 'https://api.qubrics.com/v1'
 
     class ApiClient < Generated::ApiClient
       def update_params_for_auth!(header_params, query_params, auth_names)

@@ -15,7 +15,8 @@ import {
 } from "./profiles.js";
 
 const DEFAULT_APP_ORIGIN = "https://app.qubrics.com";
-const DEFAULT_SENDING_API_BASE_URL = "https://smtp.qubrics.com/api/v1";
+const DEFAULT_API_BASE_URL = "https://api.qubrics.com/v1";
+// OAuth resource identifier, not a request URL: the authorization server still names the sending API by its old host.
 const SENDING_API_RESOURCE = "https://smtp.qubrics.com/api/v1";
 const TOKEN_EXCHANGE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:token-exchange";
 const ACCESS_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:access_token";
@@ -312,10 +313,11 @@ function registrationUrlsMatch(
 function agentUrls(appOriginInput: string | undefined): Pick<RegisteringAgentCliProfile, "appApiBaseUrl" | "authBaseUrl" | "sendingApiBaseUrl"> {
   const customOrigin = appOriginInput ? normaliseAppOrigin(appOriginInput) : null;
   const appOrigin = customOrigin ?? DEFAULT_APP_ORIGIN;
+  const apiBaseUrl = customOrigin ? `${customOrigin}/api/v1` : DEFAULT_API_BASE_URL;
   return {
-    appApiBaseUrl: `${appOrigin}/api/v1`,
+    appApiBaseUrl: apiBaseUrl,
     authBaseUrl: `${appOrigin}/agent-auth`,
-    sendingApiBaseUrl: customOrigin ? `${customOrigin}/api/v1` : DEFAULT_SENDING_API_BASE_URL,
+    sendingApiBaseUrl: apiBaseUrl,
   };
 }
 

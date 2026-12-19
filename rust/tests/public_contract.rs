@@ -20,9 +20,9 @@ fn default_hosts_use_qubrics() {
             qubrics::sending::DEFAULT_BASE_URL,
         ],
         [
-            "https://app.qubrics.com/api/v1",
-            "https://app.qubrics.com/api/v1",
-            "https://smtp.qubrics.com/api/v1",
+            "https://api.qubrics.com/v1",
+            "https://api.qubrics.com/v1",
+            "https://api.qubrics.com/v1",
         ]
     );
 }

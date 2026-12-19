@@ -32,9 +32,9 @@ $expect = static function (bool $condition, string $message): void {
 };
 
 $configuration = new Configuration();
-$expect($configuration->getHost() === 'https://smtp.qubrics.com/api/v1', 'Sending defaults to the Qubrics host');
+$expect($configuration->getHost() === 'https://api.qubrics.com/v1', 'Sending defaults to the Qubrics host');
 $expect(
-    $configuration->getHostSettings()[0]['url'] === 'https://smtp.qubrics.com/api/v1',
+    $configuration->getHostSettings()[0]['url'] === 'https://api.qubrics.com/v1',
     'Server settings use the Qubrics host'
 );
 $expect($configuration->getUserAgent() === 'OpenAPI-Generator/3.0.0/PHP', 'User agent identifies version 3.0.0');
@@ -44,7 +44,7 @@ $expect(InstalledVersions::isInstalled('qubrics/core'), 'Composer installs Qubri
 $api = ClientFactory::createMetaApi('smx_mbx_fixture');
 $request = $api->sendingGetConnectionRequest();
 $expect(
-    (string) $request->getUri() === 'https://smtp.qubrics.com/api/v1/me',
+    (string) $request->getUri() === 'https://api.qubrics.com/v1/me',
     'Connection request uses the Qubrics URL'
 );
 $expect(
@@ -77,7 +77,7 @@ $expect(
 
 $oauth = ClientFactory::createMetaApiWithAccessToken('oauth.fixture');
 $expect(
-    $oauth->getConfig()->getHost() === 'https://smtp.qubrics.com/api/v1',
+    $oauth->getConfig()->getHost() === 'https://api.qubrics.com/v1',
     'OAuth factories use the Qubrics default'
 );
 $oauthOverride = ClientFactory::createMetaApiWithAccessToken('oauth.fixture', 'https://custom.fixture.test/api/v1');

@@ -80,7 +80,7 @@ Nonempty Qubrics values take precedence over `SENDMUX_API_KEY` and
 ## Features
 
 - Validates `smx_root_` API keys before configuring the client.
-- Uses `https://app.qubrics.com/api/v1` by default.
+- Uses `https://api.qubrics.com/v1` by default.
 - Adds retry and rate-limit backoff behaviour through `qubrics/core`.
 - Covers domains, sending accounts, mailboxes, filters, webhooks, logs, metrics, and billing data.
 - Includes generated models for Management API requests and responses.

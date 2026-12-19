@@ -15,7 +15,7 @@ from qubrics.mailbox.api_client import ApiClient
 from qubrics.mailbox.configuration import Configuration
 from qubrics.mailbox.exceptions import ApiException
 
-DEFAULT_BASE_URL = "https://app.qubrics.com/api/v1"
+DEFAULT_BASE_URL = "https://api.qubrics.com/v1"
 
 
 class QubricsMailboxApiClient(ApiClient):

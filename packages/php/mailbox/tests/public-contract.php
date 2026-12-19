@@ -33,9 +33,9 @@ $expect = static function (bool $condition, string $message): void {
 };
 
 $configuration = new Configuration();
-$expect($configuration->getHost() === 'https://app.qubrics.com/api/v1', 'Mailbox defaults to the Qubrics host');
+$expect($configuration->getHost() === 'https://api.qubrics.com/v1', 'Mailbox defaults to the Qubrics host');
 $expect(
-    $configuration->getHostSettings()[0]['url'] === 'https://app.qubrics.com/api/v1',
+    $configuration->getHostSettings()[0]['url'] === 'https://api.qubrics.com/v1',
     'Server settings use the Qubrics host'
 );
 $expect($configuration->getUserAgent() === 'OpenAPI-Generator/3.0.0/PHP', 'User agent identifies version 3.0.0');
@@ -45,7 +45,7 @@ $expect(InstalledVersions::isInstalled('qubrics/core'), 'Composer installs Qubri
 $api = ClientFactory::createMailboxAPIApi('smx_mbx_fixture');
 $request = $api->mailboxGetConnectionRequest();
 $expect(
-    (string) $request->getUri() === 'https://app.qubrics.com/api/v1/mailbox/connection',
+    (string) $request->getUri() === 'https://api.qubrics.com/v1/mailbox/connection',
     'Connection request uses the Qubrics URL'
 );
 $expect(
@@ -64,7 +64,7 @@ $expect(
 );
 
 $oauth = ClientFactory::createMailboxAPIApiWithAccessToken('oauth.fixture');
-$expect($oauth->getConfig()->getHost() === 'https://app.qubrics.com/api/v1', 'OAuth factories use the Qubrics default');
+$expect($oauth->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'OAuth factories use the Qubrics default');
 $oauthOverride = ClientFactory::createMailboxAPIApiWithAccessToken(
     'oauth.fixture',
     'https://custom.fixture.test/api/v1'

@@ -37,13 +37,13 @@ $sending = SendingFactory::createMetaApi('smx_mbx_example');
 $mailbox = MailboxFactory::createMailboxAPIApi('smx_mbx_example');
 $management = ManagementFactory::createMailboxesApi('smx_root_example');
 
-$expect($sending->getConfig()->getHost() === 'https://smtp.qubrics.com/api/v1', 'Sending uses the Qubrics host');
-$expect($mailbox->getConfig()->getHost() === 'https://app.qubrics.com/api/v1', 'Mailbox uses the Qubrics host');
-$expect($management->getConfig()->getHost() === 'https://app.qubrics.com/api/v1', 'Management uses the Qubrics host');
+$expect($sending->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'Sending uses the Qubrics host');
+$expect($mailbox->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'Mailbox uses the Qubrics host');
+$expect($management->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'Management uses the Qubrics host');
 $expect($sending->getConfig()->getAccessToken() === 'smx_mbx_example', 'Sending preserves mailbox authentication');
 $expect($management->getConfig()->getAccessToken() === 'smx_root_example', 'Management preserves root authentication');
 
 $oauth = SendingFactory::createMetaApiWithAccessToken('oauth-token');
-$expect($oauth->getConfig()->getHost() === 'https://smtp.qubrics.com/api/v1', 'OAuth uses the Qubrics host');
+$expect($oauth->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'OAuth uses the Qubrics host');
 
 echo "Qubrics SDK public contract passed\n";

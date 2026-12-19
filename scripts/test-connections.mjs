@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import * as sendmux from "@qubrics/sdk";
 
-for (const [surface, apiKey, endpoint, host] of [
-  ["management", "smx_root_test", "/me", "app.qubrics.com"],
-  ["mailbox", "smx_mbx_test", "/mailbox/connection", "app.qubrics.com"],
-  ["sending", "smx_mbx_test", "/me", "smtp.qubrics.com"],
+for (const [surface, apiKey, endpoint] of [
+  ["management", "smx_root_test", "/me"],
+  ["mailbox", "smx_mbx_test", "/mailbox/connection"],
+  ["sending", "smx_mbx_test", "/me"],
 ]) {
   test(`${surface} connection uses the authenticated GET and returns metadata`, async () => {
     const sdk = sendmux[surface];
@@ -34,7 +34,7 @@ for (const [surface, apiKey, endpoint, host] of [
 
     assert.deepEqual(result.data, response);
     assert.equal(requests.length, 1);
-    assert.equal(requests[0].url, `https://${host}/api/v1${endpoint}`);
+    assert.equal(requests[0].url, `https://api.qubrics.com/v1${endpoint}`);
     assert.equal(requests[0].method, "GET");
     assert.equal(requests[0].headers.get("Authorization"), `Bearer ${apiKey}`);
     assert.equal(requests[0].body, null);

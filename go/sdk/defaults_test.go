@@ -16,13 +16,13 @@ func TestClientsDefaultToQubricsOrigins(t *testing.T) {
 	t.Setenv("QUBRICS_BASE_URL", "")
 	t.Setenv("SENDMUX_BASE_URL", "")
 	for _, surface := range []struct {
-		name   string
-		origin string
-		call   func(*http.Client) error
+		name string
+		path string
+		call func(*http.Client, string) error
 	}{
-		{"sending", "https://smtp.qubrics.com", func(httpClient *http.Client) error {
+		{"sending", "/me", func(httpClient *http.Client, baseURL string) error {
 			var legacy sending.SendmuxOption = sending.WithHTTPClient(httpClient) //nolint:staticcheck // Exercise the deprecated alias.
-			options := []sending.QubricsOption{legacy}
+			options := []sending.QubricsOption{legacy, sending.WithBaseURL(baseURL)}
 			client, err := sending.NewWithAccessToken("fixture-token", options...)
 			if err != nil {
 				return err
@@ -30,9 +30,9 @@ func TestClientsDefaultToQubricsOrigins(t *testing.T) {
 			_, err = client.SendingGetConnection(context.Background(), sending.SendingGetConnectionParams{})
 			return err
 		}},
-		{"mailbox", "https://app.qubrics.com", func(httpClient *http.Client) error {
+		{"mailbox", "/mailbox/connection", func(httpClient *http.Client, baseURL string) error {
 			var legacy mailbox.SendmuxOption = mailbox.WithHTTPClient(httpClient) //nolint:staticcheck // Exercise the deprecated alias.
-			options := []mailbox.QubricsOption{legacy}
+			options := []mailbox.QubricsOption{legacy, mailbox.WithBaseURL(baseURL)}
 			client, err := mailbox.NewWithAccessToken("fixture-token", options...)
 			if err != nil {
 				return err
@@ -40,9 +40,9 @@ func TestClientsDefaultToQubricsOrigins(t *testing.T) {
 			_, err = client.MailboxGetConnection(context.Background(), mailbox.MailboxGetConnectionParams{})
 			return err
 		}},
-		{"management", "https://app.qubrics.com", func(httpClient *http.Client) error {
+		{"management", "/me", func(httpClient *http.Client, baseURL string) error {
 			var legacy management.SendmuxOption = management.WithHTTPClient(httpClient) //nolint:staticcheck // Exercise the deprecated alias.
-			options := []management.QubricsOption{legacy}
+			options := []management.QubricsOption{legacy, management.WithBaseURL(baseURL)}
 			client, err := management.NewWithAccessToken("fixture-token", options...)
 			if err != nil {
 				return err
@@ -52,14 +52,19 @@ func TestClientsDefaultToQubricsOrigins(t *testing.T) {
 		}},
 	} {
 		t.Run(surface.name, func(t *testing.T) {
-			var origin string
-			httpClient := &http.Client{Transport: roundTripFunc(func(request *http.Request) (*http.Response, error) {
-				origin = request.URL.Scheme + "://" + request.URL.Host
-				return &http.Response{StatusCode: http.StatusUnauthorized, Header: make(http.Header), Body: io.NopCloser(strings.NewReader("{}"))}, nil
-			})}
-			_ = surface.call(httpClient)
-			if origin != surface.origin {
-				t.Fatalf("request origin = %q, expected %q", origin, surface.origin)
+			for baseURL, expected := range map[string]string{
+				"":                               "https://api.qubrics.com/v1" + surface.path,
+				"https://app.qubrics.com/api/v1": "https://app.qubrics.com/api/v1" + surface.path,
+			} {
+				var requested string
+				httpClient := &http.Client{Transport: roundTripFunc(func(request *http.Request) (*http.Response, error) {
+					requested = request.URL.String()
+					return &http.Response{StatusCode: http.StatusUnauthorized, Header: make(http.Header), Body: io.NopCloser(strings.NewReader("{}"))}, nil
+				})}
+				_ = surface.call(httpClient, baseURL)
+				if requested != expected {
+					t.Fatalf("request URL = %q, expected %q", requested, expected)
+				}
 			}
 		})
 	}
