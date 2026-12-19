@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.6](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.5...ts-sdk-v3.1.6) (2026-12-19)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/management bumped to 3.2.3
+
 ## [3.1.5](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.4...ts-sdk-v3.1.5) (2026-12-19)
 
 
