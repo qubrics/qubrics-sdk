@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.5](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.4...ts-ai-sdk-v1.0.5) (2026-12-19)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/mailbox bumped to 3.2.0
+
 ## [1.0.4](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.3...ts-ai-sdk-v1.0.4) (2026-12-13)
 
 
