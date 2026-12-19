@@ -723,7 +723,7 @@ class WebhookEventData implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mailbox_id
      *
-     * @param string|null $mailbox_id Mailbox public ID for inbound mailbox events when resolved.
+     * @param string|null $mailbox_id Mailbox public ID: the receiving mailbox for inbound events, or the sending mailbox for delivery outcomes of a message a mailbox sent. Null otherwise.
      *
      * @return $this
      */

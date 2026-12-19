@@ -10830,7 +10830,7 @@
             ]
           },
           "mailbox_id": {
-            "description": "Mailbox public ID for inbound mailbox events when resolved.",
+            "description": "Mailbox public ID: the receiving mailbox for inbound events, or the sending mailbox for delivery outcomes of a message a mailbox sent. Null otherwise.",
             "example": "mbx_123",
             "type": [
               "string",
