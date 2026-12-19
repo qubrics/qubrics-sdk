@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.1.0](https://github.com/qubrics/qubrics-sdk/compare/go/v5.0.1...go/v5.1.0) (2026-12-19)
+
+
+### Features
+
+* **mailbox:** add the OCR opt-in to attachment text in SDKs, CLI and MCP (qubrics[#1269](https://github.com/qubrics/qubrics-sdk/issues/1269)) ([#545](https://github.com/qubrics/qubrics-sdk/issues/545)) ([d235c09](https://github.com/qubrics/qubrics-sdk/commit/d235c090972b6799b495fad76c60041236923b3a))
+
+
+### Bug Fixes
+
+* **gateway:** cap supplier order at two providers and describe it as provider order (qubrics[#1367](https://github.com/qubrics/qubrics-sdk/issues/1367)) ([#525](https://github.com/qubrics/qubrics-sdk/issues/525)) ([cf26962](https://github.com/qubrics/qubrics-sdk/commit/cf269621fec81862a0901b6f0d22661a5360aea7))
+* **management:** sync the webhook mailbox_id description from live OpenAPI (qubrics[#2359](https://github.com/qubrics/qubrics-sdk/issues/2359)) ([#558](https://github.com/qubrics/qubrics-sdk/issues/558)) ([fc17941](https://github.com/qubrics/qubrics-sdk/commit/fc17941aa4c7980f5093289af46b81d65ed99e2a))
+
 ## [5.0.1](https://github.com/qubrics/qubrics-sdk/compare/go/v5.0.0...go/v5.0.1) (2026-12-13)
 
 
