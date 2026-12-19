@@ -17,9 +17,9 @@ from pydantic import AnyHttpUrl
 from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, PlainTextResponse
 from starlette.routing import Route
-from starlette.types import ASGIApp
+from starlette.types import ASGIApp, Receive, Scope, Send
 from starlette.applications import Starlette
 
 from qubrics.mcp.config import DEFAULT_APP_BASE_URL, ServerConfig, Surface, config_from_env, env_value, parse_csv
@@ -72,6 +72,8 @@ class HostedServerRuntimeConfig:
     stateless_http: bool
     scopes_supported: tuple[str, ...]
     allowed_origins: tuple[str, ...]
+    # qubrics/qubrics#1391: off once the MCP hostnames route to the gateway; A2A keeps running here.
+    mcp_enabled: bool = True
 
 
 def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
@@ -104,6 +106,7 @@ def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
         stateless_http=True,
         scopes_supported=parse_csv(env_value("SENDMUX_MCP_SCOPES_SUPPORTED")) or HOSTED_MCP_DISCOVERY_SCOPES,
         allowed_origins=allowed_origins,
+        mcp_enabled=env_value("QUBRICS_HOSTED_MCP_ENABLED", "true") != "false",
     )
 
 
@@ -304,7 +307,29 @@ def create_hosted_http_app(
                 await components.proxy.aclose()
 
     app.router.lifespan_context = hosted_lifespan
+    if not runtime.mcp_enabled:
+        mcp_hosts = {urlparse(resource).netloc for resource in (*resource_aliases, runtime.resource_base_url)}
+        app.add_middleware(McpSwitchedOff, mcp_path=runtime.mcp_path, mcp_hosts=frozenset(mcp_hosts))
     return app
+
+
+class McpSwitchedOff:
+    """qubrics/qubrics#1391: answers 404 for MCP, on any host, and for everything on an MCP hostname but health."""
+
+    def __init__(self, app: ASGIApp, *, mcp_path: str, mcp_hosts: frozenset[str]) -> None:
+        self.app = app
+        self.mcp_path = mcp_path.rstrip("/") or "/"
+        self.mcp_hosts = mcp_hosts
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http":
+            request = Request(scope)
+            path = request.url.path.rstrip("/") or "/"
+            on_mcp_host = request.url.netloc.lower() in self.mcp_hosts and path != "/health"
+            if path == self.mcp_path or path.startswith(f"{self.mcp_path}/") or on_mcp_host:
+                await PlainTextResponse("Not Found", status_code=404)(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
 
 
 def hosted_http_middleware(
