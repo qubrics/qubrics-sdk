@@ -22,7 +22,7 @@
   },
   "package": {
     "identity": "qubrics-mcp",
-    "version": "3.2.4"
+    "version": "3.3.0"
   },
   "protocols": [
     "2025-11-25",
