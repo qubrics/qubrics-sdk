@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.1.1](https://github.com/qubrics/qubrics-sdk/compare/python-management-v4.1.0...python-management-v4.1.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **management:** sync the webhook mailbox_id description from live OpenAPI (qubrics[#2359](https://github.com/qubrics/qubrics-sdk/issues/2359)) ([#558](https://github.com/qubrics/qubrics-sdk/issues/558)) ([fc17941](https://github.com/qubrics/qubrics-sdk/commit/fc17941aa4c7980f5093289af46b81d65ed99e2a))
+
+
+### Documentation
+
+* regenerate SDKs for the Standard Webhooks signing contract (qubrics[#1678](https://github.com/qubrics/qubrics-sdk/issues/1678)) ([#550](https://github.com/qubrics/qubrics-sdk/issues/550)) ([9376d08](https://github.com/qubrics/qubrics-sdk/commit/9376d0804c80eef11744cb1b34e5d8a4c4f975a4))
+
 ## [4.1.0](https://github.com/qubrics/qubrics-sdk/compare/python-management-v4.0.0...python-management-v4.1.0) (2026-12-11)
 
 
