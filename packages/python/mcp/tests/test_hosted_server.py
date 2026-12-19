@@ -374,6 +374,36 @@ def test_hosted_root_metadata_recognises_both_mcp_aliases(mcp_origin: str) -> No
     asyncio.run(run())
 
 
+def test_hosted_mcp_switched_off_keeps_a2a_and_health() -> None:
+    """qubrics/qubrics#1391: the MCP hostnames move to the gateway; this server keeps A2A for them."""
+
+    async def run() -> None:
+        app = create_hosted_http_app(replace(runtime_config(), mcp_enabled=False))
+        metadata_path = "/.well-known/oauth-protected-resource"
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app)) as client:
+            for origin in ("https://mcp.sendmux.ai", "https://mcp.qubrics.com", "http://qubrics-mcp.flycast"):
+                assert (await client.post(f"{origin}/mcp")).status_code == 404
+                assert (await client.get(f"{origin}/mcp")).status_code == 404
+            for origin in ("https://mcp.sendmux.ai", "https://mcp.qubrics.com"):
+                for path in (metadata_path, f"{metadata_path}/mcp"):
+                    assert (await client.get(f"{origin}{path}")).status_code == 404
+            assert (await client.get("https://mcp.qubrics.com/health")).status_code == 200
+            for host in ("a2a.sendmux.ai", "a2a.qubrics.com"):
+                card = await client.get(f"https://{host}/.well-known/agent-card.json")
+                assert card.status_code == 200
+                a2a = await client.get(f"https://{host}{metadata_path}")
+                assert a2a.json()["resource"] == f"https://{host}/a2a/v1"
+
+    asyncio.run(run())
+
+
+def test_hosted_mcp_is_switched_off_only_by_its_setting(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("QUBRICS_HOSTED_MCP_ENABLED", raising=False)
+    assert hosted_runtime_config_from_env().mcp_enabled is True
+    monkeypatch.setenv("QUBRICS_HOSTED_MCP_ENABLED", "false")
+    assert hosted_runtime_config_from_env().mcp_enabled is False
+
+
 @pytest.mark.parametrize("mcp_path", ["/mcp", "/custom", "/custom/"])
 def test_hosted_prm_jwt_and_proxy_share_exact_mounted_resource(mcp_path: str) -> None:
     async def run() -> None:
