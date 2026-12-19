@@ -9,7 +9,7 @@ primary_region = "fra"
   SENDMUX_MCP_PORT = "8765"
   SENDMUX_MCP_PATH = "/mcp"
   # qubrics/qubrics#1391: "false" once mcp.* routes to the gateway; A2A keeps running. Rollback: "true".
-  QUBRICS_HOSTED_MCP_ENABLED = "true"
+  QUBRICS_HOSTED_MCP_ENABLED = "false"
   SENDMUX_MCP_APP_ORIGIN = "https://app.sendmux.ai"
   SENDMUX_MCP_OAUTH_ISSUER = "https://app.sendmux.ai,https://app.qubrics.com"
   SENDMUX_MCP_AUTHORIZATION_SERVERS = "https://app.qubrics.com,https://app.sendmux.ai"
