@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.0](https://github.com/qubrics/qubrics-sdk/compare/ruby-mailbox/v4.0.1...ruby-mailbox/v4.1.0) (2026-12-19)
+
+
+### Features
+
+* **mailbox:** add the OCR opt-in to attachment text in SDKs, CLI and MCP (qubrics[#1269](https://github.com/qubrics/qubrics-sdk/issues/1269)) ([#545](https://github.com/qubrics/qubrics-sdk/issues/545)) ([d235c09](https://github.com/qubrics/qubrics-sdk/commit/d235c090972b6799b495fad76c60041236923b3a))
+
 ## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/ruby-mailbox/v4.0.0...ruby-mailbox/v4.0.1) (2026-12-13)
 
 
