@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.3.0](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.4...python-mcp-v3.3.0) (2026-12-19)
+
+
+### Features
+
+* **mailbox:** add the OCR opt-in to attachment text in SDKs, CLI and MCP (qubrics[#1269](https://github.com/qubrics/qubrics-sdk/issues/1269)) ([#545](https://github.com/qubrics/qubrics-sdk/issues/545)) ([d235c09](https://github.com/qubrics/qubrics-sdk/commit/d235c090972b6799b495fad76c60041236923b3a))
+* **mcp:** switch off hosted MCP routes while A2A keeps running (qubrics[#1391](https://github.com/qubrics/qubrics-sdk/issues/1391)) ([#561](https://github.com/qubrics/qubrics-sdk/issues/561)) ([cf2ec9a](https://github.com/qubrics/qubrics-sdk/commit/cf2ec9a32d3e1b0dd29ed27e0dc64cc42fe95003))
+
+
+### Bug Fixes
+
+* **management:** sync the webhook mailbox_id description from live OpenAPI (qubrics[#2359](https://github.com/qubrics/qubrics-sdk/issues/2359)) ([#558](https://github.com/qubrics/qubrics-sdk/issues/558)) ([fc17941](https://github.com/qubrics/qubrics-sdk/commit/fc17941aa4c7980f5093289af46b81d65ed99e2a))
+* **mcp:** hosted server rejects revoked OAuth access tokens on the next request ([#547](https://github.com/qubrics/qubrics-sdk/issues/547)) ([c464792](https://github.com/qubrics/qubrics-sdk/commit/c46479258831309355784a334e357684d6df5811))
+
+
+### Documentation
+
+* regenerate SDKs for the Standard Webhooks signing contract (qubrics[#1678](https://github.com/qubrics/qubrics-sdk/issues/1678)) ([#550](https://github.com/qubrics/qubrics-sdk/issues/550)) ([9376d08](https://github.com/qubrics/qubrics-sdk/commit/9376d0804c80eef11744cb1b34e5d8a4c4f975a4))
+
 ## [3.2.4](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.3...python-mcp-v3.2.4) (2026-12-13)
 
 
