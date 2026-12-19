@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/qubrics/qubrics-sdk/compare/python-gateway-v1.0.1...python-gateway-v1.0.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **gateway:** cap supplier order at two providers and describe it as provider order (qubrics[#1367](https://github.com/qubrics/qubrics-sdk/issues/1367)) ([#525](https://github.com/qubrics/qubrics-sdk/issues/525)) ([cf26962](https://github.com/qubrics/qubrics-sdk/commit/cf269621fec81862a0901b6f0d22661a5360aea7))
+
 ## [1.0.1](https://github.com/qubrics/qubrics-sdk/compare/python-gateway-v1.0.0...python-gateway-v1.0.1) (2026-12-09)
 
 
