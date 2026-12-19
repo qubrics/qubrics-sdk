@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.3](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.2.2...ts-management-v3.2.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **management:** sync the webhook mailbox_id description from live OpenAPI (qubrics[#2359](https://github.com/qubrics/qubrics-sdk/issues/2359)) ([#558](https://github.com/qubrics/qubrics-sdk/issues/558)) ([fc17941](https://github.com/qubrics/qubrics-sdk/commit/fc17941aa4c7980f5093289af46b81d65ed99e2a))
+
 ## [3.2.2](https://github.com/qubrics/qubrics-sdk/compare/ts-management-v3.2.1...ts-management-v3.2.2) (2026-12-13)
 
 
