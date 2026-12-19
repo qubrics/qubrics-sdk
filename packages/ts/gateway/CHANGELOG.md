@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/qubrics/qubrics-sdk/compare/ts-gateway-v1.0.3...ts-gateway-v1.0.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* **gateway:** cap supplier order at two providers and describe it as provider order (qubrics[#1367](https://github.com/qubrics/qubrics-sdk/issues/1367)) ([#525](https://github.com/qubrics/qubrics-sdk/issues/525)) ([cf26962](https://github.com/qubrics/qubrics-sdk/commit/cf269621fec81862a0901b6f0d22661a5360aea7))
+
 ## [1.0.3](https://github.com/qubrics/qubrics-sdk/compare/ts-gateway-v1.0.2...ts-gateway-v1.0.3) (2026-12-13)
 
 
