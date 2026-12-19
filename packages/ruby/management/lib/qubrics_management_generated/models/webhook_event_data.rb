@@ -36,7 +36,7 @@ module Qubrics::Management::Generated
     # Only populated for inbound mailbox events.
     attr_accessor :is_spam
 
-    # Mailbox public ID for inbound mailbox events when resolved.
+    # Mailbox public ID: the receiving mailbox for inbound events, or the sending mailbox for delivery outcomes of a message a mailbox sent. Null otherwise.
     attr_accessor :mailbox_id
 
     # Message identifier from the event source.

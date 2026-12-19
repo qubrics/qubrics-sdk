@@ -266,7 +266,8 @@ type WebhookEventData struct {
 	DelayType NilString `json:"delay_type"`
 	// Only populated for inbound mailbox events.
 	IsSpam NilBool `json:"is_spam"`
-	// Mailbox public ID for inbound mailbox events when resolved.
+	// Mailbox public ID: the receiving mailbox for inbound events, or the sending mailbox for delivery
+	// outcomes of a message a mailbox sent. Null otherwise.
 	MailboxID NilString `json:"mailbox_id"`
 	// Message identifier from the event source.
 	MessageID NilString `json:"message_id"`

@@ -34,7 +34,7 @@ class WebhookEventData(BaseModel):
     delay_expires_at: Optional[StrictStr] = Field(description="When delivery retries are expected to stop, when provided.")
     delay_type: Optional[StrictStr] = Field(description="Delay category for `message.delivery_delayed` events.")
     is_spam: Optional[StrictBool] = Field(description="Only populated for inbound mailbox events.")
-    mailbox_id: Optional[StrictStr] = Field(description="Mailbox public ID for inbound mailbox events when resolved.")
+    mailbox_id: Optional[StrictStr] = Field(description="Mailbox public ID: the receiving mailbox for inbound events, or the sending mailbox for delivery outcomes of a message a mailbox sent. Null otherwise.")
     message_id: Optional[StrictStr] = Field(description="Message identifier from the event source.")
     message_id_kind: Optional[StrictStr] = Field(description="`provider` for sending feedback IDs; `rfc5322` for inbound email Message-ID header values.")
     qubrics_message_id: Optional[StrictStr] = Field(default=None, description="Qubrics message correlation ID, equal to sendmux_message_id. May be absent from older retained events.")

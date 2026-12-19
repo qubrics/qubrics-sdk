@@ -41,7 +41,7 @@ export type WebhookEventData = {
      */
     is_spam: boolean | null;
     /**
-     * Mailbox public ID for inbound mailbox events when resolved.
+     * Mailbox public ID: the receiving mailbox for inbound events, or the sending mailbox for delivery outcomes of a message a mailbox sent. Null otherwise.
      */
     mailbox_id: string | null;
     /**
