@@ -363,6 +363,17 @@ from qubrics.mailbox.client import (
 )
 
 from qubrics.mailbox.events import iter_mailbox_events
+from qubrics.mailbox.events_socket import (
+    AsyncMailboxEventSocket,
+    MailboxEventSocket,
+    MailboxSocketAuthError,
+    MailboxSocketError,
+    MailboxSocketEvent,
+    MailboxSocketFrame,
+    MailboxSocketRefusedError,
+    MailboxSocketSubscribed,
+    MailboxSocketSyncRequired,
+)
 from qubrics.mailbox.attachments import (
     create_mailbox_attachment_upload_from_file,
     download_mailbox_attachment,
