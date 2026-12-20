@@ -1,0 +1,713 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Qubrics mailbox events",
+    "version": "1.0.0",
+    "description": "Live mailbox events over one WebSocket. Connect with a Mailbox API credential that has `mailbox.read`, send one `subscribe`, and receive events for the mailboxes it names, or for every mailbox the credential can read. The same events, with the same ids and data, are on the SSE stream and on webhooks.",
+    "externalDocs": {
+      "description": "Qubrics API (OpenAPI)",
+      "url": "https://app.qubrics.com/api/v1/openapi.json"
+    }
+  },
+  "defaultContentType": "application/json",
+  "servers": {
+    "production": {
+      "host": "app.qubrics.com",
+      "protocol": "wss",
+      "pathname": "/api/v1",
+      "security": [
+        {
+          "$ref": "#/components/securitySchemes/bearer"
+        }
+      ]
+    }
+  },
+  "channels": {
+    "mailboxEvents": {
+      "address": "/mailbox/events",
+      "title": "Mailbox events",
+      "description": "Open with a WebSocket upgrade on `GET /mailbox/events` carrying `Authorization: Bearer`. A plain `GET` on the same URL returns the SSE stream. A credential in the query string is never accepted.\n\nA refused upgrade answers with the API's JSON error body: 401 `authentication_required`, 403 `insufficient_permissions`, 429 `rate_limit_exceeded` with `Retry-After` (25 open connections per credential, 250 per mailbox), or 503 `service_unavailable`.\n\nThe server pings every 30 seconds and closes a connection that does not answer. A frame over 16 KiB closes the connection. Every close the server starts carries a code from `x-close-codes`.",
+      "messages": {
+        "subscribe": {
+          "$ref": "#/components/messages/subscribe"
+        },
+        "subscribed": {
+          "$ref": "#/components/messages/subscribed"
+        },
+        "messageReceived": {
+          "$ref": "#/components/messages/messageReceived"
+        },
+        "messageReceivedSpam": {
+          "$ref": "#/components/messages/messageReceivedSpam"
+        },
+        "syncRequired": {
+          "$ref": "#/components/messages/syncRequired"
+        },
+        "error": {
+          "$ref": "#/components/messages/error"
+        }
+      },
+      "bindings": {
+        "ws": {
+          "method": "GET",
+          "headers": {
+            "type": "object",
+            "required": [
+              "Authorization"
+            ],
+            "properties": {
+              "Authorization": {
+                "type": "string",
+                "description": "`Bearer` and a mailbox key, integration key, OAuth token or agent token."
+              }
+            }
+          },
+          "bindingVersion": "0.1.0"
+        }
+      },
+      "x-close-codes": [
+        {
+          "code": 1002,
+          "reason": "protocol error",
+          "description": "The client broke the WebSocket protocol."
+        },
+        {
+          "code": 1009,
+          "reason": "protocol error: message over 16 KiB",
+          "description": "A client message was over 16 KiB."
+        },
+        {
+          "code": 1012,
+          "reason": "service restarting",
+          "description": "The service is restarting. Reconnect and subscribe with `last_event_id`."
+        },
+        {
+          "code": 4001,
+          "reason": "credential expired or revoked",
+          "description": "The token expired, the key was revoked, or the credential lost the mailbox. Do not reconnect with it."
+        },
+        {
+          "code": 4008,
+          "reason": "slow client",
+          "description": "More than 100 events were waiting for the client. Reconnect and subscribe with `last_event_id`."
+        }
+      ]
+    }
+  },
+  "operations": {
+    "subscribe": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/mailboxEvents"
+      },
+      "summary": "Choose the mailboxes and event types the connection receives.",
+      "messages": [
+        {
+          "$ref": "#/channels/mailboxEvents/messages/subscribe"
+        }
+      ],
+      "reply": {
+        "channel": {
+          "$ref": "#/channels/mailboxEvents"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/mailboxEvents/messages/subscribed"
+          },
+          {
+            "$ref": "#/channels/mailboxEvents/messages/error"
+          }
+        ]
+      }
+    },
+    "receiveEvents": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/mailboxEvents"
+      },
+      "summary": "Events for the subscribed mailboxes, and `sync_required` when missed events cannot be replayed.",
+      "messages": [
+        {
+          "$ref": "#/channels/mailboxEvents/messages/messageReceived"
+        },
+        {
+          "$ref": "#/channels/mailboxEvents/messages/messageReceivedSpam"
+        },
+        {
+          "$ref": "#/channels/mailboxEvents/messages/syncRequired"
+        }
+      ]
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A Mailbox API credential with `mailbox.read`."
+      }
+    },
+    "messages": {
+      "subscribe": {
+        "name": "subscribe",
+        "title": "Subscribe",
+        "summary": "The one message a client sends. A later `subscribe` replaces the earlier one whole.",
+        "payload": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "subscribe"
+            },
+            "mailbox_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Mailboxes to follow. Leave it out to follow every mailbox the credential can read, including mailboxes created later."
+            },
+            "event_types": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "message.received",
+                  "message.received.spam"
+                ]
+              },
+              "description": "Event types to receive. Leave it out to receive every type."
+            },
+            "last_event_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The last event id the client saw. Up to 100 missed events follow, oldest first, then live events; otherwise `sync_required`."
+            }
+          }
+        }
+      },
+      "subscribed": {
+        "name": "subscribed",
+        "title": "Subscribed",
+        "summary": "Answers an accepted `subscribe`. No event is sent before the first `subscribed`.",
+        "payload": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "mailbox_ids",
+                "event_types"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "subscribed"
+                },
+                "mailbox_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "event_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "all_mailboxes",
+                "event_types"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "subscribed"
+                },
+                "all_mailboxes": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "event_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "messageReceived": {
+        "name": "message.received",
+        "title": "Event: message.received",
+        "summary": "A `message.received` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "message.received"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+            }
+          }
+        }
+      },
+      "messageReceivedSpam": {
+        "name": "message.received.spam",
+        "title": "Event: message.received.spam",
+        "summary": "A `message.received.spam` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "message.received.spam"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+            }
+          }
+        }
+      },
+      "syncRequired": {
+        "name": "sync_required",
+        "title": "Sync required",
+        "summary": "Missed events cannot be replayed. Call `GET /mailbox/changes` to catch up, then carry on with live events.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "sync_required"
+            }
+          }
+        }
+      },
+      "error": {
+        "name": "error",
+        "title": "Error",
+        "summary": "Answers a message the server refused. The earlier subscription stays in force.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "code",
+            "message"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "error"
+            },
+            "code": {
+              "type": "string",
+              "enum": [
+                "invalid_message",
+                "unknown_event_type",
+                "too_many_mailboxes",
+                "mailbox_not_readable",
+                "mailbox_not_active",
+                "authentication_required",
+                "service_unavailable"
+              ],
+              "description": "`invalid_message`: Not JSON, not a `subscribe`, a field of the wrong shape, or a binary frame.\n`unknown_event_type`: An event type is not in the catalogue.\n`too_many_mailboxes`: More than 100 mailbox ids.\n`mailbox_not_readable`: The credential cannot read a requested mailbox.\n`mailbox_not_active`: A requested mailbox is not active.\n`authentication_required`: The credential no longer authenticates.\n`service_unavailable`: The subscription could not be checked. Retry shortly."
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "MailboxRealtimeEvent": {
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "message.received",
+              "message.received.spam",
+              "sync_required"
+            ]
+          },
+          "team_public_id": {
+            "type": "string"
+          },
+          "mailbox_id": {
+            "type": "string"
+          },
+          "message_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message_id_kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "provider",
+              "rfc5322"
+            ]
+          },
+          "sender": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "is_spam": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "message": {
+            "$ref": "#/components/schemas/MailboxRealtimeMessage"
+          },
+          "occurred_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_type",
+          "team_public_id",
+          "mailbox_id",
+          "message_id",
+          "message_id_kind",
+          "sender",
+          "recipients",
+          "is_spam",
+          "message",
+          "occurred_at"
+        ],
+        "additionalProperties": false
+      },
+      "MailboxRealtimeMessage": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Message ID"
+          },
+          "thread_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "folder_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "preview": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MailboxAddress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailboxAddress"
+            }
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailboxAddress"
+            }
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailboxAddress"
+            }
+          },
+          "received_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sent_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_attachments": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailboxAttachment"
+            },
+            "description": "Attachment metadata for this message. Each item includes a short-lived `download_url`; if it expires, fetch message metadata again."
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Active message keywords, including system flags and custom labels.",
+            "example": [
+              "$seen",
+              "$flagged",
+              "agent_triaged"
+            ]
+          },
+          "flags": {
+            "$ref": "#/components/schemas/MailboxMessageFlags"
+          },
+          "rfc5322_message_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "html": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "is_truncated": {
+                "type": "boolean"
+              },
+              "max_bytes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "text",
+              "html",
+              "is_truncated",
+              "max_bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "thread_id",
+          "folder_ids",
+          "subject",
+          "preview",
+          "from",
+          "to",
+          "cc",
+          "bcc",
+          "received_at",
+          "sent_at",
+          "size_bytes",
+          "has_attachments",
+          "keywords",
+          "flags",
+          "rfc5322_message_id",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "MailboxAddress": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "agent@example.com"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Support"
+          }
+        },
+        "required": [
+          "email",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "MailboxAttachment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Attachment blob ID."
+          },
+          "filename": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "invoice.pdf"
+          },
+          "content_type": {
+            "type": "string",
+            "example": "application/pdf"
+          },
+          "size_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "example": 12345
+          },
+          "disposition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "attachment"
+          },
+          "content_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Content ID for inline attachments, when present."
+          },
+          "download_url": {
+            "type": "string",
+            "description": "Short-lived URL for this exact attachment. Fetch it promptly; if it expires, call the message or attachment metadata endpoint again to receive a fresh URL.",
+            "example": "https://app.qubrics.com/api/v1/mailbox/messages/msg_123/attachment-downloads/attref_abc123?download_token=..."
+          }
+        },
+        "required": [
+          "id",
+          "filename",
+          "content_type",
+          "size_bytes",
+          "disposition",
+          "content_id"
+        ],
+        "additionalProperties": false
+      },
+      "MailboxMessageFlags": {
+        "type": "object",
+        "properties": {
+          "seen": {
+            "type": "boolean"
+          },
+          "flagged": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "answered": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "seen",
+          "flagged",
+          "draft",
+          "answered"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

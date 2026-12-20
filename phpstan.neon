@@ -4,6 +4,7 @@ parameters:
     - packages/php/core/src
     - packages/php/sending/src
     - packages/php/mailbox/src
+    - packages/php/mailbox/realtime
     - packages/php/management/src
     - packages/php/gateway/src
     - packages/php/sdk/src

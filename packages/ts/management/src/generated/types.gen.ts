@@ -41,7 +41,7 @@ export type WebhookEventData = {
      */
     is_spam: boolean | null;
     /**
-     * Mailbox public ID for inbound mailbox events when resolved.
+     * Mailbox public ID: the receiving mailbox for inbound events, or the sending mailbox for delivery outcomes of a message a mailbox sent. Null otherwise.
      */
     mailbox_id: string | null;
     /**
@@ -81,7 +81,7 @@ export type WebhookEventData = {
 export type MailWebhookEventPayload = {
     data: WebhookEventData;
     /**
-     * Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers.
+     * Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.
      */
     id: string;
     /**
@@ -93,7 +93,7 @@ export type MailWebhookEventPayload = {
      */
     team_public_id: string;
     /**
-     * Dotted event type. Same value as the X-Qubrics-Event-Type and X-Sendmux-Event-Type headers.
+     * Dotted event type. Same value as the X-Qubrics-Event-Type header.
      */
     type: 'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'sendmux.test';
 };
@@ -155,7 +155,7 @@ export type SuccessEnvelope = {
 
 export type WebhookTestResponse = {
     /**
-     * The event_id attached to the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers of the test delivery.
+     * The event_id attached to the X-Qubrics-Event-Id and webhook-id headers of the test delivery.
      */
     event_id: string;
 };
@@ -196,7 +196,7 @@ export type WebhookSubscriptionWithSecret = {
      */
     name: string | null;
     /**
-     * Signing secret for both webhook signature versions. X-Qubrics-Signature signs the exact body bytes. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> and signs X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes. The X-Sendmux-Signature, X-Sendmux-Signature-V2 and X-Sendmux-Timestamp headers carry the same values and remain supported indefinitely. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.
+     * Signing secret for every webhook signature. Standard Webhooks: webhook-signature contains v1,<base64 HMAC-SHA256> of webhook-id, a full stop, webhook-timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the bytes the base64 after whsec_ encodes. The secret uses unpadded URL-safe base64, so a library that expects standard base64 needs - replaced with +, _ with / and = padding added. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> of X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the whole secret string. X-Qubrics-Signature contains sha256=<hex HMAC-SHA256> of the exact body bytes alone, with the same key. Check timestamp freshness and compare signatures in constant time before parsing the body. Store this secret securely. It is returned only on creation and rotation. Use POST /webhooks/{id}/rotate-secret to issue a new one.
      */
     secret: string;
     /**

@@ -4110,6 +4110,17 @@ func (s *MailboxGetAttachmentTextOK) Validate() error {
 	return nil
 }
 
+func (s MailboxGetAttachmentTextOcr) Validate() error {
+	switch s {
+	case "true":
+		return nil
+	case "false":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
+}
+
 func (s *MailboxGetAttachmentTextServiceUnavailable) Validate() error {
 	alias := (*ApiErrorResponseHeaders)(s)
 	if err := alias.Validate(); err != nil {
@@ -6386,6 +6397,17 @@ func (s *MailboxRequestAttachmentTextOK) Validate() error {
 		return err
 	}
 	return nil
+}
+
+func (s MailboxRequestAttachmentTextOcr) Validate() error {
+	switch s {
+	case "true":
+		return nil
+	case "false":
+		return nil
+	default:
+		return errors.Errorf("invalid value: %v", s)
+	}
 }
 
 func (s *MailboxRequestAttachmentTextServiceUnavailable) Validate() error {

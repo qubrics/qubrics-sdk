@@ -12,7 +12,7 @@
 
 Qubrics is building a gateway to bring **Marketing APIs for AI** together. The three parts of the gateway are designed to share one API key, one prepaid wallet and the same SDKs, CLI and Model Context Protocol (MCP) tools.
 
-- **Gateway** routes requests to partner APIs at the partner's list price. Search and execute are live; email validation is next.
+- **Gateway** routes requests to partner APIs at the partner's list price. Search, execute and email validation are live.
 - **Hosted** covers services Qubrics runs, starting with agent mailboxes (live).
 - **Connectors** lets teams connect their own accounts once and share access, starting with sending through Gmail, Outlook and SMTP (live).
 

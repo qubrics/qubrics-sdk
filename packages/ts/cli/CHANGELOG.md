@@ -1,5 +1,33 @@
 # Changelog
 
+## [2.3.1](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.3.0...ts-cli-v2.3.1) (2026-12-19)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.6
+
+## [2.3.0](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.3...ts-cli-v2.3.0) (2026-12-19)
+
+
+### Features
+
+* **mailbox:** add the OCR opt-in to attachment text in SDKs, CLI and MCP (qubrics[#1269](https://github.com/qubrics/qubrics-sdk/issues/1269)) ([#545](https://github.com/qubrics/qubrics-sdk/issues/545)) ([d235c09](https://github.com/qubrics/qubrics-sdk/commit/d235c090972b6799b495fad76c60041236923b3a))
+
+
+### Bug Fixes
+
+* **gateway:** cap supplier order at two providers and describe it as provider order (qubrics[#1367](https://github.com/qubrics/qubrics-sdk/issues/1367)) ([#525](https://github.com/qubrics/qubrics-sdk/issues/525)) ([cf26962](https://github.com/qubrics/qubrics-sdk/commit/cf269621fec81862a0901b6f0d22661a5360aea7))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.5
+
 ## [2.2.3](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.2.2...ts-cli-v2.2.3) (2026-12-14)
 
 

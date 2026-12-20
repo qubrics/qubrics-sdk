@@ -918,6 +918,7 @@ module Qubrics::Mailbox::Generated
     # @option opts [Integer] :max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.
     # @option opts [String] :if_none_match Return 304 when the authorised response is unchanged.
     # @option opts [String] :mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
+    # @option opts [String] :ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
     # @return [MailboxAttachmentTextResponse]
     def mailbox_get_attachment_text(message_id, attachment_id, opts = {})
       data, _status_code, _headers = mailbox_get_attachment_text_with_http_info(message_id, attachment_id, opts)
@@ -932,6 +933,7 @@ module Qubrics::Mailbox::Generated
     # @option opts [Integer] :max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.
     # @option opts [String] :if_none_match Return 304 when the authorised response is unchanged.
     # @option opts [String] :mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
+    # @option opts [String] :ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
     # @return [Array<(MailboxAttachmentTextResponse, Integer, Hash)>] MailboxAttachmentTextResponse data, response status code and response headers
     def mailbox_get_attachment_text_with_http_info(message_id, attachment_id, opts = {})
       if @api_client.config.debugging
@@ -953,6 +955,10 @@ module Qubrics::Mailbox::Generated
         fail ArgumentError, 'invalid value for "opts[:"max_bytes"]" when calling MailboxAPIApi.mailbox_get_attachment_text, must be greater than or equal to 1.'
       end
 
+      allowable_values = ["true", "false", "unknown_default_open_api"]
+      if @api_client.config.client_side_validation && opts[:'ocr'] && !allowable_values.include?(opts[:'ocr'])
+        fail ArgumentError, "invalid value for \"ocr\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/mailbox/messages/{message_id}/attachments/{attachment_id}/text'.sub('{message_id}', CGI.escape(message_id.to_s)).sub('{attachment_id}', CGI.escape(attachment_id.to_s))
 
@@ -960,6 +966,7 @@ module Qubrics::Mailbox::Generated
       query_params = opts[:query_params] || {}
       query_params[:'max_bytes'] = opts[:'max_bytes'] if !opts[:'max_bytes'].nil?
       query_params[:'mailbox_id'] = opts[:'mailbox_id'] if !opts[:'mailbox_id'].nil?
+      query_params[:'ocr'] = opts[:'ocr'] if !opts[:'ocr'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -3532,12 +3539,13 @@ module Qubrics::Mailbox::Generated
     end
 
     # Request attachment text
-    # Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
+    # Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr=true where OCR is available. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
     # @param message_id [String] Message ID in the selected mailbox.
     # @param attachment_id [String] Attachment ID from that message.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.
     # @option opts [String] :mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
+    # @option opts [String] :ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
     # @return [MailboxAttachmentTextResponse]
     def mailbox_request_attachment_text(message_id, attachment_id, opts = {})
       data, _status_code, _headers = mailbox_request_attachment_text_with_http_info(message_id, attachment_id, opts)
@@ -3545,12 +3553,13 @@ module Qubrics::Mailbox::Generated
     end
 
     # Request attachment text
-    # Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. OCR is unavailable. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
+    # Extract readable text from an attachment up to 7500000 bytes, at no extra charge. Repeating this request reuses the same current source extraction for 24 hours; no request body or Idempotency-Key is needed. Conversion runs for at most 30 seconds. Scanned documents need ocr&#x3D;true where OCR is available. Current mailbox access and the source attachment are checked before serving cached text. If extraction cannot complete, use the original attachment download.
     # @param message_id [String] Message ID in the selected mailbox.
     # @param attachment_id [String] Attachment ID from that message.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :max_bytes Maximum UTF-8 text bytes returned. Default 262144; maximum 1048576. Applies to cached results too.
     # @option opts [String] :mailbox_id Mailbox public ID to target when the credential grants access to more than one mailbox. Omit when the credential is scoped to exactly one mailbox.
+    # @option opts [String] :ocr Set true to recognise printed text in a scanned PDF of up to 5 pages or a supported image. Omit or set false for standard extraction. Each mode is a separate extraction: poll GET with the same value you sent to POST. Returns 400 where OCR is not available.
     # @return [Array<(MailboxAttachmentTextResponse, Integer, Hash)>] MailboxAttachmentTextResponse data, response status code and response headers
     def mailbox_request_attachment_text_with_http_info(message_id, attachment_id, opts = {})
       if @api_client.config.debugging
@@ -3572,6 +3581,10 @@ module Qubrics::Mailbox::Generated
         fail ArgumentError, 'invalid value for "opts[:"max_bytes"]" when calling MailboxAPIApi.mailbox_request_attachment_text, must be greater than or equal to 1.'
       end
 
+      allowable_values = ["true", "false", "unknown_default_open_api"]
+      if @api_client.config.client_side_validation && opts[:'ocr'] && !allowable_values.include?(opts[:'ocr'])
+        fail ArgumentError, "invalid value for \"ocr\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/mailbox/messages/{message_id}/attachments/{attachment_id}/text'.sub('{message_id}', CGI.escape(message_id.to_s)).sub('{attachment_id}', CGI.escape(attachment_id.to_s))
 
@@ -3579,6 +3592,7 @@ module Qubrics::Mailbox::Generated
       query_params = opts[:query_params] || {}
       query_params[:'max_bytes'] = opts[:'max_bytes'] if !opts[:'max_bytes'].nil?
       query_params[:'mailbox_id'] = opts[:'mailbox_id'] if !opts[:'mailbox_id'].nil?
+      query_params[:'ocr'] = opts[:'ocr'] if !opts[:'ocr'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

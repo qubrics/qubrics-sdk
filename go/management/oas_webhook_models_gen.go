@@ -16,13 +16,13 @@ import (
 // Ref: #/components/schemas/MailWebhookEventPayload
 type MailWebhookEventPayload struct {
 	Data WebhookEventData `json:"data"`
-	// Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers.
+	// Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.
 	ID string `json:"id"`
 	// When the event occurred.
 	OccurredAt string `json:"occurred_at"`
 	// Team that owns the event.
 	TeamPublicID string `json:"team_public_id"`
-	// Dotted event type. Same value as the X-Qubrics-Event-Type and X-Sendmux-Event-Type headers.
+	// Dotted event type. Same value as the X-Qubrics-Event-Type header.
 	Type MailWebhookEventPayloadType `json:"type"`
 }
 
@@ -76,7 +76,7 @@ func (s *MailWebhookEventPayload) SetType(val MailWebhookEventPayloadType) {
 	s.Type = val
 }
 
-// Dotted event type. Same value as the X-Qubrics-Event-Type and X-Sendmux-Event-Type headers.
+// Dotted event type. Same value as the X-Qubrics-Event-Type header.
 type MailWebhookEventPayloadType string
 
 const (
@@ -266,7 +266,8 @@ type WebhookEventData struct {
 	DelayType NilString `json:"delay_type"`
 	// Only populated for inbound mailbox events.
 	IsSpam NilBool `json:"is_spam"`
-	// Mailbox public ID for inbound mailbox events when resolved.
+	// Mailbox public ID: the receiving mailbox for inbound events, or the sending mailbox for delivery
+	// outcomes of a message a mailbox sent. Null otherwise.
 	MailboxID NilString `json:"mailbox_id"`
 	// Message identifier from the event source.
 	MessageID NilString `json:"message_id"`

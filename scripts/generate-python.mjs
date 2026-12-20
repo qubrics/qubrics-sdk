@@ -538,11 +538,23 @@ from ${surface.packageName}.client import (
 
   if (surface.name === "mailbox") {
     writeMailboxEventsHelper(surface.packageName, packageDir);
+    cpSync(join(root, "codegen", "python", "mailbox_events_socket.py"), join(packageDir, "events_socket.py"));
     writeMailboxAttachmentHelpers(surface.packageName, packageDir);
     writeFileSync(
       initPath,
       `${readFileSync(initPath, "utf8")}
 from ${surface.packageName}.events import iter_mailbox_events
+from ${surface.packageName}.events_socket import (
+    AsyncMailboxEventSocket,
+    MailboxEventSocket,
+    MailboxSocketAuthError,
+    MailboxSocketError,
+    MailboxSocketEvent,
+    MailboxSocketFrame,
+    MailboxSocketRefusedError,
+    MailboxSocketSubscribed,
+    MailboxSocketSyncRequired,
+)
 from ${surface.packageName}.attachments import (
     create_mailbox_attachment_upload_from_file,
     download_mailbox_attachment,

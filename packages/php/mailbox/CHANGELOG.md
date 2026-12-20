@@ -2,10 +2,18 @@
 
 ## Unreleased
 
+### Live events
+
+- Add `Qubrics\Mailbox\Realtime\EventStream`: a blocking iterator over the mailbox events WebSocket that subscribes, yields typed frames, and reconnects with jittered backoff and `last_event_id`.
+
 ### Qubrics rename
 
 - Publish as `qubrics/mailbox` at 3.0.0 with `Qubrics\` namespaces and Qubrics service defaults.
 - Keep existing credential prefixes, OAuth/custom URL configuration and compatibility wire names.
+
+### Added
+
+- `mailboxRequestAttachmentText()` and `mailboxGetAttachmentText()` accept an optional trailing `$ocr` argument (`'true'` or `'false'`) that requests text recognition for a scanned PDF of up to 5 pages or a supported image where OCR is available. Omitting it keeps standard extraction and the existing argument order.
 
 ### Changed
 

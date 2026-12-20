@@ -56,6 +56,39 @@ Use `mailboxUploadAttachment()` to upload bytes and pass the returned `blob_id` 
 
 `mailboxStreamEvents()` exposes the Mailbox SSE endpoint for clients that want live `message.received` events.
 
+## Live events over a WebSocket
+
+`EventStream` opens one WebSocket for one mailbox, a list of mailboxes or every mailbox the credential can read, and yields events from a blocking iterator. Its credential needs `mailbox.read`.
+
+```php
+use Qubrics\Mailbox\Realtime\Event;
+use Qubrics\Mailbox\Realtime\EventStream;
+use Qubrics\Mailbox\Realtime\SubscriptionError;
+use Qubrics\Mailbox\Realtime\SyncRequired;
+
+$stream = new EventStream(
+    token: getenv('QUBRICS_MAILBOX_KEY'),
+    mailboxIds: null, // null follows every readable mailbox, including later ones
+    eventTypes: ['message.received'], // null receives every type
+);
+
+foreach ($stream as $frame) {
+    if ($frame instanceof Event) {
+        echo $frame->id, ' ', $frame->eventType, ' ', $frame->data->getMailboxId(), PHP_EOL;
+    } elseif ($frame instanceof SyncRequired) {
+        // Missed events could not be replayed: catch up with mailboxGetChanges().
+    } elseif ($frame instanceof SubscriptionError) {
+        // The earlier subscription stays in force.
+    }
+}
+```
+
+- The stream reconnects by itself with jittered backoff and resubscribes with the last event id it saw, so the server replays what was missed. Delivery is at least once; deduplicate on `$frame->id`.
+- A restart close (1012) reconnects at once. A slow-client close (4008) or a dropped connection backs off first.
+- A revoked or expired credential (close code 4001), a protocol error, or an upgrade refused with a client error such as 401 or 403 stops the stream with `RealtimeException`. A 429 waits for `Retry-After`, then retries.
+- `$stream->subscribe(mailboxIds: [...], eventTypes: [...])` replaces the subscription whole. `$stream->close()` ends the iteration.
+- Pass `lastEventId:` to resume from an id stored by an earlier process.
+
 ## OAuth access tokens
 
 `ClientFactory::createMailboxAPIApiWithAccessToken($accessToken)` accepts a bare token or a callable returning one. Every API group factory has the same `WithAccessToken` variant. Providers run on each request and retry; your application owns token storage and refresh coordination. OAuth clients do not follow redirects.

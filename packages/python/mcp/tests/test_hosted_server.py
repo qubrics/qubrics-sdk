@@ -30,6 +30,9 @@ from qubrics.mcp.hosted_proxy import HostedProxyConfig
 from qubrics.mcp.server import create_server
 
 
+ACTIVE_INTROSPECTION = httpx.MockTransport(lambda request: httpx.Response(200, json={"active": True}, request=request))
+
+
 def runtime_config() -> HostedServerRuntimeConfig:
     return HostedServerRuntimeConfig(
         issuer="https://app.sendmux.ai",
@@ -37,6 +40,7 @@ def runtime_config() -> HostedServerRuntimeConfig:
         jwks_uri="https://app.sendmux.ai/.well-known/jwks.json",
         resource_base_url="https://mcp.sendmux.ai",
         proxy_url="http://sendmux-app.sendmux.svc.cluster.local/api/internal/mcp/proxy",
+        introspection_url="http://sendmux-app.sendmux.svc.cluster.local/api/internal/oauth/introspect",
         internal_bearer_token="internal-service-token",
         mcp_path="/mcp",
         host="127.0.0.1",
@@ -370,6 +374,36 @@ def test_hosted_root_metadata_recognises_both_mcp_aliases(mcp_origin: str) -> No
     asyncio.run(run())
 
 
+def test_hosted_mcp_switched_off_keeps_a2a_and_health() -> None:
+    """qubrics/qubrics#1391: the MCP hostnames move to the gateway; this server keeps A2A for them."""
+
+    async def run() -> None:
+        app = create_hosted_http_app(replace(runtime_config(), mcp_enabled=False))
+        metadata_path = "/.well-known/oauth-protected-resource"
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app)) as client:
+            for origin in ("https://mcp.sendmux.ai", "https://mcp.qubrics.com", "http://qubrics-mcp.flycast"):
+                assert (await client.post(f"{origin}/mcp")).status_code == 404
+                assert (await client.get(f"{origin}/mcp")).status_code == 404
+            for origin in ("https://mcp.sendmux.ai", "https://mcp.qubrics.com"):
+                for path in (metadata_path, f"{metadata_path}/mcp"):
+                    assert (await client.get(f"{origin}{path}")).status_code == 404
+            assert (await client.get("https://mcp.qubrics.com/health")).status_code == 200
+            for host in ("a2a.sendmux.ai", "a2a.qubrics.com"):
+                card = await client.get(f"https://{host}/.well-known/agent-card.json")
+                assert card.status_code == 200
+                a2a = await client.get(f"https://{host}{metadata_path}")
+                assert a2a.json()["resource"] == f"https://{host}/a2a/v1"
+
+    asyncio.run(run())
+
+
+def test_hosted_mcp_is_switched_off_only_by_its_setting(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("QUBRICS_HOSTED_MCP_ENABLED", raising=False)
+    assert hosted_runtime_config_from_env().mcp_enabled is True
+    monkeypatch.setenv("QUBRICS_HOSTED_MCP_ENABLED", "false")
+    assert hosted_runtime_config_from_env().mcp_enabled is False
+
+
 @pytest.mark.parametrize("mcp_path", ["/mcp", "/custom", "/custom/"])
 def test_hosted_prm_jwt_and_proxy_share_exact_mounted_resource(mcp_path: str) -> None:
     async def run() -> None:
@@ -546,10 +580,10 @@ def test_hosted_auth_accepts_both_issuers_with_shared_jwks(
 
     async def run() -> None:
         runtime = hosted_runtime_config_from_env()
-        server = create_hosted_server(runtime)
+        server = create_hosted_server(runtime, introspection_transport=ACTIVE_INTROSPECTION)
         assert isinstance(server.auth, RemoteAuthProvider)
         verifier = server.auth.token_verifier
-        app = create_hosted_http_app(runtime)
+        app = create_hosted_http_app(runtime, introspection_transport=ACTIVE_INTROSPECTION)
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app),
             base_url="https://a2a.sendmux.ai",
@@ -591,6 +625,61 @@ def test_hosted_auth_accepts_both_issuers_with_shared_jwks(
                 assert rejected.status_code == 401
 
     asyncio.run(run())
+
+
+def test_hosted_mcp_rejects_a_revoked_token_on_the_next_request(monkeypatch: pytest.MonkeyPatch) -> None:
+    """qubrics#2196: a revoked token kept listing tools because only the signature was checked."""
+    keys = RSAKeyPair.generate()
+    public_key = jwk.import_key(keys.public_key, "RSA", {"kid": "revocation-test"}).as_dict()
+
+    async def fetch_jwks(_client: httpx2.AsyncClient, url: str) -> httpx2.Response:
+        return httpx2.Response(200, json={"keys": [public_key]}, request=httpx2.Request("GET", url))
+
+    monkeypatch.setattr(httpx2.AsyncClient, "get", fetch_jwks)
+    runtime = runtime_config()
+    token = keys.create_token(
+        issuer="https://app.sendmux.ai",
+        audience="https://mcp.sendmux.ai/mcp",
+        kid="revocation-test",
+        additional_claims={"grant_id": "mcp_grant_public", "permissions": ["logs.read"], "surface": ["management"]},
+    )
+    grant: dict[str, object] = {"active": True}
+    app_status = {"code": 200}
+    introspections: list[httpx.Request] = []
+
+    def app_introspection(request: httpx.Request) -> httpx.Response:
+        introspections.append(request)
+        return httpx.Response(app_status["code"], json=grant)
+
+    async def tools_list(client: httpx.AsyncClient) -> httpx.Response:
+        return await client.post(
+            "/mcp",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/json, text/event-stream",
+                "MCP-Protocol-Version": "2025-11-25",
+            },
+            json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}},
+        )
+
+    async def run() -> None:
+        app = create_hosted_http_app(runtime, introspection_transport=httpx.MockTransport(app_introspection))
+        async with app.router.lifespan_context(app):
+            async with httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=app), base_url="https://mcp.sendmux.ai",
+            ) as client:
+                assert (await tools_list(client)).status_code == 200
+                grant["active"] = False
+                assert (await tools_list(client)).status_code == 401
+                grant["active"], app_status["code"] = True, 503
+                assert (await tools_list(client)).status_code == 401, "an unreachable app must fail closed"
+
+    asyncio.run(run())
+
+    assert [str(request.url) for request in introspections] == [runtime.introspection_url] * 3
+    assert introspections[0].headers["Authorization"] == "Bearer internal-service-token"
+    form = dict(httpx.QueryParams(introspections[0].content.decode()))
+    assert form == {"token": token, "token_type_hint": "access_token", "resource": "https://mcp.sendmux.ai/mcp"}
 
 
 def test_hosted_runtime_config_defaults_to_recognised_app_origin_twins(monkeypatch: pytest.MonkeyPatch) -> None:

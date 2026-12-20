@@ -67,13 +67,13 @@ OPENAPI_MAILBOX_TOOLS: tuple[ToolSpec, ...] = (
         operation_id="mailboxRequestAttachmentText",
         name="mailbox_request_attachment_text",
         title="Request Attachment Text",
-        description="Extract readable text from an attachment up to 7500000 bytes at no extra charge. Requires mailbox.read. Repeated requests reuse the current extraction for 24 hours. OCR is unavailable; check status and outcome, and use the original download if extraction cannot complete.",
+        description="Extract readable text from an attachment up to 7500000 bytes at no extra charge. Requires mailbox.read. Repeated requests reuse the current extraction for 24 hours. For a scanned PDF of up to 5 pages or a supported image, pass ocr=true where OCR is available. Check status and outcome, and use the original download if extraction cannot complete.",
     ),
     ToolSpec(
         operation_id="mailboxGetAttachmentText",
         name="mailbox_get_attachment_text",
         title="Read Attachment Text",
-        description="Read or poll a previously requested attachment extraction. Requires mailbox.read. This does not start conversion; cache expiry or source removal returns not_found. Check status and outcome before using text.",
+        description="Read or poll a previously requested attachment extraction. Requires mailbox.read. This does not start conversion; pass the same ocr value used to request it. Cache expiry or source removal returns not_found. Check status and outcome before using text.",
     ),
     ToolSpec(
         operation_id="mailboxGetConnection",

@@ -20413,13 +20413,16 @@ type WebhookSubscriptionWithSecret struct {
 	// Optional human-friendly label used in dashboard list/detail pages. May be `null` for subscriptions
 	// created without a name.
 	Name NilString `json:"name"`
-	// Signing secret for both webhook signature versions. X-Qubrics-Signature signs the exact body bytes.
-	//  X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> and signs X-Qubrics-Timestamp (Unix seconds),
-	//  a full stop, then the exact body bytes. The X-Sendmux-Signature, X-Sendmux-Signature-V2 and
-	// X-Sendmux-Timestamp headers carry the same values and remain supported indefinitely. Check
-	// timestamp freshness and compare signatures in constant time before parsing the body. Store this
-	// secret securely. It is returned only on creation and rotation. Use POST
-	// /webhooks/{id}/rotate-secret to issue a new one.
+	// Signing secret for every webhook signature. Standard Webhooks: webhook-signature contains v1,
+	// <base64 HMAC-SHA256> of webhook-id, a full stop, webhook-timestamp (Unix seconds), a full stop,
+	// then the exact body bytes, keyed with the bytes the base64 after whsec_ encodes. The secret uses
+	// unpadded URL-safe base64, so a library that expects standard base64 needs - replaced with +, _
+	// with / and = padding added. X-Qubrics-Signature-V2 contains v1=<hex HMAC-SHA256> of
+	// X-Qubrics-Timestamp (Unix seconds), a full stop, then the exact body bytes, keyed with the whole
+	// secret string. X-Qubrics-Signature contains sha256=<hex HMAC-SHA256> of the exact body bytes alone,
+	//  with the same key. Check timestamp freshness and compare signatures in constant time before
+	// parsing the body. Store this secret securely. It is returned only on creation and rotation. Use
+	// POST /webhooks/{id}/rotate-secret to issue a new one.
 	Secret string `json:"secret"`
 	// ISO 8601 last-modified timestamp.
 	UpdatedAt string `json:"updated_at"`
@@ -20647,8 +20650,7 @@ func (WebhookSubscriptionWithSecretResponseOk) AllValues() []WebhookSubscription
 
 // Ref: #/components/schemas/WebhookTestResponse
 type WebhookTestResponse struct {
-	// The event_id attached to the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers of the test
-	// delivery.
+	// The event_id attached to the X-Qubrics-Event-Id and webhook-id headers of the test delivery.
 	EventID string `json:"event_id"`
 }
 

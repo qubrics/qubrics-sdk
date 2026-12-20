@@ -29,10 +29,10 @@ class WebhookEventPayload(BaseModel):
     The JSON request body delivered to the webhook endpoint.
     """ # noqa: E501
     data: WebhookEventData
-    id: StrictStr = Field(description="Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers.")
+    id: StrictStr = Field(description="Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.")
     occurred_at: StrictStr = Field(description="When the event occurred.")
     team_public_id: StrictStr = Field(description="Team that owns the event.")
-    type: StrictStr = Field(description="Dotted event type. Same value as the X-Qubrics-Event-Type and X-Sendmux-Event-Type headers.")
+    type: StrictStr = Field(description="Dotted event type. Same value as the X-Qubrics-Event-Type header.")
     __properties: ClassVar[List[str]] = ["data", "id", "occurred_at", "team_public_id", "type"]
 
     @field_validator('type')

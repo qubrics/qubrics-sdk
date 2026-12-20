@@ -10,8 +10,8 @@
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^11.5",
     "qubrics/core": "3.0.0",
-    "qubrics/mailbox": "3.0.0",
-    "qubrics/management": "3.0.0",
+    "qubrics/mailbox": "4.0.0",
+    "qubrics/management": "4.0.0",
     "qubrics/gateway": "1.0.0",
     "qubrics/sdk": "3.0.0",
     "qubrics/sending": "3.0.0",
@@ -59,7 +59,7 @@
       "options": {
         "symlink": true,
         "versions": {
-          "qubrics/mailbox": "3.0.0"
+          "qubrics/mailbox": "4.0.0"
         }
       }
     },
@@ -69,7 +69,7 @@
       "options": {
         "symlink": true,
         "versions": {
-          "qubrics/management": "3.0.0"
+          "qubrics/management": "4.0.0"
         }
       }
     },

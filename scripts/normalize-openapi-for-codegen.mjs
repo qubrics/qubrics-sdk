@@ -140,6 +140,15 @@ function preserveMailboxStreamParameterOrder(document) {
   // Published positional SDK methods place the mailbox selector after the stream options.
   const [mailboxId] = operation.parameters.splice(index, 1);
   operation.parameters.push(mailboxId);
+
+  // Published positional SDK methods keep their parameters; the later OCR opt-in goes last.
+  const attachmentText = document.paths?.["/mailbox/messages/{message_id}/attachments/{attachment_id}/text"] ?? {};
+  for (const textOperation of [attachmentText.get, attachmentText.post]) {
+    const ocrIndex = textOperation?.parameters?.findIndex((parameter) => parameter.name === "ocr" && parameter.in === "query") ?? -1;
+    if (ocrIndex !== -1) {
+      textOperation.parameters.push(...textOperation.parameters.splice(ocrIndex, 1));
+    }
+  }
 }
 
 function normalizeOpenApiGeneratorDocument(document, normalizeConstants) {

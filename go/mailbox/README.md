@@ -104,6 +104,34 @@ Use `MailboxUploadAttachment` to upload bytes and pass the returned `blob_id` in
 
 `MailboxStreamEvents` exposes the Mailbox SSE endpoint for clients that want live `message.received` events.
 
+## Live events over WebSocket
+
+`OpenEventStream` opens one socket for the mailboxes you name, or for every mailbox the credential can read when `MailboxIDs` is empty. It reconnects with jittered backoff and resumes from the last event it delivered, so the loop below needs no reconnect code.
+
+```go
+stream, err := mailbox.OpenEventStream(ctx, mailbox.EventStreamConfig{
+	APIKey:     os.Getenv("QUBRICS_MAILBOX_API_KEY"),
+	EventTypes: []string{"message.received"},
+})
+if err != nil {
+	panic(err)
+}
+defer stream.Close()
+
+for event := range stream.Events() {
+	if event.EventType == mailbox.EventTypeSyncRequired {
+		// Some events could not be replayed: read GET /mailbox/changes.
+		continue
+	}
+	fmt.Println(event.ID, event.Data.MailboxID)
+}
+// Err is nil after Close, the context error after cancellation,
+// or ErrEventStreamRevoked once the credential expires or is revoked.
+fmt.Println(stream.Err())
+```
+
+`StreamEvents` runs the same loop with a callback. `stream.Subscribe` replaces the subscription; if the server rejects it, the earlier one stays in force and the error is an `*EventStreamError` with its code. Delivery is at least once, so deduplicate on `event.ID`.
+
 ## Client options
 
 - `WithBaseURL` overrides the API base URL.

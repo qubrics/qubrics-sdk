@@ -17,9 +17,9 @@ from pydantic import AnyHttpUrl
 from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, PlainTextResponse
 from starlette.routing import Route
-from starlette.types import ASGIApp
+from starlette.types import ASGIApp, Receive, Scope, Send
 from starlette.applications import Starlette
 
 from qubrics.mcp.config import DEFAULT_APP_BASE_URL, ServerConfig, Surface, config_from_env, env_value, parse_csv
@@ -28,6 +28,7 @@ from qubrics.mcp.hosted_auth import (
     HOSTED_MCP_DISCOVERY_SCOPES,
     HOSTED_MCP_RESOURCE_URLS,
     HostedAuthConfig,
+    HostedTokenIntrospection,
     create_remote_auth_provider,
     hosted_mcp_resource_url,
 )
@@ -63,6 +64,7 @@ class HostedServerRuntimeConfig:
     jwks_uri: str
     resource_base_url: str
     proxy_url: str
+    introspection_url: str
     internal_bearer_token: str | None
     mcp_path: str
     host: str
@@ -70,6 +72,8 @@ class HostedServerRuntimeConfig:
     stateless_http: bool
     scopes_supported: tuple[str, ...]
     allowed_origins: tuple[str, ...]
+    # qubrics/qubrics#1391: off once the MCP hostnames route to the gateway; A2A keeps running here.
+    mcp_enabled: bool = True
 
 
 def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
@@ -83,6 +87,7 @@ def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
     authorization_servers = parse_csv(env_value("SENDMUX_MCP_AUTHORIZATION_SERVERS")) or issuers
     jwks_uri = env_value("SENDMUX_MCP_JWKS_URI", f"{app_origin}/.well-known/jwks.json")
     proxy_url = env_value("SENDMUX_MCP_PROXY_URL", f"{app_origin}/api/internal/mcp/proxy")
+    introspection_url = env_value("SENDMUX_MCP_INTROSPECTION_URL", f"{app_origin}/api/internal/oauth/introspect")
     allowed_origins = normalise_hosted_allowed_origins(
         parse_csv(env_value("SENDMUX_MCP_ALLOWED_ORIGINS")) or default_hosted_allowed_origins(app_origin)
     )
@@ -93,6 +98,7 @@ def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
         jwks_uri=jwks_uri,
         resource_base_url=resource_base_url,
         proxy_url=proxy_url,
+        introspection_url=introspection_url,
         internal_bearer_token=os.environ.get("INTERNAL_API_SECRET"),
         mcp_path=mcp_path,
         host=env_value("SENDMUX_MCP_HOST", "0.0.0.0"),
@@ -100,10 +106,15 @@ def hosted_runtime_config_from_env() -> HostedServerRuntimeConfig:
         stateless_http=True,
         scopes_supported=parse_csv(env_value("SENDMUX_MCP_SCOPES_SUPPORTED")) or HOSTED_MCP_DISCOVERY_SCOPES,
         allowed_origins=allowed_origins,
+        mcp_enabled=env_value("QUBRICS_HOSTED_MCP_ENABLED", "true") != "false",
     )
 
 
-def create_hosted_server(runtime: HostedServerRuntimeConfig | None = None) -> FastMCP:
+def create_hosted_server(
+    runtime: HostedServerRuntimeConfig | None = None,
+    *,
+    introspection_transport: httpx.AsyncBaseTransport | None = None,
+) -> FastMCP:
     runtime = runtime or hosted_runtime_config_from_env()
     auth_provider = create_remote_auth_provider(
         HostedAuthConfig(
@@ -113,7 +124,13 @@ def create_hosted_server(runtime: HostedServerRuntimeConfig | None = None) -> Fa
             resource_base_url=runtime.resource_base_url,
             mcp_path=runtime.mcp_path,
             scopes_supported=runtime.scopes_supported,
-        )
+        ),
+        HostedTokenIntrospection(
+            url=runtime.introspection_url,
+            internal_bearer_token=runtime.internal_bearer_token,
+            resource=hosted_mcp_resource_url(runtime.resource_base_url, runtime.mcp_path),
+            transport=introspection_transport,
+        ),
     )
     parent = FastMCP(
         "Qubrics MCP",
@@ -171,9 +188,10 @@ def create_hosted_http_app(
     *,
     a2a_token_verifier: A2ATokenVerifier | None = None,
     a2a_proxy_transport: httpx.AsyncBaseTransport | None = None,
+    introspection_transport: httpx.AsyncBaseTransport | None = None,
 ) -> Starlette:
     runtime = runtime or hosted_runtime_config_from_env()
-    server = create_hosted_server(runtime)
+    server = create_hosted_server(runtime, introspection_transport=introspection_transport)
     resource_aliases = (
         HOSTED_MCP_RESOURCE_URLS
         if hosted_mcp_resource_url(runtime.resource_base_url, runtime.mcp_path) in HOSTED_MCP_RESOURCE_URLS
@@ -289,7 +307,29 @@ def create_hosted_http_app(
                 await components.proxy.aclose()
 
     app.router.lifespan_context = hosted_lifespan
+    if not runtime.mcp_enabled:
+        mcp_hosts = {urlparse(resource).netloc for resource in (*resource_aliases, runtime.resource_base_url)}
+        app.add_middleware(McpSwitchedOff, mcp_path=runtime.mcp_path, mcp_hosts=frozenset(mcp_hosts))
     return app
+
+
+class McpSwitchedOff:
+    """qubrics/qubrics#1391: answers 404 for MCP, on any host, and for everything on an MCP hostname but health."""
+
+    def __init__(self, app: ASGIApp, *, mcp_path: str, mcp_hosts: frozenset[str]) -> None:
+        self.app = app
+        self.mcp_path = mcp_path.rstrip("/") or "/"
+        self.mcp_hosts = mcp_hosts
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http":
+            request = Request(scope)
+            path = request.url.path.rstrip("/") or "/"
+            on_mcp_host = request.url.netloc.lower() in self.mcp_hosts and path != "/health"
+            if path == self.mcp_path or path.startswith(f"{self.mcp_path}/") or on_mcp_host:
+                await PlainTextResponse("Not Found", status_code=404)(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
 
 
 def hosted_http_middleware(
