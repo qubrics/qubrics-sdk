@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Live events
+
+- Add `Qubrics\Mailbox\Realtime\EventStream`: a blocking iterator over the mailbox events WebSocket that subscribes, yields typed frames, and reconnects with jittered backoff and `last_event_id`.
+
 ### Qubrics rename
 
 - Publish as `qubrics/mailbox` at 3.0.0 with `Qubrics\` namespaces and Qubrics service defaults.

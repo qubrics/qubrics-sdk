@@ -9,7 +9,7 @@ import { run, workspace } from "./ci-consumers.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const surfaces = ["sending", "mailbox", "management", "gateway"];
 
-function generatedHashes(directory) {
+function hashTree(directory, relatives = [""]) {
   const hashes = {};
   function visit(relative) {
     for (const entry of readdirSync(join(directory, relative), { withFileTypes: true })) {
@@ -18,8 +18,12 @@ function generatedHashes(directory) {
       else hashes[name] = createHash("sha256").update(readFileSync(join(directory, name))).digest("hex");
     }
   }
-  for (const name of surfaces) visit(join("packages", "php", name, "src"));
+  for (const relative of relatives) visit(relative);
   return hashes;
+}
+
+function generatedHashes(directory) {
+  return hashTree(directory, surfaces.map((name) => join("packages", "php", name, "src")));
 }
 
 function prepareFixture(directory) {
@@ -31,6 +35,7 @@ function prepareFixture(directory) {
   cpSync(join(root, "codegen/templates/php-nextgen"), join(directory, "codegen/templates/php-nextgen"), { recursive: true });
   cpSync(join(root, "packages/python/mcp/qubrics/mcp/openapi"), join(directory, "sendmux-docs"), { recursive: true });
   cpSync(join(root, "openapi-gateway.json"), join(directory, "openapi-gateway.json"));
+  cpSync(join(root, "packages/php/mailbox/realtime"), join(directory, "packages/php/mailbox/realtime"), { recursive: true });
   for (const name of ["node_modules", "vendor"]) symlinkSync(join(root, name), join(directory, name), "junction");
   writeFileSync(join(directory, "versions.php"), String.raw`<?php
 $result = [];
@@ -67,6 +72,8 @@ await test("Mailbox generation can change version without changing sibling packa
     });
     const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(name => before[name] !== after[name]);
     assert.deepEqual(changed, [join("packages", "php", "mailbox", "src", "Configuration.php")]);
+    // The hand-written realtime client sits beside the generated src/ and survives every regeneration.
+    assert.deepEqual(hashTree(join(directory, "packages/php/mailbox/realtime")), hashTree(join(root, "packages/php/mailbox/realtime")));
     console.log(JSON.stringify({ generated_files: Object.keys(after).length, changed, public_versions: actual }));
   });
 });
