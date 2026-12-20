@@ -25,7 +25,7 @@ pub const APP_OPENAPI_PATH: &str = "packages/python/mcp/qubrics/mcp/openapi/open
 
 /// SHA-256 of `APP_OPENAPI_PATH` at the time this crate surface was added.
 pub const APP_OPENAPI_SHA256: &str =
-    "ca0a50ad649b05b49e3f602de05732a9a9492dfa39204c580febd548c822aa2b";
+    "a8a99a9d04597c9582be85e1b76ab230edcce42a35bfc2cda951034ccfbb0339";
 
 /// Tags included from the Sending API snapshot.
 pub const SENDING_TAGS: &[&str] = &["Emails", "Meta"];

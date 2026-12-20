@@ -40,6 +40,27 @@
         "messageReceivedSpam": {
           "$ref": "#/components/messages/messageReceivedSpam"
         },
+        "messageDelivered": {
+          "$ref": "#/components/messages/messageDelivered"
+        },
+        "messageBounced": {
+          "$ref": "#/components/messages/messageBounced"
+        },
+        "messageComplained": {
+          "$ref": "#/components/messages/messageComplained"
+        },
+        "messageRejected": {
+          "$ref": "#/components/messages/messageRejected"
+        },
+        "messageDelivery_delayed": {
+          "$ref": "#/components/messages/messageDelivery_delayed"
+        },
+        "mailboxChanged": {
+          "$ref": "#/components/messages/mailboxChanged"
+        },
+        "messageSent": {
+          "$ref": "#/components/messages/messageSent"
+        },
         "syncRequired": {
           "$ref": "#/components/messages/syncRequired"
         },
@@ -134,6 +155,27 @@
           "$ref": "#/channels/mailboxEvents/messages/messageReceivedSpam"
         },
         {
+          "$ref": "#/channels/mailboxEvents/messages/messageDelivered"
+        },
+        {
+          "$ref": "#/channels/mailboxEvents/messages/messageBounced"
+        },
+        {
+          "$ref": "#/channels/mailboxEvents/messages/messageComplained"
+        },
+        {
+          "$ref": "#/channels/mailboxEvents/messages/messageRejected"
+        },
+        {
+          "$ref": "#/channels/mailboxEvents/messages/messageDelivery_delayed"
+        },
+        {
+          "$ref": "#/channels/mailboxEvents/messages/mailboxChanged"
+        },
+        {
+          "$ref": "#/channels/mailboxEvents/messages/messageSent"
+        },
+        {
           "$ref": "#/channels/mailboxEvents/messages/syncRequired"
         }
       ]
@@ -178,7 +220,14 @@
                 "type": "string",
                 "enum": [
                   "message.received",
-                  "message.received.spam"
+                  "message.received.spam",
+                  "message.delivered",
+                  "message.bounced",
+                  "message.complained",
+                  "message.rejected",
+                  "message.delivery_delayed",
+                  "mailbox.changed",
+                  "message.sent"
                 ]
               },
               "description": "Event types to receive. Leave it out to receive every type."
@@ -316,6 +365,230 @@
           }
         }
       },
+      "messageDelivered": {
+        "name": "message.delivered",
+        "title": "Event: message.delivered",
+        "summary": "A `message.delivered` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "message.delivered"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+            }
+          }
+        }
+      },
+      "messageBounced": {
+        "name": "message.bounced",
+        "title": "Event: message.bounced",
+        "summary": "A `message.bounced` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "message.bounced"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+            }
+          }
+        }
+      },
+      "messageComplained": {
+        "name": "message.complained",
+        "title": "Event: message.complained",
+        "summary": "A `message.complained` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "message.complained"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+            }
+          }
+        }
+      },
+      "messageRejected": {
+        "name": "message.rejected",
+        "title": "Event: message.rejected",
+        "summary": "A `message.rejected` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "message.rejected"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+            }
+          }
+        }
+      },
+      "messageDelivery_delayed": {
+        "name": "message.delivery_delayed",
+        "title": "Event: message.delivery_delayed",
+        "summary": "A `message.delivery_delayed` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "message.delivery_delayed"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+            }
+          }
+        }
+      },
+      "mailboxChanged": {
+        "name": "mailbox.changed",
+        "title": "Event: mailbox.changed",
+        "summary": "A `mailbox.changed` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "mailbox.changed"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxChangedEventData"
+            }
+          }
+        }
+      },
+      "messageSent": {
+        "name": "message.sent",
+        "title": "Event: message.sent",
+        "summary": "A `message.sent` event for a subscribed mailbox.",
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "event_type",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "event"
+            },
+            "id": {
+              "type": "string",
+              "description": "Event id, the same on the SSE stream and on webhooks. Delivery is at least once; deduplicate on it and send the last one seen as `last_event_id`."
+            },
+            "event_type": {
+              "type": "string",
+              "const": "message.sent"
+            },
+            "data": {
+              "$ref": "#/components/schemas/MailboxMessageSentEventData"
+            }
+          }
+        }
+      },
       "syncRequired": {
         "name": "sync_required",
         "title": "Sync required",
@@ -380,6 +653,13 @@
             "enum": [
               "message.received",
               "message.received.spam",
+              "message.delivered",
+              "message.bounced",
+              "message.complained",
+              "message.rejected",
+              "message.delivery_delayed",
+              "mailbox.changed",
+              "message.sent",
               "sync_required"
             ]
           },
@@ -705,6 +985,96 @@
           "flagged",
           "draft",
           "answered"
+        ],
+        "additionalProperties": false
+      },
+      "MailboxChangedEventData": {
+        "type": "object",
+        "properties": {
+          "mailbox_id": {
+            "type": "string"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "messages",
+                "folders",
+                "threads",
+                "submissions",
+                "identities",
+                "quotas"
+              ]
+            },
+            "description": "Resource types that changed."
+          },
+          "states": {
+            "type": "object",
+            "properties": {
+              "messages": {
+                "type": "string"
+              },
+              "folders": {
+                "type": "string"
+              },
+              "threads": {
+                "type": "string"
+              },
+              "submissions": {
+                "type": "string"
+              },
+              "identities": {
+                "type": "string"
+              },
+              "quotas": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "description": "New state per changed type."
+          },
+          "changed_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mailbox_id",
+          "types",
+          "states",
+          "changed_at"
+        ],
+        "additionalProperties": false
+      },
+      "MailboxMessageSentEventData": {
+        "type": "object",
+        "properties": {
+          "mailbox_id": {
+            "type": "string"
+          },
+          "message_id": {
+            "type": "string"
+          },
+          "sender": {
+            "type": "string"
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Recipients the provider accepted."
+          },
+          "occurred_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mailbox_id",
+          "message_id",
+          "sender",
+          "recipients",
+          "occurred_at"
         ],
         "additionalProperties": false
       }

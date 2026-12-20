@@ -36090,6 +36090,10 @@ func (s *WebhookCreateBodyEventTypesItem) Decode(d *jx.Decoder) error {
 		*s = WebhookCreateBodyEventTypesItemMessageReceived
 	case WebhookCreateBodyEventTypesItemMessageReceivedSpam:
 		*s = WebhookCreateBodyEventTypesItemMessageReceivedSpam
+	case WebhookCreateBodyEventTypesItemMailboxChanged:
+		*s = WebhookCreateBodyEventTypesItemMailboxChanged
+	case WebhookCreateBodyEventTypesItemMessageSent:
+		*s = WebhookCreateBodyEventTypesItemMessageSent
 	case WebhookCreateBodyEventTypesItemSendmuxTest:
 		*s = WebhookCreateBodyEventTypesItemSendmuxTest
 	default:
@@ -39891,6 +39895,10 @@ func (s *WebhookUpdateBodyEventTypesItem) Decode(d *jx.Decoder) error {
 		*s = WebhookUpdateBodyEventTypesItemMessageReceived
 	case WebhookUpdateBodyEventTypesItemMessageReceivedSpam:
 		*s = WebhookUpdateBodyEventTypesItemMessageReceivedSpam
+	case WebhookUpdateBodyEventTypesItemMailboxChanged:
+		*s = WebhookUpdateBodyEventTypesItemMailboxChanged
+	case WebhookUpdateBodyEventTypesItemMessageSent:
+		*s = WebhookUpdateBodyEventTypesItemMessageSent
 	case WebhookUpdateBodyEventTypesItemSendmuxTest:
 		*s = WebhookUpdateBodyEventTypesItemSendmuxTest
 	default:

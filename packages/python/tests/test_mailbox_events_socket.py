@@ -26,6 +26,7 @@ from qubrics.mailbox.events_socket import (
     MailboxSocketAuthError,
     MailboxSocketError,
     MailboxSocketEvent,
+    MailboxSocketOtherEvent,
     MailboxSocketRefusedError,
     MailboxSocketSubscribed,
     MailboxSocketSyncRequired,
@@ -128,6 +129,40 @@ def test_event_types_close_codes_and_error_codes_match_the_protocol_description(
     assert close_codes[CLOSE_SLOW_CLIENT] == "slow client"
     assert close_codes[CLOSE_SERVICE_RESTARTING] == "service restarting"
     assert set(ERROR_CODES) == set(ASYNCAPI["components"]["messages"]["error"]["payload"]["properties"]["code"]["enum"])
+
+
+def test_yields_a_frame_for_every_catalogue_type() -> None:
+    catalogue = ASYNCAPI["components"]["messages"]["subscribe"]["payload"]["properties"]["event_types"]["items"]["enum"]
+    other_data: dict[str, Any] = {
+        "mailbox.changed": {"mailbox_id": "mbx_1", "types": ["messages"], "states": {"messages": "s1"}, "changed_at": "2026-12-20T00:00:00.000Z"},
+        "message.sent": {"mailbox_id": "mbx_1", "message_id": "msg_1", "sender": "a@example.com", "recipients": ["b@example.com"], "occurred_at": "2026-12-20T00:00:00.000Z"},
+    }
+
+    def frame_for(event_type: str) -> str:
+        if event_type in ("message.received", "message.received.spam"):
+            return event_frame(f"evt_{event_type}").replace('"message.received"', f'"{event_type}"')
+        data = other_data.get(event_type, {"mailbox_id": "mbx_1", "recipients": ["b@example.com"], "message": None})
+        return json.dumps({"type": "event", "id": f"evt_{event_type}", "event_type": event_type, "data": data})
+
+    def script(ws: ServerConnection, received: list[dict[str, Any]]) -> None:
+        accept(ws, received)
+        for event_type in catalogue:
+            ws.send(frame_for(event_type))
+        ws.send(json.dumps({"type": "sync_required"}))
+        ws.recv()
+
+    with fake_server(script) as (url, _received, _seen):
+        with MailboxEventSocket(client(url)) as sock:
+            next(sock)
+            frames = list(iter(lambda: next(sock), MailboxSocketSyncRequired()))
+
+    events = [f for f in frames if isinstance(f, (MailboxSocketEvent, MailboxSocketOtherEvent))]
+    assert [f.event_type for f in events] == catalogue
+    assert all(isinstance(f, MailboxSocketEvent) for f in events[:2])
+    by_type = {f.event_type: f.data for f in events}
+    for event_type, data in other_data.items():
+        assert by_type[event_type] == data
+    assert sock.last_event_id == f"evt_{catalogue[-1]}"
 
 
 def test_subscribes_with_bearer_and_yields_typed_frames() -> None:

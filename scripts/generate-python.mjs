@@ -555,6 +555,7 @@ from ${surface.packageName}.events_socket import (
     MailboxSocketError,
     MailboxSocketEvent,
     MailboxSocketFrame,
+    MailboxSocketOtherEvent,
     MailboxSocketRefusedError,
     MailboxSocketSubscribed,
     MailboxSocketSyncRequired,

@@ -4159,6 +4159,8 @@ export const operations = {
             "message.delivery_delayed",
             "message.received",
             "message.received.spam",
+            "mailbox.changed",
+            "message.sent",
             "sendmux.test"
           ]
         }

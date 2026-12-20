@@ -8,7 +8,7 @@ export type ClientOptions = {
  * The JSON request body delivered to the webhook endpoint.
  */
 export type WebhookEventPayload = {
-    type: 'message.bounced' | 'message.complained' | 'message.delivered' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'message.rejected' | 'sendmux.test';
+    type: 'mailbox.changed' | 'message.bounced' | 'message.complained' | 'message.delivered' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'message.rejected' | 'message.sent' | 'sendmux.test';
 } & MailWebhookEventPayload;
 
 export type WebhookEventData = {
@@ -95,7 +95,7 @@ export type MailWebhookEventPayload = {
     /**
      * Dotted event type. Same value as the X-Qubrics-Event-Type header.
      */
-    type: 'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'sendmux.test';
+    type: 'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'mailbox.changed' | 'message.sent' | 'sendmux.test';
 };
 
 export type ApiError = {
@@ -340,7 +340,7 @@ export type WebhookUpdateBody = {
     /**
      * Replaces the full event-type list. At least one must be provided.
      */
-    event_types?: Array<'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'sendmux.test'>;
+    event_types?: Array<'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'mailbox.changed' | 'message.sent' | 'sendmux.test'>;
     filters?: WebhookFilters & unknown;
     /**
      * Replace the human-friendly label. Send `null` to clear it; omit to leave unchanged.
@@ -409,7 +409,7 @@ export type WebhookCreateBody = {
     /**
      * At least one event type must be provided.
      */
-    event_types: Array<'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'sendmux.test'>;
+    event_types: Array<'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'mailbox.changed' | 'message.sent' | 'sendmux.test'>;
     filters?: WebhookFilters & unknown;
     /**
      * Optional human-friendly label (max 255 chars). Surfaced in dashboard list/detail views.
@@ -4709,7 +4709,7 @@ export type ManagementListDeliveryData = {
         /**
          * Filter by event type.
          */
-        event_type?: 'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'sendmux.test';
+        event_type?: 'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'message.received' | 'message.received.spam' | 'mailbox.changed' | 'message.sent' | 'sendmux.test';
         /**
          * Filter by delivery result.
          */

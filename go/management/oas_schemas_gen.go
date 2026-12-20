@@ -8281,6 +8281,8 @@ const (
 	ManagementListDeliveryEventTypeMessageDeliveryDelayed ManagementListDeliveryEventType = "message.delivery_delayed"
 	ManagementListDeliveryEventTypeMessageReceived        ManagementListDeliveryEventType = "message.received"
 	ManagementListDeliveryEventTypeMessageReceivedSpam    ManagementListDeliveryEventType = "message.received.spam"
+	ManagementListDeliveryEventTypeMailboxChanged         ManagementListDeliveryEventType = "mailbox.changed"
+	ManagementListDeliveryEventTypeMessageSent            ManagementListDeliveryEventType = "message.sent"
 	ManagementListDeliveryEventTypeSendmuxTest            ManagementListDeliveryEventType = "sendmux.test"
 )
 
@@ -8294,6 +8296,8 @@ func (ManagementListDeliveryEventType) AllValues() []ManagementListDeliveryEvent
 		ManagementListDeliveryEventTypeMessageDeliveryDelayed,
 		ManagementListDeliveryEventTypeMessageReceived,
 		ManagementListDeliveryEventTypeMessageReceivedSpam,
+		ManagementListDeliveryEventTypeMailboxChanged,
+		ManagementListDeliveryEventTypeMessageSent,
 		ManagementListDeliveryEventTypeSendmuxTest,
 	}
 }
@@ -8314,6 +8318,10 @@ func (s ManagementListDeliveryEventType) MarshalText() ([]byte, error) {
 	case ManagementListDeliveryEventTypeMessageReceived:
 		return []byte(s), nil
 	case ManagementListDeliveryEventTypeMessageReceivedSpam:
+		return []byte(s), nil
+	case ManagementListDeliveryEventTypeMailboxChanged:
+		return []byte(s), nil
+	case ManagementListDeliveryEventTypeMessageSent:
 		return []byte(s), nil
 	case ManagementListDeliveryEventTypeSendmuxTest:
 		return []byte(s), nil
@@ -8345,6 +8353,12 @@ func (s *ManagementListDeliveryEventType) UnmarshalText(data []byte) error {
 		return nil
 	case ManagementListDeliveryEventTypeMessageReceivedSpam:
 		*s = ManagementListDeliveryEventTypeMessageReceivedSpam
+		return nil
+	case ManagementListDeliveryEventTypeMailboxChanged:
+		*s = ManagementListDeliveryEventTypeMailboxChanged
+		return nil
+	case ManagementListDeliveryEventTypeMessageSent:
+		*s = ManagementListDeliveryEventTypeMessageSent
 		return nil
 	case ManagementListDeliveryEventTypeSendmuxTest:
 		*s = ManagementListDeliveryEventTypeSendmuxTest
@@ -19283,6 +19297,8 @@ const (
 	WebhookCreateBodyEventTypesItemMessageDeliveryDelayed WebhookCreateBodyEventTypesItem = "message.delivery_delayed"
 	WebhookCreateBodyEventTypesItemMessageReceived        WebhookCreateBodyEventTypesItem = "message.received"
 	WebhookCreateBodyEventTypesItemMessageReceivedSpam    WebhookCreateBodyEventTypesItem = "message.received.spam"
+	WebhookCreateBodyEventTypesItemMailboxChanged         WebhookCreateBodyEventTypesItem = "mailbox.changed"
+	WebhookCreateBodyEventTypesItemMessageSent            WebhookCreateBodyEventTypesItem = "message.sent"
 	WebhookCreateBodyEventTypesItemSendmuxTest            WebhookCreateBodyEventTypesItem = "sendmux.test"
 )
 
@@ -19296,6 +19312,8 @@ func (WebhookCreateBodyEventTypesItem) AllValues() []WebhookCreateBodyEventTypes
 		WebhookCreateBodyEventTypesItemMessageDeliveryDelayed,
 		WebhookCreateBodyEventTypesItemMessageReceived,
 		WebhookCreateBodyEventTypesItemMessageReceivedSpam,
+		WebhookCreateBodyEventTypesItemMailboxChanged,
+		WebhookCreateBodyEventTypesItemMessageSent,
 		WebhookCreateBodyEventTypesItemSendmuxTest,
 	}
 }
@@ -19316,6 +19334,10 @@ func (s WebhookCreateBodyEventTypesItem) MarshalText() ([]byte, error) {
 	case WebhookCreateBodyEventTypesItemMessageReceived:
 		return []byte(s), nil
 	case WebhookCreateBodyEventTypesItemMessageReceivedSpam:
+		return []byte(s), nil
+	case WebhookCreateBodyEventTypesItemMailboxChanged:
+		return []byte(s), nil
+	case WebhookCreateBodyEventTypesItemMessageSent:
 		return []byte(s), nil
 	case WebhookCreateBodyEventTypesItemSendmuxTest:
 		return []byte(s), nil
@@ -19347,6 +19369,12 @@ func (s *WebhookCreateBodyEventTypesItem) UnmarshalText(data []byte) error {
 		return nil
 	case WebhookCreateBodyEventTypesItemMessageReceivedSpam:
 		*s = WebhookCreateBodyEventTypesItemMessageReceivedSpam
+		return nil
+	case WebhookCreateBodyEventTypesItemMailboxChanged:
+		*s = WebhookCreateBodyEventTypesItemMailboxChanged
+		return nil
+	case WebhookCreateBodyEventTypesItemMessageSent:
+		*s = WebhookCreateBodyEventTypesItemMessageSent
 		return nil
 	case WebhookCreateBodyEventTypesItemSendmuxTest:
 		*s = WebhookCreateBodyEventTypesItemSendmuxTest
@@ -20740,6 +20768,8 @@ const (
 	WebhookUpdateBodyEventTypesItemMessageDeliveryDelayed WebhookUpdateBodyEventTypesItem = "message.delivery_delayed"
 	WebhookUpdateBodyEventTypesItemMessageReceived        WebhookUpdateBodyEventTypesItem = "message.received"
 	WebhookUpdateBodyEventTypesItemMessageReceivedSpam    WebhookUpdateBodyEventTypesItem = "message.received.spam"
+	WebhookUpdateBodyEventTypesItemMailboxChanged         WebhookUpdateBodyEventTypesItem = "mailbox.changed"
+	WebhookUpdateBodyEventTypesItemMessageSent            WebhookUpdateBodyEventTypesItem = "message.sent"
 	WebhookUpdateBodyEventTypesItemSendmuxTest            WebhookUpdateBodyEventTypesItem = "sendmux.test"
 )
 
@@ -20753,6 +20783,8 @@ func (WebhookUpdateBodyEventTypesItem) AllValues() []WebhookUpdateBodyEventTypes
 		WebhookUpdateBodyEventTypesItemMessageDeliveryDelayed,
 		WebhookUpdateBodyEventTypesItemMessageReceived,
 		WebhookUpdateBodyEventTypesItemMessageReceivedSpam,
+		WebhookUpdateBodyEventTypesItemMailboxChanged,
+		WebhookUpdateBodyEventTypesItemMessageSent,
 		WebhookUpdateBodyEventTypesItemSendmuxTest,
 	}
 }
@@ -20773,6 +20805,10 @@ func (s WebhookUpdateBodyEventTypesItem) MarshalText() ([]byte, error) {
 	case WebhookUpdateBodyEventTypesItemMessageReceived:
 		return []byte(s), nil
 	case WebhookUpdateBodyEventTypesItemMessageReceivedSpam:
+		return []byte(s), nil
+	case WebhookUpdateBodyEventTypesItemMailboxChanged:
+		return []byte(s), nil
+	case WebhookUpdateBodyEventTypesItemMessageSent:
 		return []byte(s), nil
 	case WebhookUpdateBodyEventTypesItemSendmuxTest:
 		return []byte(s), nil
@@ -20804,6 +20840,12 @@ func (s *WebhookUpdateBodyEventTypesItem) UnmarshalText(data []byte) error {
 		return nil
 	case WebhookUpdateBodyEventTypesItemMessageReceivedSpam:
 		*s = WebhookUpdateBodyEventTypesItemMessageReceivedSpam
+		return nil
+	case WebhookUpdateBodyEventTypesItemMailboxChanged:
+		*s = WebhookUpdateBodyEventTypesItemMailboxChanged
+		return nil
+	case WebhookUpdateBodyEventTypesItemMessageSent:
+		*s = WebhookUpdateBodyEventTypesItemMessageSent
 		return nil
 	case WebhookUpdateBodyEventTypesItemSendmuxTest:
 		*s = WebhookUpdateBodyEventTypesItemSendmuxTest

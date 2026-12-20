@@ -43,8 +43,8 @@ class MailboxRealtimeEvent(BaseModel):
     @field_validator('event_type')
     def event_type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['message.received', 'message.received.spam', 'sync_required']):
-            raise ValueError("must be one of enum values ('message.received', 'message.received.spam', 'sync_required')")
+        if value not in set(['message.received', 'message.received.spam', 'message.delivered', 'message.bounced', 'message.complained', 'message.rejected', 'message.delivery_delayed', 'mailbox.changed', 'message.sent', 'sync_required']):
+            raise ValueError("must be one of enum values ('message.received', 'message.received.spam', 'message.delivered', 'message.bounced', 'message.complained', 'message.rejected', 'message.delivery_delayed', 'mailbox.changed', 'message.sent', 'sync_required')")
         return value
 
     @field_validator('message_id_kind')

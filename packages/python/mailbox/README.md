@@ -169,6 +169,8 @@ with MailboxEventSocket(client, event_types=["message.received"]) as events:
             ...  # missed events cannot be replayed: call mailbox_get_changes, then carry on
 ```
 
+Incoming mail arrives as `MailboxSocketEvent`. Every other type, such as `mailbox.changed` or `message.sent`, arrives as `MailboxSocketOtherEvent` with its `data` dict as sent.
+
 Call `events.subscribe(mailbox_ids=[...])` to replace the subscription. A refused, expired or revoked credential raises `MailboxSocketAuthError`.
 
 ## Pagination
