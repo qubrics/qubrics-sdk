@@ -5,6 +5,7 @@ go 1.23.0
 toolchain go1.27.2
 
 require (
+	github.com/coder/websocket v1.8.15
 	github.com/go-faster/errors v0.7.1
 	github.com/go-faster/jx v1.1.0
 	github.com/ogen-go/ogen v1.14.0
