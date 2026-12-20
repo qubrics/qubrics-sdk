@@ -62,6 +62,14 @@ test("subscribes with a bearer credential and yields typed frames", () =>
     assert.equal((await iterator.next()).done, true);
   }));
 
+test("a base URL with trailing slashes reaches the events path", () =>
+  withServer(async (server) => {
+    const events = connectMailboxEvents({ apiKey: MAILBOX_KEY, baseUrl: `${server.baseUrl}///` });
+    events[Symbol.asyncIterator]().next().catch(() => undefined);
+    assert.equal((await server.connection(0)).url, "/api/v1/mailbox/events");
+    events.close();
+  }));
+
 test("a later subscribe replaces the earlier one whole, and an error keeps the connection", () =>
   withServer(async (server) => {
     const events = connectMailboxEvents({ apiKey: MAILBOX_KEY, baseUrl: server.baseUrl, mailboxIds: ["mbx_1"] });

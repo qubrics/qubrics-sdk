@@ -249,7 +249,11 @@ export function connectMailboxEvents(options: ConnectMailboxEventsOptions = {}):
 }
 
 function socketUrl(baseUrl: string): string {
-  const url = new URL(`${baseUrl.replace(/\/+$/, "")}/mailbox/events`);
+  let end = baseUrl.length;
+  while (end > 0 && baseUrl[end - 1] === "/") {
+    end -= 1;
+  }
+  const url = new URL(`${baseUrl.slice(0, end)}/mailbox/events`);
   url.protocol = url.protocol === "http:" ? "ws:" : "wss:";
   return url.toString();
 }
