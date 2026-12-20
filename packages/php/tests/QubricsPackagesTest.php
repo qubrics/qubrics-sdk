@@ -39,12 +39,16 @@ final class QubricsPackagesTest extends TestCase
                 SendingFactory::configuration('smx_mbx_test')->getHost()
             );
             self::assertSame(
-                'https://app.qubrics.com/api/v1',
+                'https://api.qubrics.com/v1',
                 MailboxFactory::configuration('smx_mbx_test')->getHost()
             );
             self::assertSame(
-                'https://app.qubrics.com/api/v1',
+                'https://api.qubrics.com/v1',
                 ManagementFactory::configuration('smx_root_test')->getHost()
+            );
+            self::assertSame(
+                'https://app.qubrics.com/api/v1',
+                MailboxFactory::configuration('smx_mbx_test', 'https://app.qubrics.com/api/v1')->getHost()
             );
         } finally {
             foreach ($baseUrls as $name => $value) {

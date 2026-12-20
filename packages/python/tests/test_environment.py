@@ -24,8 +24,8 @@ def test_mailbox_exposes_mail_clients() -> None:
 
 
 @pytest.mark.parametrize(("factory", "origin"), [
-    (create_mailbox_client, "https://app.qubrics.com/api/v1"),
-    (create_management_client, "https://app.qubrics.com/api/v1"),
+    (create_mailbox_client, "https://api.qubrics.com/v1"),
+    (create_management_client, "https://api.qubrics.com/v1"),
     (create_sending_client, "https://smtp.qubrics.com/api/v1"),
 ])
 def test_clients_default_to_qubrics_hosts(monkeypatch: pytest.MonkeyPatch, factory: Callable[..., Any], origin: str) -> None:
@@ -34,6 +34,8 @@ def test_clients_default_to_qubrics_hosts(monkeypatch: pytest.MonkeyPatch, facto
     key = "smx_root_test" if factory is create_management_client else "smx_mbx_test"
     with factory(api_key=key) as client:
         assert client.configuration.host == origin
+    with factory(api_key=key, base_url="https://app.qubrics.com/api/v1") as client:
+        assert client.configuration.host == "https://app.qubrics.com/api/v1"
 
 
 @pytest.mark.parametrize("factory", [create_mailbox_client, create_sending_client])

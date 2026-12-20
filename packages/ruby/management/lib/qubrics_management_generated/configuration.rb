@@ -157,8 +157,8 @@ module Qubrics::Management::Generated
 
     def initialize
       @scheme = 'https'
-      @host = 'app.qubrics.com'
-      @base_path = '/api/v1'
+      @host = 'api.qubrics.com'
+      @base_path = '/v1'
       @server_index = nil
       @server_operation_index = {}
       @server_variables = {}
@@ -270,7 +270,7 @@ module Qubrics::Management::Generated
     def server_settings
       [
         {
-          url: "https://app.qubrics.com/api/v1",
+          url: "https://api.qubrics.com/v1",
           description: "No description provided",
         }
       ]

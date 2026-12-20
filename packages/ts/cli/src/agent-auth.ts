@@ -15,6 +15,7 @@ import {
 } from "./profiles.js";
 
 const DEFAULT_APP_ORIGIN = "https://app.qubrics.com";
+const DEFAULT_APP_API_BASE_URL = "https://api.qubrics.com/v1";
 const DEFAULT_SENDING_API_BASE_URL = "https://smtp.qubrics.com/api/v1";
 const SENDING_API_RESOURCE = "https://smtp.qubrics.com/api/v1";
 const TOKEN_EXCHANGE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:token-exchange";
@@ -313,7 +314,7 @@ function agentUrls(appOriginInput: string | undefined): Pick<RegisteringAgentCli
   const customOrigin = appOriginInput ? normaliseAppOrigin(appOriginInput) : null;
   const appOrigin = customOrigin ?? DEFAULT_APP_ORIGIN;
   return {
-    appApiBaseUrl: `${appOrigin}/api/v1`,
+    appApiBaseUrl: customOrigin ? `${customOrigin}/api/v1` : DEFAULT_APP_API_BASE_URL,
     authBaseUrl: `${appOrigin}/agent-auth`,
     sendingApiBaseUrl: customOrigin ? `${customOrigin}/api/v1` : DEFAULT_SENDING_API_BASE_URL,
   };

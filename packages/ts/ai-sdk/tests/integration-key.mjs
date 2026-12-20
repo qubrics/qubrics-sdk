@@ -19,7 +19,7 @@ await test("AI SDK tools send an smx_int_ key on Mailbox and Sending requests", 
   await tools.list_messages.execute({ limit: 1 }, options);
   await tools.send_email.execute({ to: "reader@example.com", subject: "Test", text: "Test" }, options);
   assert.deepEqual(requests, [
-    { path: "/api/v1/mailbox/messages", authorization: "Bearer smx_int_test" },
+    { path: "/v1/mailbox/messages", authorization: "Bearer smx_int_test" },
     { path: "/api/v1/emails/send", authorization: "Bearer smx_int_test" },
   ]);
 

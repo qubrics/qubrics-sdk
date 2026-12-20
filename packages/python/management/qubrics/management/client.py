@@ -15,7 +15,7 @@ from qubrics.management.api_client import ApiClient
 from qubrics.management.configuration import Configuration
 from qubrics.management.exceptions import ApiException
 
-DEFAULT_BASE_URL = "https://app.qubrics.com/api/v1"
+DEFAULT_BASE_URL = "https://api.qubrics.com/v1"
 
 
 class QubricsManagementApiClient(ApiClient):
