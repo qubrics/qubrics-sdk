@@ -47,8 +47,8 @@ export interface MailboxChangedEventData {
 /** `data` of `message.sent`: the provider accepted the message for these recipients. */
 export interface MailboxMessageSentEventData {
   mailbox_id: string;
-  message_id: string;
-  sender: string;
+  message_id: string | null;
+  sender: string | null;
   recipients: string[];
   occurred_at: string;
 }
