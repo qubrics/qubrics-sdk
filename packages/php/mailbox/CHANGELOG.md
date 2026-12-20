@@ -2,18 +2,26 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- Remove the calendar operations and their models. `mailboxListCalendars()`, `mailboxGetCalendar()`, `mailboxCreateCalendar()`, `mailboxDeleteCalendar()`, `mailboxListCalendarEvents()`, `mailboxGetCalendarEvent()`, `mailboxCreateCalendarEvent()`, `mailboxUpdateCalendarEvent()`, `mailboxDeleteCalendarEvent()` and `mailboxGetCalendarEventChanges()` are gone, with the `MailboxCalendar*`, `CreateCalendarBody`, `CreateCalendarEventBody` and `PatchCalendarEventBody` classes. See the [4.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING-4.0.md).
+- Default the host to `https://api.qubrics.com/v1`. Set the host on `Configuration` to keep calling another base URL.
+
 ### Live events
 
 - Add `Qubrics\Mailbox\Realtime\EventStream`: a blocking iterator over the mailbox events WebSocket that subscribes, yields typed frames, and reconnects with jittered backoff and `last_event_id`.
+
+### Added
+
+- `mailboxRequestAttachmentText()` and `mailboxGetAttachmentText()` accept an optional trailing `$ocr` argument (`'true'` or `'false'`) that requests text recognition for a scanned PDF of up to 5 pages or a supported image where OCR is available. Omitting it keeps standard extraction and the existing argument order.
+- Accept `smx_int_` integration keys. They need `qubrics/core` 3.1.0 or newer.
+
+## 3.0.0 (2026-11-06)
 
 ### Qubrics rename
 
 - Publish as `qubrics/mailbox` at 3.0.0 with `Qubrics\` namespaces and Qubrics service defaults.
 - Keep existing credential prefixes, OAuth/custom URL configuration and compatibility wire names.
-
-### Added
-
-- `mailboxRequestAttachmentText()` and `mailboxGetAttachmentText()` accept an optional trailing `$ocr` argument (`'true'` or `'false'`) that requests text recognition for a scanned PDF of up to 5 pages or a supported image where OCR is available. Omitting it keeps standard extraction and the existing argument order.
 
 ### Changed
 

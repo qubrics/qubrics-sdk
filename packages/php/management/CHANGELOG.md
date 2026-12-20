@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- Remove `CalendarWebhookEventPayload` and `CalendarWebhookEventData`. `WebhookEventPayload::setData()` no longer accepts calendar event data. See the [4.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING-4.0.md).
+- Default the host to `https://api.qubrics.com/v1`. Set the host on `Configuration` to keep calling another base URL.
+
+### Features
+
+- Add `APIKeysApi` to create, list, read, update and revoke API keys, and `managementListPermissions()` to read the permission catalogue.
+- Add per-key spend limits.
+- Add `managementRequestResourceLimitIncrease()`.
+- Document the Standard Webhooks signing contract and the webhook `mailbox_id` field.
+
+## 3.0.0 (2026-11-06)
+
 ### Qubrics rename
 
 - Publish as `qubrics/management` at 3.0.0 with `Qubrics\` namespaces and Qubrics service defaults.

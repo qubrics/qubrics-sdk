@@ -21,7 +21,7 @@ Run this command only after
 Until then, retain your existing Composer constraint.
 
 ```bash
-composer require qubrics/sdk:^3.0
+composer require qubrics/sdk:^4.0
 ```
 
 Before upgrading from 2.x, read the [PHP 3.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING-3.0.md). SDK 3.0 requires all four Qubrics packages on 3.x. If you use 1.x, apply the [PHP 2.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING.md) first.

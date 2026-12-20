@@ -21,7 +21,7 @@ Run this command only after
 Until then, retain your existing Composer constraint.
 
 ```bash
-composer require qubrics/mailbox:^3.0
+composer require qubrics/mailbox:^4.0
 ```
 
 Before upgrading from 2.x, read the [Mailbox 3.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING-3.0.md) for changes-response return types, the distinct thread-message list response, and operation-specific metadata getter/setter types. Update typed wrappers and manually constructed metadata. If you use 1.x, apply the [PHP 2.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING.md) first.
