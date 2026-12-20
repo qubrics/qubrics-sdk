@@ -17,10 +17,11 @@ from collections.abc import AsyncGenerator, Generator
 from dataclasses import dataclass
 from typing import Any, Union
 
-from websockets.asyncio.client import ClientConnection as AsyncClientConnection
+from websockets.asyncio.connection import Connection as AsyncConnection
 from websockets.asyncio.client import connect as async_connect
 from websockets.exceptions import ConnectionClosed, InvalidHandshake, InvalidStatus
-from websockets.sync.client import ClientConnection, connect
+from websockets.sync.client import connect
+from websockets.sync.connection import Connection
 
 from qubrics.mailbox.api_client import ApiClient
 from qubrics.mailbox.models.mailbox_realtime_event import MailboxRealtimeEvent
@@ -209,7 +210,7 @@ class MailboxEventSocket:
         self._session = _Session(
             api_client, mailbox_ids=mailbox_ids, event_types=event_types, last_event_id=last_event_id, max_backoff=max_backoff,
         )
-        self._ws: ClientConnection | None = None
+        self._ws: Connection | None = None
         self._frames = self._run()
 
     @property
@@ -289,7 +290,7 @@ class AsyncMailboxEventSocket:
         self._session = _Session(
             api_client, mailbox_ids=mailbox_ids, event_types=event_types, last_event_id=last_event_id, max_backoff=max_backoff,
         )
-        self._ws: AsyncClientConnection | None = None
+        self._ws: AsyncConnection | None = None
         self._frames = self._run()
 
     @property
