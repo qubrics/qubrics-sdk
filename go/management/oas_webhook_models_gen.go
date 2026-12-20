@@ -87,6 +87,8 @@ const (
 	MailWebhookEventPayloadTypeMessageDeliveryDelayed MailWebhookEventPayloadType = "message.delivery_delayed"
 	MailWebhookEventPayloadTypeMessageReceived        MailWebhookEventPayloadType = "message.received"
 	MailWebhookEventPayloadTypeMessageReceivedSpam    MailWebhookEventPayloadType = "message.received.spam"
+	MailWebhookEventPayloadTypeMailboxChanged         MailWebhookEventPayloadType = "mailbox.changed"
+	MailWebhookEventPayloadTypeMessageSent            MailWebhookEventPayloadType = "message.sent"
 	MailWebhookEventPayloadTypeSendmuxTest            MailWebhookEventPayloadType = "sendmux.test"
 )
 
@@ -100,6 +102,8 @@ func (MailWebhookEventPayloadType) AllValues() []MailWebhookEventPayloadType {
 		MailWebhookEventPayloadTypeMessageDeliveryDelayed,
 		MailWebhookEventPayloadTypeMessageReceived,
 		MailWebhookEventPayloadTypeMessageReceivedSpam,
+		MailWebhookEventPayloadTypeMailboxChanged,
+		MailWebhookEventPayloadTypeMessageSent,
 		MailWebhookEventPayloadTypeSendmuxTest,
 	}
 }
@@ -120,6 +124,10 @@ func (s MailWebhookEventPayloadType) MarshalText() ([]byte, error) {
 	case MailWebhookEventPayloadTypeMessageReceived:
 		return []byte(s), nil
 	case MailWebhookEventPayloadTypeMessageReceivedSpam:
+		return []byte(s), nil
+	case MailWebhookEventPayloadTypeMailboxChanged:
+		return []byte(s), nil
+	case MailWebhookEventPayloadTypeMessageSent:
 		return []byte(s), nil
 	case MailWebhookEventPayloadTypeSendmuxTest:
 		return []byte(s), nil
@@ -151,6 +159,12 @@ func (s *MailWebhookEventPayloadType) UnmarshalText(data []byte) error {
 		return nil
 	case MailWebhookEventPayloadTypeMessageReceivedSpam:
 		*s = MailWebhookEventPayloadTypeMessageReceivedSpam
+		return nil
+	case MailWebhookEventPayloadTypeMailboxChanged:
+		*s = MailWebhookEventPayloadTypeMailboxChanged
+		return nil
+	case MailWebhookEventPayloadTypeMessageSent:
+		*s = MailWebhookEventPayloadTypeMessageSent
 		return nil
 	case MailWebhookEventPayloadTypeSendmuxTest:
 		*s = MailWebhookEventPayloadTypeSendmuxTest
@@ -552,6 +566,7 @@ type WebhookEventPayloadType string
 
 // Possible values for WebhookEventPayloadType.
 const (
+	WebhookEventPayloadMailboxChangedWebhookEventPayload         WebhookEventPayloadType = "mailbox.changed"
 	WebhookEventPayloadMessageBouncedWebhookEventPayload         WebhookEventPayloadType = "message.bounced"
 	WebhookEventPayloadMessageComplainedWebhookEventPayload      WebhookEventPayloadType = "message.complained"
 	WebhookEventPayloadMessageDeliveredWebhookEventPayload       WebhookEventPayloadType = "message.delivered"
@@ -559,13 +574,14 @@ const (
 	WebhookEventPayloadMessageReceivedWebhookEventPayload        WebhookEventPayloadType = "message.received"
 	WebhookEventPayloadMessageReceivedSpamWebhookEventPayload    WebhookEventPayloadType = "message.received.spam"
 	WebhookEventPayloadMessageRejectedWebhookEventPayload        WebhookEventPayloadType = "message.rejected"
+	WebhookEventPayloadMessageSentWebhookEventPayload            WebhookEventPayloadType = "message.sent"
 	WebhookEventPayloadSendmuxTestWebhookEventPayload            WebhookEventPayloadType = "sendmux.test"
 )
 
 // IsMailWebhookEventPayload reports whether WebhookEventPayload is MailWebhookEventPayload.
 func (s WebhookEventPayload) IsMailWebhookEventPayload() bool {
 	switch s.Type {
-	case WebhookEventPayloadMessageBouncedWebhookEventPayload, WebhookEventPayloadMessageComplainedWebhookEventPayload, WebhookEventPayloadMessageDeliveredWebhookEventPayload, WebhookEventPayloadMessageDeliveryDelayedWebhookEventPayload, WebhookEventPayloadMessageReceivedWebhookEventPayload, WebhookEventPayloadMessageReceivedSpamWebhookEventPayload, WebhookEventPayloadMessageRejectedWebhookEventPayload, WebhookEventPayloadSendmuxTestWebhookEventPayload:
+	case WebhookEventPayloadMailboxChangedWebhookEventPayload, WebhookEventPayloadMessageBouncedWebhookEventPayload, WebhookEventPayloadMessageComplainedWebhookEventPayload, WebhookEventPayloadMessageDeliveredWebhookEventPayload, WebhookEventPayloadMessageDeliveryDelayedWebhookEventPayload, WebhookEventPayloadMessageReceivedWebhookEventPayload, WebhookEventPayloadMessageReceivedSpamWebhookEventPayload, WebhookEventPayloadMessageRejectedWebhookEventPayload, WebhookEventPayloadMessageSentWebhookEventPayload, WebhookEventPayloadSendmuxTestWebhookEventPayload:
 		return true
 	default:
 		return false
@@ -588,6 +604,13 @@ func (s WebhookEventPayload) GetMailWebhookEventPayload() (v MailWebhookEventPay
 		return v, false
 	}
 	return s.MailWebhookEventPayload, true
+}
+
+// NewWebhookEventPayloadMailboxChangedWebhookEventPayload returns new WebhookEventPayload from MailWebhookEventPayload.
+func NewWebhookEventPayloadMailboxChangedWebhookEventPayload(v MailWebhookEventPayload) WebhookEventPayload {
+	var s WebhookEventPayload
+	s.SetMailWebhookEventPayload(WebhookEventPayloadMailboxChangedWebhookEventPayload, v)
+	return s
 }
 
 // NewWebhookEventPayloadMessageBouncedWebhookEventPayload returns new WebhookEventPayload from MailWebhookEventPayload.
@@ -636,6 +659,13 @@ func NewWebhookEventPayloadMessageReceivedSpamWebhookEventPayload(v MailWebhookE
 func NewWebhookEventPayloadMessageRejectedWebhookEventPayload(v MailWebhookEventPayload) WebhookEventPayload {
 	var s WebhookEventPayload
 	s.SetMailWebhookEventPayload(WebhookEventPayloadMessageRejectedWebhookEventPayload, v)
+	return s
+}
+
+// NewWebhookEventPayloadMessageSentWebhookEventPayload returns new WebhookEventPayload from MailWebhookEventPayload.
+func NewWebhookEventPayloadMessageSentWebhookEventPayload(v MailWebhookEventPayload) WebhookEventPayload {
+	var s WebhookEventPayload
+	s.SetMailWebhookEventPayload(WebhookEventPayloadMessageSentWebhookEventPayload, v)
 	return s
 }
 
@@ -836,6 +866,10 @@ func (s *MailWebhookEventPayloadType) Decode(d *jx.Decoder) error {
 		*s = MailWebhookEventPayloadTypeMessageReceived
 	case MailWebhookEventPayloadTypeMessageReceivedSpam:
 		*s = MailWebhookEventPayloadTypeMessageReceivedSpam
+	case MailWebhookEventPayloadTypeMailboxChanged:
+		*s = MailWebhookEventPayloadTypeMailboxChanged
+	case MailWebhookEventPayloadTypeMessageSent:
+		*s = MailWebhookEventPayloadTypeMessageSent
 	case MailWebhookEventPayloadTypeSendmuxTest:
 		*s = MailWebhookEventPayloadTypeSendmuxTest
 	default:
@@ -1373,8 +1407,11 @@ func (s WebhookEventPayload) Encode(e *jx.Encoder) {
 
 func (s WebhookEventPayload) encodeFields(e *jx.Encoder) {
 	switch s.Type {
-	case WebhookEventPayloadMessageBouncedWebhookEventPayload, WebhookEventPayloadMessageComplainedWebhookEventPayload, WebhookEventPayloadMessageDeliveredWebhookEventPayload, WebhookEventPayloadMessageDeliveryDelayedWebhookEventPayload, WebhookEventPayloadMessageReceivedWebhookEventPayload, WebhookEventPayloadMessageReceivedSpamWebhookEventPayload, WebhookEventPayloadMessageRejectedWebhookEventPayload, WebhookEventPayloadSendmuxTestWebhookEventPayload:
+	case WebhookEventPayloadMailboxChangedWebhookEventPayload, WebhookEventPayloadMessageBouncedWebhookEventPayload, WebhookEventPayloadMessageComplainedWebhookEventPayload, WebhookEventPayloadMessageDeliveredWebhookEventPayload, WebhookEventPayloadMessageDeliveryDelayedWebhookEventPayload, WebhookEventPayloadMessageReceivedWebhookEventPayload, WebhookEventPayloadMessageReceivedSpamWebhookEventPayload, WebhookEventPayloadMessageRejectedWebhookEventPayload, WebhookEventPayloadMessageSentWebhookEventPayload, WebhookEventPayloadSendmuxTestWebhookEventPayload:
 		switch s.Type {
+		case WebhookEventPayloadMailboxChangedWebhookEventPayload:
+			e.FieldStart("type")
+			e.Str("mailbox.changed")
 		case WebhookEventPayloadMessageBouncedWebhookEventPayload:
 			e.FieldStart("type")
 			e.Str("message.bounced")
@@ -1396,6 +1433,9 @@ func (s WebhookEventPayload) encodeFields(e *jx.Encoder) {
 		case WebhookEventPayloadMessageRejectedWebhookEventPayload:
 			e.FieldStart("type")
 			e.Str("message.rejected")
+		case WebhookEventPayloadMessageSentWebhookEventPayload:
+			e.FieldStart("type")
+			e.Str("message.sent")
 		case WebhookEventPayloadSendmuxTestWebhookEventPayload:
 			e.FieldStart("type")
 			e.Str("sendmux.test")
@@ -1445,6 +1485,9 @@ func (s *WebhookEventPayload) Decode(d *jx.Decoder) error {
 					return err
 				}
 				switch typ {
+				case "mailbox.changed":
+					s.Type = WebhookEventPayloadMailboxChangedWebhookEventPayload
+					found = true
 				case "message.bounced":
 					s.Type = WebhookEventPayloadMessageBouncedWebhookEventPayload
 					found = true
@@ -1466,6 +1509,9 @@ func (s *WebhookEventPayload) Decode(d *jx.Decoder) error {
 				case "message.rejected":
 					s.Type = WebhookEventPayloadMessageRejectedWebhookEventPayload
 					found = true
+				case "message.sent":
+					s.Type = WebhookEventPayloadMessageSentWebhookEventPayload
+					found = true
 				case "sendmux.test":
 					s.Type = WebhookEventPayloadSendmuxTestWebhookEventPayload
 					found = true
@@ -1483,7 +1529,7 @@ func (s *WebhookEventPayload) Decode(d *jx.Decoder) error {
 		return errors.New("unable to detect sum type variant")
 	}
 	switch s.Type {
-	case WebhookEventPayloadMessageBouncedWebhookEventPayload, WebhookEventPayloadMessageComplainedWebhookEventPayload, WebhookEventPayloadMessageDeliveredWebhookEventPayload, WebhookEventPayloadMessageDeliveryDelayedWebhookEventPayload, WebhookEventPayloadMessageReceivedWebhookEventPayload, WebhookEventPayloadMessageReceivedSpamWebhookEventPayload, WebhookEventPayloadMessageRejectedWebhookEventPayload, WebhookEventPayloadSendmuxTestWebhookEventPayload:
+	case WebhookEventPayloadMailboxChangedWebhookEventPayload, WebhookEventPayloadMessageBouncedWebhookEventPayload, WebhookEventPayloadMessageComplainedWebhookEventPayload, WebhookEventPayloadMessageDeliveredWebhookEventPayload, WebhookEventPayloadMessageDeliveryDelayedWebhookEventPayload, WebhookEventPayloadMessageReceivedWebhookEventPayload, WebhookEventPayloadMessageReceivedSpamWebhookEventPayload, WebhookEventPayloadMessageRejectedWebhookEventPayload, WebhookEventPayloadMessageSentWebhookEventPayload, WebhookEventPayloadSendmuxTestWebhookEventPayload:
 		if err := s.MailWebhookEventPayload.Decode(d); err != nil {
 			return err
 		}
@@ -1555,6 +1601,10 @@ func (s MailWebhookEventPayloadType) Validate() error {
 	case "message.received":
 		return nil
 	case "message.received.spam":
+		return nil
+	case "mailbox.changed":
+		return nil
+	case "message.sent":
 		return nil
 	case "sendmux.test":
 		return nil
@@ -1648,7 +1698,7 @@ func (s WebhookEventDataMessageIDKind) Validate() error {
 
 func (s WebhookEventPayload) Validate() error {
 	switch s.Type {
-	case WebhookEventPayloadMessageBouncedWebhookEventPayload, WebhookEventPayloadMessageComplainedWebhookEventPayload, WebhookEventPayloadMessageDeliveredWebhookEventPayload, WebhookEventPayloadMessageDeliveryDelayedWebhookEventPayload, WebhookEventPayloadMessageReceivedWebhookEventPayload, WebhookEventPayloadMessageReceivedSpamWebhookEventPayload, WebhookEventPayloadMessageRejectedWebhookEventPayload, WebhookEventPayloadSendmuxTestWebhookEventPayload:
+	case WebhookEventPayloadMailboxChangedWebhookEventPayload, WebhookEventPayloadMessageBouncedWebhookEventPayload, WebhookEventPayloadMessageComplainedWebhookEventPayload, WebhookEventPayloadMessageDeliveredWebhookEventPayload, WebhookEventPayloadMessageDeliveryDelayedWebhookEventPayload, WebhookEventPayloadMessageReceivedWebhookEventPayload, WebhookEventPayloadMessageReceivedSpamWebhookEventPayload, WebhookEventPayloadMessageRejectedWebhookEventPayload, WebhookEventPayloadMessageSentWebhookEventPayload, WebhookEventPayloadSendmuxTestWebhookEventPayload:
 		if err := s.MailWebhookEventPayload.Validate(); err != nil {
 			return err
 		}

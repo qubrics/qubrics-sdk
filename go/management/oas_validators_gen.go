@@ -5683,6 +5683,10 @@ func (s ManagementListDeliveryEventType) Validate() error {
 		return nil
 	case "message.received.spam":
 		return nil
+	case "mailbox.changed":
+		return nil
+	case "message.sent":
+		return nil
 	case "sendmux.test":
 		return nil
 	default:
@@ -11749,6 +11753,10 @@ func (s WebhookCreateBodyEventTypesItem) Validate() error {
 		return nil
 	case "message.received.spam":
 		return nil
+	case "mailbox.changed":
+		return nil
+	case "message.sent":
+		return nil
 	case "sendmux.test":
 		return nil
 	default:
@@ -12497,6 +12505,10 @@ func (s WebhookUpdateBodyEventTypesItem) Validate() error {
 	case "message.received":
 		return nil
 	case "message.received.spam":
+		return nil
+	case "mailbox.changed":
+		return nil
+	case "message.sent":
 		return nil
 	case "sendmux.test":
 		return nil

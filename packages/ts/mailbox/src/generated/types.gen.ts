@@ -803,7 +803,7 @@ export type MailboxRealtimeMessage = {
 } | null;
 
 export type MailboxRealtimeEvent = {
-    event_type: 'message.received' | 'message.received.spam' | 'sync_required';
+    event_type: 'message.received' | 'message.received.spam' | 'message.delivered' | 'message.bounced' | 'message.complained' | 'message.rejected' | 'message.delivery_delayed' | 'mailbox.changed' | 'message.sent' | 'sync_required';
     is_spam: boolean | null;
     mailbox_id: string;
     message: MailboxRealtimeMessage;
@@ -2483,7 +2483,7 @@ export type MailboxStreamEventsData = {
     path?: never;
     query?: {
         /**
-         * Comma-separated list: message.received, message.received.spam.
+         * Comma-separated list of message.delivered, message.bounced, message.complained, message.rejected, message.delivery_delayed, message.received, message.received.spam, mailbox.changed, message.sent. Defaults to message.received, message.received.spam.
          */
         event_types?: string;
         last_event_id?: string;

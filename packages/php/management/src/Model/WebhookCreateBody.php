@@ -240,6 +240,8 @@ class WebhookCreateBody implements ModelInterface, ArrayAccess, JsonSerializable
     public const EVENT_TYPES_MESSAGE_DELIVERY_DELAYED = 'message.delivery_delayed';
     public const EVENT_TYPES_MESSAGE_RECEIVED = 'message.received';
     public const EVENT_TYPES_MESSAGE_RECEIVED_SPAM = 'message.received.spam';
+    public const EVENT_TYPES_MAILBOX_CHANGED = 'mailbox.changed';
+    public const EVENT_TYPES_MESSAGE_SENT = 'message.sent';
     public const EVENT_TYPES_SENDMUX_TEST = 'sendmux.test';
     public const EVENT_TYPES_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
@@ -258,6 +260,8 @@ class WebhookCreateBody implements ModelInterface, ArrayAccess, JsonSerializable
             self::EVENT_TYPES_MESSAGE_DELIVERY_DELAYED,
             self::EVENT_TYPES_MESSAGE_RECEIVED,
             self::EVENT_TYPES_MESSAGE_RECEIVED_SPAM,
+            self::EVENT_TYPES_MAILBOX_CHANGED,
+            self::EVENT_TYPES_MESSAGE_SENT,
             self::EVENT_TYPES_SENDMUX_TEST,
             self::EVENT_TYPES_UNKNOWN_DEFAULT_OPEN_API,
         ];

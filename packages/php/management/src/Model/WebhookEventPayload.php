@@ -48,6 +48,7 @@ class WebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerializab
     public const DISCRIMINATOR = 'type';
 
     public const DISCRIMINATOR_MAPPING = [
+        'mailbox.changed' => MailWebhookEventPayload::class,
         'message.bounced' => MailWebhookEventPayload::class,
         'message.complained' => MailWebhookEventPayload::class,
         'message.delivered' => MailWebhookEventPayload::class,
@@ -55,6 +56,7 @@ class WebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerializab
         'message.received' => MailWebhookEventPayload::class,
         'message.received.spam' => MailWebhookEventPayload::class,
         'message.rejected' => MailWebhookEventPayload::class,
+        'message.sent' => MailWebhookEventPayload::class,
         'sendmux.test' => MailWebhookEventPayload::class,
     ];
 
@@ -252,6 +254,8 @@ class WebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerializab
     public const TYPE_MESSAGE_DELIVERY_DELAYED = 'message.delivery_delayed';
     public const TYPE_MESSAGE_RECEIVED = 'message.received';
     public const TYPE_MESSAGE_RECEIVED_SPAM = 'message.received.spam';
+    public const TYPE_MAILBOX_CHANGED = 'mailbox.changed';
+    public const TYPE_MESSAGE_SENT = 'message.sent';
     public const TYPE_SENDMUX_TEST = 'sendmux.test';
     public const TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
@@ -270,6 +274,8 @@ class WebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerializab
             self::TYPE_MESSAGE_DELIVERY_DELAYED,
             self::TYPE_MESSAGE_RECEIVED,
             self::TYPE_MESSAGE_RECEIVED_SPAM,
+            self::TYPE_MAILBOX_CHANGED,
+            self::TYPE_MESSAGE_SENT,
             self::TYPE_SENDMUX_TEST,
             self::TYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];

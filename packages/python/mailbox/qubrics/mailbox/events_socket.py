@@ -27,7 +27,19 @@ from qubrics.mailbox.api_client import ApiClient
 from qubrics.mailbox.models.mailbox_realtime_event import MailboxRealtimeEvent
 
 # Checked against the published protocol description by the SDK tests.
-EVENT_TYPES = ("message.received", "message.received.spam")
+EVENT_TYPES = (
+    "message.received",
+    "message.received.spam",
+    "message.delivered",
+    "message.bounced",
+    "message.complained",
+    "message.rejected",
+    "message.delivery_delayed",
+    "mailbox.changed",
+    "message.sent",
+)
+# Incoming mail carries a MailboxRealtimeEvent; every other type yields its `data` object as sent.
+MESSAGE_EVENT_TYPES = ("message.received", "message.received.spam")
 ERROR_CODES = (
     "invalid_message",
     "unknown_event_type",
@@ -55,9 +67,20 @@ class MailboxSocketSubscribed:
 
 @dataclass(frozen=True)
 class MailboxSocketEvent:
+    """An incoming-mail event: ``message.received`` or ``message.received.spam``."""
+
     id: str
     event_type: str
     data: MailboxRealtimeEvent
+
+
+@dataclass(frozen=True)
+class MailboxSocketOtherEvent:
+    """Any other catalogue event, with its ``data`` object as sent (see the protocol description)."""
+
+    id: str
+    event_type: str
+    data: dict[str, Any]
 
 
 @dataclass(frozen=True)
@@ -73,7 +96,9 @@ class MailboxSocketError:
     message: str
 
 
-MailboxSocketFrame = Union[MailboxSocketSubscribed, MailboxSocketEvent, MailboxSocketSyncRequired, MailboxSocketError]
+MailboxSocketFrame = Union[
+    MailboxSocketSubscribed, MailboxSocketEvent, MailboxSocketOtherEvent, MailboxSocketSyncRequired, MailboxSocketError
+]
 
 
 class MailboxSocketRefusedError(Exception):
@@ -161,6 +186,11 @@ class _Session:
                 self.last_event_id = message["id"]
                 return None  # newer server type this SDK does not model yet
             # A frame that fails to parse raises before last_event_id moves, so a resume replays it.
+            if message["event_type"] not in MESSAGE_EVENT_TYPES:
+                if not isinstance(message["data"], dict):
+                    raise ValueError("Mailbox socket event data was not an object.")
+                self.last_event_id = message["id"]
+                return MailboxSocketOtherEvent(id=message["id"], event_type=message["event_type"], data=message["data"])
             data = MailboxRealtimeEvent.from_dict(message["data"])
             if data is None:
                 raise ValueError("Mailbox socket event data was empty.")

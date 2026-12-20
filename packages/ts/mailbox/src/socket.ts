@@ -3,7 +3,17 @@ import { authToken, type SurfaceClientConfig } from "@qubrics/core";
 import type { MailboxRealtimeEvent } from "./generated/types.gen.js";
 
 // Checked against asyncapi-mailbox-events.json by scripts/test-mailbox-socket.mjs.
-export const MAILBOX_EVENT_TYPES = ["message.received", "message.received.spam"] as const;
+export const MAILBOX_EVENT_TYPES = [
+  "message.received",
+  "message.received.spam",
+  "message.delivered",
+  "message.bounced",
+  "message.complained",
+  "message.rejected",
+  "message.delivery_delayed",
+  "mailbox.changed",
+  "message.sent",
+] as const;
 export const MAILBOX_EVENTS_ERROR_CODES = [
   "invalid_message",
   "unknown_event_type",
@@ -24,12 +34,39 @@ export const MAILBOX_EVENTS_CLOSE_CODES = {
 export type MailboxEventType = (typeof MAILBOX_EVENT_TYPES)[number];
 export type MailboxEventsErrorCode = (typeof MAILBOX_EVENTS_ERROR_CODES)[number];
 
-export interface MailboxEventFrame {
-  type: "event";
-  id: string;
-  event_type: MailboxEventType;
-  data: MailboxRealtimeEvent;
+export type MailboxChangeType = "messages" | "folders" | "threads" | "submissions" | "identities" | "quotas";
+
+/** `data` of `mailbox.changed`: the resource types that changed and their new state. */
+export interface MailboxChangedEventData {
+  mailbox_id: string;
+  types: MailboxChangeType[];
+  states: Partial<Record<MailboxChangeType, string>>;
+  changed_at: string;
 }
+
+/** `data` of `message.sent`: the provider accepted the message for these recipients. */
+export interface MailboxMessageSentEventData {
+  mailbox_id: string;
+  message_id: string | null;
+  sender: string | null;
+  recipients: string[];
+  occurred_at: string;
+}
+
+/** Types whose `data` is not a `MailboxRealtimeEvent`. */
+export interface MailboxEventDataByType {
+  "mailbox.changed": MailboxChangedEventData;
+  "message.sent": MailboxMessageSentEventData;
+}
+
+export type MailboxEventFrame = {
+  [T in MailboxEventType]: {
+    type: "event";
+    id: string;
+    event_type: T;
+    data: T extends keyof MailboxEventDataByType ? MailboxEventDataByType[T] : MailboxRealtimeEvent;
+  };
+}[MailboxEventType];
 
 export type MailboxSubscribedFrame = {
   type: "subscribed";

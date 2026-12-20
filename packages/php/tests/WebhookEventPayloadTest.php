@@ -99,8 +99,8 @@ final class WebhookEventPayloadTest extends TestCase
         self::assertSame('message.received', WebhookDeliveryPayload::EVENT_TYPE_MESSAGE_RECEIVED);
         $knownLabels = [
             'message.delivered', 'message.bounced', 'message.complained', 'message.rejected',
-            'message.delivery_delayed', 'message.received', 'message.received.spam', 'sendmux.test',
-            'unknown_default_open_api',
+            'message.delivery_delayed', 'message.received', 'message.received.spam', 'mailbox.changed',
+            'message.sent', 'sendmux.test', 'unknown_default_open_api',
         ];
 
         foreach ([new WebhookSubscription(), new WebhookSubscriptionWithSecret()] as $subscription) {
