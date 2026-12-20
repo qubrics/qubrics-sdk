@@ -3415,6 +3415,140 @@
         ],
         "unevaluatedProperties": false
       },
+      "MailboxDeliveryOutcomeEventData": {
+        "additionalProperties": false,
+        "properties": {
+          "bounce_subtype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bounce_type": {
+            "enum": [
+              "Permanent",
+              "Transient",
+              "Undetermined"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "complaint_subtype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "complaint_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delay_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delay_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_spam": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "mailbox_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message": {
+            "$ref": "#/components/schemas/MailboxRealtimeMessage"
+          },
+          "message_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message_id_kind": {
+            "enum": [
+              "provider",
+              "rfc5322"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "qubrics_message_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recipients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reject_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sender": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sendmux_message_id": {
+            "description": "Legacy name of `qubrics_message_id`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "webhook_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "message_id",
+          "message_id_kind",
+          "sendmux_message_id",
+          "qubrics_message_id",
+          "sender",
+          "recipients",
+          "mailbox_id",
+          "bounce_type",
+          "bounce_subtype",
+          "complaint_type",
+          "complaint_subtype",
+          "reject_reason",
+          "delay_type",
+          "delay_expires_at",
+          "is_spam",
+          "message",
+          "webhook_id"
+        ],
+        "type": "object"
+      },
       "MailboxDomain": {
         "additionalProperties": false,
         "properties": {

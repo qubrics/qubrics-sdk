@@ -392,7 +392,7 @@
               "const": "message.delivered"
             },
             "data": {
-              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+              "$ref": "#/components/schemas/MailboxDeliveryOutcomeEventData"
             }
           }
         }
@@ -424,7 +424,7 @@
               "const": "message.bounced"
             },
             "data": {
-              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+              "$ref": "#/components/schemas/MailboxDeliveryOutcomeEventData"
             }
           }
         }
@@ -456,7 +456,7 @@
               "const": "message.complained"
             },
             "data": {
-              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+              "$ref": "#/components/schemas/MailboxDeliveryOutcomeEventData"
             }
           }
         }
@@ -488,7 +488,7 @@
               "const": "message.rejected"
             },
             "data": {
-              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+              "$ref": "#/components/schemas/MailboxDeliveryOutcomeEventData"
             }
           }
         }
@@ -520,7 +520,7 @@
               "const": "message.delivery_delayed"
             },
             "data": {
-              "$ref": "#/components/schemas/MailboxRealtimeEvent"
+              "$ref": "#/components/schemas/MailboxDeliveryOutcomeEventData"
             }
           }
         }
@@ -1081,6 +1081,140 @@
           "sender",
           "recipients",
           "occurred_at"
+        ],
+        "additionalProperties": false
+      },
+      "MailboxDeliveryOutcomeEventData": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message_id_kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "provider",
+              "rfc5322"
+            ]
+          },
+          "sendmux_message_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Legacy name of `qubrics_message_id`."
+          },
+          "qubrics_message_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sender": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mailbox_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bounce_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Permanent",
+              "Transient",
+              "Undetermined"
+            ]
+          },
+          "bounce_subtype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "complaint_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "complaint_subtype": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reject_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delay_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delay_expires_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_spam": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "message": {
+            "$ref": "#/components/schemas/MailboxRealtimeMessage"
+          },
+          "webhook_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "message_id",
+          "message_id_kind",
+          "sendmux_message_id",
+          "qubrics_message_id",
+          "sender",
+          "recipients",
+          "mailbox_id",
+          "bounce_type",
+          "bounce_subtype",
+          "complaint_type",
+          "complaint_subtype",
+          "reject_reason",
+          "delay_type",
+          "delay_expires_at",
+          "is_spam",
+          "message",
+          "webhook_id"
         ],
         "additionalProperties": false
       }
