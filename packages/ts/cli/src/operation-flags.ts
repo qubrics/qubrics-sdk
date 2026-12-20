@@ -19,6 +19,7 @@ export interface OperationFlags extends AuthFlags {
   "content-type"?: string;
   file?: string;
   follow?: boolean;
+  socket?: boolean;
   header?: string[];
   "idempotency-key"?: string;
   "if-match"?: string;

@@ -45,12 +45,13 @@ export async function runSdkOperation(
 
   let baseUrl: string | undefined;
   let client: ReturnType<(typeof clientFactories)[OperationDefinition["surface"]]> | undefined;
+  let credentials: Pick<sdk.core.SurfaceClientConfig, "accessToken" | "apiKey"> | undefined;
   if (operation.requiredKeyKind === "none") {
     baseUrl = flags["base-url"] ?? (process.env.QUBRICS_BASE_URL || process.env.SENDMUX_BASE_URL);
   } else {
     const auth = await command.resolveAuth(flags, operation.requiredKeyKind);
     baseUrl = auth.baseUrl;
-    const credentials = auth.apiKeyKind === "oauth" || operation.requiredKeyKind === "any"
+    credentials = auth.apiKeyKind === "oauth" || operation.requiredKeyKind === "any"
       ? { accessToken: auth.accessToken ?? auth.apiKey }
       : { apiKey: auth.apiKey };
     client = clientFactories[operation.surface]({
@@ -81,6 +82,18 @@ export async function runSdkOperation(
       ...nextOptions,
     });
     return command.renderResult(rawResponseData(response));
+  }
+
+  if (operation.operationId === "mailboxStreamEvents" && flags.socket && credentials) {
+    const query = (operationOptions as { query?: Record<string, unknown> }).query ?? {};
+    const eventTypes = typeof query.event_types === "string" ? query.event_types.split(",").map((type) => type.trim()).filter(Boolean) : undefined;
+    return followSocketEvents(command, sdk.mailbox.connectMailboxEvents({
+      ...credentials,
+      ...(baseUrl ? { baseUrl } : {}),
+      ...(typeof query.mailbox_id === "string" ? { mailboxIds: [query.mailbox_id] } : {}),
+      ...(eventTypes ? { eventTypes: eventTypes as sdk.mailbox.MailboxEventType[] } : {}),
+      ...(typeof query.last_event_id === "string" ? { lastEventId: query.last_event_id } : {}),
+    }));
   }
 
   if (operation.operationId === "mailboxStreamEvents") {
@@ -566,6 +579,23 @@ async function streamEvents(command: SendmuxCommand, value: unknown, controller:
     process.off("SIGTERM", abort);
     controller.abort();
     await closeAsyncIterator(iterator);
+  }
+}
+
+async function followSocketEvents(
+  command: SendmuxCommand,
+  connection: sdk.mailbox.MailboxEventsConnection,
+): Promise<void> {
+  const close = () => connection.close();
+  process.once("SIGINT", close);
+  process.once("SIGTERM", close);
+  try {
+    for await (const frame of connection) {
+      command.log(JSON.stringify(frame));
+    }
+  } finally {
+    process.off("SIGINT", close);
+    process.off("SIGTERM", close);
   }
 }
 

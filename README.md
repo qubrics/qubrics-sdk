@@ -212,9 +212,9 @@ Small generated attachments can still use inline base64 where the API schema sup
 
 To follow new mailbox events, use your client's event command or iterator.
 
-- TypeScript: `streamMailboxEvents(...)` returns an async iterator over typed mailbox realtime events.
+- TypeScript: `streamMailboxEvents(...)` returns an async iterator over typed mailbox realtime events. `connectMailboxEvents(...)` follows one or every readable mailbox over a WebSocket and reconnects on its own.
 - Python: `iter_mailbox_events(...)` yields typed `MailboxRealtimeEvent` models from the generated mailbox client.
-- CLI: `qubrics mailbox:stream-events --follow` prints one JSON event per line until the stream closes or the process is interrupted.
+- CLI: `qubrics mailbox:stream-events --follow` prints one JSON event per line until the stream closes or the process is interrupted. Add `--socket` to follow over the WebSocket, for one mailbox with `--query mailbox_id=...` or for every mailbox the credential can read.
 - MCP: use `qubrics_mailbox_wait_for_message` for bounded waits inside agent tool calls, then `qubrics_mailbox_get_attachment` to renew attachment metadata and fetch `download_url`.
 
 ## Repository structure

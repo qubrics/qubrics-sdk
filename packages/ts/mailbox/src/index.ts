@@ -10,6 +10,7 @@ import {
 
 export * from "./generated/sdk.gen.js";
 export * from "./events.js";
+export * from "./socket.js";
 export type { Client as MailboxClient } from "./generated/client/index.js";
 
 const DEFAULT_BASE_URL = "https://api.qubrics.com/v1";
