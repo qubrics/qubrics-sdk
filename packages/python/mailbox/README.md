@@ -61,6 +61,7 @@ The package exports every generated Mailbox model and API class plus:
 - `configure_mailbox`
 - `QubricsMailboxApiClient`
 - `iter_mailbox_events`
+- `MailboxEventSocket` and `AsyncMailboxEventSocket`, with their frame types and `MailboxSocketAuthError`
 - file helpers: `upload_mailbox_attachment_from_file`, `create_mailbox_attachment_upload_from_file`, `upload_mailbox_attachment_via_presigned_file`, and `send_mailbox_message_with_files`
 
 ## Connection checks
@@ -154,6 +155,21 @@ for event in iter_mailbox_events(
 ):
     print(event.event_type, event.message_id)
 ```
+
+`MailboxEventSocket` follows events over one WebSocket for a list of mailboxes, or for every mailbox the credential can read when `mailbox_ids` is left out. It reconnects with backoff and resumes from the last event id on its own. `AsyncMailboxEventSocket` takes the same arguments for `async for`.
+
+```python
+from qubrics.mailbox import MailboxEventSocket, MailboxSocketEvent, MailboxSocketSyncRequired
+
+with MailboxEventSocket(client, event_types=["message.received"]) as events:
+    for frame in events:
+        if isinstance(frame, MailboxSocketEvent):
+            print(frame.id, frame.data.mailbox_id, frame.data.message_id)
+        elif isinstance(frame, MailboxSocketSyncRequired):
+            ...  # missed events cannot be replayed: call mailbox_get_changes, then carry on
+```
+
+Call `events.subscribe(mailbox_ids=[...])` to replace the subscription. A refused, expired or revoked credential raises `MailboxSocketAuthError`.
 
 ## Pagination
 
