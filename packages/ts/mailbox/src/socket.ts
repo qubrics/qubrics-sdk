@@ -1,6 +1,6 @@
 import { authToken, type SurfaceClientConfig } from "@qubrics/core";
 
-import type { MailboxRealtimeEvent } from "./generated/types.gen.js";
+import type { MailboxRealtimeEvent, MailboxRealtimeMessage } from "./generated/types.gen.js";
 
 // Checked against asyncapi-mailbox-events.json by scripts/test-mailbox-socket.mjs.
 export const MAILBOX_EVENT_TYPES = [
@@ -53,10 +53,37 @@ export interface MailboxMessageSentEventData {
   occurred_at: string;
 }
 
+/** `data` of the delivery outcomes: the same object the webhook body carries. */
+export interface MailboxDeliveryOutcomeEventData {
+  message_id: string | null;
+  message_id_kind: "provider" | "rfc5322" | null;
+  /** Legacy name of `qubrics_message_id`. */
+  sendmux_message_id: string | null;
+  qubrics_message_id: string | null;
+  sender: string | null;
+  recipients: string[];
+  mailbox_id: string | null;
+  bounce_type: "Permanent" | "Transient" | "Undetermined" | null;
+  bounce_subtype: string | null;
+  complaint_type: string | null;
+  complaint_subtype: string | null;
+  reject_reason: string | null;
+  delay_type: string | null;
+  delay_expires_at: string | null;
+  is_spam: boolean | null;
+  message: MailboxRealtimeMessage | null;
+  webhook_id: string | null;
+}
+
 /** Types whose `data` is not a `MailboxRealtimeEvent`. */
 export interface MailboxEventDataByType {
   "mailbox.changed": MailboxChangedEventData;
   "message.sent": MailboxMessageSentEventData;
+  "message.delivered": MailboxDeliveryOutcomeEventData;
+  "message.bounced": MailboxDeliveryOutcomeEventData;
+  "message.complained": MailboxDeliveryOutcomeEventData;
+  "message.rejected": MailboxDeliveryOutcomeEventData;
+  "message.delivery_delayed": MailboxDeliveryOutcomeEventData;
 }
 
 export type MailboxEventFrame = {
