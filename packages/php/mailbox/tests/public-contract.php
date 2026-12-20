@@ -113,4 +113,10 @@ foreach ([[], ['X-Project' => 'fixture']] as $headers) {
 $omitted = ObjectSerializer::sanitizeForSerialization(new UpdateMailboxDraft(['expected_revision' => 1]));
 $expect(!property_exists($omitted, 'custom_headers'), 'Omitted custom headers remain omitted');
 
+$expect(
+    class_exists(\Qubrics\Mailbox\Realtime\EventStream::class)
+        && \Qubrics\Mailbox\Realtime\EventStream::DEFAULT_URL === 'wss://app.qubrics.com/api/v1/mailbox/events',
+    'The hand-written realtime client ships in the package'
+);
+
 fwrite(STDOUT, "Mailbox public contract passed\n");
