@@ -23,7 +23,7 @@ final class QubricsPackagesTest extends TestCase
             self::assertTrue(InstalledVersions::isInstalled('qubrics/' . $package));
         }
 
-        self::assertSame('3.0.0', Sdk::VERSION);
+        self::assertSame('4.0.0', Sdk::VERSION);
         self::assertTrue(class_exists(QubricsApiError::class));
         Auth::assertApiKeySurface('smx_root_test', ApiKeySurface::Root);
         $baseUrls = [

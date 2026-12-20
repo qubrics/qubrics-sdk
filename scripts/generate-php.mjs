@@ -23,7 +23,7 @@ const surfaces = [
   },
   {
     name: "sending",
-    artifactVersion: "3.0.0",
+    artifactVersion: "3.0.1",
     composerName: "qubrics/sending",
     namespace: "Qubrics\\Sending",
     spec: ".codegen/openapi-sending.openapi-generator.codegen.json",
@@ -32,7 +32,7 @@ const surfaces = [
   },
   {
     name: "mailbox",
-    artifactVersion: "3.0.0",
+    artifactVersion: "4.0.0",
     composerName: "qubrics/mailbox",
     namespace: "Qubrics\\Mailbox",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
@@ -53,7 +53,7 @@ const surfaces = [
   },
   {
     name: "management",
-    artifactVersion: "3.0.0",
+    artifactVersion: "4.0.0",
     composerName: "qubrics/management",
     namespace: "Qubrics\\Management",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",

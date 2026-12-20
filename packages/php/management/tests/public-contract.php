@@ -41,7 +41,7 @@ $expect(
     'Root key authentication remains compatible'
 );
 $expect(
-    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/3.0.0/PHP',
+    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/4.0.0/PHP',
     'User agent identifies the package version'
 );
 $expect(

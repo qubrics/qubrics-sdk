@@ -58,9 +58,9 @@ Use the packages below to send email, read a mailbox or manage your team's email
 | crates.io | `qubrics` 1.1.0 | Rust umbrella crate | surface-specific | `cargo add qubrics@=1.1.0` | [`rust`](rust) |
 | Packagist | `qubrics/core` | Shared PHP helpers | n/a | `composer require qubrics/core:^3.0` | [`packages/php/core`](packages/php/core) |
 | Packagist | `qubrics/sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `composer require qubrics/sending:^3.0` | [`packages/php/sending`](packages/php/sending) |
-| Packagist | `qubrics/mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `composer require qubrics/mailbox:^3.0` | [`packages/php/mailbox`](packages/php/mailbox) |
-| Packagist | `qubrics/management` | Management API | `smx_root_*` | `composer require qubrics/management:^3.0` | [`packages/php/management`](packages/php/management) |
-| Packagist | `qubrics/sdk` | PHP umbrella package | surface-specific | `composer require qubrics/sdk:^3.0` | [`packages/php/sdk`](packages/php/sdk) |
+| Packagist | `qubrics/mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `composer require qubrics/mailbox:^4.0` | [`packages/php/mailbox`](packages/php/mailbox) |
+| Packagist | `qubrics/management` | Management API | `smx_root_*` | `composer require qubrics/management:^4.0` | [`packages/php/management`](packages/php/management) |
+| Packagist | `qubrics/sdk` | PHP umbrella package | surface-specific | `composer require qubrics/sdk:^4.0` | [`packages/php/sdk`](packages/php/sdk) |
 | RubyGems | `qubrics-core` | Shared Ruby helpers | n/a | `gem install qubrics-core` | [`packages/ruby/core`](packages/ruby/core) |
 | RubyGems | `qubrics-sending` | Sending API | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` | `gem install qubrics-sending` | [`packages/ruby/sending`](packages/ruby/sending) |
 | RubyGems | `qubrics-mailbox` | Mailbox API | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` | `gem install qubrics-mailbox` | [`packages/ruby/mailbox`](packages/ruby/mailbox) |

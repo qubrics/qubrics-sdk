@@ -31,7 +31,7 @@ foreach (['core', 'sdk', 'sending', 'mailbox', 'management'] as $package) {
     $expect(InstalledVersions::isInstalled('qubrics/' . $package), 'Composer must install qubrics/' . $package);
 }
 
-$expect(Sdk::VERSION === '3.0.0', 'SDK must expose the next major version');
+$expect(Sdk::VERSION === '4.0.0', 'SDK must expose the next major version');
 
 $sending = SendingFactory::createMetaApi('smx_mbx_example');
 $mailbox = MailboxFactory::createMailboxAPIApi('smx_mbx_example');

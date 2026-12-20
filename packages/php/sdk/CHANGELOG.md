@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- Require Mailbox and Management `^4.0`, which remove the calendar operations and default to `https://api.qubrics.com/v1`. Follow the [4.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING-4.0.md).
+- Set `Sdk::VERSION` to `4.0.0`.
+
+## 3.0.0 (2026-11-06)
+
 ### Qubrics rename
 
 - Publish as `qubrics/sdk` at 3.0.0 with `Qubrics\` namespaces and Qubrics service defaults.
