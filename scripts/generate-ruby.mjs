@@ -307,6 +307,10 @@ function collectRefs(value, refs) {
 }
 
 function writeSurfaceClient(surface, packageDir) {
+  // The gateway runs on its own host, so the shared base URL must not redirect it.
+  const isGateway = surface.name === "gateway";
+  const baseUrlEnv = isGateway ? "QUBRICS_GATEWAY_BASE_URL" : "QUBRICS_BASE_URL";
+  const baseUrlFallback = isGateway ? "DEFAULT_BASE_URL" : "ENV.fetch('SENDMUX_BASE_URL', DEFAULT_BASE_URL)";
   const apiDir = join(packageDir, "lib", surface.generatedGemName, "api");
   const apiClasses = readdirSync(apiDir)
     .filter((file) => file.endsWith(".rb"))
@@ -361,13 +365,13 @@ module Qubrics
       attr_reader :api_client, :configuration
 
       def initialize(api_key: nil, access_token: nil, base_url: nil, retry_options: nil)
-        qubrics_base_url = ENV.fetch('QUBRICS_BASE_URL', nil)
+        qubrics_base_url = ENV.fetch('${baseUrlEnv}', nil)
         qubrics_base_url = nil if qubrics_base_url&.empty?
         @configuration = Qubrics::Core::Auth.configure_bearer(
           Generated::Configuration.new,
           api_key,
           Qubrics::Core::ApiKeySurface::${surface.keySurface},
-          base_url: base_url || qubrics_base_url || ENV.fetch('SENDMUX_BASE_URL', DEFAULT_BASE_URL),
+          base_url: base_url || qubrics_base_url || ${baseUrlFallback},
           access_token: access_token
         )
         Qubrics::Core::Retry.configure(@configuration, retry_options)

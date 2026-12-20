@@ -36,19 +36,31 @@ $expect($configuration->getUserAgent() === 'OpenAPI-Generator/1.0.0/PHP', 'User 
 $expect(InstalledVersions::isInstalled('qubrics/gateway'), 'Composer installs Qubrics Gateway');
 $expect(InstalledVersions::isInstalled('qubrics/core'), 'Composer installs Qubrics core');
 
-$savedQubricsBaseUrl = getenv('QUBRICS_BASE_URL');
-$savedSendmuxBaseUrl = getenv('SENDMUX_BASE_URL');
+$baseUrlNames = ['QUBRICS_BASE_URL', 'SENDMUX_BASE_URL', 'QUBRICS_GATEWAY_BASE_URL'];
+$savedBaseUrls = array_combine($baseUrlNames, array_map('getenv', $baseUrlNames));
 try {
-    putenv('QUBRICS_BASE_URL');
-    putenv('SENDMUX_BASE_URL');
+    putenv('QUBRICS_BASE_URL=https://shared.fixture.test/v1');
+    putenv('SENDMUX_BASE_URL=https://legacy.fixture.test/v1');
+    putenv('QUBRICS_GATEWAY_BASE_URL');
     $api = ClientFactory::createDefaultApi('smx_root_fixture');
     $request = $api->validateEmailRequest(
         new ValidateEmailRequest(['email' => 'fixture@example.com', 'waterfall' => false]),
         'idempotency.fixture'
     );
+    $tokenHost = ClientFactory::createDefaultApiWithAccessToken('token')->getConfig()->getHost();
+    $expect($tokenHost === 'https://api.qubrics.com', 'Shared base URLs do not redirect OAuth Gateway clients');
+
+    putenv('QUBRICS_GATEWAY_BASE_URL=https://gateway.fixture.test');
+    $expect(
+        ClientFactory::configuration('smx_root_fixture')->getHost() === 'https://gateway.fixture.test',
+        'QUBRICS_GATEWAY_BASE_URL overrides the Gateway host'
+    );
+    $tokenHost = ClientFactory::createDefaultApiWithAccessToken('token')->getConfig()->getHost();
+    $expect($tokenHost === 'https://gateway.fixture.test', 'QUBRICS_GATEWAY_BASE_URL overrides the OAuth Gateway host');
 } finally {
-    $savedQubricsBaseUrl === false ? putenv('QUBRICS_BASE_URL') : putenv("QUBRICS_BASE_URL=$savedQubricsBaseUrl");
-    $savedSendmuxBaseUrl === false ? putenv('SENDMUX_BASE_URL') : putenv("SENDMUX_BASE_URL=$savedSendmuxBaseUrl");
+    foreach ($savedBaseUrls as $name => $value) {
+        $value === false ? putenv($name) : putenv("$name=$value");
+    }
 }
 $expect((string) $request->getUri() === 'https://api.qubrics.com/v1/enrichment/validate-email', 'Validation uses the Gateway URL');
 $expect($request->getHeaderLine('Authorization') === 'Bearer smx_root_fixture', 'Root keys authenticate Gateway requests');

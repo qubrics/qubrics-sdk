@@ -714,6 +714,10 @@ if (false) {
 }
 
 function writeClientFactory(surface, packageDir) {
+  // The gateway runs on its own host, so the shared base URL must not redirect it.
+  const isGateway = surface.name === "gateway";
+  const baseUrlEnv = isGateway ? "QUBRICS_GATEWAY_BASE_URL" : "QUBRICS_BASE_URL";
+  const baseUrlFallback = isGateway ? "null" : "(getenv('SENDMUX_BASE_URL') ?: null)";
   const apiDir = join(packageDir, "src", "Api");
   const apiClasses = readdirSync(apiDir)
     .filter((file) => file.endsWith(".php"))
@@ -721,7 +725,7 @@ function writeClientFactory(surface, packageDir) {
     .sort();
 
   const useApiClasses = apiClasses.map((apiClass) => `use ${surface.namespace}\\Api\\${apiClass};`).join("\n");
-  const methods = apiClasses.map((apiClass) => createApiFactoryMethod(apiClass)).join("\n");
+  const methods = apiClasses.map((apiClass) => createApiFactoryMethod(apiClass, baseUrlEnv, baseUrlFallback)).join("\n");
 
   writeFileSync(
     join(packageDir, "src", "ClientFactory.php"),
@@ -747,9 +751,9 @@ final class ClientFactory
         $qubricsApiKey = getenv('QUBRICS_API_KEY');
         $apiKey ??= $qubricsApiKey !== false && $qubricsApiKey !== ''
             ? $qubricsApiKey : (getenv('SENDMUX_API_KEY') ?: '');
-        $qubricsBaseUrl = getenv('QUBRICS_BASE_URL');
+        $qubricsBaseUrl = getenv('${baseUrlEnv}');
         $baseUrl ??= $qubricsBaseUrl !== false && $qubricsBaseUrl !== ''
-            ? $qubricsBaseUrl : (getenv('SENDMUX_BASE_URL') ?: null);
+            ? $qubricsBaseUrl : ${baseUrlFallback};
         $configuration = new Configuration();
         if ($baseUrl !== null && $baseUrl !== '') {
             $configuration->setHost($baseUrl);
@@ -780,7 +784,7 @@ ${methods}
   );
 }
 
-function createApiFactoryMethod(apiClass) {
+function createApiFactoryMethod(apiClass, baseUrlEnv, baseUrlFallback) {
   return `    public static function create${apiClass}(
         ?string $apiKey = null,
         ?string $baseUrl = null,
@@ -798,9 +802,9 @@ function createApiFactoryMethod(apiClass) {
         ?string $baseUrl = null,
         ?RetryOptions $retryOptions = null
     ): ${apiClass} {
-        $qubricsBaseUrl = getenv('QUBRICS_BASE_URL');
+        $qubricsBaseUrl = getenv('${baseUrlEnv}');
         $baseUrl ??= $qubricsBaseUrl !== false && $qubricsBaseUrl !== ''
-            ? $qubricsBaseUrl : (getenv('SENDMUX_BASE_URL') ?: null);
+            ? $qubricsBaseUrl : ${baseUrlFallback};
         $configuration = new Configuration();
         if ($baseUrl !== null && $baseUrl !== '') {
             $configuration->setHost($baseUrl);

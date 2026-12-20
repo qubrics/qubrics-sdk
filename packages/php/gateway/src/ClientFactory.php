@@ -20,9 +20,9 @@ final class ClientFactory
         $qubricsApiKey = getenv('QUBRICS_API_KEY');
         $apiKey ??= $qubricsApiKey !== false && $qubricsApiKey !== ''
             ? $qubricsApiKey : (getenv('SENDMUX_API_KEY') ?: '');
-        $qubricsBaseUrl = getenv('QUBRICS_BASE_URL');
+        $qubricsBaseUrl = getenv('QUBRICS_GATEWAY_BASE_URL');
         $baseUrl ??= $qubricsBaseUrl !== false && $qubricsBaseUrl !== ''
-            ? $qubricsBaseUrl : (getenv('SENDMUX_BASE_URL') ?: null);
+            ? $qubricsBaseUrl : null;
         $configuration = new Configuration();
         if ($baseUrl !== null && $baseUrl !== '') {
             $configuration->setHost($baseUrl);
@@ -64,9 +64,9 @@ final class ClientFactory
         ?string $baseUrl = null,
         ?RetryOptions $retryOptions = null
     ): DefaultApi {
-        $qubricsBaseUrl = getenv('QUBRICS_BASE_URL');
+        $qubricsBaseUrl = getenv('QUBRICS_GATEWAY_BASE_URL');
         $baseUrl ??= $qubricsBaseUrl !== false && $qubricsBaseUrl !== ''
-            ? $qubricsBaseUrl : (getenv('SENDMUX_BASE_URL') ?: null);
+            ? $qubricsBaseUrl : null;
         $configuration = new Configuration();
         if ($baseUrl !== null && $baseUrl !== '') {
             $configuration->setHost($baseUrl);

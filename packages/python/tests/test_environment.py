@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 
 from qubrics.core.environment import env_value
+from qubrics.gateway import create_gateway_client
 from qubrics.mailbox import MailboxAPIApi, create_mailbox_client
 from qubrics.management import ConnectionApi, create_management_client
 from qubrics.sending import MetaApi, create_sending_client
@@ -16,6 +17,17 @@ CLIENTS: list[tuple[Callable[..., Any], Callable[[Any], Any]]] = [
     (create_sending_client, lambda client: MetaApi(client).sending_get_connection_without_preload_content()),
     (create_mailbox_client, lambda client: MailboxAPIApi(client).mailbox_get_connection_without_preload_content()),
 ]
+
+
+def test_gateway_reads_only_its_own_base_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("QUBRICS_BASE_URL", "https://shared.fixture.test/v1")
+    monkeypatch.setenv("SENDMUX_BASE_URL", "https://legacy.fixture.test/v1")
+    monkeypatch.delenv("QUBRICS_GATEWAY_BASE_URL", raising=False)
+    with create_gateway_client(api_key="smx_root_test") as client:
+        assert client.configuration.host == "https://api.qubrics.com"
+    monkeypatch.setenv("QUBRICS_GATEWAY_BASE_URL", "https://gateway.fixture.test")
+    with create_gateway_client(api_key="smx_root_test") as client:
+        assert client.configuration.host == "https://gateway.fixture.test"
 
 
 def test_mailbox_exposes_mail_clients() -> None:
