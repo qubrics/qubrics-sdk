@@ -153,7 +153,15 @@ export function connectMailboxEvents(options: ConnectMailboxEventsOptions = {}):
     // Node's WebSocket takes handshake headers in its init object; browsers are not supported.
     const init = { headers: { Authorization: `Bearer ${token}` } } as unknown as string[];
     const next = new WebSocket(url, init);
+    let didOpen = false;
+    // Node 22 fires only `error`, never `close`, when the upgrade is refused.
+    next.addEventListener("error", () => {
+      if (!didOpen) {
+        push({ kind: "close", socket: next, code: 1006, reason: "connection failed" });
+      }
+    });
     next.addEventListener("open", () => {
+      didOpen = true;
       next.send(subscribeFrame(true));
       push({ kind: "open", socket: next });
     });
