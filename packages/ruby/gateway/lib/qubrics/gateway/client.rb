@@ -42,13 +42,13 @@ module Qubrics
       attr_reader :api_client, :configuration
 
       def initialize(api_key: nil, access_token: nil, base_url: nil, retry_options: nil)
-        qubrics_base_url = ENV.fetch('QUBRICS_BASE_URL', nil)
+        qubrics_base_url = ENV.fetch('QUBRICS_GATEWAY_BASE_URL', nil)
         qubrics_base_url = nil if qubrics_base_url&.empty?
         @configuration = Qubrics::Core::Auth.configure_bearer(
           Generated::Configuration.new,
           api_key,
           Qubrics::Core::ApiKeySurface::ROOT,
-          base_url: base_url || qubrics_base_url || ENV.fetch('SENDMUX_BASE_URL', DEFAULT_BASE_URL),
+          base_url: base_url || qubrics_base_url || DEFAULT_BASE_URL,
           access_token: access_token
         )
         Qubrics::Core::Retry.configure(@configuration, retry_options)

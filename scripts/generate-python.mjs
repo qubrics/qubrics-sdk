@@ -423,6 +423,10 @@ function writeSurfaceClient(surface) {
   const keySurface = surface.name === "management" || surface.name === "gateway" ? "root" : surface.name === "sending" ? "sending" : "mailbox";
   const defaultBaseUrl =
     surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://api.qubrics.com/v1";
+  // The gateway runs on its own host, so the shared base URL must not redirect it.
+  const envBaseUrl = surface.name === "gateway"
+    ? 'os.environ.get("QUBRICS_GATEWAY_BASE_URL")'
+    : 'os.environ.get("QUBRICS_BASE_URL") or os.environ.get("SENDMUX_BASE_URL")';
 
   writeFileSync(
     join(packageDir, "client.py"),
@@ -508,7 +512,7 @@ def create_${surface.name}_client(
         api_key = os.environ.get("QUBRICS_API_KEY") or os.environ.get("SENDMUX_API_KEY")
         access_token = os.environ.get("QUBRICS_ACCESS_TOKEN") or os.environ.get("SENDMUX_ACCESS_TOKEN")
     validate_auth(api_key=api_key, access_token=access_token, surface="${keySurface}")
-    configuration = Configuration(host=base_url or os.environ.get("QUBRICS_BASE_URL") or os.environ.get("SENDMUX_BASE_URL") or DEFAULT_BASE_URL, ssl_ca_cert=certifi.where())
+    configuration = Configuration(host=base_url or ${envBaseUrl} or DEFAULT_BASE_URL, ssl_ca_cert=certifi.where())
     if api_key is not None:
         configure_auth(configuration, api_key=api_key)
     return Qubrics${className}ApiClient(configuration, access_token=access_token, retry_options=retry_options)
