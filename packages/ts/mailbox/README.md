@@ -113,6 +113,7 @@ The package exports every generated Mailbox operation plus:
 - `configureMailbox`
 - `MailboxClient`
 - `streamMailboxEvents`
+- `connectMailboxEvents`, `MailboxEventsClosedError` and the `MAILBOX_EVENT_TYPES`, `MAILBOX_EVENTS_ERROR_CODES` and `MAILBOX_EVENTS_CLOSE_CODES` constants
 - Node-only helpers from `@qubrics/mailbox/node`: `downloadMailboxAttachmentToBuffer`, `readMailboxTextAttachment`, `uploadMailboxAttachmentFromFile`, `createMailboxAttachmentUploadFromFile`, `uploadMailboxAttachmentViaPresignedFile`, and `sendMailboxMessageWithFiles`
 
 ## Attachments
@@ -207,6 +208,18 @@ for await (const event of streamMailboxEvents({
   console.log(event.event_type, event.message_id);
 }
 ```
+
+On Node.js 22 or later, `connectMailboxEvents` follows events over one WebSocket for the mailboxes you name, or for every mailbox the credential can read when you leave `mailboxIds` out. It reconnects with jittered backoff and resumes from the last event id. When it yields `sync_required`, call `mailboxGetChanges` to catch up. It throws `MailboxEventsClosedError` when the credential has expired or been revoked, or after five connect attempts in a row are refused.
+
+```ts
+const events = connectMailboxEvents({ apiKey: process.env.QUBRICS_API_KEY, eventTypes: ["message.received"] });
+for await (const frame of events) {
+  if (frame.type === "event") console.log(frame.id, frame.data.message_id);
+  if (frame.type === "sync_required") { /* call mailboxGetChanges */ }
+}
+```
+
+Call `events.subscribe({ mailboxIds: [...] })` to replace the subscription and `events.close()` to stop.
 
 ## Pagination
 

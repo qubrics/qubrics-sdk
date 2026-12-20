@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { spawnCommandSync } from "./windows-command-shims.mjs";
+import { startFakeMailboxSocketServer } from "./fake-mailbox-socket-server.mjs";
 
 const cliPath = "packages/ts/cli/bin/run.js";
 const cliManifestPath = "packages/ts/cli/package.json";
@@ -1146,6 +1147,51 @@ try {
     ["msg_cli_stream_1", "msg_cli_stream_2"],
     "stream follow mode must print each event as one JSON line",
   );
+
+  const socketServer = await startFakeMailboxSocketServer();
+  try {
+    for (const [index, query, expectedSubscribe] of [
+      [0, ["--query", "mailbox_id=mbx_cli_1", "--query", "event_types=message.received"], {
+        type: "subscribe",
+        mailbox_ids: ["mbx_cli_1"],
+        event_types: ["message.received"],
+      }],
+      [1, [], { type: "subscribe" }],
+    ]) {
+      const socketRun = runCli([
+        "mailbox:stream-events",
+        "--api-key",
+        mailboxKey,
+        "--base-url",
+        socketServer.baseUrl,
+        "--socket",
+        ...query,
+      ]);
+      const connection = await Promise.race([
+        socketServer.connection(index),
+        socketRun.then((result) => {
+          throw new Error(`socket follow exited before connecting:\n${result.stdout}\n${result.stderr}`);
+        }),
+      ]);
+      assertDeepEqual(await connection.nextMessage(), expectedSubscribe, "socket follow must send one subscribe for the selected mailboxes");
+      const event = { type: "event", id: `evt_cli_${index}`, event_type: "message.received", data: { message_id: "msg_cli_socket" } };
+      connection.send({ type: "subscribed", all_mailboxes: true, event_types: ["message.received"] });
+      connection.send(event);
+      connection.close(4001, "credential expired or revoked");
+      const socketResult = await socketRun;
+      assertDeepEqual(socketResult.status, 1, "socket follow must exit non-zero when the credential is revoked");
+      if (!socketResult.stderr.includes("4001")) {
+        throw new Error(`socket follow must report the close code:\n${socketResult.stderr}`);
+      }
+      assertDeepEqual(
+        socketResult.stdout.trim().split("\n").map((line) => JSON.parse(line)),
+        [{ type: "subscribed", all_mailboxes: true, event_types: ["message.received"] }, event],
+        "socket follow must print each frame as one JSON line",
+      );
+    }
+  } finally {
+    await socketServer.close();
+  }
 
   const missingRequiredQueryResult = await runCli([
     "mailbox:upload-attachment",

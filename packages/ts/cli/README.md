@@ -214,7 +214,7 @@ Operation commands support:
 
 Attachment flags are command-specific: `--attach` works on supported send commands, while `--file` and `--via-presigned` work on mailbox attachment upload commands. Mailbox upload commands share the `7,500,000` byte per-attachment cap.
 
-`mailbox:stream-events` also supports `--follow` to keep printing events until the stream closes or the process is interrupted.
+`mailbox:stream-events` also supports `--follow` to keep printing events until the stream closes or the process is interrupted. `--socket` follows over the WebSocket instead, reconnecting and resuming on its own: pass `--query mailbox_id=...` for one mailbox, or leave it out for every mailbox the credential can read. It prints one JSON frame per line, including `sync_required`.
 
 ## Support
 

@@ -55,7 +55,7 @@
     "test:windows-workflow-native-exits": "node scripts/test-windows-workflow-native-exits.mjs",
     "test:snap-workflow": "node scripts/test-snap-workflow.mjs",
     "test:cli-tarball-tools": "node scripts/test-cli-tarball-tools.mjs",
-    "test:ts-helpers": "node scripts/test-ts-helpers.mjs",
+    "test:ts-helpers": "node scripts/test-ts-helpers.mjs && node --test scripts/test-mailbox-socket.mjs",
     "test:ts-ai-sdk": "node scripts/test-ts-ai-sdk.mjs",
     "test:python-release-guardrails": "node scripts/test-python-release-guardrails.mjs",
     "test:mcp-registry-version": "node --test scripts/mcp-registry-version.test.mjs",

@@ -432,6 +432,9 @@ function writeCommandModules({ commandsDir, cliSourceDir, operations }) {
               "    follow: Flags.boolean({",
               '      description: "Keep streaming mailbox events until the stream closes or the process is interrupted. Emits one JSON object per line.",',
               "    }),",
+              "    socket: Flags.boolean({",
+              '      description: "Follow events over the WebSocket, reconnecting and resuming on its own. Without mailbox_id, follows every mailbox the credential can read. Emits one JSON frame per line.",',
+              "    }),",
               "  };",
             ]
           : []),
