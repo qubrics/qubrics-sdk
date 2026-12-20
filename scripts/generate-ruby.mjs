@@ -28,7 +28,7 @@ const surfaces = [
     spec: ".codegen/openapi-sending.openapi-generator.codegen.json",
     tags: ["Attachments", "Emails", "Meta"],
     keySurface: "SENDING",
-    defaultBaseUrl: "https://api.qubrics.com/v1",
+    defaultBaseUrl: "https://smtp.qubrics.com/api/v1",
     modelNameMappings: [],
   },
   {

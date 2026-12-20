@@ -1696,7 +1696,7 @@ try {
     urls: ["https://app.qubrics.com/agent-auth/agent/identity", "https://api.qubrics.com/v1/mailbox/me"],
     appApiBaseUrl: "https://api.qubrics.com/v1",
     authBaseUrl: "https://app.qubrics.com/agent-auth",
-    sendingApiBaseUrl: "https://api.qubrics.com/v1",
+    sendingApiBaseUrl: "https://smtp.qubrics.com/api/v1",
   }, "Default agent profiles call the API at api.qubrics.com and sign in at app.qubrics.com");
 
   console.log("CLI gate checks passed.");

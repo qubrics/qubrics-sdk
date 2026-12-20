@@ -90,7 +90,8 @@ for (const [surface, createClient, getConnection] of [
     await getConnection({ client: createClient({ apiKey, fetch }) });
     await getConnection({ client: createClient({ apiKey, baseUrl: "https://app.qubrics.com/api/v1", fetch }) });
     const path = surface === "mailbox" ? "/mailbox/connection" : "/me";
-    assert.deepEqual(requestedUrls, [`https://api.qubrics.com/v1${path}`, `https://app.qubrics.com/api/v1${path}`]);
+    const defaultBaseUrl = surface === "sending" ? "https://smtp.qubrics.com/api/v1" : "https://api.qubrics.com/v1";
+    assert.deepEqual(requestedUrls, [`${defaultBaseUrl}${path}`, `https://app.qubrics.com/api/v1${path}`]);
   });
 
   await test(`${surface} resolves Qubrics environment configuration before legacy names`, async (t) => {

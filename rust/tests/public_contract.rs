@@ -22,7 +22,7 @@ fn default_hosts_use_qubrics() {
         [
             "https://api.qubrics.com/v1",
             "https://api.qubrics.com/v1",
-            "https://api.qubrics.com/v1",
+            "https://smtp.qubrics.com/api/v1",
         ]
     );
 }
