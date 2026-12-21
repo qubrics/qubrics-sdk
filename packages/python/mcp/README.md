@@ -5,6 +5,8 @@
 [![PyPI downloads](https://img.shields.io/pypi/dm/qubrics-mcp)](https://pypi.org/project/qubrics-mcp/)
 [![Licence](https://img.shields.io/pypi/l/qubrics-mcp)](https://github.com/qubrics/qubrics-sdk/blob/main/LICENSE)
 
+> **Deprecated.** This package is no longer maintained, and its per-operation MCP tools are retired. Connect your MCP client to the hosted server at `https://mcp.qubrics.com/mcp` instead. It offers two tools: `search` finds the operation for a task, and `execute` runs it by its id. Sign in with OAuth, or send a team API key in the `Authorization` header. See [qubrics.com/docs/ai-integrations/mcp](https://qubrics.com/docs/ai-integrations/mcp).
+
 Connect a Model Context Protocol (MCP) or Agent2Agent (A2A) client to Qubrics to read a mailbox, send email and manage your team's email setup.
 
 <!-- mcp-name: io.github.qubrics/qubrics-mcp -->
