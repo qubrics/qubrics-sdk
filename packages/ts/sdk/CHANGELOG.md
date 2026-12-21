@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.1.7](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.6...ts-sdk-v3.1.7) (2026-12-21)
+
+
+### Bug Fixes
+
+* **docs:** name smx_int_ keys on the SDK package pages (qubrics/qubrics[#2429](https://github.com/qubrics/qubrics-sdk/issues/2429)) ([#573](https://github.com/qubrics/qubrics-sdk/issues/573)) ([49c8772](https://github.com/qubrics/qubrics-sdk/commit/49c8772f1fa54ce0a4db82e54b8b943223c0ae13))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/gateway bumped to 1.0.5
+    * @qubrics/mailbox bumped to 3.3.0
+    * @qubrics/management bumped to 3.3.0
+
 ## [3.1.6](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.5...ts-sdk-v3.1.6) (2026-12-19)
 
 
