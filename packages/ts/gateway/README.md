@@ -21,7 +21,7 @@ npm install @qubrics/gateway
 
 ## Usage
 
-Gateway calls use a team API key (`smx_root_*`). Each paid call is charged to your prepaid wallet.
+Gateway calls use a team API key (`smx_int_*`, or an older `smx_root_*` key). Each paid call is charged to your prepaid wallet.
 
 ```ts
 import { createGatewayClient, validateEmail } from "@qubrics/gateway";

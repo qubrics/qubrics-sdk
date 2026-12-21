@@ -21,7 +21,7 @@ go get qubrics.com/go/v5@v5.0.0
 | Core helpers | `qubrics.com/go/v5/core` | n/a |
 | Sending client | `qubrics.com/go/v5/sending` | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` |
 | Mailbox client | `qubrics.com/go/v5/mailbox` | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` |
-| Management client | `qubrics.com/go/v5/management` | `smx_root_*` |
+| Management client | `qubrics.com/go/v5/management` | `smx_int_*` or older `smx_root_*` |
 | Module anchor | `qubrics.com/go/v5/sdk` | n/a |
 
 ## Connection checks
@@ -266,7 +266,7 @@ Version 1 (`sendmux.ai/go`) programs move straight to v3 with the same steps; th
 
 - `sending.New` accepts send-capable `smx_mbx_` keys, `smx_int_` keys or owner-approved Sending-resource `smx_agent_` tokens.
 - `mailbox.New` accepts mailbox `smx_mbx_` keys, `smx_int_` keys or scoped `smx_agent_` tokens.
-- `management.New` accepts root API keys with the `smx_root_` prefix.
+- `management.New` accepts API keys with the `smx_int_` prefix or the older `smx_root_` prefix.
 - Each surface supports `WithBaseURL`, `WithHTTPClient`, and `WithRetryOptions`.
 - Mutation methods accept idempotency headers through helpers such as `sending.IdempotencyKey`.
 - Resource reads that support conditional requests expose helpers such as `management.IfNoneMatch` and `management.IfMatch`.

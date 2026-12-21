@@ -17,7 +17,7 @@ Umbrella Ruby SDK package for Qubrics.
 - Ruby 3.1 or newer.
 - A send-capable `smx_mbx_` key, `smx_int_` key or owner-approved Sending-resource `smx_agent_` token for sending clients.
 - A mailbox-scoped key beginning with `smx_mbx_`, `smx_int_` or scoped token beginning with `smx_agent_` for mailbox clients.
-- A root key beginning with `smx_root_` for management clients.
+- A key beginning with `smx_int_`, or an older root key beginning with `smx_root_`, for management clients.
 
 For OAuth, use a REST access token with the scopes and mailbox access required by the operation. See [OAuth for REST APIs](https://qubrics.com/docs/developer-tools/oauth).
 

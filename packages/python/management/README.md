@@ -15,7 +15,7 @@ Generated Python client for the Qubrics Management API.
 ## Requirements
 
 - Python 3.10 or newer.
-- A root Qubrics API key with the `smx_root_*` prefix.
+- A Qubrics API key with the `smx_int_*` prefix, or an older `smx_root_*` key.
 
 For OAuth, use a REST access token with the scopes and mailbox access required by the operation. See [OAuth for REST APIs](https://qubrics.com/docs/developer-tools/oauth).
 
