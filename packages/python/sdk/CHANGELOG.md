@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.4](https://github.com/qubrics/qubrics-sdk/compare/python-sdk-v4.0.3...python-sdk-v4.0.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* **docs:** name smx_int_ keys on the SDK package pages (qubrics/qubrics[#2429](https://github.com/qubrics/qubrics-sdk/issues/2429)) ([#573](https://github.com/qubrics/qubrics-sdk/issues/573)) ([49c8772](https://github.com/qubrics/qubrics-sdk/commit/49c8772f1fa54ce0a4db82e54b8b943223c0ae13))
+* **python:** require the released internal package floors (qubrics/qubrics[#1302](https://github.com/qubrics/qubrics-sdk/issues/1302)) ([#579](https://github.com/qubrics/qubrics-sdk/issues/579)) ([48d8bc3](https://github.com/qubrics/qubrics-sdk/commit/48d8bc3cb54bd76b19ecbf5bef5fda5cc4d05de8))
+
 ## [4.0.3](https://github.com/qubrics/qubrics-sdk/compare/python-sdk-v4.0.2...python-sdk-v4.0.3) (2026-12-13)
 
 
