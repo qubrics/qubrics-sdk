@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.5...ts-ai-sdk-v1.1.0) (2026-12-21)
+
+
+### Features
+
+* default the Management and Mailbox SDKs and CLI to api.qubrics.com/v1 ([#1392](https://github.com/qubrics/qubrics-sdk/issues/1392)) ([#475](https://github.com/qubrics/qubrics-sdk/issues/475)) ([39550c4](https://github.com/qubrics/qubrics-sdk/commit/39550c45338bbc1d150af1e67f56e2a7bc8bc69b))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/mailbox bumped to 3.3.0
+
 ## [1.0.5](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.4...ts-ai-sdk-v1.0.5) (2026-12-19)
 
 

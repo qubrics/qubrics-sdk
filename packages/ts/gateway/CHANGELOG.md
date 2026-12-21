@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/qubrics/qubrics-sdk/compare/ts-gateway-v1.0.4...ts-gateway-v1.0.5) (2026-12-21)
+
+
+### Bug Fixes
+
+* **docs:** name smx_int_ keys on the SDK package pages (qubrics/qubrics[#2429](https://github.com/qubrics/qubrics-sdk/issues/2429)) ([#573](https://github.com/qubrics/qubrics-sdk/issues/573)) ([49c8772](https://github.com/qubrics/qubrics-sdk/commit/49c8772f1fa54ce0a4db82e54b8b943223c0ae13))
+
 ## [1.0.4](https://github.com/qubrics/qubrics-sdk/compare/ts-gateway-v1.0.3...ts-gateway-v1.0.4) (2026-12-19)
 
 

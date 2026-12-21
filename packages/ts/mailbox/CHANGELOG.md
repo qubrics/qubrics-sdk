@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.3.0](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.2.0...ts-mailbox-v3.3.0) (2026-12-21)
+
+
+### Features
+
+* default the Management and Mailbox SDKs and CLI to api.qubrics.com/v1 ([#1392](https://github.com/qubrics/qubrics-sdk/issues/1392)) ([#475](https://github.com/qubrics/qubrics-sdk/issues/475)) ([39550c4](https://github.com/qubrics/qubrics-sdk/commit/39550c45338bbc1d150af1e67f56e2a7bc8bc69b))
+* **mailbox:** follow mailbox events over the WebSocket, with CLI --socket (qubrics[#1297](https://github.com/qubrics/qubrics-sdk/issues/1297)) ([#566](https://github.com/qubrics/qubrics-sdk/issues/566)) ([be89ca5](https://github.com/qubrics/qubrics-sdk/commit/be89ca56464cdf3e3801cfe3adca26c68ce65102))
+* **mailbox:** socket helpers carry the full event catalogue (qubrics[#2416](https://github.com/qubrics/qubrics-sdk/issues/2416)) ([#570](https://github.com/qubrics/qubrics-sdk/issues/570)) ([50487d8](https://github.com/qubrics/qubrics-sdk/commit/50487d8be82d3bd29f3ec9a88d06c14b9aa0a839))
+* **mailbox:** type delivery-outcome socket frames as sent (qubrics/qubrics[#2416](https://github.com/qubrics/qubrics-sdk/issues/2416)) ([#571](https://github.com/qubrics/qubrics-sdk/issues/571)) ([81a77d4](https://github.com/qubrics/qubrics-sdk/commit/81a77d412466b2218fec240d2fe3c982295765c5))
+
 ## [3.2.0](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.1.3...ts-mailbox-v3.2.0) (2026-12-19)
 
 

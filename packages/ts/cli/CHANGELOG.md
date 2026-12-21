@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.4.0](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.3.1...ts-cli-v2.4.0) (2026-12-21)
+
+
+### Features
+
+* default the Management and Mailbox SDKs and CLI to api.qubrics.com/v1 ([#1392](https://github.com/qubrics/qubrics-sdk/issues/1392)) ([#475](https://github.com/qubrics/qubrics-sdk/issues/475)) ([39550c4](https://github.com/qubrics/qubrics-sdk/commit/39550c45338bbc1d150af1e67f56e2a7bc8bc69b))
+* **mailbox:** follow mailbox events over the WebSocket, with CLI --socket (qubrics[#1297](https://github.com/qubrics/qubrics-sdk/issues/1297)) ([#566](https://github.com/qubrics/qubrics-sdk/issues/566)) ([be89ca5](https://github.com/qubrics/qubrics-sdk/commit/be89ca56464cdf3e3801cfe3adca26c68ce65102))
+* **mailbox:** socket helpers carry the full event catalogue (qubrics[#2416](https://github.com/qubrics/qubrics-sdk/issues/2416)) ([#570](https://github.com/qubrics/qubrics-sdk/issues/570)) ([50487d8](https://github.com/qubrics/qubrics-sdk/commit/50487d8be82d3bd29f3ec9a88d06c14b9aa0a839))
+
+
+### Bug Fixes
+
+* **docs:** name smx_int_ keys on the SDK package pages (qubrics/qubrics[#2429](https://github.com/qubrics/qubrics-sdk/issues/2429)) ([#573](https://github.com/qubrics/qubrics-sdk/issues/573)) ([49c8772](https://github.com/qubrics/qubrics-sdk/commit/49c8772f1fa54ce0a4db82e54b8b943223c0ae13))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.7
+
 ## [2.3.1](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.3.0...ts-cli-v2.3.1) (2026-12-19)
 
 
