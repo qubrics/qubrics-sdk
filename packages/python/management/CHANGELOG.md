@@ -1,5 +1,25 @@
 # Changelog
 
+## [4.2.0](https://github.com/qubrics/qubrics-sdk/compare/python-management-v4.1.0...python-management-v4.2.0) (2026-12-21)
+
+
+### Features
+
+* default the Management and Mailbox SDKs and CLI to api.qubrics.com/v1 ([#1392](https://github.com/qubrics/qubrics-sdk/issues/1392)) ([#475](https://github.com/qubrics/qubrics-sdk/issues/475)) ([39550c4](https://github.com/qubrics/qubrics-sdk/commit/39550c45338bbc1d150af1e67f56e2a7bc8bc69b))
+* **mailbox:** socket helpers carry the full event catalogue (qubrics[#2416](https://github.com/qubrics/qubrics-sdk/issues/2416)) ([#570](https://github.com/qubrics/qubrics-sdk/issues/570)) ([50487d8](https://github.com/qubrics/qubrics-sdk/commit/50487d8be82d3bd29f3ec9a88d06c14b9aa0a839))
+* **management:** sync the live OpenAPI and add typed mailbox.changed and message.sent webhook payload models (qubrics/qubrics[#1302](https://github.com/qubrics/qubrics-sdk/issues/1302)) ([#574](https://github.com/qubrics/qubrics-sdk/issues/574)) ([9ffc8d5](https://github.com/qubrics/qubrics-sdk/commit/9ffc8d5c4e209de40a45b1667b3c733c8545e139))
+
+
+### Bug Fixes
+
+* **docs:** name smx_int_ keys on the SDK package pages (qubrics/qubrics[#2429](https://github.com/qubrics/qubrics-sdk/issues/2429)) ([#573](https://github.com/qubrics/qubrics-sdk/issues/573)) ([49c8772](https://github.com/qubrics/qubrics-sdk/commit/49c8772f1fa54ce0a4db82e54b8b943223c0ae13))
+* **management:** sync the webhook mailbox_id description from live OpenAPI (qubrics[#2359](https://github.com/qubrics/qubrics-sdk/issues/2359)) ([#558](https://github.com/qubrics/qubrics-sdk/issues/558)) ([fc17941](https://github.com/qubrics/qubrics-sdk/commit/fc17941aa4c7980f5093289af46b81d65ed99e2a))
+
+
+### Documentation
+
+* regenerate SDKs for the Standard Webhooks signing contract (qubrics[#1678](https://github.com/qubrics/qubrics-sdk/issues/1678)) ([#550](https://github.com/qubrics/qubrics-sdk/issues/550)) ([9376d08](https://github.com/qubrics/qubrics-sdk/commit/9376d0804c80eef11744cb1b34e5d8a4c4f975a4))
+
 ## [4.1.0](https://github.com/qubrics/qubrics-sdk/compare/python-management-v4.0.0...python-management-v4.1.0) (2026-12-11)
 
 
