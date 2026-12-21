@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/ruby-sdk/v4.0.0...ruby-sdk/v4.0.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **docs:** name smx_int_ keys on the SDK package pages (qubrics/qubrics[#2429](https://github.com/qubrics/qubrics-sdk/issues/2429)) ([#573](https://github.com/qubrics/qubrics-sdk/issues/573)) ([49c8772](https://github.com/qubrics/qubrics-sdk/commit/49c8772f1fa54ce0a4db82e54b8b943223c0ae13))
+
 ## [4.0.0](https://github.com/qubrics/qubrics-sdk/compare/ruby-sdk-v3.0.0...ruby-sdk/v4.0.0) (2026-12-11)
 
 
