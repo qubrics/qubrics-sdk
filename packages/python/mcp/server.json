@@ -10,7 +10,7 @@
     "id": "1253958043",
     "subfolder": "packages/python/mcp"
   },
-  "version": "3.3.0",
+  "version": "3.3.1",
   "remotes": [
     {
       "type": "streamable-http",
@@ -33,7 +33,7 @@
     {
       "registryType": "pypi",
       "identifier": "qubrics-mcp",
-      "version": "3.3.0",
+      "version": "3.3.1",
       "transport": {
         "type": "stdio"
       },

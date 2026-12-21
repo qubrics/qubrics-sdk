@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.1](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.3.0...python-mcp-v3.3.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **python-mcp:** mark qubrics-mcp deprecated and point to the hosted search and execute server ([#583](https://github.com/qubrics/qubrics-sdk/issues/583)) ([ee80299](https://github.com/qubrics/qubrics-sdk/commit/ee802998820993e125e064e998d3c2dc89ce1b3f))
+
 ## [3.3.0](https://github.com/qubrics/qubrics-sdk/compare/python-mcp-v3.2.4...python-mcp-v3.3.0) (2026-12-21)
 
 
