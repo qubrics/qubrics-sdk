@@ -87,6 +87,9 @@ __all__ = [
     "MailboxAvailabilityReason",
     "MailboxAvailabilityResponse",
     "MailboxAvailabilityResult",
+    "MailboxChangedEventData",
+    "MailboxChangedEventDataStates",
+    "MailboxChangedWebhookEventPayload",
     "MailboxCostUsage",
     "MailboxCostUsageIncoming",
     "MailboxCostUsageResponse",
@@ -106,6 +109,7 @@ __all__ = [
     "MailboxItemCursorListResponse",
     "MailboxItemResponse",
     "MailboxKeyDeletedResponse",
+    "MailboxMessageSentEventData",
     "MailboxSendPolicy",
     "MailboxSendPolicyAllowedFrom",
     "MailboxSendPolicyAllowedReplyTo",
@@ -121,6 +125,7 @@ __all__ = [
     "ManagementCreateMailboxRequestSendScope",
     "ManagementTestWebhook200Response",
     "ManagementUpdateDomainRequest",
+    "MessageSentWebhookEventPayload",
     "PermissionCatalogueEndpoint",
     "PermissionCatalogueResponse",
     "PermissionCatalogueResponseAllOfData",
@@ -269,6 +274,9 @@ from qubrics.management.models.mailbox_app_password_result_response import Mailb
 from qubrics.management.models.mailbox_availability_reason import MailboxAvailabilityReason as MailboxAvailabilityReason
 from qubrics.management.models.mailbox_availability_response import MailboxAvailabilityResponse as MailboxAvailabilityResponse
 from qubrics.management.models.mailbox_availability_result import MailboxAvailabilityResult as MailboxAvailabilityResult
+from qubrics.management.models.mailbox_changed_event_data import MailboxChangedEventData as MailboxChangedEventData
+from qubrics.management.models.mailbox_changed_event_data_states import MailboxChangedEventDataStates as MailboxChangedEventDataStates
+from qubrics.management.models.mailbox_changed_webhook_event_payload import MailboxChangedWebhookEventPayload as MailboxChangedWebhookEventPayload
 from qubrics.management.models.mailbox_cost_usage import MailboxCostUsage as MailboxCostUsage
 from qubrics.management.models.mailbox_cost_usage_incoming import MailboxCostUsageIncoming as MailboxCostUsageIncoming
 from qubrics.management.models.mailbox_cost_usage_response import MailboxCostUsageResponse as MailboxCostUsageResponse
@@ -288,6 +296,7 @@ from qubrics.management.models.mailbox_domain_verify_result import MailboxDomain
 from qubrics.management.models.mailbox_item_cursor_list_response import MailboxItemCursorListResponse as MailboxItemCursorListResponse
 from qubrics.management.models.mailbox_item_response import MailboxItemResponse as MailboxItemResponse
 from qubrics.management.models.mailbox_key_deleted_response import MailboxKeyDeletedResponse as MailboxKeyDeletedResponse
+from qubrics.management.models.mailbox_message_sent_event_data import MailboxMessageSentEventData as MailboxMessageSentEventData
 from qubrics.management.models.mailbox_send_policy import MailboxSendPolicy as MailboxSendPolicy
 from qubrics.management.models.mailbox_send_policy_allowed_from import MailboxSendPolicyAllowedFrom as MailboxSendPolicyAllowedFrom
 from qubrics.management.models.mailbox_send_policy_allowed_reply_to import MailboxSendPolicyAllowedReplyTo as MailboxSendPolicyAllowedReplyTo
@@ -303,6 +312,7 @@ from qubrics.management.models.management_create_mailbox_request import Manageme
 from qubrics.management.models.management_create_mailbox_request_send_scope import ManagementCreateMailboxRequestSendScope as ManagementCreateMailboxRequestSendScope
 from qubrics.management.models.management_test_webhook200_response import ManagementTestWebhook200Response as ManagementTestWebhook200Response
 from qubrics.management.models.management_update_domain_request import ManagementUpdateDomainRequest as ManagementUpdateDomainRequest
+from qubrics.management.models.message_sent_webhook_event_payload import MessageSentWebhookEventPayload as MessageSentWebhookEventPayload
 from qubrics.management.models.permission_catalogue_endpoint import PermissionCatalogueEndpoint as PermissionCatalogueEndpoint
 from qubrics.management.models.permission_catalogue_response import PermissionCatalogueResponse as PermissionCatalogueResponse
 from qubrics.management.models.permission_catalogue_response_all_of_data import PermissionCatalogueResponseAllOfData as PermissionCatalogueResponseAllOfData
