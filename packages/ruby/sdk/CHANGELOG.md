@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.2](https://github.com/qubrics/qubrics-sdk/compare/ruby-sdk/v4.0.1...ruby-sdk/v4.0.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ruby:** require the released mailbox and management floors in qubrics-sdk (qubrics/qubrics[#1302](https://github.com/qubrics/qubrics-sdk/issues/1302)) ([#581](https://github.com/qubrics/qubrics-sdk/issues/581)) ([f4dce0f](https://github.com/qubrics/qubrics-sdk/commit/f4dce0fd1c8734ed62301e4e9e10e952389ddb33))
+
 ## [4.0.1](https://github.com/qubrics/qubrics-sdk/compare/ruby-sdk/v4.0.0...ruby-sdk/v4.0.1) (2026-12-21)
 
 
