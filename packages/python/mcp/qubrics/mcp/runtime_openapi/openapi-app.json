@@ -2912,6 +2912,45 @@
         ],
         "type": "object"
       },
+      "MailboxChangedWebhookEventPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MailboxChangedEventData"
+          },
+          "id": {
+            "description": "Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.",
+            "example": "evt_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "occurred_at": {
+            "description": "When the event occurred.",
+            "example": "2026-05-21T09:12:00Z",
+            "type": "string"
+          },
+          "team_public_id": {
+            "description": "Team that owns the event.",
+            "example": "team_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "type": {
+            "description": "Dotted event type. Same value as the X-Qubrics-Event-Type header.",
+            "enum": [
+              "mailbox.changed"
+            ],
+            "example": "mailbox.changed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "team_public_id",
+          "occurred_at",
+          "data"
+        ],
+        "type": "object"
+      },
       "MailboxChanges": {
         "additionalProperties": false,
         "properties": {
@@ -7837,6 +7876,45 @@
               "sendmux.test"
             ],
             "example": "message.received",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "team_public_id",
+          "occurred_at",
+          "data"
+        ],
+        "type": "object"
+      },
+      "MessageSentWebhookEventPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MailboxMessageSentEventData"
+          },
+          "id": {
+            "description": "Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.",
+            "example": "evt_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "occurred_at": {
+            "description": "When the event occurred.",
+            "example": "2026-05-21T09:12:00Z",
+            "type": "string"
+          },
+          "team_public_id": {
+            "description": "Team that owns the event.",
+            "example": "team_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "type": {
+            "description": "Dotted event type. Same value as the X-Qubrics-Event-Type header.",
+            "enum": [
+              "message.sent"
+            ],
+            "example": "message.sent",
             "type": "string"
           }
         },

@@ -2912,6 +2912,45 @@
         ],
         "type": "object"
       },
+      "MailboxChangedWebhookEventPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MailboxChangedEventData"
+          },
+          "id": {
+            "description": "Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.",
+            "example": "evt_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "occurred_at": {
+            "description": "When the event occurred.",
+            "example": "2026-05-21T09:12:00Z",
+            "type": "string"
+          },
+          "team_public_id": {
+            "description": "Team that owns the event.",
+            "example": "team_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "type": {
+            "description": "Dotted event type. Same value as the X-Qubrics-Event-Type header.",
+            "enum": [
+              "mailbox.changed"
+            ],
+            "example": "mailbox.changed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "team_public_id",
+          "occurred_at",
+          "data"
+        ],
+        "type": "object"
+      },
       "MailboxChanges": {
         "additionalProperties": false,
         "properties": {
@@ -7832,11 +7871,48 @@
               "message.delivery_delayed",
               "message.received",
               "message.received.spam",
-              "mailbox.changed",
-              "message.sent",
               "sendmux.test"
             ],
             "example": "message.received",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "team_public_id",
+          "occurred_at",
+          "data"
+        ],
+        "type": "object"
+      },
+      "MessageSentWebhookEventPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MailboxMessageSentEventData"
+          },
+          "id": {
+            "description": "Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.",
+            "example": "evt_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "occurred_at": {
+            "description": "When the event occurred.",
+            "example": "2026-05-21T09:12:00Z",
+            "type": "string"
+          },
+          "team_public_id": {
+            "description": "Team that owns the event.",
+            "example": "team_clxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "type": {
+            "description": "Dotted event type. Same value as the X-Qubrics-Event-Type header.",
+            "enum": [
+              "message.sent"
+            ],
+            "example": "message.sent",
             "type": "string"
           }
         },
@@ -11176,7 +11252,7 @@
         "description": "The JSON request body delivered to the webhook endpoint.",
         "discriminator": {
           "mapping": {
-            "mailbox.changed": "#/components/schemas/MailWebhookEventPayload",
+            "mailbox.changed": "#/components/schemas/MailboxChangedWebhookEventPayload",
             "message.bounced": "#/components/schemas/MailWebhookEventPayload",
             "message.complained": "#/components/schemas/MailWebhookEventPayload",
             "message.delivered": "#/components/schemas/MailWebhookEventPayload",
@@ -11184,7 +11260,7 @@
             "message.received": "#/components/schemas/MailWebhookEventPayload",
             "message.received.spam": "#/components/schemas/MailWebhookEventPayload",
             "message.rejected": "#/components/schemas/MailWebhookEventPayload",
-            "message.sent": "#/components/schemas/MailWebhookEventPayload",
+            "message.sent": "#/components/schemas/MessageSentWebhookEventPayload",
             "sendmux.test": "#/components/schemas/MailWebhookEventPayload"
           },
           "propertyName": "type"
@@ -11218,6 +11294,12 @@
         "oneOf": [
           {
             "$ref": "#/components/schemas/MailWebhookEventPayload"
+          },
+          {
+            "$ref": "#/components/schemas/MailboxChangedWebhookEventPayload"
+          },
+          {
+            "$ref": "#/components/schemas/MessageSentWebhookEventPayload"
           }
         ]
       },
