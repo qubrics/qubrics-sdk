@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.1.0](https://github.com/qubrics/qubrics-sdk/compare/python-mailbox-v4.0.2...python-mailbox-v4.1.0) (2026-12-21)
+
+
+### Features
+
+* default the Management and Mailbox SDKs and CLI to api.qubrics.com/v1 ([#1392](https://github.com/qubrics/qubrics-sdk/issues/1392)) ([#475](https://github.com/qubrics/qubrics-sdk/issues/475)) ([39550c4](https://github.com/qubrics/qubrics-sdk/commit/39550c45338bbc1d150af1e67f56e2a7bc8bc69b))
+* **mailbox:** add the OCR opt-in to attachment text in SDKs, CLI and MCP (qubrics[#1269](https://github.com/qubrics/qubrics-sdk/issues/1269)) ([#545](https://github.com/qubrics/qubrics-sdk/issues/545)) ([d235c09](https://github.com/qubrics/qubrics-sdk/commit/d235c090972b6799b495fad76c60041236923b3a))
+* **mailbox:** add the Python mailbox events socket client (qubrics[#1298](https://github.com/qubrics/qubrics-sdk/issues/1298)) ([#565](https://github.com/qubrics/qubrics-sdk/issues/565)) ([8aefaf9](https://github.com/qubrics/qubrics-sdk/commit/8aefaf9bad4b3407c5973a0dc60e677ec4092370))
+* **mailbox:** socket helpers carry the full event catalogue (qubrics[#2416](https://github.com/qubrics/qubrics-sdk/issues/2416)) ([#570](https://github.com/qubrics/qubrics-sdk/issues/570)) ([50487d8](https://github.com/qubrics/qubrics-sdk/commit/50487d8be82d3bd29f3ec9a88d06c14b9aa0a839))
+
 ## [4.0.2](https://github.com/qubrics/qubrics-sdk/compare/python-mailbox-v4.0.1...python-mailbox-v4.0.2) (2026-12-13)
 
 
