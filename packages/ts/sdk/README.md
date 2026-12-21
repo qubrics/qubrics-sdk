@@ -19,7 +19,7 @@ Optional umbrella package for the Qubrics TypeScript SDK.
 
 - A send-capable `smx_mbx_*` key, `smx_int_*` key or owner-approved Sending-resource `smx_agent_*` token for Sending clients.
 - A mailbox-scoped `smx_mbx_*` key, `smx_int_*` key or scoped `smx_agent_*` token for Mailbox clients.
-- A root `smx_root_*` key for Management clients.
+- An `smx_int_*` key, or an older `smx_root_*` key, for Management clients.
 - A JavaScript runtime with the standard Fetch API.
 
 ## Installation

@@ -17,10 +17,10 @@ pip install langchain-qubrics
 
 For API-key authentication, use a key that can both send and receive. Two ways to get one:
 
-- **Dashboard** — create a mailbox and a mailbox-scoped key (`smx_mbx_*`). See [API keys](https://qubrics.com/docs/guides/api-keys).
+- **Dashboard** — create a mailbox and an API key with access to it (`smx_int_*`). Older mailbox-scoped `smx_mbx_*` keys also work. See [API keys](https://qubrics.com/docs/guides/api-keys).
 - **Agent self-registration** — the agent claims its own `@myagent.mx` mailbox and gets an `smx_agent_*` token, with no human signup first. See [email for AI agents](https://qubrics.com/solutions/for-ai-agents/).
 
-Note on agent tokens: a freshly self-registered `smx_agent_*` token can read and receive, but **cannot send** until a human owner has been invited and has approved it. Until then `send_email` and `reply` will fail. A dashboard `smx_mbx_*` key with send permission works immediately.
+Note on agent tokens: a freshly self-registered `smx_agent_*` token can read and receive, but **cannot send** until a human owner has been invited and has approved it. Until then `send_email` and `reply` will fail. A dashboard `smx_int_*` or `smx_mbx_*` key with send permission works immediately.
 
 Read the key from the environment. Never hard-code it.
 

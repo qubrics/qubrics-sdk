@@ -18,7 +18,7 @@ import "qubrics.com/go/v5/management"
 
 ## Authentication
 
-Use a root API key with the `smx_root_` prefix. `management.New` validates the prefix before creating the client.
+Use an API key with the `smx_int_` prefix, or an older `smx_root_` key. `management.New` validates the prefix before creating the client.
 
 In this checkout, client constructors accept `management.QubricsOption` and `management.SendmuxOption` remains a deprecated alias. Version 4.0.0 exports `management.SendmuxOption`.
 

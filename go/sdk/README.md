@@ -26,7 +26,7 @@ import (
 | --- | --- | --- |
 | Sending | `qubrics.com/go/v5/sending` | `smx_mbx_*`, `smx_int_*` or owner-approved `smx_agent_*` |
 | Mailbox | `qubrics.com/go/v5/mailbox` | `smx_mbx_*`, `smx_int_*` or `smx_agent_*` |
-| Management | `qubrics.com/go/v5/management` | `smx_root_*` |
+| Management | `qubrics.com/go/v5/management` | `smx_int_*` or older `smx_root_*` |
 | Core helpers | `qubrics.com/go/v5/core` | n/a |
 
 All three surface packages also provide `NewWithAccessToken` and `NewWithTokenProvider` for [REST OAuth](https://qubrics.com/docs/developer-tools/oauth).

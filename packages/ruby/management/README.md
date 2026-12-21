@@ -16,7 +16,7 @@ Ruby SDK package for the Qubrics Management API.
 ## Requirements
 
 - Ruby 3.1 or newer.
-- A root Qubrics API key beginning with `smx_root_`.
+- A Qubrics API key beginning with `smx_int_`, or an older key beginning with `smx_root_`.
 
 For OAuth, use a REST access token with the scopes and mailbox access required by the operation. See [OAuth for REST APIs](https://qubrics.com/docs/developer-tools/oauth).
 

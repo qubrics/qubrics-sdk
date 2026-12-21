@@ -112,7 +112,8 @@ const surfaces = [
     packageDoc: [
       "Package management contains the Qubrics Management API client.",
       "",
-      "Create a client with New and a root API key using the smx_root_ prefix. The",
+      "Create a client with New and an API key using the smx_int_ prefix, or an older",
+      "smx_root_ key. The",
       "client exposes generated methods for domains, mailboxes, sending accounts,",
       "billing, logs, and webhooks, plus typed request and response models,",
       "idempotency and conditional request helpers, retry configuration, and API",

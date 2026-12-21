@@ -22,7 +22,7 @@ Connect a Model Context Protocol (MCP) or Agent2Agent (A2A) client to Qubrics to
 - Python 3.10 or newer.
 - A send-capable `smx_mbx_*` key, `smx_int_*` key or owner-approved Sending-resource `smx_agent_*` token for Sending tools.
 - A mailbox-scoped `smx_mbx_*` key, `smx_int_*` key or scoped `smx_agent_*` token for Mailbox tools.
-- A root `smx_root_*` key for Management tools.
+- An `smx_int_*` key, or an older `smx_root_*` key, for Management tools.
 
 <a id="unreleased-200-upgrade"></a>
 
@@ -60,7 +60,7 @@ Run a single local server with the per-surface commands.
 
 ```sh
 QUBRICS_API_KEY=smx_mbx_... qubrics-mcp-mailbox
-QUBRICS_API_KEY=smx_root_... qubrics-mcp-management
+QUBRICS_API_KEY=smx_int_... qubrics-mcp-management
 QUBRICS_API_KEY=smx_mbx_... qubrics-mcp-sending
 ```
 
@@ -78,7 +78,7 @@ Run all three local surfaces when you have both key types.
 ```sh
 QUBRICS_MCP_SURFACES=mailbox,management,sending \
 QUBRICS_MAILBOX_API_KEY=smx_mbx_... \
-QUBRICS_MANAGEMENT_API_KEY=smx_root_... \
+QUBRICS_MANAGEMENT_API_KEY=smx_int_... \
 QUBRICS_SENDING_API_KEY=smx_mbx_... \
 qubrics-mcp
 ```
@@ -166,7 +166,7 @@ Packaged OpenAPI snapshots are the default so released tool names, schemas, and 
 ## Tool Surfaces
 
 - Mailbox: tools for granted mailboxes, profile/session discovery, messages, attachments, bounded message waits, threads, folders, search, counts, and mailbox sends. Requires an `smx_mbx_*` key or scoped `smx_agent_*` token. Agent tokens remain limited by server-side scopes; pre-claim self-registered agent tokens do not include `email.send`.
-- Management: tools for domains, mailboxes, logs, metrics, spend summary, and webhooks. Requires an `smx_root_*` key.
+- Management: tools for domains, mailboxes, logs, metrics, spend summary, and webhooks. Requires an `smx_int_*` key or an older `smx_root_*` key.
 - Sending: tools for attachment upload refs, single sends, and batch sends. Requires an `smx_mbx_*` key or owner-approved Sending-resource `smx_agent_*` token.
 
 The server rejects keys with the wrong prefix before starting.

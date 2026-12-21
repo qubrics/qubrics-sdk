@@ -14,7 +14,7 @@ Generated TypeScript client for the Qubrics Management API.
 
 ## Requirements
 
-- A root Qubrics API key with the `smx_root_*` prefix; alternatively, a REST OAuth grant for this surface.
+- A Qubrics API key with the `smx_int_*` prefix, or an older `smx_root_*` key; alternatively, a REST OAuth grant for this surface.
 - A JavaScript runtime with the standard Fetch API.
 
 ## Installation

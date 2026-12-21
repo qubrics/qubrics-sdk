@@ -9,7 +9,7 @@ OpenAPI operation has a named Rust method:
 
 - `qubrics::sending` for Sending API requests with send-capable `smx_mbx_*` keys, `smx_int_*` keys or owner-approved Sending-resource `smx_agent_*` tokens.
 - `qubrics::mailbox` for Mailbox API requests with `smx_mbx_*` keys, `smx_int_*` keys or scoped `smx_agent_*` tokens.
-- `qubrics::management` for Management API requests with `smx_root_*` keys.
+- `qubrics::management` for Management API requests with `smx_int_*` keys or older `smx_root_*` keys.
 
 Generic raw JSON helpers are available.
 
@@ -114,7 +114,7 @@ async fn main() -> qubrics::Result<()> {
 
 ## Management API
 
-Use a root API key beginning with `smx_root_`.
+Use an API key beginning with `smx_int_`, or an older root key beginning with `smx_root_`.
 
 ```rust,no_run
 #[tokio::main]
@@ -155,7 +155,7 @@ Do not hard-code API keys or commit them to source control.
 
 - Sending clients accept send-capable keys with the `smx_mbx_` prefix, `smx_int_` keys or owner-approved Sending-resource `smx_agent_` tokens.
 - Mailbox clients accept `smx_mbx_` keys, `smx_int_` keys or scoped `smx_agent_` tokens.
-- Management clients require root keys with the `smx_root_` prefix.
+- Management clients require keys with the `smx_int_` prefix or the older `smx_root_` prefix.
 - Store keys in your secret manager and pass them through environment variables
   or your runtime secret injection mechanism.
 
