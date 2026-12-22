@@ -2,6 +2,8 @@
 
 ## [1.2.1](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.2.0...ts-ai-sdk-v1.2.1) (2026-12-22)
 
+> Not published to npm. The `ts-ai-sdk-v1.2.1` tag exists on GitHub only: its npm publish failed on repository drift (run 51128576455). The next patch release ships these changes.
+
 
 ### Dependencies
 

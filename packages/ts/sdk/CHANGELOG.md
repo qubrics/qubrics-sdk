@@ -2,6 +2,8 @@
 
 ## [3.1.9](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.8...ts-sdk-v3.1.9) (2026-12-22)
 
+> Not published to npm. The `ts-sdk-v3.1.9` tag exists on GitHub only: its npm publish failed on repository drift (run 51128576455). The next patch release ships these changes.
+
 
 ### Dependencies
 
