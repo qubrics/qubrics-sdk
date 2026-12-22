@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/qubrics/qubrics-sdk/compare/rust-v1.3.0...rust-v1.4.0) (2026-12-22)
+
+
+### Features
+
+* default the Sending SDKs and CLI to api.qubrics.com/v1 (qubrics/qubrics[#2399](https://github.com/qubrics/qubrics-sdk/issues/2399)) ([#585](https://github.com/qubrics/qubrics-sdk/issues/585)) ([a391c04](https://github.com/qubrics/qubrics-sdk/commit/a391c047885982a83b544d570e4636bd62b7ea14))
+
 ## [1.3.0](https://github.com/qubrics/qubrics-sdk/compare/rust-v1.2.1...rust-v1.3.0) (2026-12-21)
 
 
