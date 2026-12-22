@@ -74,6 +74,24 @@ def test_delegated_upload_does_not_read_or_leak_bearer_provider(family: str, end
     assert "Authorization" not in requests[0]
 
 
+@pytest.mark.parametrize("base_url,origin", [
+    (None, "https://smtp.qubrics.com/api/v1"),
+    ("https://custom.fixture.test/api/v1", "https://custom.fixture.test/api/v1"),
+])
+def test_only_the_delegated_upload_leaves_the_default_sending_host(
+    monkeypatch: pytest.MonkeyPatch, base_url: str | None, origin: str,
+) -> None:
+    for family in ("QUBRICS", "SENDMUX"):
+        monkeypatch.delenv(f"{family}_BASE_URL", raising=False)
+    with create_sending_client(api_key="smx_mbx_test", base_url=base_url) as client:
+        request = AttachmentsApi(client)._sending_complete_attachment_upload_serialize(
+            content_length=4, upload_id="upl_aaaaaaaaaaaaaaaaaaaaaaaa", body=b"test",
+            x_qubrics_upload_token="upload-token", x_sendmux_upload_token=None,
+            _request_auth=None, _content_type=None, _headers=None, _host_index=0,
+        )
+    assert request[1] == f"{origin}/emails/attachment-uploads/upl_aaaaaaaaaaaaaaaaaaaaaaaa"
+
+
 @pytest.mark.parametrize("token", ["", "Bearer token", "token\r\nX-Injected: yes", "token with spaces"])
 def test_invalid_provider_token_never_reaches_transport(token: str, endpoint: Any) -> None:
     url, requests, _responses = endpoint

@@ -15,7 +15,7 @@ from qubrics.sending.api_client import ApiClient
 from qubrics.sending.configuration import Configuration
 from qubrics.sending.exceptions import ApiException
 
-DEFAULT_BASE_URL = "https://smtp.qubrics.com/api/v1"
+DEFAULT_BASE_URL = "https://api.qubrics.com/v1"
 
 
 class QubricsSendingApiClient(ApiClient):

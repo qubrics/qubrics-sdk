@@ -840,14 +840,14 @@ func (s *Server) handleSendingGetConnectionRequest(args [0]string, argsEscaped b
 // Auto-generated OpenAPI 3.1 spec for the Qubrics Sending API. Public endpoint (no authentication).
 // Emits a weak ETag; clients may send `If-None-Match` to receive 304 Not Modified.
 //
-// GET /openapi.json
+// GET /emails/openapi.json
 func (s *Server) handleSendingGetOpenApiSpecRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {
 	statusWriter := &codeRecorder{ResponseWriter: w}
 	w = statusWriter
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("sendingGetOpenApiSpec"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.HTTPRouteKey.String("/openapi.json"),
+		semconv.HTTPRouteKey.String("/emails/openapi.json"),
 	}
 
 	// Start a span for this request.

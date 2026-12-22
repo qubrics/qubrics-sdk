@@ -191,6 +191,26 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 					}
 
+				case 'o': // Prefix: "openapi.json"
+
+					if l := len("openapi.json"); len(elem) >= l && elem[0:l] == "openapi.json" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "GET":
+							s.handleSendingGetOpenApiSpecRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, "GET")
+						}
+
+						return
+					}
+
 				case 's': // Prefix: "send"
 
 					if l := len("send"); len(elem) >= l && elem[0:l] == "send" {
@@ -247,26 +267,6 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					switch r.Method {
 					case "GET":
 						s.handleSendingGetConnectionRequest([0]string{}, elemIsEscaped, w, r)
-					default:
-						s.notAllowed(w, r, "GET")
-					}
-
-					return
-				}
-
-			case 'o': // Prefix: "openapi.json"
-
-				if l := len("openapi.json"); len(elem) >= l && elem[0:l] == "openapi.json" {
-					elem = elem[l:]
-				} else {
-					break
-				}
-
-				if len(elem) == 0 {
-					// Leaf node.
-					switch r.Method {
-					case "GET":
-						s.handleSendingGetOpenApiSpecRequest([0]string{}, elemIsEscaped, w, r)
 					default:
 						s.notAllowed(w, r, "GET")
 					}
@@ -510,6 +510,30 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 
 					}
 
+				case 'o': // Prefix: "openapi.json"
+
+					if l := len("openapi.json"); len(elem) >= l && elem[0:l] == "openapi.json" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "GET":
+							r.name = SendingGetOpenApiSpecOperation
+							r.summary = "OpenAPI 3.1 specification"
+							r.operationID = "sendingGetOpenApiSpec"
+							r.pathPattern = "/emails/openapi.json"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
 				case 's': // Prefix: "send"
 
 					if l := len("send"); len(elem) >= l && elem[0:l] == "send" {
@@ -577,30 +601,6 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						r.summary = "Get Sending connection"
 						r.operationID = "sendingGetConnection"
 						r.pathPattern = "/me"
-						r.args = args
-						r.count = 0
-						return r, true
-					default:
-						return
-					}
-				}
-
-			case 'o': // Prefix: "openapi.json"
-
-				if l := len("openapi.json"); len(elem) >= l && elem[0:l] == "openapi.json" {
-					elem = elem[l:]
-				} else {
-					break
-				}
-
-				if len(elem) == 0 {
-					// Leaf node.
-					switch method {
-					case "GET":
-						r.name = SendingGetOpenApiSpecOperation
-						r.summary = "OpenAPI 3.1 specification"
-						r.operationID = "sendingGetOpenApiSpec"
-						r.pathPattern = "/openapi.json"
 						r.args = args
 						r.count = 0
 						return r, true

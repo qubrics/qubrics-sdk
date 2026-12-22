@@ -2819,8 +2819,10 @@ func (c *Client) sendManagementGetApiKey(ctx context.Context, params ManagementG
 // ManagementGetConnection invokes managementGetConnection operation.
 //
 // Validate this credential and return its team, connection label, permissions and authorised
-// mailboxes. No additional read permission or mailbox selection is required. Mailbox storage and
-// sending availability are not checked. No user profile or secrets are returned.
+// mailboxes. No additional read permission or mailbox selection is required. A credential without
+// Management API access must have `email.send`; an OAuth sign-in also needs a send scope, and a key
+// or agent token tied to a mailbox needs that mailbox to be active. Credits, provider readiness and
+// mailbox storage are not checked. No user profile or secrets are returned.
 //
 // GET /me
 func (c *Client) ManagementGetConnection(ctx context.Context, params ManagementGetConnectionParams) (ManagementGetConnectionRes, error) {

@@ -34,7 +34,7 @@ for (const [surface, apiKey, endpoint] of [
 
     assert.deepEqual(result.data, response);
     assert.equal(requests.length, 1);
-    assert.equal(requests[0].url, surface === "sending" ? `https://smtp.qubrics.com/api/v1${endpoint}` : `https://api.qubrics.com/v1${endpoint}`);
+    assert.equal(requests[0].url, `https://api.qubrics.com/v1${endpoint}`);
     assert.equal(requests[0].method, "GET");
     assert.equal(requests[0].headers.get("Authorization"), `Bearer ${apiKey}`);
     assert.equal(requests[0].body, null);

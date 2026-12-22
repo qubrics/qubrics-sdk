@@ -5282,7 +5282,7 @@ export const operations = {
     ],
     "method": "get",
     "operationId": "sendingGetOpenApiSpec",
-    "path": "/openapi.json",
+    "path": "/emails/openapi.json",
     "pathParams": [],
     "queryParams": [],
     "responseKind": "json",

@@ -35,7 +35,7 @@ final class QubricsPackagesTest extends TestCase
                 putenv($name);
             }
             self::assertSame(
-                'https://smtp.qubrics.com/api/v1',
+                'https://api.qubrics.com/v1',
                 SendingFactory::configuration('smx_mbx_test')->getHost()
             );
             self::assertSame(

@@ -28,7 +28,7 @@ const surfaces = [
     spec: ".codegen/openapi-sending.openapi-generator.codegen.json",
     tags: ["Attachments", "Emails", "Meta"],
     keySurface: "SENDING",
-    defaultBaseUrl: "https://smtp.qubrics.com/api/v1",
+    defaultBaseUrl: "https://api.qubrics.com/v1",
     modelNameMappings: [],
   },
   {
@@ -317,6 +317,15 @@ function writeSurfaceClient(surface, packageDir) {
     .map((file) => apiClassName(join(apiDir, file), basename(file, ".rb")))
     .sort();
 
+  // api.qubrics.com does not serve upload completions; the send host does.
+  const uploadHost = surface.name === "sending" ? `      def build_request_url(path, opts = {})
+        url = super
+        return url unless opts[:operation] == :'AttachmentsApi.sending_complete_attachment_upload'
+
+        url.sub(%r{\\A#{Regexp.escape(DEFAULT_BASE_URL)}/}, "#{UPLOAD_BASE_URL}/")
+      end
+
+` : "";
   const accessors = apiClasses.map((apiClass) => createAccessor(apiClass)).join("\n\n");
 
   writeFileSync(
@@ -326,9 +335,9 @@ function writeSurfaceClient(surface, packageDir) {
 module Qubrics
   module ${surface.moduleName}
     DEFAULT_BASE_URL = '${surface.defaultBaseUrl}'
-
+${uploadHost ? "    UPLOAD_BASE_URL = 'https://smtp.qubrics.com/api/v1'\n    private_constant :UPLOAD_BASE_URL\n" : ""}
     class ApiClient < Generated::ApiClient
-      def update_params_for_auth!(header_params, query_params, auth_names)
+${uploadHost}      def update_params_for_auth!(header_params, query_params, auth_names)
         auth_names = Array(auth_names)
         if !auth_names.empty? && (auth_names - %w[UploadTokenQubrics UploadTokenSendmux]).empty?
           apply_upload_token_auth!(header_params)

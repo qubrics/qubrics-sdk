@@ -53,9 +53,6 @@ func TestClientsDefaultToQubricsOrigins(t *testing.T) {
 	} {
 		t.Run(surface.name, func(t *testing.T) {
 			defaultBaseURL := "https://api.qubrics.com/v1"
-			if surface.name == "sending" {
-				defaultBaseURL = "https://smtp.qubrics.com/api/v1"
-			}
 			for baseURL, expected := range map[string]string{
 				"":                               defaultBaseURL + surface.path,
 				"https://app.qubrics.com/api/v1": "https://app.qubrics.com/api/v1" + surface.path,

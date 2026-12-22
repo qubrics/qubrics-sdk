@@ -90,7 +90,7 @@ for (const [surface, createClient, getConnection] of [
     await getConnection({ client: createClient({ apiKey, fetch }) });
     await getConnection({ client: createClient({ apiKey, baseUrl: "https://app.qubrics.com/api/v1", fetch }) });
     const path = surface === "mailbox" ? "/mailbox/connection" : "/me";
-    const defaultBaseUrl = surface === "sending" ? "https://smtp.qubrics.com/api/v1" : "https://api.qubrics.com/v1";
+    const defaultBaseUrl = "https://api.qubrics.com/v1";
     assert.deepEqual(requestedUrls, [`${defaultBaseUrl}${path}`, `https://app.qubrics.com/api/v1${path}`]);
   });
 
@@ -305,6 +305,30 @@ await test("delegated uploads preserve either token header without reading or le
   }
   assert.equal(credentialReads, 0);
   assert.deepEqual(received, [["upload-token", null, null], [null, "upload-token", null]]);
+});
+
+await test("only the delegated upload leaves the default Sending host", async () => {
+  const requestedUrls = [];
+  const fetch = async (request) => {
+    requestedUrls.push(request.url);
+    return Response.json({ ok: true });
+  };
+  const upload = {
+    path: { upload_id: "upl_a" },
+    headers: { "Content-Length": "4", "X-Qubrics-Upload-Token": "upload-token" },
+    body: new Uint8Array([116, 101, 115, 116]),
+  };
+  const apiKey = "smx_mbx_test";
+  await sendingCompleteAttachmentUpload({ client: createSendingClient({ apiKey, fetch }), ...upload });
+  await sendingCompleteAttachmentUpload({ client: createSendingClient({ apiKey, baseUrl: "https://api.qubrics.com/v1/", fetch }), ...upload });
+  await sendingCompleteAttachmentUpload({ fetch, ...upload });
+  await sendingCompleteAttachmentUpload({ client: createSendingClient({ apiKey, baseUrl: "https://upload.fixture.test/api/v1", fetch }), ...upload });
+  assert.deepEqual(requestedUrls, [
+    "https://smtp.qubrics.com/api/v1/emails/attachment-uploads/upl_a",
+    "https://smtp.qubrics.com/api/v1/emails/attachment-uploads/upl_a",
+    "https://smtp.qubrics.com/api/v1/emails/attachment-uploads/upl_a",
+    "https://upload.fixture.test/api/v1/emails/attachment-uploads/upl_a",
+  ]);
 });
 
 assert.equal(sdkNode.mailbox.uploadMailboxAttachmentFromFile, uploadMailboxAttachmentFromFile);

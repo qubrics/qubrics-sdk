@@ -22,7 +22,7 @@ fn default_hosts_use_qubrics() {
         [
             "https://api.qubrics.com/v1",
             "https://api.qubrics.com/v1",
-            "https://smtp.qubrics.com/api/v1",
+            "https://api.qubrics.com/v1",
         ]
     );
 }
@@ -410,7 +410,7 @@ async fn remaining_named_operations_bind_routes_inputs_and_outputs() {
         .unwrap();
     assert_eq!(spec.data["openapi"], "3.1.0");
     assert_eq!(spec.pagination, None);
-    assert!(spec_server.finish()[0].starts_with("GET /api/v1/openapi.json HTTP/1.1\r\n"));
+    assert!(spec_server.finish()[0].starts_with("GET /api/v1/emails/openapi.json HTTP/1.1\r\n"));
 }
 
 #[tokio::test]

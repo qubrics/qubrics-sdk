@@ -196,7 +196,7 @@ Use a bare REST access token with the operation's required scopes and mailbox ac
 
 ## Version 4 migration
 
-Change the module requirement and every import from `sendmux.ai/go/v3` to `qubrics.com/go/v5` together. Sending defaults to `https://smtp.qubrics.com/api/v1`, while Mailbox and Management use `https://api.qubrics.com/v1`. Explicit base-URL overrides still work, including the older `https://app.qubrics.com/api/v1` host.
+Change the module requirement and every import from `sendmux.ai/go/v3` to `qubrics.com/go/v5` together. Every client defaults to `https://api.qubrics.com/v1`. Sending uploads that use an upload token go to `https://smtp.qubrics.com/api/v1`. Explicit base-URL overrides still work, including the older `https://app.qubrics.com/api/v1` and `https://smtp.qubrics.com/api/v1` hosts.
 
 The v1, v2 and v3 tags remain available under their existing paths. Existing `SENDMUX_*` environment names and `SendmuxOption` remain supported. Use `QUBRICS_*` in new configuration.
 

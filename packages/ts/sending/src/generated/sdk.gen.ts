@@ -77,6 +77,13 @@ export const sendingGetAttachment = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
+ * OpenAPI 3.1 specification
+ *
+ * Auto-generated OpenAPI 3.1 spec for the Qubrics Sending API. Public endpoint (no authentication). Emits a weak ETag; clients may send `If-None-Match` to receive 304 Not Modified.
+ */
+export const sendingGetOpenApiSpec = <ThrowOnError extends boolean = false>(options?: Options<SendingGetOpenApiSpecData, ThrowOnError>) => (options?.client ?? client).get<SendingGetOpenApiSpecResponses, unknown, ThrowOnError>({ url: '/emails/openapi.json', ...options });
+
+/**
  * Send a single email
  *
  * Queue a single email for delivery. Requires `email.send` permission.
@@ -116,10 +123,3 @@ export const sendingGetConnection = <ThrowOnError extends boolean = false>(optio
     url: '/me',
     ...options
 });
-
-/**
- * OpenAPI 3.1 specification
- *
- * Auto-generated OpenAPI 3.1 spec for the Qubrics Sending API. Public endpoint (no authentication). Emits a weak ETag; clients may send `If-None-Match` to receive 304 Not Modified.
- */
-export const sendingGetOpenApiSpec = <ThrowOnError extends boolean = false>(options?: Options<SendingGetOpenApiSpecData, ThrowOnError>) => (options?.client ?? client).get<SendingGetOpenApiSpecResponses, unknown, ThrowOnError>({ url: '/openapi.json', ...options });
