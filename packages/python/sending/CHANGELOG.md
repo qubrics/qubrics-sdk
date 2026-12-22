@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [2.2.0](https://github.com/qubrics/qubrics-sdk/compare/python-sending-v2.1.3...python-sending-v2.2.0) (2026-12-22)
+
+
+### Features
+
+* default the Sending SDKs and CLI to api.qubrics.com/v1 (qubrics/qubrics[#2399](https://github.com/qubrics/qubrics-sdk/issues/2399)) ([#585](https://github.com/qubrics/qubrics-sdk/issues/585)) ([a391c04](https://github.com/qubrics/qubrics-sdk/commit/a391c047885982a83b544d570e4636bd62b7ea14))
+
 ## [2.1.3](https://github.com/qubrics/qubrics-sdk/compare/python-sending-v2.1.2...python-sending-v2.1.3) (2026-12-13)
 
 
