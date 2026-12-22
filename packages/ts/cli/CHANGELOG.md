@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.5.1](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.5.0...ts-cli-v2.5.1) (2026-12-22)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.9
+
 ## [2.5.0](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.4.0...ts-cli-v2.5.0) (2026-12-22)
 
 

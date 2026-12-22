@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.9](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.8...ts-sdk-v3.1.9) (2026-12-22)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/mailbox bumped to 3.3.1
+
 ## [3.1.8](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.7...ts-sdk-v3.1.8) (2026-12-22)
 
 
