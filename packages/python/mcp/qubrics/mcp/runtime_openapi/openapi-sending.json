@@ -784,7 +784,7 @@
         "type": "http"
       },
       "OAuth2": {
-        "description": "Use the authorisation-code flow with S256 PKCE and resource=https://sendmux.ai/api. The user must grant Sending API access and email.send. OAuth access tokens authenticate HTTP requests; use a send-capable API key for SMTP.",
+        "description": "Use the authorisation-code flow with S256 PKCE and resource=https://qubrics.com/api. The user must grant Sending API access and email.send. OAuth access tokens authenticate HTTP requests; use a send-capable API key for SMTP.",
         "flows": {
           "authorizationCode": {
             "authorizationUrl": "https://app.qubrics.com/oauth/authorize",

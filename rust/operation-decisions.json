@@ -1,7 +1,7 @@
 {
   "sources": {
     "openapi-app.json": "cdd5539f8b642c0ca963a2d7c3b60c71f8f1bd63fbad8b52d1d878e090478ff7",
-    "openapi-sending.json": "c355c1e0c28eea4442cb1092844f523bdc54831041aea124cbd184d99ab07939"
+    "openapi-sending.json": "59c321ba27a17c53c331b82a068feb9a49afe3152fb43ae2c8bbd5c7afe061a2"
   },
   "operations": [
     {

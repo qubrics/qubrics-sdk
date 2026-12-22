@@ -15,7 +15,7 @@ pub const SENDING_OPENAPI_PATH: &str =
 
 /// SHA-256 of `SENDING_OPENAPI_PATH` at the time this crate surface was added.
 pub const SENDING_OPENAPI_SHA256: &str =
-    "c355c1e0c28eea4442cb1092844f523bdc54831041aea124cbd184d99ab07939";
+    "59c321ba27a17c53c331b82a068feb9a49afe3152fb43ae2c8bbd5c7afe061a2";
 
 /// Repository-relative OpenAPI snapshot path used for Sendmux provenance.
 ///
