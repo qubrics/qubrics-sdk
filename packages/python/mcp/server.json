@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qubrics/qubrics-mcp",
   "title": "Qubrics MCP",
-  "description": "Marketing APIs for AI. Send email and manage agent mailboxes with Qubrics.",
+  "description": "Marketing APIs for AI agents: one key and wallet for email, mailboxes, enrichment and more.",
   "websiteUrl": "https://qubrics.com/docs/guides/mcp",
   "repository": {
     "url": "https://github.com/qubrics/qubrics-sdk",

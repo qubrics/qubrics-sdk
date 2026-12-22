@@ -77,7 +77,7 @@
     "test:connections": "node --test scripts/test-connections.mjs",
     "test:runtime-contracts": "node --test scripts/ci-consumers.test.mjs scripts/ai-peer-consumer.test.mjs scripts/rust-surface-coverage.test.mjs",
     "test:connection-adapters": "node --test scripts/test-connection-adapters.mjs",
-    "test:mcp-bridge": "node --test scripts/mcp-bridge.test.mjs",
+    "test:mcp-bridge": "node --test scripts/mcp-bridge.test.mjs scripts/glama-stdio-bridge.test.mjs",
     "test:mailbox-folder-delete-compat": "node --test scripts/mailbox-folder-delete-compat.test.mjs"
   },
   "devDependencies": {
