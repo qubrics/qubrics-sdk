@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.1](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.3.0...ts-mailbox-v3.3.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **mailbox:** connect live events to the host that serves them ([#597](https://github.com/qubrics/qubrics-sdk/issues/597)) ([c340b7d](https://github.com/qubrics/qubrics-sdk/commit/c340b7d31240cda8445d362d952c645d21b30459))
+
 ## [3.3.0](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.2.0...ts-mailbox-v3.3.0) (2026-12-21)
 
 
