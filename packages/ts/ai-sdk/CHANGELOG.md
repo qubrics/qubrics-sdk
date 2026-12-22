@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.1.0...ts-ai-sdk-v1.2.0) (2026-12-22)
+
+
+### Features
+
+* default the Sending SDKs and CLI to api.qubrics.com/v1 (qubrics/qubrics[#2399](https://github.com/qubrics/qubrics-sdk/issues/2399)) ([#585](https://github.com/qubrics/qubrics-sdk/issues/585)) ([a391c04](https://github.com/qubrics/qubrics-sdk/commit/a391c047885982a83b544d570e4636bd62b7ea14))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sending bumped to 2.1.0
+
 ## [1.1.0](https://github.com/qubrics/qubrics-sdk/compare/ts-ai-sdk-v1.0.5...ts-ai-sdk-v1.1.0) (2026-12-21)
 
 
