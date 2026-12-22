@@ -126,6 +126,9 @@ class _Session:
     ) -> None:
         self.api_client = api_client
         host = api_client.configuration.host.rstrip("/")
+        # api.qubrics.com does not serve mailbox events; the app host does.
+        if host == "https://api.qubrics.com/v1":
+            host = "https://app.qubrics.com/api/v1"
         self.url = "ws" + host[4:] + "/mailbox/events" if host.startswith("http") else host + "/mailbox/events"
         self.ssl: ssl.SSLContext | None = None
         if self.url.startswith("wss://"):

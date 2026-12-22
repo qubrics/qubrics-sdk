@@ -123,7 +123,7 @@ for (const surface of surfaces) {
   cpSync(join(generatedRoot, ...surface.packageName.split(".")), join(packageDir, ...surface.packageName.split(".")), { recursive: true });
   writeFileSync(join(packageDir, ...surface.packageName.split("."), "py.typed"), "");
   correctPrimitiveUnionAnnotations(surface, packageDir);
-  pinUploadCompletionHost(surface, packageDir);
+  pinOperationHost(surface, packageDir);
   correctManagementCostUsageTimestamps(surface, packageDir);
   correctManagementWebhookMessageId(surface, packageDir);
   correctGatewayGeneratedModels(surface, packageDir);
@@ -244,21 +244,25 @@ class MailboxesApi:
   writeFileSync(apiPath, source);
 }
 
-// api.qubrics.com does not serve upload completions; the send host does.
-function pinUploadCompletionHost(surface, packageDir) {
-  if (surface.name !== "sending") {
+// api.qubrics.com does not serve upload completions (the send host does) or mailbox events (the app host does).
+function pinOperationHost(surface, packageDir) {
+  const pin = {
+    sending: { file: "attachments_api.py", operation: "sending_complete_attachment_upload", host: "https://smtp.qubrics.com/api/v1" },
+    mailbox: { file: "mailbox_api_api.py", operation: "mailbox_stream_events", host: "https://app.qubrics.com/api/v1" },
+  }[surface.name];
+  if (!pin) {
     return;
   }
 
-  const apiPath = join(packageDir, ...surface.packageName.split("."), "api", "attachments_api.py");
+  const apiPath = join(packageDir, ...surface.packageName.split("."), "api", pin.file);
   const source = readFileSync(apiPath, "utf8");
-  const start = source.indexOf("def _sending_complete_attachment_upload_serialize(");
+  const start = source.indexOf(`def _${pin.operation}_serialize(`);
   const generated = "        _host = None\n";
   const at = source.indexOf(generated, start);
-  if (start === -1 || at === -1) throw new Error(`Missing upload completion host in ${apiPath}`);
+  if (start === -1 || at === -1) throw new Error(`Missing ${pin.operation} host in ${apiPath}`);
   const end = at + generated.length;
   writeFileSync(apiPath, `${source.slice(0, end)}        if self.api_client.configuration.host.rstrip("/") == "https://api.qubrics.com/v1":
-            _host = "https://smtp.qubrics.com/api/v1"
+            _host = "${pin.host}"
 ${source.slice(end)}`);
 }
 

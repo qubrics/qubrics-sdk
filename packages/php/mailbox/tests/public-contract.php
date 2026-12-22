@@ -62,6 +62,15 @@ $expect(
         === 'https://custom.fixture.test/api/v1/mailbox/connection',
     'Explicit hosts remain supported'
 );
+$expect(
+    (string) $api->mailboxStreamEventsRequest()->getUri() === 'https://app.qubrics.com/api/v1/mailbox/events',
+    'The event stream goes to the events host by default'
+);
+$expect(
+    (string) $override->mailboxStreamEventsRequest()->getUri()
+        === 'https://custom.fixture.test/api/v1/mailbox/events',
+    'The event stream keeps an explicit host'
+);
 
 $oauth = ClientFactory::createMailboxAPIApiWithAccessToken('oauth.fixture');
 $expect($oauth->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'OAuth factories use the Qubrics default');

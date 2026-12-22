@@ -331,6 +331,32 @@ await test("only the delegated upload leaves the default Sending host", async ()
   ]);
 });
 
+await test("only the event stream leaves the default Mailbox host", async () => {
+  const { createMailboxClient, mailboxGetConnection, mailboxStreamEvents, streamMailboxEvents } =
+    await import("../packages/ts/mailbox/dist/index.js");
+  const requestedUrls = [];
+  const fetch = async (request) => {
+    requestedUrls.push(request.url);
+    return new Response("", { headers: { "Content-Type": "text/event-stream" } });
+  };
+  const drain = async (events) => {
+    for await (const _event of events) { /* the fixture stream is empty */ }
+  };
+  const apiKey = "smx_mbx_test";
+  await drain((await mailboxStreamEvents({ client: createMailboxClient({ apiKey, fetch }), sseMaxRetryAttempts: 1 })).stream);
+  await drain((await mailboxStreamEvents({ fetch, sseMaxRetryAttempts: 1 })).stream);
+  await drain(streamMailboxEvents({ client: createMailboxClient({ apiKey, baseUrl: "https://api.qubrics.com/v1/", fetch }), sseMaxRetryAttempts: 1 }));
+  await drain(streamMailboxEvents({ client: createMailboxClient({ apiKey, baseUrl: "https://events.fixture.test/api/v1", fetch }), sseMaxRetryAttempts: 1 }));
+  await mailboxGetConnection({ client: createMailboxClient({ apiKey, fetch }) });
+  assert.deepEqual(requestedUrls, [
+    "https://app.qubrics.com/api/v1/mailbox/events",
+    "https://app.qubrics.com/api/v1/mailbox/events",
+    "https://app.qubrics.com/api/v1/mailbox/events",
+    "https://events.fixture.test/api/v1/mailbox/events",
+    "https://api.qubrics.com/v1/mailbox/connection",
+  ]);
+});
+
 assert.equal(sdkNode.mailbox.uploadMailboxAttachmentFromFile, uploadMailboxAttachmentFromFile);
 assert.equal(sdkNode.mailbox.downloadMailboxAttachmentToBuffer, downloadMailboxAttachmentToBuffer);
 assert.equal(sdkNode.sending.attachmentFromFile, attachmentFromFile);

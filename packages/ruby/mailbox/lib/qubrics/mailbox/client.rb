@@ -3,8 +3,17 @@
 module Qubrics
   module Mailbox
     DEFAULT_BASE_URL = 'https://api.qubrics.com/v1'
+    EVENTS_BASE_URL = 'https://app.qubrics.com/api/v1'
+    private_constant :EVENTS_BASE_URL
 
     class ApiClient < Generated::ApiClient
+      def build_request_url(path, opts = {})
+        url = super
+        return url unless opts[:operation] == :'MailboxAPIApi.mailbox_stream_events'
+
+        url.sub(%r{\A#{Regexp.escape(DEFAULT_BASE_URL)}/}, "#{EVENTS_BASE_URL}/")
+      end
+
       def update_params_for_auth!(header_params, query_params, auth_names)
         auth_names = Array(auth_names)
         if !auth_names.empty? && (auth_names - %w[UploadTokenQubrics UploadTokenSendmux]).empty?

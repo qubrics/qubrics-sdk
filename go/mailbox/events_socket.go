@@ -531,9 +531,24 @@ func classifyStreamError(ctx context.Context, err error) (retry, immediate bool)
 	return true, false
 }
 
+// eventsBaseURL serves mailbox events, because api.qubrics.com does not.
+const eventsBaseURL = "https://app.qubrics.com/api/v1"
+
+// eventsURL sends the event stream to the events host. An explicit base URL is kept.
+func (c *Client) eventsURL(ctx context.Context) *url.URL {
+	u := c.requestURL(ctx)
+	if u.String() != DefaultBaseURL {
+		return u
+	}
+	return &url.URL{Scheme: "https", Host: "app.qubrics.com", Path: "/api/v1"}
+}
+
 func eventStreamURL(baseURL string) (string, error) {
 	if baseURL == "" {
 		baseURL = environmentValue("BASE_URL", DefaultBaseURL)
+	}
+	if strings.TrimRight(baseURL, "/") == DefaultBaseURL {
+		baseURL = eventsBaseURL
 	}
 	u, err := url.Parse(baseURL)
 	if err != nil {
