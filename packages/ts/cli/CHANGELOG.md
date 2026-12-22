@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.5.2](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.5.1...ts-cli-v2.5.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **ts:** re-release the live events fix whose npm publish failed ([#607](https://github.com/qubrics/qubrics-sdk/issues/607)) ([c66d2bd](https://github.com/qubrics/qubrics-sdk/commit/c66d2bd86466fcdf507d49007928e2ebdf477fc3))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/sdk bumped to 3.1.10
+
 ## [2.5.1](https://github.com/qubrics/qubrics-sdk/compare/ts-cli-v2.5.0...ts-cli-v2.5.1) (2026-12-22)
 
 > Not published to npm. The `ts-cli-v2.5.1` tag exists on GitHub only: its npm publish failed on repository drift (run 51128576455). The next patch release ships these changes.

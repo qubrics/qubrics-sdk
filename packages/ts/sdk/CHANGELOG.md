@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.1.10](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.9...ts-sdk-v3.1.10) (2026-12-22)
+
+
+### Bug Fixes
+
+* **ts:** re-release the live events fix whose npm publish failed ([#607](https://github.com/qubrics/qubrics-sdk/issues/607)) ([c66d2bd](https://github.com/qubrics/qubrics-sdk/commit/c66d2bd86466fcdf507d49007928e2ebdf477fc3))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/mailbox bumped to 3.3.2
+
 ## [3.1.9](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.8...ts-sdk-v3.1.9) (2026-12-22)
 
 > Not published to npm. The `ts-sdk-v3.1.9` tag exists on GitHub only: its npm publish failed on repository drift (run 51128576455). The next patch release ships these changes.
