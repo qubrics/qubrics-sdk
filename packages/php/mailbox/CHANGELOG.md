@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed
+
+- Connect the event stream of `mailboxStreamEvents()` to `https://app.qubrics.com/api/v1` on the default host. It failed with 404 because `https://api.qubrics.com/v1` does not serve live events. If you restrict outbound traffic by host, allow both hosts.
+
+## 4.0.0 (2026-12-21)
+
 ### Breaking changes
 
 - Remove the calendar operations and their models. `mailboxListCalendars()`, `mailboxGetCalendar()`, `mailboxCreateCalendar()`, `mailboxDeleteCalendar()`, `mailboxListCalendarEvents()`, `mailboxGetCalendarEvent()`, `mailboxCreateCalendarEvent()`, `mailboxUpdateCalendarEvent()`, `mailboxDeleteCalendarEvent()` and `mailboxGetCalendarEventChanges()` are gone, with the `MailboxCalendar*`, `CreateCalendarBody`, `CreateCalendarEventBody` and `PatchCalendarEventBody` classes. See the [4.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING-4.0.md).

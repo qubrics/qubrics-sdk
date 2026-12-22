@@ -32,7 +32,7 @@ const surfaces = [
   },
   {
     name: "mailbox",
-    artifactVersion: "4.0.0",
+    artifactVersion: "4.0.1",
     composerName: "qubrics/mailbox",
     namespace: "Qubrics\\Mailbox",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
