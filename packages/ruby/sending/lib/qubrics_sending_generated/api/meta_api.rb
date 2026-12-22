@@ -99,7 +99,7 @@ module Qubrics::Sending::Generated
         @api_client.config.logger.debug 'Calling API: MetaApi.sending_get_open_api_spec ...'
       end
       # resource path
-      local_var_path = '/openapi.json'
+      local_var_path = '/emails/openapi.json'
 
       # query parameters
       query_params = opts[:query_params] || {}

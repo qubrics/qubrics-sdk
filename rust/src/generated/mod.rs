@@ -15,7 +15,7 @@ pub const SENDING_OPENAPI_PATH: &str =
 
 /// SHA-256 of `SENDING_OPENAPI_PATH` at the time this crate surface was added.
 pub const SENDING_OPENAPI_SHA256: &str =
-    "64140c6e8561989e0d9e8dd7447ec642b4a2be659953134eca65f4ce0db10f9a";
+    "59c321ba27a17c53c331b82a068feb9a49afe3152fb43ae2c8bbd5c7afe061a2";
 
 /// Repository-relative OpenAPI snapshot path used for Sendmux provenance.
 ///
@@ -25,7 +25,7 @@ pub const APP_OPENAPI_PATH: &str = "packages/python/mcp/qubrics/mcp/openapi/open
 
 /// SHA-256 of `APP_OPENAPI_PATH` at the time this crate surface was added.
 pub const APP_OPENAPI_SHA256: &str =
-    "685069be0d23b6c7edc74084517c2307b4dcafbaa140d281a016364367bd5b6f";
+    "cdd5539f8b642c0ca963a2d7c3b60c71f8f1bd63fbad8b52d1d878e090478ff7";
 
 /// Tags included from the Sending API snapshot.
 pub const SENDING_TAGS: &[&str] = &["Emails", "Meta"];
@@ -51,7 +51,7 @@ pub const MANAGEMENT_TAGS: &[&str] = &[
 /// Named sending operations represented by this curated client.
 pub const SENDING_OPERATIONS: &[Operation] = &[
     Operation::new("sendingGetConnection", "GET", "/me"),
-    Operation::new("sendingGetOpenApiSpec", "GET", "/openapi.json"),
+    Operation::new("sendingGetOpenApiSpec", "GET", "/emails/openapi.json"),
     Operation::new("sendingSendEmail", "POST", "/emails/send"),
     Operation::new("sendingSendEmailBatch", "POST", "/emails/send/batch"),
 ];

@@ -56,7 +56,7 @@ type Invoker interface {
 	// Auto-generated OpenAPI 3.1 spec for the Qubrics Sending API. Public endpoint (no authentication).
 	// Emits a weak ETag; clients may send `If-None-Match` to receive 304 Not Modified.
 	//
-	// GET /openapi.json
+	// GET /emails/openapi.json
 	SendingGetOpenApiSpec(ctx context.Context, params SendingGetOpenApiSpecParams) (SendingGetOpenApiSpecRes, error)
 	// SendingSendEmail invokes sendingSendEmail operation.
 	//
@@ -172,7 +172,7 @@ func (c *Client) sendSendingCompleteAttachmentUpload(ctx context.Context, reques
 	}()
 
 	stage = "BuildURL"
-	u := uri.Clone(c.requestURL(ctx))
+	u := uri.Clone(c.uploadURL(ctx))
 	var pathParts [2]string
 	pathParts[0] = "/emails/attachment-uploads/"
 	{
@@ -687,7 +687,7 @@ func (c *Client) sendSendingGetConnection(ctx context.Context, params SendingGet
 // Auto-generated OpenAPI 3.1 spec for the Qubrics Sending API. Public endpoint (no authentication).
 // Emits a weak ETag; clients may send `If-None-Match` to receive 304 Not Modified.
 //
-// GET /openapi.json
+// GET /emails/openapi.json
 func (c *Client) SendingGetOpenApiSpec(ctx context.Context, params SendingGetOpenApiSpecParams) (SendingGetOpenApiSpecRes, error) {
 	res, err := c.sendSendingGetOpenApiSpec(ctx, params)
 	return res, err
@@ -697,7 +697,7 @@ func (c *Client) sendSendingGetOpenApiSpec(ctx context.Context, params SendingGe
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("sendingGetOpenApiSpec"),
 		semconv.HTTPRequestMethodKey.String("GET"),
-		semconv.HTTPRouteKey.String("/openapi.json"),
+		semconv.HTTPRouteKey.String("/emails/openapi.json"),
 	}
 
 	// Run stopwatch.
@@ -730,7 +730,7 @@ func (c *Client) sendSendingGetOpenApiSpec(ctx context.Context, params SendingGe
 	stage = "BuildURL"
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
-	pathParts[0] = "/openapi.json"
+	pathParts[0] = "/emails/openapi.json"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	stage = "EncodeRequest"

@@ -20,7 +20,7 @@ module Qubrics::Management::Generated
       @api_client = api_client
     end
     # Get Management connection
-    # Validate this credential and return its team, connection label, permissions and authorised mailboxes. No additional read permission or mailbox selection is required. Mailbox storage and sending availability are not checked. No user profile or secrets are returned.
+    # Validate this credential and return its team, connection label, permissions and authorised mailboxes. No additional read permission or mailbox selection is required. A credential without Management API access must have `email.send`; an OAuth sign-in also needs a send scope, and a key or agent token tied to a mailbox needs that mailbox to be active. Credits, provider readiness and mailbox storage are not checked. No user profile or secrets are returned.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :if_none_match ETag from a previous response. A match returns 304 with no body after rechecking authentication.
     # @return [ConnectionResponse]
@@ -30,7 +30,7 @@ module Qubrics::Management::Generated
     end
 
     # Get Management connection
-    # Validate this credential and return its team, connection label, permissions and authorised mailboxes. No additional read permission or mailbox selection is required. Mailbox storage and sending availability are not checked. No user profile or secrets are returned.
+    # Validate this credential and return its team, connection label, permissions and authorised mailboxes. No additional read permission or mailbox selection is required. A credential without Management API access must have &#x60;email.send&#x60;; an OAuth sign-in also needs a send scope, and a key or agent token tied to a mailbox needs that mailbox to be active. Credits, provider readiness and mailbox storage are not checked. No user profile or secrets are returned.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :if_none_match ETag from a previous response. A match returns 304 with no body after rechecking authentication.
     # @return [Array<(ConnectionResponse, Integer, Hash)>] ConnectionResponse data, response status code and response headers

@@ -38,7 +38,7 @@ def test_mailbox_exposes_mail_clients() -> None:
 @pytest.mark.parametrize(("factory", "origin"), [
     (create_mailbox_client, "https://api.qubrics.com/v1"),
     (create_management_client, "https://api.qubrics.com/v1"),
-    (create_sending_client, "https://smtp.qubrics.com/api/v1"),
+    (create_sending_client, "https://api.qubrics.com/v1"),
 ])
 def test_clients_default_to_qubrics_hosts(monkeypatch: pytest.MonkeyPatch, factory: Callable[..., Any], origin: str) -> None:
     for family in ("QUBRICS", "SENDMUX"):

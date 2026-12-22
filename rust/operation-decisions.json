@@ -1,7 +1,7 @@
 {
   "sources": {
-    "openapi-app.json": "685069be0d23b6c7edc74084517c2307b4dcafbaa140d281a016364367bd5b6f",
-    "openapi-sending.json": "64140c6e8561989e0d9e8dd7447ec642b4a2be659953134eca65f4ce0db10f9a"
+    "openapi-app.json": "cdd5539f8b642c0ca963a2d7c3b60c71f8f1bd63fbad8b52d1d878e090478ff7",
+    "openapi-sending.json": "59c321ba27a17c53c331b82a068feb9a49afe3152fb43ae2c8bbd5c7afe061a2"
   },
   "operations": [
     {
@@ -1033,7 +1033,7 @@
     {
       "operationId": "sendingGetOpenApiSpec",
       "method": "GET",
-      "path": "/openapi.json",
+      "path": "/emails/openapi.json",
       "publicMethods": [
         "openapi"
       ],

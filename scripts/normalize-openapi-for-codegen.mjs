@@ -22,8 +22,8 @@ for (const spec of specs) {
   assertOpenApi31({ document: source, file: inputPath });
 
   const stripped = stripUnevaluatedProperties(source);
-  if (spec === "openapi-app.json") {
-    // The API gateway serves the app API; the docs snapshot still lists the old host. Sending stays on its own host.
+  if (spec !== gatewaySpec) {
+    // The API gateway serves both APIs; the docs snapshots still list the old hosts.
     stripped.servers = [{ url: "https://api.qubrics.com/v1" }];
   }
   preserveMailboxStreamParameterOrder(stripped);

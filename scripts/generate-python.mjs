@@ -123,6 +123,7 @@ for (const surface of surfaces) {
   cpSync(join(generatedRoot, ...surface.packageName.split(".")), join(packageDir, ...surface.packageName.split(".")), { recursive: true });
   writeFileSync(join(packageDir, ...surface.packageName.split("."), "py.typed"), "");
   correctPrimitiveUnionAnnotations(surface, packageDir);
+  pinUploadCompletionHost(surface, packageDir);
   correctManagementCostUsageTimestamps(surface, packageDir);
   correctManagementWebhookMessageId(surface, packageDir);
   correctGatewayGeneratedModels(surface, packageDir);
@@ -243,6 +244,24 @@ class MailboxesApi:
   writeFileSync(apiPath, source);
 }
 
+// api.qubrics.com does not serve upload completions; the send host does.
+function pinUploadCompletionHost(surface, packageDir) {
+  if (surface.name !== "sending") {
+    return;
+  }
+
+  const apiPath = join(packageDir, ...surface.packageName.split("."), "api", "attachments_api.py");
+  const source = readFileSync(apiPath, "utf8");
+  const start = source.indexOf("def _sending_complete_attachment_upload_serialize(");
+  const generated = "        _host = None\n";
+  const at = source.indexOf(generated, start);
+  if (start === -1 || at === -1) throw new Error(`Missing upload completion host in ${apiPath}`);
+  const end = at + generated.length;
+  writeFileSync(apiPath, `${source.slice(0, end)}        if self.api_client.configuration.host.rstrip("/") == "https://api.qubrics.com/v1":
+            _host = "https://smtp.qubrics.com/api/v1"
+${source.slice(end)}`);
+}
+
 function correctPrimitiveUnionAnnotations(surface, packageDir) {
   if (surface.name !== "sending") {
     return;
@@ -275,7 +294,7 @@ function writeFilteredSpec(surface) {
   if (surface.name === "management") preserveWebhookHistory(source);
   source.info.title = source.info.title.replaceAll("Sendmux", "Qubrics");
   source.info.description = source.info.description?.replaceAll("Sendmux", "Qubrics");
-  source.servers = [{ url: surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://api.qubrics.com/v1" }];
+  source.servers = [{ url: surface.name === "gateway" ? "https://api.qubrics.com" : "https://api.qubrics.com/v1" }];
   const allowed = new Set(surface.tags ?? []);
   const paths = {};
 
@@ -422,7 +441,7 @@ function writeSurfaceClient(surface) {
   const className = toPascal(surface.name);
   const keySurface = surface.name === "management" || surface.name === "gateway" ? "root" : surface.name === "sending" ? "sending" : "mailbox";
   const defaultBaseUrl =
-    surface.name === "sending" ? "https://smtp.qubrics.com/api/v1" : surface.name === "gateway" ? "https://api.qubrics.com" : "https://api.qubrics.com/v1";
+    surface.name === "gateway" ? "https://api.qubrics.com" : "https://api.qubrics.com/v1";
   // The gateway runs on its own host, so the shared base URL must not redirect it.
   const envBaseUrl = surface.name === "gateway"
     ? 'os.environ.get("QUBRICS_GATEWAY_BASE_URL")'

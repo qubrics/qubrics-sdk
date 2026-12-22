@@ -35,7 +35,7 @@ type Handler interface {
 	// Auto-generated OpenAPI 3.1 spec for the Qubrics Sending API. Public endpoint (no authentication).
 	// Emits a weak ETag; clients may send `If-None-Match` to receive 304 Not Modified.
 	//
-	// GET /openapi.json
+	// GET /emails/openapi.json
 	SendingGetOpenApiSpec(ctx context.Context, params SendingGetOpenApiSpecParams) (SendingGetOpenApiSpecRes, error)
 	// SendingSendEmail implements sendingSendEmail operation.
 	//

@@ -174,7 +174,7 @@ Available successful CLI JSON records selective resource ownership even when int
 | sending | `sendingCreateAttachmentUpload` | POST | `/emails/attachment-uploads` | binary_fixture | binary | typescript, python, go, php, ruby | yes | sending_create_attachment_upload | SENDMUX_LIVE_E2E_BINARY=1; E2E resource ownership registry | e2e-created |
 | sending | `sendingGetAttachment` | GET | `/emails/attachments/{attachment_id}` | binary_fixture | binary | typescript, python, go, php, ruby | yes | sending_get_attachment | SENDMUX_LIVE_E2E_BINARY=1; E2E resource ownership registry | fixture |
 | sending | `sendingGetConnection` | GET | `/me` | read | read | typescript, python, go, php, ruby | yes | sending_get_connection | none | fixture |
-| sending | `sendingGetOpenApiSpec` | GET | `/openapi.json` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
+| sending | `sendingGetOpenApiSpec` | GET | `/emails/openapi.json` | read | read | typescript, python, go, php, ruby | yes | not curated | none | fixture |
 | sending | `sendingSendEmail` | POST | `/emails/send` | send | send | typescript, python, go, php, ruby | yes | sending_send_email | SENDMUX_STAGING_SEND=1; SENDMUX_LIVE_E2E_FIXTURE_SEND_TO allowlist | fixture |
 | sending | `sendingSendEmailBatch` | POST | `/emails/send/batch` | send | send | typescript, python, go, php, ruby | yes | sending_send_email_batch | SENDMUX_STAGING_SEND=1; SENDMUX_LIVE_E2E_FIXTURE_SEND_TO allowlist | fixture |
 | sending | `sendingUploadAttachment` | POST | `/emails/attachments` | binary_fixture | binary | typescript, python, go, php, ruby | yes | sending_upload_attachment | SENDMUX_LIVE_E2E_BINARY=1; E2E resource ownership registry | e2e-created |

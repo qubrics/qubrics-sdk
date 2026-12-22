@@ -462,7 +462,7 @@ const server = createServer(async (request, response) => {
   }
 
   response.setHeader("Content-Type", "application/json");
-  response.end(JSON.stringify(requestUrl.startsWith("/openapi.json") ? openApiDocument : envelope));
+  response.end(JSON.stringify(requestUrl.startsWith("/emails/openapi.json") ? openApiDocument : envelope));
 });
 
 server.listen(0, "127.0.0.1");
@@ -1742,7 +1742,7 @@ try {
     urls: ["https://app.qubrics.com/agent-auth/agent/identity", "https://api.qubrics.com/v1/mailbox/me"],
     appApiBaseUrl: "https://api.qubrics.com/v1",
     authBaseUrl: "https://app.qubrics.com/agent-auth",
-    sendingApiBaseUrl: "https://smtp.qubrics.com/api/v1",
+    sendingApiBaseUrl: "https://api.qubrics.com/v1",
   }, "Default agent profiles call the API at api.qubrics.com and sign in at app.qubrics.com");
 
   console.log("CLI gate checks passed.");
@@ -2191,7 +2191,7 @@ async function assertCliRfc822BinaryResponse() {
       headerParams: [],
       method: "get",
       operationId: "sendingGetOpenApiSpec",
-      path: "/openapi.json",
+      path: "/emails/openapi.json",
       pathParams: [],
       queryParams: [],
       responseKind: "binary",

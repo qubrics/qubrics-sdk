@@ -9,7 +9,7 @@ class QubricsEnvironmentTest < Minitest::Test
     previous = names.to_h { |name| [name, ENV.fetch(name, nil)] }
     names.each { |name| ENV.delete(name) }
     { mailbox: 'https://api.qubrics.com/v1', management: 'https://api.qubrics.com/v1',
-      sending: 'https://smtp.qubrics.com/api/v1' }.each do |surface, base_url|
+      sending: 'https://api.qubrics.com/v1' }.each do |surface, base_url|
       prefix = surface == :management ? 'smx_root_' : 'smx_mbx_'
       client = Qubrics::SDK.public_send(surface, api_key: "#{prefix}test")
       assert_equal "#{base_url}/openapi.json", client.api_client.build_request_url('/openapi.json')

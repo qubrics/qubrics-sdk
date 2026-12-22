@@ -7,4 +7,4 @@
 package sending
 
 // DefaultBaseURL is the production Qubrics Sending API base URL.
-const DefaultBaseURL = "https://smtp.qubrics.com/api/v1"
+const DefaultBaseURL = "https://api.qubrics.com/v1"

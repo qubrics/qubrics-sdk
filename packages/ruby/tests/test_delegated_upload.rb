@@ -29,6 +29,27 @@ class QubricsRubyDelegatedUploadTest < Minitest::Test
     end
   end
 
+  def test_only_the_delegated_upload_leaves_the_default_sending_host
+    names = %w[SENDMUX_BASE_URL QUBRICS_BASE_URL]
+    previous = names.to_h { |name| [name, ENV.fetch(name, nil)] }
+    names.each { |name| ENV.delete(name) }
+    { nil => 'https://smtp.qubrics.com/api/v1',
+      'https://custom.fixture.test/api/v1' => 'https://custom.fixture.test/api/v1' }.each do |base_url, origin|
+      client = Qubrics::SDK.sending(api_key: 'smx_mbx_test', base_url: base_url)
+      requested = nil
+      client.api_client.define_singleton_method(:call_api) do |_method, path, opts = {}|
+        requested = build_request_url(path, opts)
+        [nil, 201, {}]
+      end
+      client.attachments.sending_complete_attachment_upload(
+        4, 'upl_aaaaaaaaaaaaaaaaaaaaaaaa', 'test', x_qubrics_upload_token: 'upload-token'
+      )
+      assert_equal "#{origin}/emails/attachment-uploads/upl_aaaaaaaaaaaaaaaaaaaaaaaa", requested
+    end
+  ensure
+    previous.each { |name, value| value.nil? ? ENV.delete(name) : ENV[name] = value }
+  end
+
   %i[sending_complete_attachment_upload sending_complete_attachment_upload_with_http_info].each do |method|
     [false, true].each do |with_options|
       define_method("test_#{method}_retains_legacy_arguments_#{with_options ? 'with' : 'without'}_options") do

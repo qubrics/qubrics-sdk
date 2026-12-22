@@ -3,7 +3,7 @@ use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-pub const DEFAULT_BASE_URL: &str = "https://smtp.qubrics.com/api/v1";
+pub const DEFAULT_BASE_URL: &str = "https://api.qubrics.com/v1";
 
 /// Async Qubrics Sending API client.
 #[derive(Clone)]
@@ -92,7 +92,7 @@ impl SendingClient {
     }
 
     pub async fn openapi(&self) -> Result<Response<serde_json::Value>> {
-        self.transport.get_raw_json("/openapi.json").await
+        self.transport.get_raw_json("/emails/openapi.json").await
     }
 }
 
