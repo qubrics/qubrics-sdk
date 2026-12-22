@@ -15,7 +15,7 @@
 
 
 # x-release-please-start-version
-__version__ = "4.2.0"
+__version__ = "4.3.0"
 # x-release-please-end
 
 # Define package exports
