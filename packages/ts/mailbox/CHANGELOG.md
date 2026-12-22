@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.2](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.3.1...ts-mailbox-v3.3.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **ts:** re-release the live events fix whose npm publish failed ([#607](https://github.com/qubrics/qubrics-sdk/issues/607)) ([c66d2bd](https://github.com/qubrics/qubrics-sdk/commit/c66d2bd86466fcdf507d49007928e2ebdf477fc3))
+
 ## [3.3.1](https://github.com/qubrics/qubrics-sdk/compare/ts-mailbox-v3.3.0...ts-mailbox-v3.3.1) (2026-12-22)
 
 > Not published to npm. The `ts-mailbox-v3.3.1` tag exists on GitHub only: its npm publish failed on repository drift (run 51128576455). The next patch release ships these changes.
