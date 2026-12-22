@@ -23,7 +23,7 @@ const surfaces = [
   },
   {
     name: "sending",
-    artifactVersion: "3.0.1",
+    artifactVersion: "3.1.0",
     composerName: "qubrics/sending",
     namespace: "Qubrics\\Sending",
     spec: ".codegen/openapi-sending.openapi-generator.codegen.json",
