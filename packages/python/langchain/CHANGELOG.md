@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.5](https://github.com/qubrics/qubrics-sdk/compare/python-langchain-v4.0.4...python-langchain-v4.0.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* **python:** require the mailbox release that fixes live events ([#606](https://github.com/qubrics/qubrics-sdk/issues/606)) ([be10ce7](https://github.com/qubrics/qubrics-sdk/commit/be10ce74809779dd8e103afc31ba65e35f530b30))
+* **python:** require the released Management and Sending floors ([#598](https://github.com/qubrics/qubrics-sdk/issues/598)) ([a0481d1](https://github.com/qubrics/qubrics-sdk/commit/a0481d18625ac50b2659886929e7842661a90da0))
+
 ## [4.0.4](https://github.com/qubrics/qubrics-sdk/compare/python-langchain-v4.0.3...python-langchain-v4.0.4) (2026-12-21)
 
 
