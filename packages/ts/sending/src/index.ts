@@ -28,7 +28,7 @@ export const sendingCompleteAttachmentUpload = <ThrowOnError extends boolean = f
 ) => {
   const baseUrl = options.baseUrl ?? (options.client ?? defaultClient).getConfig().baseUrl;
   return completeUpload<ThrowOnError>(
-    typeof baseUrl === "string" && baseUrl.replace(/\/+$/, "") === DEFAULT_BASE_URL
+    baseUrl === DEFAULT_BASE_URL || baseUrl === `${DEFAULT_BASE_URL}/`
       ? { ...options, baseUrl: UPLOAD_BASE_URL }
       : options,
   );
