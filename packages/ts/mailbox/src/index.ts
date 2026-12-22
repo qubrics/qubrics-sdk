@@ -8,12 +8,12 @@ import {
   type Client,
 } from "./generated/client/index.js";
 
+import { DEFAULT_BASE_URL } from "./events-host.js";
+
 export * from "./generated/sdk.gen.js";
-export * from "./events.js";
+export { mailboxStreamEvents, streamMailboxEvents, type StreamMailboxEventsOptions } from "./events.js";
 export * from "./socket.js";
 export type { Client as MailboxClient } from "./generated/client/index.js";
-
-const DEFAULT_BASE_URL = "https://api.qubrics.com/v1";
 
 export function createMailboxClient(config: SurfaceClientConfig): Client {
   const client = createClient({ baseUrl: config.baseUrl ?? DEFAULT_BASE_URL });

@@ -202,6 +202,34 @@ test("a refused first connect is retried with backoff", () =>
     events.close();
   }, { refuse: 503, refuseTimes: 2 }));
 
+test("the socket connects to the events host on the default base URL", async (t) => {
+  const NativeWebSocket = globalThis.WebSocket;
+  t.after(() => {
+    globalThis.WebSocket = NativeWebSocket;
+  });
+  const urls = [];
+  globalThis.WebSocket = class {
+    constructor(url) {
+      urls.push(url);
+    }
+    addEventListener() {}
+    close() {}
+  };
+  // The CLI passes its profile's API base URL, which is the default one.
+  for (const baseUrl of ["https://api.qubrics.com/v1", "https://api.qubrics.com/v1/", "https://custom.fixture.test/api/v1"]) {
+    const events = connectMailboxEvents({ apiKey: MAILBOX_KEY, baseUrl });
+    const pending = events[Symbol.asyncIterator]().next();
+    await new Promise(setImmediate);
+    events.close();
+    await pending;
+  }
+  assert.deepEqual(urls, [
+    "wss://app.qubrics.com/api/v1/mailbox/events",
+    "wss://app.qubrics.com/api/v1/mailbox/events",
+    "wss://custom.fixture.test/api/v1/mailbox/events",
+  ]);
+});
+
 test("a malformed frame rejects the iterator instead of crashing the process", () =>
   withServer(async (server) => {
     const events = connectMailboxEvents({ apiKey: MAILBOX_KEY, baseUrl: server.baseUrl });

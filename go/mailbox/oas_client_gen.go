@@ -10136,7 +10136,7 @@ func (c *Client) sendMailboxStreamEvents(ctx context.Context, params MailboxStre
 	}()
 
 	stage = "BuildURL"
-	u := uri.Clone(c.requestURL(ctx))
+	u := uri.Clone(c.eventsURL(ctx))
 	var pathParts [1]string
 	pathParts[0] = "/mailbox/events"
 	uri.AddPathParts(u, pathParts[:]...)

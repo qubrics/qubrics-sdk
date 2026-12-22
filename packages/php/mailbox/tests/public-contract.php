@@ -38,7 +38,7 @@ $expect(
     $configuration->getHostSettings()[0]['url'] === 'https://api.qubrics.com/v1',
     'Server settings use the Qubrics host'
 );
-$expect($configuration->getUserAgent() === 'OpenAPI-Generator/4.0.0/PHP', 'User agent identifies version 4.0.0');
+$expect($configuration->getUserAgent() === 'OpenAPI-Generator/4.0.1/PHP', 'User agent identifies version 4.0.1');
 $expect(InstalledVersions::getRootPackage()['name'] === 'qubrics/mailbox', 'Composer exposes qubrics/mailbox');
 $expect(InstalledVersions::isInstalled('qubrics/core'), 'Composer installs Qubrics core');
 
@@ -53,7 +53,7 @@ $expect(
     'Existing mailbox credentials authenticate'
 );
 $expect(
-    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/4.0.0/PHP',
+    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/4.0.1/PHP',
     'Generated requests carry the package version'
 );
 $override = ClientFactory::createMailboxAPIApi('smx_mbx_fixture', 'https://custom.fixture.test/api/v1');
@@ -61,6 +61,15 @@ $expect(
     (string) $override->mailboxGetConnectionRequest()->getUri()
         === 'https://custom.fixture.test/api/v1/mailbox/connection',
     'Explicit hosts remain supported'
+);
+$expect(
+    (string) $api->mailboxStreamEventsRequest()->getUri() === 'https://app.qubrics.com/api/v1/mailbox/events',
+    'The event stream goes to the events host by default'
+);
+$expect(
+    (string) $override->mailboxStreamEventsRequest()->getUri()
+        === 'https://custom.fixture.test/api/v1/mailbox/events',
+    'The event stream keeps an explicit host'
 );
 
 $oauth = ClientFactory::createMailboxAPIApiWithAccessToken('oauth.fixture');

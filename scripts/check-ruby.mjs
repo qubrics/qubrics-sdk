@@ -34,6 +34,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_delegated_upload.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_management_validation.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_datetime_contract.rb"]);
+  run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_mailbox_events_host.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_mailbox_deprecated_aliases.rb"]);
   run(bundle, ["exec", "ruby", "-Ipackages/ruby/tests", "packages/ruby/tests/test_management_deprecated_aliases.rb"]);
 }

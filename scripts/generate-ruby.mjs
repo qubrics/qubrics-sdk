@@ -317,12 +317,16 @@ function writeSurfaceClient(surface, packageDir) {
     .map((file) => apiClassName(join(apiDir, file), basename(file, ".rb")))
     .sort();
 
-  // api.qubrics.com does not serve upload completions; the send host does.
-  const uploadHost = surface.name === "sending" ? `      def build_request_url(path, opts = {})
+  // api.qubrics.com does not serve upload completions (the send host does) or mailbox events (the app host does).
+  const pin = {
+    sending: { constant: "UPLOAD_BASE_URL", host: "https://smtp.qubrics.com/api/v1", operation: "AttachmentsApi.sending_complete_attachment_upload" },
+    mailbox: { constant: "EVENTS_BASE_URL", host: "https://app.qubrics.com/api/v1", operation: "MailboxAPIApi.mailbox_stream_events" },
+  }[surface.name];
+  const pinnedHost = pin ? `      def build_request_url(path, opts = {})
         url = super
-        return url unless opts[:operation] == :'AttachmentsApi.sending_complete_attachment_upload'
+        return url unless opts[:operation] == :'${pin.operation}'
 
-        url.sub(%r{\\A#{Regexp.escape(DEFAULT_BASE_URL)}/}, "#{UPLOAD_BASE_URL}/")
+        url.sub(%r{\\A#{Regexp.escape(DEFAULT_BASE_URL)}/}, "#{${pin.constant}}/")
       end
 
 ` : "";
@@ -335,9 +339,9 @@ function writeSurfaceClient(surface, packageDir) {
 module Qubrics
   module ${surface.moduleName}
     DEFAULT_BASE_URL = '${surface.defaultBaseUrl}'
-${uploadHost ? "    UPLOAD_BASE_URL = 'https://smtp.qubrics.com/api/v1'\n    private_constant :UPLOAD_BASE_URL\n" : ""}
+${pin ? `    ${pin.constant} = '${pin.host}'\n    private_constant :${pin.constant}\n` : ""}
     class ApiClient < Generated::ApiClient
-${uploadHost}      def update_params_for_auth!(header_params, query_params, auth_names)
+${pinnedHost}      def update_params_for_auth!(header_params, query_params, auth_names)
         auth_names = Array(auth_names)
         if !auth_names.empty? && (auth_names - %w[UploadTokenQubrics UploadTokenSendmux]).empty?
           apply_upload_token_auth!(header_params)

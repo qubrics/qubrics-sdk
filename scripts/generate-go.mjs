@@ -571,6 +571,15 @@ function writeSurfaceFiles(surface, specPath) {
   if (surface.name === "sending") {
     patchSendingAttachmentCompatibility(packageDir);
   }
+  if (surface.name === "mailbox") {
+    // eventsURL is in events_socket.go.
+    replaceInFile(
+      join(packageDir, "oas_client_gen.go"),
+      /(func \(c \*Client\) sendMailboxStreamEvents\([\s\S]*?u := uri\.Clone\(c\.)requestURL\(ctx\)\)/,
+      "$1eventsURL(ctx))",
+      "mailbox event stream host",
+    );
+  }
 
   const packageDoc = surface.packageDoc.map((line) => (line ? `// ${line}` : "//")).join("\n");
 

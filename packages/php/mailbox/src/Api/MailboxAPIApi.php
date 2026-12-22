@@ -22321,6 +22321,10 @@ class MailboxAPIApi
         );
 
         $operationHost = $this->config->getHost();
+        // api.qubrics.com does not serve mailbox events; the app host does.
+        if (rtrim($operationHost, '/') === 'https://api.qubrics.com/v1') {
+            $operationHost = 'https://app.qubrics.com/api/v1';
+        }
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',

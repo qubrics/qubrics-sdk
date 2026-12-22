@@ -17085,6 +17085,8 @@ class MailboxAPIApi:
     ) -> RequestSerialized:
 
         _host = None
+        if self.api_client.configuration.host.rstrip("/") == "https://api.qubrics.com/v1":
+            _host = "https://app.qubrics.com/api/v1"
 
         _collection_formats: Dict[str, str] = {
         }

@@ -165,6 +165,29 @@ def test_yields_a_frame_for_every_catalogue_type() -> None:
     assert sock.last_event_id == f"evt_{catalogue[-1]}"
 
 
+@pytest.mark.parametrize("base_url,expected", [
+    (None, "wss://app.qubrics.com/api/v1/mailbox/events"),
+    ("https://api.qubrics.com/v1/", "wss://app.qubrics.com/api/v1/mailbox/events"),
+    ("https://custom.fixture.test/api/v1", "wss://custom.fixture.test/api/v1/mailbox/events"),
+])
+def test_default_base_url_connects_to_the_events_host(
+    monkeypatch: pytest.MonkeyPatch, base_url: str | None, expected: str,
+) -> None:
+    class Connecting(Exception):
+        pass
+
+    def refuse(url: str, **_: Any) -> None:
+        raise Connecting(url)
+
+    for family in ("QUBRICS", "SENDMUX"):
+        monkeypatch.delenv(f"{family}_BASE_URL", raising=False)
+    monkeypatch.setattr(socket_module, "connect", refuse)
+    with create_mailbox_client(api_key="smx_mbx_test", base_url=base_url) as api_client:
+        with pytest.raises(Connecting) as connecting:
+            next(MailboxEventSocket(api_client))
+    assert str(connecting.value) == expected
+
+
 def test_subscribes_with_bearer_and_yields_typed_frames() -> None:
     def script(ws: ServerConnection, received: list[dict[str, Any]]) -> None:
         accept(ws, received)

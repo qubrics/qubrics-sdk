@@ -70,6 +70,32 @@ def test_published_positional_arguments_reach_request(method: str, mailbox_id: s
     assert last_event_id == "resume-header"
 
 
+@pytest.mark.parametrize("base_url,origin", [
+    (None, "https://app.qubrics.com/api/v1"),
+    ("https://api.qubrics.com/v1/", "https://app.qubrics.com/api/v1"),
+    ("https://custom.fixture.test/api/v1", "https://custom.fixture.test/api/v1"),
+])
+def test_only_the_event_stream_leaves_the_default_host(
+    monkeypatch: pytest.MonkeyPatch, base_url: str | None, origin: str,
+) -> None:
+    requested: list[str] = []
+
+    def refuse(_method: str, url: str, *_args: Any, **_kwargs: Any) -> None:
+        requested.append(url)
+        raise ConnectionRefusedError
+
+    for family in ("QUBRICS", "SENDMUX"):
+        monkeypatch.delenv(f"{family}_BASE_URL", raising=False)
+    with create_mailbox_client(api_key="smx_mbx_test", base_url=base_url) as client:
+        monkeypatch.setattr(client, "call_api", refuse)
+        with pytest.raises(ConnectionRefusedError):
+            MailboxAPIApi(client).mailbox_stream_events()
+        with pytest.raises(ConnectionRefusedError):
+            MailboxAPIApi(client).mailbox_get_connection()
+    default = base_url or "https://api.qubrics.com/v1"
+    assert requested == [f"{origin}/mailbox/events", f"{default}/mailbox/connection"]
+
+
 @pytest.mark.parametrize(("method", "args"), [
     ("mailbox_get_attachment_text", (100, '"etag"', "mailbox_123")),
     ("mailbox_request_attachment_text", (100, "mailbox_123")),

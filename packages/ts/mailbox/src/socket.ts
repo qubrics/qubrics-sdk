@@ -1,5 +1,6 @@
 import { authToken, type SurfaceClientConfig } from "@qubrics/core";
 
+import { EVENTS_BASE_URL, isDefaultBaseUrl } from "./events-host.js";
 import type { MailboxRealtimeEvent, MailboxRealtimeMessage } from "./generated/types.gen.js";
 
 // Checked against asyncapi-mailbox-events.json by scripts/test-mailbox-socket.mjs.
@@ -149,7 +150,6 @@ export class MailboxEventsClosedError extends Error {
   }
 }
 
-const DEFAULT_BASE_URL = "https://app.qubrics.com/api/v1";
 const MAX_FAILED_OPENS = 5;
 const STOP_CODES = new Set<number>([
   MAILBOX_EVENTS_CLOSE_CODES.protocolError,
@@ -181,7 +181,8 @@ export function connectMailboxEvents(options: ConnectMailboxEventsOptions = {}):
     ...(credentials.accessToken ? { accessToken: credentials.accessToken } : {}),
     apiKeyKind: "mailbox",
   });
-  const url = socketUrl(options.baseUrl ?? (env.QUBRICS_BASE_URL || env.SENDMUX_BASE_URL || DEFAULT_BASE_URL));
+  const baseUrl = options.baseUrl ?? (env.QUBRICS_BASE_URL || env.SENDMUX_BASE_URL || EVENTS_BASE_URL);
+  const url = socketUrl(isDefaultBaseUrl(baseUrl) ? EVENTS_BASE_URL : baseUrl);
   const initialDelayMs = options.reconnect?.initialDelayMs ?? 500;
   const maxDelayMs = options.reconnect?.maxDelayMs ?? 30_000;
 

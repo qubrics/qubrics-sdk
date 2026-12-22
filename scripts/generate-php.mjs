@@ -32,7 +32,7 @@ const surfaces = [
   },
   {
     name: "mailbox",
-    artifactVersion: "4.0.0",
+    artifactVersion: "4.0.1",
     composerName: "qubrics/mailbox",
     namespace: "Qubrics\\Mailbox",
     spec: ".codegen/openapi-app.openapi-generator.codegen.json",
@@ -116,6 +116,7 @@ for (const surface of surfaces) {
     patchGatewayConfiguration(packageDir);
   }
   if (surface.name === "sending") patchSendingUploadArguments(packageDir);
+  if (surface.name === "mailbox") pinMailboxEventsHost(packageDir);
   writeDeprecatedModelAliases(surface, packageDir);
   writeClientFactory(surface, packageDir);
 }
@@ -604,6 +605,20 @@ function patchSerializer(surface, packageDir) {
     serializerPath,
   );
   writeFileSync(serializerPath, serializer);
+}
+
+function pinMailboxEventsHost(packageDir) {
+  const filePath = join(packageDir, "src", "Api", "MailboxAPIApi.php");
+  const source = readFileSync(filePath, "utf8");
+  const request = source.match(/public function mailboxStreamEventsRequest\([\s\S]*?\n    \}/)?.[0];
+  if (!request) throw new Error(`Missing event stream request body in ${filePath}`);
+  writeFileSync(filePath, replaceOnce(source, request, replaceOnce(request,
+    "        $operationHost = $this->config->getHost();",
+    `        $operationHost = $this->config->getHost();
+        // api.qubrics.com does not serve mailbox events; the app host does.
+        if (rtrim($operationHost, '/') === 'https://api.qubrics.com/v1') {
+            $operationHost = 'https://app.qubrics.com/api/v1';
+        }`, filePath), filePath));
 }
 
 function patchSendingUploadArguments(packageDir) {
