@@ -1,7 +1,7 @@
 name: qubrics
 title: Qubrics CLI
 base: core26
-version: "2.5.0"
+version: "2.5.2"
 summary: Manage Qubrics email from your terminal
 description: |
   Qubrics is a gateway for marketing APIs for AI. Email is live.
@@ -41,9 +41,9 @@ apps:
 parts:
   qubrics:
     plugin: npm
-    source: https://registry.npmjs.org/@qubrics/cli/-/cli-2.5.0.tgz
+    source: https://registry.npmjs.org/@qubrics/cli/-/cli-2.5.2.tgz
     source-type: tar
-    source-checksum: sha512/b2ce69b8f0797ab844aa705c0e9d556e649635897684ef6c9d26f398a121a79497e9d568bde0d1413a3be5d94afa8ae92294dba578e47e5b5e06ef37af263bf2
+    source-checksum: sha512/e7735996e699df13623bdf4a4c3938218d140d00b7bb2f2009da6a693d68334885b009106fbd78bb03983c2dd593d6f56147d62416c4ee11198591f76f86339e
     npm-include-node: true
     npm-node-version: "22.22.3"
 
