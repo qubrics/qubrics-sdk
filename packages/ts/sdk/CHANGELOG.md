@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.1.8](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.7...ts-sdk-v3.1.8) (2026-12-22)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @qubrics/management bumped to 3.4.0
+    * @qubrics/sending bumped to 2.1.0
+
 ## [3.1.7](https://github.com/qubrics/qubrics-sdk/compare/ts-sdk-v3.1.6...ts-sdk-v3.1.7) (2026-12-21)
 
 
