@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.2.1](https://github.com/qubrics/qubrics-sdk/compare/go/v5.2.0...go/v5.2.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **mailbox:** connect live events to the host that serves them ([#597](https://github.com/qubrics/qubrics-sdk/issues/597)) ([c340b7d](https://github.com/qubrics/qubrics-sdk/commit/c340b7d31240cda8445d362d952c645d21b30459))
+
 ## [5.2.0](https://github.com/qubrics/qubrics-sdk/compare/go/v5.1.0...go/v5.2.0) (2026-12-22)
 
 
