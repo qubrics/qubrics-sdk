@@ -19,7 +19,7 @@ export type StreamMailboxEventsOptions<ThrowOnError extends boolean = false> = O
 /**
  * Stream mailbox events
  *
- * Streams bounded rich mailbox events for connected clients. Each received-message event includes subject, participants, preview, attachment metadata, and a capped body snapshot; use the message endpoints for full content or attachment bytes. Clients on the default base URL connect to `https://app.qubrics.com/api/v1`; an explicit base URL is kept.
+ * Streams bounded rich mailbox events for connected clients. Each received-message event includes subject, participants, preview, attachment metadata, and a capped body snapshot; use the message endpoints for full content or attachment bytes. Clients on the default base URL connect to `https://app.qubrics.com/api/v1`; any other base URL is kept.
  */
 export const mailboxStreamEvents = <ThrowOnError extends boolean = false>(
   options?: StreamMailboxEventsOptions<ThrowOnError>,

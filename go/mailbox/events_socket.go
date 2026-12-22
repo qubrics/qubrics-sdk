@@ -73,6 +73,7 @@ type EventStreamConfig struct {
 	// TokenProvider returns an OAuth access token; it runs before every connect.
 	TokenProvider func(context.Context) (string, error)
 	// BaseURL overrides the API base URL (default DefaultBaseURL or QUBRICS_BASE_URL).
+	// On DefaultBaseURL, events come from https://app.qubrics.com/api/v1.
 	BaseURL string
 	// HTTPClient performs the WebSocket handshake. Its transport must support
 	// HTTP/1.1 upgrades. Defaults to http.DefaultClient.
@@ -534,10 +535,10 @@ func classifyStreamError(ctx context.Context, err error) (retry, immediate bool)
 // eventsBaseURL serves mailbox events, because api.qubrics.com does not.
 const eventsBaseURL = "https://app.qubrics.com/api/v1"
 
-// eventsURL sends the event stream to the events host. An explicit base URL is kept.
+// eventsURL sends the event stream to the events host. Any base URL other than the default is kept.
 func (c *Client) eventsURL(ctx context.Context) *url.URL {
 	u := c.requestURL(ctx)
-	if u.String() != DefaultBaseURL {
+	if strings.TrimRight(u.String(), "/") != DefaultBaseURL {
 		return u
 	}
 	return &url.URL{Scheme: "https", Host: "app.qubrics.com", Path: "/api/v1"}
